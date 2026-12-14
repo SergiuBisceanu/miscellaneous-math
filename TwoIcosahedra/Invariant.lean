@@ -364,7 +364,7 @@ theorem mirror_fixes_factor (s : R → R) (L G : R) (a : K)
   rw [← Algebra.smul_def, sub_smul, one_smul, ← h]
   exact hmirror
 
-/-- The factor data used in §8. The local input is a distinguished
+/-- The factor data used in §9. The local input is a distinguished
 irreducible factor of order six at each root. The left translations act
 on their indices. Each reflection transports the distinguished factor
 at the identity to one at a root, possibly rescaled. -/

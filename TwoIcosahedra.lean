@@ -1,3 +1,4 @@
+import TwoIcosahedra.Boundary
 import TwoIcosahedra.Contour
 import TwoIcosahedra.Tangency
 import TwoIcosahedra.Invariant
@@ -5,7 +6,7 @@ import TwoIcosahedra.Pencil
 import TwoIcosahedra.Example
 
 /-!
-The six-axis contour test of §3. Given the harmonic evaluation formula
+The six-axis contour test of §4. Given the harmonic evaluation formula
 and the common orthogonal line, integrate each matrix entry and apply the
 Gram criterion. All pairings below are complex bilinear.
 -/

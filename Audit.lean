@@ -32,6 +32,15 @@ audit_theorem TwoIcosahedra.five_cubic_tangency
 audit_theorem TwoIcosahedra.six_point_plane
 audit_theorem TwoIcosahedra.common_cubic_tangency
 
+audit_theorem TwoIcosahedra.Boundary.contraction_formula
+audit_theorem TwoIcosahedra.Boundary.tangent_restriction
+audit_theorem TwoIcosahedra.Boundary.null_iff_of_zero
+audit_theorem TwoIcosahedra.Boundary.null_iff_of_nonzero
+audit_theorem TwoIcosahedra.Boundary.opposite_tangent
+audit_theorem TwoIcosahedra.Boundary.conic_restriction
+audit_theorem TwoIcosahedra.Boundary.null_iff_line
+audit_theorem TwoIcosahedra.Boundary.null_iff_double_contact
+
 audit_theorem TwoIcosahedra.axisQuad_conic
 audit_theorem TwoIcosahedra.axisQuad_discriminant
 audit_theorem TwoIcosahedra.axis_pencil_discriminant

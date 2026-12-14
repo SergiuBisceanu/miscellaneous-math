@@ -12,7 +12,13 @@ lake env lean Audit.lean
 
 The first command downloads mathlib's compiled cache. The proofs use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, two structures of geometric hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
 
-## Two icosahedra and twenty-four rotations
+Use `make audit` to repeat the build and audit. To typeset both papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The PDFs and vector figures are included.
+
+Run `make check` with Python 3 and SymPy 1.14. The stable-ball checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
+
+<a id="two-icosahedra-and-twenty-four-rotations"></a>
+
+## Null sextics and Hitchin's icosahedron
 
 [Paper](papers/two-icosahedra/paper.pdf) · [Source](papers/two-icosahedra/paper.tex) · [Six contours](TwoIcosahedra.lean) · [Nine inverse pairs](TwoIcosahedra/Pencil.lean)
 
@@ -20,8 +26,9 @@ The most direct place to start is [`legendre_contour`](TwoIcosahedra/Contour.lea
 
 ### The plane and the contour
 
-* **§1.** In [Tangency](TwoIcosahedra/Tangency.lean), `common_cubic_tangency` takes the five cubics as vectors of sum zero, with diagonal pairing $1/6$ and a common off-diagonal pairing. The six evaluation maps have a unique common zero up to scale in their span. Lean derives the off-diagonal entry, the factor $5/24$ and the equality of the span of the six images with a tangent plane precisely when the cubic is null. The quadric and its polarity are written in homogeneous coordinates.
-* **§2.** In [Contour](TwoIcosahedra/Contour.lean), `legendre_contour` takes a pole in the affine chart with derivative $2$, a positive radius excluding the other pole, and a unit vector $v$. The calculation removes the principal parts of orders four, three and two before applying Cauchy’s integral formula to the simple pole. It gives
+* **§1.** In [Tangency](TwoIcosahedra/Tangency.lean), `five_cubic_tangency` takes the five cubics as vectors of sum zero, with diagonal pairing $1/6$ and a common off-diagonal pairing. For `common_cubic_tangency` the six evaluation maps must have a unique common zero up to scale in their span. Lean derives the off-diagonal entry, the factor $5/24$ and the equality of the span of the six images with a tangent plane precisely when the cubic is null. The quadric and its polarity are written in homogeneous coordinates.
+* **§2.** In [Boundary](TwoIcosahedra/Boundary.lean), `AtRepeatedRoot` gives the frame components of a symmetric trace-free tensor with vanishing value and tangential derivative. Lean expands all 27 terms of the contraction and restricts the cubic to both tangents. The identity `conic_restriction` gives all seven coefficients on the conic. The conclusions `null_iff_line` and `null_iff_double_contact` give the line component test at a singular point and divisibility by the square of the local parameter on the other tangent. The choice of frame, Hitchin’s Chern number, his description of the boundary, and the geometric interpretation of these equations are supplied in the paper.
+* **§3.** In [Contour](TwoIcosahedra/Contour.lean), `legendre_contour` takes a pole in the affine chart with derivative $2$, a positive radius excluding the other pole, and a unit vector $v$. The calculation removes the principal parts of orders four, three and two before applying Cauchy’s integral formula to the simple pole. It gives
 
 $$
 \frac{2}{2\pi i}\oint_{\Gamma_u} \frac{h_v(z)^3}{h_u(z)^4}\,dz
@@ -30,14 +37,14 @@ $$
 
 The result `axis_pole_radius` supplies suitable radii. The paper’s generating integral and the formal cubic coefficient are also checked separately by `axis_pencil_circleIntegral` and `inverse_sqrt_coefficients`. The latter assumes the defining power series identity and constant term.
 
-* **§3.** [`six_contours_iff_null`](TwoIcosahedra.lean) puts these integrals into the six-by-six matrix. The inputs are a nondegenerate symmetric form in dimension seven, unit axes, the harmonic evaluation formula and a common orthogonal line. Lean proves the determinant criterion. [`three_axis_det` and `twelve_axis_cubic_rank`](TwoIcosahedra/Tangency.lean) check the individual triple and the alternative rank test, respectively. Hitchin’s description of the cubics and their uniqueness, and the identification with the spinor contraction, enter through the paper.
-* **§4.** [Example](TwoIcosahedra/Example.lean) specifies the golden ratio, rotation, cubic and all 27 tensor entries. Lean verifies vanishing on both sets, disjointness, symmetry, zero trace, the norm $5(4+t^2)/6$ and nullity at $t=2i$. In `six_simple_roots` a Bézout identity proves separability in the affine chart, and the reciprocal chart supplies the last simple root.
+* **§4.** [`six_contours_iff_null`](TwoIcosahedra.lean) puts these integrals into the six-by-six matrix. The inputs are a nondegenerate symmetric form in dimension seven, unit axes, the harmonic evaluation formula and a common orthogonal line. Lean proves the determinant criterion. [`three_axis_det` and `twelve_axis_cubic_rank`](TwoIcosahedra/Tangency.lean) check the individual triple and the alternative rank test, respectively. Hitchin’s description of the cubics and their uniqueness, and the identification with the spinor contraction, enter through the paper.
+* **§5.** [Example](TwoIcosahedra/Example.lean) specifies the golden ratio, rotation, cubic and all 27 tensor entries. Lean verifies vanishing on both sets, disjointness, symmetry, zero trace, the norm $5(4+t^2)/6$ and nullity at $t=2i$. In `six_simple_roots` a Bézout identity proves separability in the affine chart, and the reciprocal chart supplies the last simple root.
 
 ### The invariant and its factors
 
 In [Invariant](TwoIcosahedra/Invariant.lean), `cancel_determinant_cube` derives divisibility by $D^3$ from the seven local weights. Alternation cancels repeated weights. The paired columns agree at the identity, so `three_columns` and `norm_order_six` put the normal and its norm in the third and sixth powers of the vanishing ideal. The quaternion reflection formula and its consequence for invariance are checked separately.
 
-The combined theorem `norm_identification` in §§5–8 proves proportionality by a nonzero scalar, exact order six and irreducibility. Its hypotheses include the following.
+The combined theorem `norm_identification` in §§6–9 proves proportionality by a nonzero scalar, exact order six and irreducibility. Its hypotheses include the following.
 
 1. Supply a polynomial normal with the stated exterior-product formula, the three column congruences, and a norm that is nonzero as a polynomial.
 2. Supply membership in the weighted degree-24 invariant space, the relation $3f_{24}=D^2 f_{20}-f_{12}^2$, the local orders in `LeadingOrders` and $D\nmid f_{24}$. These use [Calvo, Huizenga and Szemberg, §5](https://arxiv.org/pdf/2507.11888#page=9). Lean enumerates the weighted monomials and proves uniqueness at order six.
@@ -56,13 +63,15 @@ In [Pencil](TwoIcosahedra/Pencil.lean) take a three-by-four matrix $A$ of univar
 | `nine_inverse_pairs` | The identity hypotheses, nonzero traceless direction, comparison with the six-axis determinant on nonsingular matrices, invertible residual solutions | Nine distinct orbits under negation, with the two matrices in each orbit projectively inverse |
 | `parameter_integral` | Degree bound $d$, infinity and separability conditions, $a^2=h^3=0$ and $\int ah^2=2$ | The intersection number $\int(da+h)^3$ agrees with the number $6d$ of distinct parameters |
 
-The matrix identity `clearedGram_adjugate` proves the symmetry by swapping the two triples. In `axisLine_even` the comparison on invertible matrices suffices to deduce evenness everywhere. The construction of the quartic rows, the comparison of the two determinants, the Chow ring relations, generic transversality and avoidance of excluded rotations are supplied by §§9–10 and the preceding geometry.
+The matrix identity `clearedGram_adjugate` proves the symmetry by swapping the two triples. In `axisLine_even` the comparison on invertible matrices suffices to deduce evenness everywhere. The construction of the quartic rows, the comparison of the two determinants, the Chow ring relations, generic transversality and avoidance of excluded rotations are supplied by §§10–11 and the preceding geometry.
 
 ### Reproducing the figures and checks
 
+[The two tangents](papers/two-icosahedra/figures/tangents.py) uses the projective frame $x a-2y a'+z b$. The conic is $z^2=4xy$, and the two cubics are $(x+d y)(xy+z^2)-y^3-\frac{13}{20} y^2z=0$, with $d=\frac{9}{5}$ and $0$. At $b$ the linear term in the chart $z=1$ is $x+d y$. It agrees with the tangent $x=0$ to the conic at $a'$ only in the second picture.
+
 [Three line sections](checks/pencils.py) uses exact arithmetic over $\mathbb Q(\sqrt{5})$ to check that the 24, 24 and 18 residual roots are simple and avoid singular matrices and shared axes. The [plotting code](papers/two-icosahedra/figures/tracks.py) derives the section polynomial in both variables exactly, then follows the roots numerically at two step sizes. The three highlighted paths agree to within $10^{-8}$ at the common steps.
 
-[The independent comparison](checks/chs_check.py) reconstructs the invariant from the published reflection generators. After clearing denominators the forms have degree 36. They agree up to scale on an interpolation simplex of 9,139 points over $\mathbb F_{10009}$. The proof over $\mathbb C$ is in §§5–6 of the paper.
+[The independent comparison](checks/chs_check.py) reconstructs the invariant from the published reflection generators. After clearing denominators the forms have degree 36. They agree up to scale on an interpolation simplex of 9,139 points over $\mathbb F_{10009}$. The proof over $\mathbb C$ is in §§6–7 of the paper.
 
 ## The volume of the stable ball in genus two
 
