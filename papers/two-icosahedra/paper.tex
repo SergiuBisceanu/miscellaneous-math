@@ -1,0 +1,204 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.64in,paperheight=10.59in,top=.69in,bottom=.76in,left=.8in,right=.76in}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\refs}[2]{\par\noindent\hangindent=1.95em\hangafter=1\makebox[1.95em][l]{[#1]}#2}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{prop}{Proposition}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Two icosahedra and twenty-four rotations}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{abstract}
+A plane determined by two icosahedra is tangent to the Schur quadric precisely when their common harmonic cubic is null. Moving one icosahedron gives a spinor interpretation of the degree-$24$ invariant of Calvo, Huizenga and Szemberg. Its surface is irreducible. At each of the sixty rotations preserving the icosahedron its projectivised tangent cone is a plane model of Bring's curve.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\section{The plane of the second icosahedron}
+How many ways can one turn an icosahedron about a given axis so that, together with its original position, it determines a null spinor? Allow complex angles. For a general axis there are nine pairs of inverse rotations.
+
+Join the opposite vertices of the icosahedron in pairs. The six resulting axes give a set $A\subset\PP^2$. A general harmonic cubic contains two such sets [3]. Conversely, disjoint sets $A,B$ determine a unique cubic $F$ up to scale, and it is harmonic [2, Prop.~7]. We work over $\CC$, with rotations in $\SO(3,\CC)$ and bilinear scalar products throughout.
+
+Write $F(x)=T_{ijk}x_i x_j x_k$, with $T$ symmetric and trace free. On the conic $x\cdot x=0$ the cubic becomes a binary sextic, or symmetric spinor $\psi_{ABCDEF}$. The spinor is \emph{null} when its contraction with itself vanishes, or equivalently when $\ip F F=T_{ijk}T_{ijk}=0$ [1]. Dunajski and Penrose ask for its meaning in Hitchin's icosahedral picture [1, \S6].
+
+Here is a short answer using Hitchin's coordinates [2, \S\S3--4]. Cover the twelve vertices by three mutually perpendicular planes through the centre. Take these as coordinate planes. The orbit of $q_1=xyz$ under the rotation group of $A$ consists of five cubics, one for each such covering.
+\par\smallskip
+\noindent\includegraphics[width=\linewidth]{figures/rectangles.pdf}
+\centerline{\small\itshape The same twelve vertices in five triples of rectangles.}
+\smallskip
+The $q_i$ span the cubics through $A$, with sole relation $\sum q_i=0$ and base locus $A$. In the projective three-space $\sum X_i=0$ put
+\[
+ \rho(x)=[q_1(x):\cdots:q_5(x)],\qquad Q\colon\sum X_i^2=0.
+\]
+\begin{prop}
+The six points $\rho(B)$ span a plane. The spinor is null if and only if this plane is tangent to $Q$.
+\end{prop}
+\begin{proof}
+Write $F=\sum c_iq_i$ with $\sum c_i=0$. By uniqueness the only plane containing $\rho(B)$ is $c\cdot X=0$. The six nonzero entries of the tensor of $xyz$ are all $\frac{1}{6}$. The Gram matrix of the $q_i$ thus has diagonal $\frac{1}{6}$, constant off-diagonal by double transitivity of $A_5$, and row sums zero. Hence $\ip F F=\frac{5}{24}\sum c_i^2$. This vanishes precisely when the pole $[c]$ lies on $Q$.
+\end{proof}
+
+Either set can play the part of $A$. The six points $\rho(B)$ serve only to locate the plane. To see the tangency, cut Bring's curve $\sum X_i=\sum X_i^2=\sum X_i^3=0$ by this plane. If the six points of the section are distinct, nullity says that three are collinear. Indeed a line meeting $Q$ three times lies on it, and a tangent plane cuts $Q$ in two lines, each carrying a triple [7, 8].
+\newpage
+\section{A contour for each axis}
+Three axes from each icosahedron suffice. A residue gives the test and explains the special role of the angle between two axes.
+
+Parametrise the conic by $n(z)=(1-z^2,i(1+z^2),2z)$ and put $h_u=u\cdot n$. For a unit vector $u$, the quadratic $h_u$ has discriminant $4$. Take a small positive circle $\Gamma_u$ about the zero where $h'_u=2$, choosing the coordinate so that the poles in question are finite. On a sextic $f$ form the integral
+\[
+ R_u(f)=\frac{1}{2\pi i}\oint_{\Gamma_u}\frac{f(z)}{h_u(z)^4}\,dz.
+\]
+This is the contour pairing on one twistor line in Penrose's spin-three formula [4]. On the cover by the complements of the two poles, $h_u^{-4}$ represents a class in $H^1(\PP^1,\OO(-8))$. Multiplication by $f$ brings the degree to $-2$, as required for a differential.
+
+For another unit vector $v$ and small $s$, the denominator $h_u-sh_v$ still has just one zero inside $\Gamma_u$. The residue is the reciprocal square root of its discriminant, with the branch fixed by $s=0$. Thus
+\[
+ \frac{1}{2\pi i}\oint_{\Gamma_u}\frac{dz}{h_u-sh_v}
+   =\frac{1}{2\sqrt{1-2s\,u\cdot v+s^2}} .
+\]
+Compare the coefficients of $s^3$. With $P_3(t)=\frac{1}{2}(5t^3-3t)$ we get
+\[
+                  2R_u(h_v^3)=P_3(u\cdot v).
+\]
+In the seven-dimensional space $V$ of harmonic cubics, $h_v^3$ corresponds to
+\[
+ k_v(x)=(v\cdot x)^3-\frac{3}{5}(v\cdot v)(v\cdot x)(x\cdot x).
+\]
+The trace term disappears on pairing with a harmonic cubic, so $\ip F{k_v}=F(v)$ [2, (1)]. In particular the $k_v$ span $V$. Since $k_v(u)=\frac{2}{5}P_3(u\cdot v)$ for unit vectors, the contour recovers evaluation, $R_u(F\circ n)=\frac{5}{4}F(u)$.
+
+\section{Six axes}
+Let $U$ be the span of the $k_a$ for $a\in A$. Its orthogonal complement $W$ consists of the cubics through $A$, hence $\dim U=7-4=3$. Any three axes suffice. Indeed, distinct unit representatives in $A$ have dot product $\pm1/\sqrt5$, so their three-by-three $P_3$ matrix has diagonal $1$, off-diagonal entries $\mp1/\sqrt5$ and determinant $\frac{2}{5}\pm\frac{2}{5\sqrt5}$.
+
+Choose three unit representatives from each of $A,B$ and call them $u_1,\ldots,u_6$. The six $k_{u_i}$ form a basis of $F^\perp$ by uniqueness. The radical of the restricted form is $F^\perp\cap\CC F$. Thus the usual Gram determinant test for tangency [9] reads
+\[
+ \psi_{ABCDEF}\psi^{ABCDEF}=0
+ \quad\Longleftrightarrow\quad
+ \det\big[2 R_{u_i}(h_{u_j}^3)\big]_{i,j=1}^6=0 .
+\]
+There is also a test with no choices of triples. For any representatives $v_i$ of all twelve axes, the cubes $v_i^{\otimes3}$ span $F^\perp$ in the ten-dimensional space of all cubics. The same argument gives rank eight for $[(v_i\cdot v_j)^3]$ in the null case and nine otherwise.
+
+For example, set $\phi=\frac{1+\sqrt5}{2}$ and take the cyclic permutations of $(0,\pm1,\phi)$ for the axes of $A$. Rotate about the vertical axis by $(x,y)\mapsto(cx-sy,sx+cy)$, with $c^2+s^2=1$ and $t=s/c$. Using $\phi^2-\phi^{-2}=\sqrt5$ gives a common cubic
+\[
+ F_t=z(z^2-\phi^{-2}x^2-\phi^2 y^2+\sqrt5\,txy),\qquad
+ \ip{F_t}{F_t}=\frac{5}{6}(4+t^2).
+\]
+Take $c=i/\sqrt3$ and $s=-2/\sqrt3$. All six rotated axes are nonreal, so the sets are disjoint. Now $t=2i$, and the null sextic $F_t\circ n=2z(-\sqrt5+10z^2+3\sqrt5\,z^4)$ has six simple roots, counting infinity. Here the rotation axis is a symmetry axis.
+\newpage
+\section{The surface of rotations}
+Fix a real icosahedron $A$. Write a complex rotation as a projective two-by-two matrix $[g]$ with $D=\det g\ne0$, acting by $\Sym^2(g)/D$ on three-space. In quaternion coordinates $g=w+x\mathbf i+y\mathbf j+z\mathbf k$ this is conjugation on pure quaternions and $D=w^2+x^2+y^2+z^2$. A pencil is a projective line in this matrix space. We count its parameters, omitting singular matrices and rotations for which $A$ and $gA$ share an axis.
+
+\principalresult
+\begin{theorem}
+The rotations for which the common cubic is null have irreducible closure. Its equation is the invariant $f_{24}$ of Calvo, Huizenga and Szemberg [5]. At each of the sixty rotations preserving $A$ its projectivised tangent cone is the plane sextic
+\[
+                           \sum_{i=1}^5 q_i(b)^2=0 .
+\]
+A general pencil gives a null spinor at $24$ parameters. For a general pencil through the identity there are $18$, in nine inverse pairs.
+\end{theorem}
+
+Restriction to the null conic identifies the rotation on $V$ with $\Sym^6(g)/D^3$. Choose a basis $k_1,k_2,k_3$ of $U$ from the axes of $A$ and write $\tau=k_1\wedge k_2\wedge k_3$. For the common cubic choose the following scale, which will matter at singular matrices.
+\[
+ C(g)=\star\big(\tau\wedge T(g)\big),\qquad
+ T(g)=\frac{\big(\bigwedge^3\Sym^6(g)\big)\tau}{D^3}.
+\]
+Here $\star$ is the Hodge star for the bilinear form and a unit volume form. To see the cancellation at $D=0$, use invertible row and column operations near a rank-one matrix to reduce $g$ to $\operatorname{diag}(1,D)$ up to units. The weights on sextics are $1,D,\ldots,D^6$. The least exponent in a product of three distinct weights is $0+1+2=3$. Thus $T$ and $C$ are polynomial of degree $18-6=12$.
+
+Put $N=\ip C C$. For $D\ne0$, $T$ is $D^6$ times the rotated triple. Squaring the normal gives a Gram determinant. Thus, writing $\doteq$ for equality up to a nonzero constant,
+\[
+                 N(g)\doteq D^{12}\det[P_3(u_i\cdot u_j)]_{i,j=1}^6 ,
+\]
+where the second triple is the image of the first. In particular $N$ is nonzero, since disjoint real sets give a real common cubic of positive squared norm.
+
+\section{Which invariant?}
+The stabiliser of $A$ acts orthogonally on $U$, hence by a sign on $\tau$. Therefore left and right multiplication by its binary lifts preserve $N$. The adjugate also preserves $N$, since it preserves $D$ and inverts the rotation, exchanging the two triples up to a common rotation. The $120$ units are the roots of $H_4$ [6]. Reflection in the hyperplane normal to a root $a$ sends $g$ to $-a\,\operatorname{adj}(g)\,a$. Thus $N$ is invariant under the full reflection group.
+
+Near the identity subtract each fixed column from its moving counterpart. Hence $C$ vanishes to order at least three, and $N$ to order at least six. This identifies $N$ up to scale. Indeed, in the notation of [5, \S5.2] a basis of the degree-$24$ invariants is
+\[
+ D^{12},\quad D^6 f_{12},\quad D^2 f_{20},\quad
+ f_{24}=\frac{1}{3}(D^2 f_{20}-f_{12}^2).
+\]
+Their respective orders at the identity are $0,2,4,6$. Thus $N\doteq f_{24}$. The invariant ring is polynomial in $D,f_{12},f_{20},f_{30}$, so $D$ does not divide $N$. Thus the intersection with $D=0$ is only a curve.
+
+Over the reals, $N$ vanishes precisely when the two sets share an axis, for then $U\cap gU$ contains the corresponding $k_a$. For each ordered pair of axes and each sign, $ga=\pm a'g$ cuts out a projective line. Given one solution $g_0$, the rest have the form $g_0(w+ta)$. These $72$ lines are distinct, since prescribing the images of two independent unit vectors leaves at most one rotation. Compare the fixed lines in [10, \S7].
+\newpage
+\section{When the two icosahedra coincide}
+Why does Bring's curve appear? Let $L_b$ be infinitesimal rotation about $b$, acting on $V$. For any two distinct axes in $A$ with unit representatives $a,a^\prime$,
+\[
+               P'_3(a\cdot a')=\frac{3}{2}\big(5(a\cdot a')^2-1\big)=0 .
+\]
+Differentiate $\ip{k_a}{k_{a'}}$ while rotating the first axis alone. The diagonal derivative vanishes as well, so $L_b U\subset W$ [2, Prop.~3]. The exceptional angle of the icosahedron is exactly what makes this inclusion hold.
+
+For general $b$, the kernel of $L_b$ on $V$ is the line $\CC k_b$ (rotate $b$ to the vertical axis and take the weight-zero sextic). Let $p_b$ be the orthogonal projection of $k_b$ onto $W$. It represents evaluation at $b$ on $W$, so in the coordinates of the first page it is proportional, by a fixed scalar, to $(q_i(b))$. In particular $p_b\ne0$ off the six axes. Hence $L_b U$ has dimension three for general $b$, and its normal in $W$ is $p_b$, since $L_b$ is skew and kills $k_b$.
+
+Expand the three subtracted columns at $g=1+b$, where $b$ is pure. Their linear parts are $2L_b k_j$, since conjugation has differential $x\mapsto 2b\times x$. Thus the cubic term of $C(1+b)$ is
+\[
+       8\,\star(\tau\wedge L_b k_1\wedge L_b k_2\wedge L_b k_3).
+\]
+This vector spans $\CC p_b$. It is a constant multiple of $p_b$ since both have degree three and the coordinates of $p_b$ have no common factor. This is the infinitesimal map of Hitchin [3, \S8.1]. Taking the norm gives the asserted sextic at the identity and hence at all sixty points.
+
+Blowing up the six axes, $\rho$ gives the Clebsch cubic $\sum X_i^3=0$ [2]. Its section by the Schur quadric $Q$ is the smooth irreducible curve of genus four called Bring's curve [7, 8]. Blowing back down gives the sextic above, irreducible and reduced since the map is an isomorphism away from the exceptional lines and the six base points.
+
+\section{Irreducibility}
+At each of the sixty points just one irreducible factor of $N$ vanishes, and it occurs once, by irreducibility of the tangent cone. Each such factor has degree at least six, so there are at most four. Left multiplication by $A_5$ acts transitively on the sixty points but trivially on these factors, since $A_5$ has no nontrivial action on four letters. One factor therefore contains all sixty points and is preserved up to scale by the full reflection group.
+
+Its equation is invariant. A reflection acting by $-1$ would force its mirror to be a component. The factor has even degree since $-1$ belongs to the group. Multiplying by a power of $D$ to reach degree $24$ would now give a multiple of $N$ by the same uniqueness argument. As $D\nmid N$, the factor is $N$ itself up to scale.
+
+Rotations taking a specified axis to another form a one-dimensional family. Removing these finitely many families and $D=0$ thus leaves a dense open part of the surface. This proves the assertion about the closure.
+\section{Counting by integration}
+Let $\ell$ be a general pencil, and let $Q$ now parametrise null cubics in $\PP(W)$ by the polarity of the first page. We count pairs $([g],[F])\in\ell\times Q$ such that $F$ vanishes on the moving axes. There are three equations. What are their degrees?
+
+The two points of $\ell$ on $D=0$ have independent images and distinct kernels. Thus $g=r\operatorname{diag}(s,t)l$ with $r,l$ fixed and invertible. In the three-space $\Sym^6(l)U$ choose sextics $p_i(X,Y)$ with exact vanishing orders $i,2-i$ at $Y=0,X=0$, respectively, for $i=0,1,2$. To see why this is possible, the Wronskian of three independent sextics is nonzero, so the orders at a general point are $0,1,2$. At two general points the member vanishing twice at either is nonzero at the other. These are the two extreme members. The one vanishing at both therefore has two simple zeros there.
+
+\newpage
+\noindent The three columns
+\[
+       \Sym^6(r)\,\frac{p_i(sX,tY)}{s^{2-i}t^i}
+\]
+are quartic and independent even at the endpoints. Indeed, before applying $\Sym^6(r)$ the surviving monomials are $X^{6-i}Y^i$ at $t=0$ and $X^{2-i}Y^{4+i}$ at $s=0$. Pairing with $F$ gives three divisors of bidegree $(4,1)$. Write $a,h$ for the two hyperplane classes. The wedge of the quartic columns is $T(g)$ up to scale, since their denominators multiply to $(st)^3$. A general line avoids the excluded curves on $N=0$ and meets the surface transversely. Locally in $\ell\times\PP(W)$ the equations cut out the graph $[F]=[C(g)]$, on which $Q$ has equation $N(g)=0$. Since $\int_Q h^2=2$, the count is
+\[
+              \int_{\ell\times Q}(4a+h)^3
+                 =12\int_{\ell\times Q}a h^2=24 .
+\]
+
+For a general line $g=1+\lambda b$ through the identity, with $b$ pure, take $r=l^{-1}$. The eigenlines are still general. At $s=t$ every $F$ solves all three equations. Divide each by $s-t$. At the identity the divided columns modulo $U$ span $L_bU$, by differentiation. Their normal in $W$ is $p_b$, non-null for general $b$. A general such line misses the excluded curves elsewhere. Thus
+\[
+                 \int_{\ell\times Q}(3a+h)^3=18 .
+\]
+The residual parameters are distinct by generic separability of projection from the identity. Inversion sends $\lambda$ to $-\lambda$. The other fixed parameter $\infty$ is avoided for general $b$ since the surface contains no plane.
+\par\smallskip
+\noindent\includegraphics[width=\linewidth]{figures/sections.pdf}
+\noindent\makebox[.333\linewidth]{$\epsilon=\frac{1}{4}$}\makebox[.333\linewidth]{$\epsilon=\frac{1}{32}$}\makebox[.333\linewidth]{$\epsilon=0$}\par
+\smallskip
+\noindent\small
+For $g=1+\epsilon(2,-1,1)+\lambda(1,2,3)$ and the axes of page 2, plot $(1+i\sqrt{14}\,\lambda)/(1-i\sqrt{14}\,\lambda)$ for $\Im\lambda>0$. Each dot represents a conjugate pair. Three pairs meet at $\lambda=0$ (open circle).
+
+\smallskip
+\noindent{\small\textit{AI assistance.}\enspace Helped with illustrations of this short note.}
+\vfill
+\section*{Sources}
+{\fontsize{8.85}{10.1}\selectfont
+\refs{1}{M. Dunajski and R. Penrose, \href{https://arxiv.org/pdf/1504.07998\#page=8}{\emph{On the quadratic invariant of binary sextics}}, \S6 and appendix.}
+\refs{2}{N. Hitchin, \href{https://arxiv.org/pdf/0706.0088}{\emph{Spherical harmonics and the icosahedron}}, \S\S2--5, 7 and 10.}
+\refs{3}{N. Hitchin, \href{https://arxiv.org/pdf/0906.4208\#page=11}{\emph{Vector bundles and the icosahedron}}, \S8.1 and Theorem 5.}
+\refs{4}{R. Penrose, \href{https://doi.org/10.1063/1.1664756}{\emph{Solutions of the zero-rest-mass equations}}. For conventions see A. Thompson et al., \href{https://arxiv.org/pdf/1411.2073\#page=3}{equations (4)--(5)}.}
+\refs{5}{S. Calvo, J. Huizenga and T. Szemberg, \href{https://arxiv.org/pdf/2507.11888\#page=9}{\emph{Waldschmidt constants of symmetric sets of points in $\PP^3$}}, \S\S5.1--5.3. The marked root corresponds to $1$.}
+\refs{6}{J. Choi and J.-H. Lee, \href{https://doi.org/10.3390/sym10080326}{\emph{Binary icosahedral group and 600-cell}}, \S3.}
+\refs{7}{I. Dolgachev, \href{https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/CAG.21.pdf\#page=563}{\emph{Classical algebraic geometry}}, \S9.5, especially pp.~551--555 of the linked text.}
+\refs{8}{I. Dolgachev and M. Kapranov, \href{https://www.numdam.org/item/AST_1993__218__111_0.pdf\#page=32}{\emph{Schur quadrics, cubic surfaces and rank 2 vector bundles over the projective plane}}, Examples 0.13 and 4.5.}
+\refs{9}{F. Sottile, \href{https://www.macaulay2.com/Book/ComputationsBook/book/book.pdf\#page=140}{\emph{From enumerative geometry to solving systems of polynomial equations}}, Thm.~5.3.}
+\refs{10}{A. Sarti, \href{https://arxiv.org/pdf/math/0106080\#page=15}{\emph{Pencils of symmetric surfaces in $\PP^3$}}, \S7.}
+}
+\end{document}
