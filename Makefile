@@ -14,6 +14,7 @@ $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/section
 
 check: checks
 checks:
+	$(PYTHON) -B checks/faces.py
 	$(PYTHON) -B checks/pencils.py
 	$(PYTHON) -B checks/chs_check.py
 	$(PYTHON) -B checks/verify.py

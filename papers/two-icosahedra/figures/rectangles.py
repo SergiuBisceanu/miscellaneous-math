@@ -1,4 +1,4 @@
-"""Orthographic projections of the five coverings in the note."""
+"""Orthographic projections of the five coverings and their dual cubes in the note."""
 
 from itertools import combinations, permutations, product
 
@@ -65,7 +65,7 @@ def poly(c, points, stroke, width=0.5, fill=None, opacity=1, cl=True):
 
 def icosahedra(d=(1.1635, 0.1702, 0.2865)):
     """Select the rectangle through a fixed diameter, vertices 0 and 3."""
-    c = Canvas("rectangles.pdf", pagesize=(430, 82), invariant=True)
+    c = Canvas("rectangles.pdf", pagesize=(430, 162), invariant=True)
     view = camera(d)
     P = V @ view.T
     U = P[:, :2] * 20.2
@@ -91,10 +91,34 @@ def icosahedra(d=(1.1635, 0.1702, 0.2865)):
 
     order = sorted(groups, key=angle)
     start = order.index(groups[0])
-    for i, group in enumerate(order[start:] + order[:start]):
+    order = order[start:] + order[:start]
+
+    # Dual vertices are unit face normals. In each frame the eight that
+    # miss all three coordinate planes form the inscribed cube.
+    D = np.array([np.sum(V[f], axis=0) for f in faces])
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    cubes = []
+    for group in order:
+        frame = np.array([np.linalg.svd(V[r])[2][-1] for r in group])
+        cube = np.where(np.abs(D @ frame.T).min(axis=1) > 0.1)[0].tolist()
+        assert len(cube) == 8
+        assert np.allclose((D[cube] @ frame.T) ** 2, 1 / 3)
+        cubes.append(cube)
+    assert all(sum(j in cube for cube in cubes) == 2 for j in range(20))
+    for a, b in combinations(cubes, 2):
+        j, k = set(a).intersection(b)
+        assert np.allclose(D[j], -D[k])
+
+    dual = D @ view.T
+    xy = dual[:, :2] * 38.5
+    dual_edges = [(j, k) for j, k in combinations(range(20), 2)
+                  if len(set(faces[j]).intersection(faces[k])) == 2]
+    assert len(dual_edges) == 30
+    mark = max(cubes[0], key=lambda j: dual[j, 2])
+    for i, group in enumerate(order):
         assert 0 in group[0] and 3 in group[0]
         c.saveState()
-        c.translate(43 + 86 * i, 41)
+        c.translate(43 + 86 * i, 122)
         for f in faces:
             normal = np.mean(P[f], axis=0)
             if normal[2] > 0:
@@ -132,6 +156,41 @@ def icosahedra(d=(1.1635, 0.1702, 0.2865)):
             c.circle(
                 x, y, 2.1 if j in (0, 3) else 1.53 if j in group[0] else 1.26, fill=1
             )
+        c.restoreState()
+
+        c.saveState()
+        c.translate(43 + 86 * i, 40)
+        cube = cubes[i]
+        accent = CRIMSON if mark in cube else "#53565A"
+        for a, b in dual_edges:
+            front = dual[a, 2] + dual[b, 2] > 0
+            c.setDash([] if front else [1, 1.6])
+            poly(c, xy[[a, b]], "#AAAEB2" if front else "#C6C9CC", 0.43, cl=False)
+        c.setDash([])
+        sides = [(a, b) for a, b in combinations(cube, 2)
+                 if np.isclose(D[a] @ D[b], 1 / 3)]
+        assert len(sides) == 12
+        for f in combinations(cube, 4):
+            if sum(e in sides for e in combinations(f, 2)) != 4:
+                continue
+            centre = dual[list(f)].mean(axis=0)
+            if centre[2] <= 0:
+                continue
+            pts = sorted(f, key=lambda j: np.arctan2(*(dual[j] - centre)[1::-1]))
+            poly(c, xy[pts], None, fill=accent, opacity=0.105 - 0.11 * centre[1])
+        for a, b in sides:
+            front = dual[a, 2] + dual[b, 2] > 0
+            c.setDash([] if front else [2.4, 1.4])
+            poly(c, xy[[a, b]], accent, 1.02 if front else 0.74, cl=False)
+        c.setDash([])
+        c.setStrokeColorRGB(1, 1, 1)
+        c.setLineWidth(0.5)
+        for j in cube:
+            c.setFillColor(HexColor(accent))
+            c.circle(*xy[j], 1.46, fill=1)
+        c.setLineWidth(0.8)
+        c.setFillColor(HexColor(CRIMSON))
+        c.circle(*xy[mark], 2.45, fill=1)
         c.restoreState()
     c.save()
 

@@ -31,6 +31,9 @@ audit_theorem TwoIcosahedra.five_cubic_norm
 audit_theorem TwoIcosahedra.five_cubic_tangency
 audit_theorem TwoIcosahedra.six_point_plane
 audit_theorem TwoIcosahedra.common_cubic_tangency
+audit_theorem TwoIcosahedra.Faces.difference_sum
+audit_theorem TwoIcosahedra.Faces.face_formula
+audit_theorem TwoIcosahedra.Faces.face_contours
 
 audit_theorem TwoIcosahedra.Boundary.contraction_formula
 audit_theorem TwoIcosahedra.Boundary.tangent_restriction

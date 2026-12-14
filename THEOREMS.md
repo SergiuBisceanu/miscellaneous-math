@@ -20,13 +20,14 @@ Run `make check` with Python 3 and SymPy 1.14. The stable-ball checks use only t
 
 ## Null sextics and Hitchin's icosahedron
 
-[Paper](papers/two-icosahedra/paper.pdf) · [Source](papers/two-icosahedra/paper.tex) · [Six contours](TwoIcosahedra.lean) · [Nine inverse pairs](TwoIcosahedra/Pencil.lean)
+[Paper](papers/two-icosahedra/paper.pdf) · [Source](papers/two-icosahedra/paper.tex) · [Face values](TwoIcosahedra/Faces.lean) · [Six contours](TwoIcosahedra.lean) · [Nine inverse pairs](TwoIcosahedra/Pencil.lean)
 
 The most direct place to start is [`legendre_contour`](TwoIcosahedra/Contour.lean). It evaluates an actual complex circle integral. For an explicit example with no geometric inputs, see [`Example`](TwoIcosahedra/Example.lean). The general theorems below take hypotheses from the geometry of the paper. All names in this section belong to the namespace `TwoIcosahedra`.
 
-### The plane and the contour
+### The faces, the plane and the contour
 
-* **§1.** In [Tangency](TwoIcosahedra/Tangency.lean), `five_cubic_tangency` takes the five cubics as vectors of sum zero, with diagonal pairing $1/6$ and a common off-diagonal pairing. For `common_cubic_tangency` the six evaluation maps must have a unique common zero up to scale in their span. Lean derives the off-diagonal entry, the factor $5/24$ and the equality of the span of the six images with a tangent plane precisely when the cubic is null. The quadric and its polarity are written in homogeneous coordinates.
+* **§1.** In [Faces](TwoIcosahedra/Faces.lean), `difference_sum` gives $\sum_{i<j}(c_i-c_j)^2=n\sum_i c_i^2$ for a zero-sum vector of length $n$. The five cubes give the geometric input $27F(d_{ij})^2=(c_i-c_j)^2$. Given this input, `face_formula` identifies $-\frac53\sum c_i^2$ with $-9\sum_d F(d)^2$. The pairing of opposite faces with pairs of cubes and the spinor normalization are proved in the note. With $4R_d=5F(d)$ from §3, `face_contours` gives the coefficient $-144/25$.
+* **§§1–2.** In [Tangency](TwoIcosahedra/Tangency.lean), `five_cubic_tangency` takes the five cubics as vectors of sum zero, with diagonal pairing $1/6$ and a common off-diagonal pairing. For `common_cubic_tangency` the six evaluation maps must have a unique common zero up to scale in their span. Lean derives the off-diagonal entry, the factor $5/24$ and the equality of the span of the six images with a tangent plane precisely when the cubic is null. The quadric and its polarity are written in homogeneous coordinates.
 * **§2.** In [Boundary](TwoIcosahedra/Boundary.lean), `AtRepeatedRoot` gives the frame components of a symmetric trace-free tensor with vanishing value and tangential derivative. Lean expands all 27 terms of the contraction and restricts the cubic to both tangents. The identity `conic_restriction` gives all seven coefficients on the conic. The conclusions `null_iff_line` and `null_iff_double_contact` give the line component test at a singular point and divisibility by the square of the local parameter on the other tangent. The choice of frame, Hitchin’s Chern number, his description of the boundary, and the geometric interpretation of these equations are supplied in the paper.
 * **§3.** In [Contour](TwoIcosahedra/Contour.lean), `legendre_contour` takes a pole in the affine chart with derivative $2$, a positive radius excluding the other pole, and a unit vector $v$. The calculation removes the principal parts of orders four, three and two before applying Cauchy’s integral formula to the simple pole. It gives
 
@@ -63,13 +64,23 @@ In [Pencil](TwoIcosahedra/Pencil.lean) take a three-by-four matrix $A$ of univar
 | `nine_inverse_pairs` | The identity hypotheses, nonzero traceless direction, comparison with the six-axis determinant on nonsingular matrices, invertible residual solutions | Nine distinct orbits under negation, with the two matrices in each orbit projectively inverse |
 | `parameter_integral` | Degree bound $d$, infinity and separability conditions, $a^2=h^3=0$ and $\int ah^2=2$ | The intersection number $\int(da+h)^3$ agrees with the number $6d$ of distinct parameters |
 
-The matrix identity `clearedGram_adjugate` proves the symmetry by swapping the two triples. In `axisLine_even` the comparison on invertible matrices suffices to deduce evenness everywhere. The construction of the quartic rows, the comparison of the two determinants, the Chow ring relations, generic transversality and avoidance of excluded rotations are supplied by §§10–11 and the preceding geometry.
+The matrix identity `clearedGram_adjugate` proves the symmetry by swapping the two triples. In `axisLine_even` the comparison on invertible matrices suffices to deduce evenness everywhere. The paper computes the top Chern class directly in §10. Its calculation only needs the degree of the determinant line. Lean uses a polynomial matrix for the same count and assumes bounds on the individual rows. The comparison with the rotation determinant, the Chow ring relations, generic transversality and avoidance of excluded rotations use the geometry of the paper.
+
+To obtain quartic rows, write a general matrix pencil as $r\operatorname{diag}(s,t)l$ using its two rank-one members. The matrices $r,l$ are constant. For a general pencil through the identity take $r=l^{-1}$. In $\operatorname{Sym}^6(l)U$ choose sextics $p_i$ vanishing to orders $i,2-i$ at $Y=0,X=0$ respectively, for $i=0,1,2$. The Wronskian gives orders $0,1,2$ at a general point. At two general points the member vanishing twice at either misses the other. The member vanishing at both therefore has two simple zeros there. The three columns
+
+$$
+\operatorname{Sym}^6(r)\frac{p_i(sX,tY)}{s^{2-i}t^i}
+$$
+
+have degree four and remain independent at the two endpoints by their distinct surviving monomials. Pairing them with the fixed four-dimensional space $W$ gives the rows in the certificate. Their exterior product is $T$ up to scale, since the denominators multiply to $(st)^3$.
 
 ### Reproducing the figures and checks
 
-[The two tangents](papers/two-icosahedra/figures/tangents.py) uses the projective frame $x a-2y a'+z b$. The conic is $z^2=4xy$, and the two cubics are $(x+d y)(xy+z^2)-y^3-\frac{13}{20} y^2z=0$, with $d=\frac{9}{5}$ and $0$. At $b$ the linear term in the chart $z=1$ is $x+d y$. It agrees with the tangent $x=0$ to the conic at $a'$ only in the second picture.
+[The five coverings](papers/two-icosahedra/figures/rectangles.py) are paired with the five inscribed cubes. [The face calculation](checks/faces.py) constructs their cubics over $\mathbb Q(\sqrt{5})$ and checks every face normal. With four free coefficients it computes the binary invariant and the determinant in §11 independently. For the first three unnormalised vertex axes $a$ of [the example](checks/pencils.py), the rows $a\times\nabla F(a)$ have determinant $-\frac{25\phi^4}{6}\sum_i c_i^3$. The length-two argument, the interpretation on Bring’s curve and the pentagonal example are proved in the paper.
 
-[Three line sections](checks/pencils.py) uses exact arithmetic over $\mathbb Q(\sqrt{5})$ to check that the 24, 24 and 18 residual roots are simple and avoid singular matrices and shared axes. The [plotting code](papers/two-icosahedra/figures/tracks.py) derives the section polynomial in both variables exactly, then follows the roots numerically at two step sizes. The three highlighted paths agree to within $10^{-8}$ at the common steps.
+The [drawing of the two tangents](papers/two-icosahedra/figures/tangents.py) uses the projective frame $x a-2y a'+z b$. The conic is $z^2=4xy$, and the two cubics are $(x+d y)(xy+z^2)-y^3-\frac{13}{20} y^2z=0$, with $d=\frac{9}{5}$ and $0$. At $b$ the linear term in the chart $z=1$ is $x+d y$. It agrees with the tangent $x=0$ to the conic at $a'$ only in the second picture.
+
+The [calculation of three line sections](checks/pencils.py) uses exact arithmetic over $\mathbb Q(\sqrt{5})$ to check that the 24, 24 and 18 residual roots are simple and avoid singular matrices and shared axes. The [plotting code](papers/two-icosahedra/figures/tracks.py) derives the section polynomial in both variables exactly, then follows the roots numerically at two step sizes. The three highlighted paths agree to within $10^{-8}$ at the common steps.
 
 [The independent comparison](checks/chs_check.py) reconstructs the invariant from the published reflection generators. After clearing denominators the forms have degree 36. They agree up to scale on an interpolation simplex of 9,139 points over $\mathbb F_{10009}$. The proof over $\mathbb C$ is in §§6–7 of the paper.
 

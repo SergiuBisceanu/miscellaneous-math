@@ -31,127 +31,124 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-A question of Dunajski and Penrose has a short answer. The plane of a harmonic cubic through an icosahedral set is tangent to the Schur quadric precisely when the associated sextic is null. Rotating a second icosahedron gives a geometric interpretation of the degree-$24$ invariant of Calvo, Huizenga and Szemberg.
+A harmonic cubic through the vertices of a regular icosahedron gives a null sextic if and only if the squares of its values on the unit face normals sum to zero. This answers a question of Dunajski and Penrose.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{A question of Dunajski and Penrose}
-Dunajski and Penrose gave a construction on the roots of a binary sextic to test whether its quadratic invariant vanishes. They ended their \href{https://arxiv.org/pdf/1504.07998v1\#page=8}{2015 preprint} \cite[\S5, p.~8]{DP} with these words.
+A binary sextic is \emph{null} if its quadratic invariant $I$ vanishes. Dunajski and Penrose end their \href{https://arxiv.org/pdf/1504.07998v1\#page=8}{2015 preprint} \cite[\S5, p.~8]{DP} with an observation about $I$.
 \begin{quote}\itshape
 ``It is however not clear what is the geometric meaning of its vanishing in terms of Hitchin's icosahedron.''
 \end{quote}
 
-The roots are six points on a conic. The icosahedron supplies six more, one for each diameter joining opposite vertices. Take the conic to be $K\colon x\cdot x=0$ in the complex projective plane. The sextic on $K$ extends uniquely to a harmonic cubic $F$. Indeed, we can alter a cubic extension by $(x\cdot x)\ell$ for any linear form $\ell$, and $\Delta((x\cdot x)\ell)=10\ell$.
+Parametrise the conic $K\colon x\cdot x=0$ by $n(z)=(1-z^2,i(1+z^2),2z)$. A sextic $\psi$ on $K$ has a unique harmonic cubic extension $F$. Indeed, cubic extensions differ by $(x\cdot x)\ell$ with $\ell$ linear, and $\Delta((x\cdot x)\ell)=10\ell$.
 
-Write $F(x)=T_{ijk}x_i x_j x_k$ with $T$ symmetric and trace free. We call the sextic \emph{null} if its invariant vanishes, i.e.\ if $\ip F F=T_{ijk}T_{ijk}=0$ \cite[\S6]{DP}.
-
-Hitchin proved that a general $F$ contains two such \emph{icosahedral sets} \cite[Thm.~5]{H09}. We allow rotations in $\SO(3,\CC)$. Fix one set $A$ on $F=0$. Cover the twelve vertices by three perpendicular planes through the centre and take these for coordinate planes. Under the rotations preserving $A$, the cubic $xyz$ has five images $q_1,\ldots,q_5$ \cite[\S5]{H09}.
-\par\smallskip
-\noindent\includegraphics[width=\linewidth]{figures/rectangles.pdf}
-\centerline{\small\itshape The five coverings. The \textcolor{crimson}{crimson} rectangles share a diameter.}
-\smallskip
-The $q_i$ span the cubics through $A$, with sole relation $\sum q_i=0$. Write $F=\sum c_iq_i$ with $\sum c_i=0$. In the three-space $\sum X_i=0$ put
-\[
-  \rho_A(x)=[q_1(x):\cdots:q_5(x)],\qquad H_F\colon c\cdot X=0,\qquad Q\colon X\cdot X=0 .
-\]
-Here $Q$ is the Schur quadric \cite{D,DK}. The plane $H_F$ pulls back to $F=0$.
-
+Hitchin proved that a general $F$ vanishes on the vertex axes of two regular icosahedra \cite[Thm.~5]{H09}. Fix one such set $A$ of six axes. We allow rotations in $\SO(3,\CC)$.
 \principalresult
 \begin{theorem}
-The sextic is null if and only if $H_F$ is tangent to $Q$. If the cubic contains a second icosahedral set $B$ disjoint from $A$, the six points $\rho_A(B)$ span $H_F$.
-\end{theorem}
-\begin{proof}
-The six nonzero tensor entries of $xyz$ give $6(\frac{1}{6})^2=\frac{1}{6}$. This is the diagonal of the Gram matrix for the bilinear contraction. By double transitivity of $A_5$ its other entries are all equal to $d$, say. The first row sums to zero, so $\frac{1}{6}+4d=0$. Thus
+Choose a unit normal $d$ for each of the ten pairs of opposite faces. Then
 \[
-  \ip F F=\Big(\frac{1}{6}-d\Big)\sum c_i^2+d\Big(\sum c_i\Big)^2
-    =\frac{5}{24}\sum c_i^2 .
+             I(\psi)=\psi_{ABCDEF}\psi^{ABCDEF}=-9\sum_d F(d)^2 .
 \]
-The right side vanishes just when $[c]$ lies on $Q$. Then $c\cdot X=0$ is the tangent plane at $[c]$. Finally $H_F$ contains $\rho_A(B)$, and each plane through these six points gives a cubic through both sets. There is only one up to scale \cite[Prop.~3]{H09}.
+\end{theorem}
+\par
+\centerline{\includegraphics[width=.90\linewidth]{figures/rectangles.pdf}}
+\centerline{\small\itshape Each covering gives a cube. Just the two \textcolor{crimson}{crimson} cubes contain the marked face normal.}
+\begin{proof}
+Choose three perpendicular coordinate planes covering the vertices. The rotations preserving $A$ give five images $q_i$ of $xyz$. They span the cubics through $A$ with sole relation $\sum q_i=0$ \cite[\S5]{H09}. Write $F=\sum c_iq_i$ with $\sum c_i=0$.
+
+The twenty unit normals form a dodecahedron. In each frame eight are $(\pm1,\pm1,\pm1)/\sqrt3$ and the rest have a zero coordinate. By symmetry, each normal belongs to $5\cdot8/20=2$ cubes. Since $A_5$ acts doubly transitively on the cubes, each pair $ij$ occurs once up to sign. At the common vertex $d_{ij}$ only $q_i$ and $q_j$ are nonzero, with opposite values. Hence
+\[
+             27\sum_d F(d)^2=\sum_{i<j}(c_i-c_j)^2=5\sum_i c_i^2 .
+\]
+For $\psi(z)=\sum_j\binom6j\psi_jz^j$ we have $I=\sum_j(-1)^j\binom6j\psi_j\psi_{6-j}$ \cite[(1.2)]{DP}. Thus $xyz$ gives $2i(z-z^5)$ and $I=-12(-i/3)(i/3)=-4/3$. This is the diagonal of the matrix of $I$ on the $q_i$. By double transitivity and zero row sums the remaining entries are $1/3$. Hence $I=-\frac53\sum c_i^2$.
 \end{proof}
 \newpage
-\section{The other tangent at a multiple root}
-To fix the spinor convention, parametrise $K$ by $n(z)=(1-z^2,i(1+z^2),2z)$. The invariant quadratic form on binary sextics is unique up to scale. The cubic $xyz$ gives $2i(z-z^5)$, with invariant $-12(-i/3)(i/3)=-4/3$ in the convention of \cite[(1.2)]{DP}. Thus
+\section{The plane of the cubic}
+Write $F(x)=T_{ijk}x_i x_j x_k$ with $T$ symmetric and trace free. Use the bilinear contraction $\ip F F=T_{ijk}T_{ijk}$, without conjugation. It is proportional to $I$ by uniqueness of the invariant form on sextics. For $xyz$ it is $6(\frac16)^2=\frac16$. Hence
 \[
- I(\psi)=\psi_{ABCDEF}\psi^{ABCDEF}=-8\ip F F=-\frac{5}{3}\sum c_i^2,\qquad \psi=F\circ n .
+             I(\psi)=-8\ip F F,\qquad
+             \ip{q_i}{q_j}=\frac5{24}\left(\delta_{ij}-\frac15\right).
 \]
+There is also a proof by integration. In a real frame the spherical mean of $F^2$ is $\frac{2}{35}\ip F F$ by invariance, since the mean of $x^2y^2z^2$ is $\frac1{105}$. The 32-point rule of Finden and Sobolev \cite[Table~2]{M} gives $\frac9{140}\sum_d F(d)^2$, the twelve vertex values being zero.
 
-Does every null sextic with six simple roots admit an icosahedron?
+In the three-space $\sum X_i=0$ put
+\[
+ \rho_A(x)=[q_1(x):\cdots:q_5(x)],\qquad H_F\colon c\cdot X=0,\qquad Q\colon X\cdot X=0 .
+\]
+The plane $H_F$ pulls back to $F=0$. Its pole for the Schur quadric $Q$ \cite{D,DK} is $[c]$. Thus \emph{the sextic is null precisely when $H_F$ is tangent to $Q$}, and $[c]$ is then the point of contact. If $F$ contains a second set $B$ disjoint from $A$, the six points $\rho_A(B)$ span $H_F$. Indeed every plane through them gives a cubic through both sets, unique up to scale \cite[Prop.~3]{H09}.
 
-Let $U_A$ be the orthogonal complement of the cubics through $A$ in the space $V$ of harmonic cubics. These three-planes fill the open orbit in the Mukai--Umemura threefold $Z$. On its tautological bundle $E$ the linear form $\ip F{-}$ induces a section of $E^*$. It must vanish somewhere, since Hitchin found $\int_Z c_3(E^*)=2$ \cite[Prop.~1]{H09}. A zero on the boundary requires a multiple root \cite[Prop.~2]{H09}. With six simple roots we therefore have an $A$ on $F=0$, whether or not $F$ is null.
+Why does an icosahedron exist? In the space $V$ of harmonic cubics let $W$ consist of those through $A$ and put $U=U_A=W^\perp$. The $U_A$ form the open orbit of the Mukai--Umemura threefold $Z$. Restricting $\ip F{-}$ to the tautological bundle $E$ gives a section of $E^*$. A boundary zero requires a multiple root \cite[Prop.~2]{H09}. For simple roots the zero scheme is projective and lies in the affine orbit $\SO(3,\CC)/A_5$. It is therefore finite, of length $\int_Z c_3(E^*)=2$ \cite[Prop.~1]{H09}.
 
-Now take a repeated root $a\in K$. In Hitchin's first degeneration five axes coalesce at $a$ and the sixth lies on the tangent $L$ to $K$ there. In the second all six coalesce \cite[\S6.1]{H09}. When the cubic is smooth at $a$, $L$ meets it twice there and once more at $b$. Draw the other tangent $ba'$ to $K$.
-
+Now let $a\in K$ be a multiple root and $L$ the tangent there.
 \begin{prop}
-If the cubic is smooth at $a$, the sextic is null precisely when $F$ restricted to $ba'$ vanishes at least twice at $b$. At a singular point $a$, nullity means that $L$ is a component of the cubic.
+At a smooth point $a$ let $b$ be the third intersection of the cubic with $L$ and $ba'$ the other tangent to $K$ from $b$. Nullity means that $F$ on $ba'$ vanishes at least twice at $b$. At a singular point $a$ it means that $L$ is a component of the cubic.
 \end{prop}
-\noindent\begin{tikzpicture}[x=1bp,y=1bp]
+\centerline{\begin{tikzpicture}[x=1bp,y=1bp,scale=.935,transform shape]
 \node[inner sep=0pt,anchor=south west] at (0,0) {\includegraphics[width=436bp]{figures/tangents.pdf}};
 \foreach \x in {104,332}{
   \node at (\x-82,35) {$a$};
   \node at (\x+83,35) {$a'$};
   \node at (\x,125) {$b$};}
-\end{tikzpicture}\par
+\end{tikzpicture}}
 \centerline{\small\itshape Both \textcolor{crimson}{cubics} touch the conic at $a$. Only the one on the right touches $ba'$ at $b$.}
 \smallskip
 \begin{proof}
-Start with any $b\in L$ other than $a$, and let $a'$ be the other contact. Scale so $a\cdot a'=b\cdot b=1$. All other pairings vanish. Put
+Start with any $b\in L$ distinct from $a$. Scale $a$, the other contact $a'$ and $b$ so $a\cdot a'=b\cdot b=1$. The remaining pairings vanish. Put $u=T(a,a,a')$, $v=T(a,a',a')$, $w=F(b)$. Since $T(a,a,a)=T(a,a,b)=0$ and $T(b,b,-)=-2T(a,a',-)$,
 \[
- u=T(a,a,a'),\qquad v=T(a,a',a'),\qquad w=T(b,b,b).
+ F(xa+yb)=y^2(-6ux+wy),\qquad F(a+2tb-2t^2a')=-30ut^2+20wt^3+60vt^4+O(t^5).
 \]
-The repeated root gives $T(a,a,a)=T(a,a,b)=0$. Taking the trace gives $T(b,b,-)=-2T(a,a',-)$. In particular
+In these coordinates $\psi_0=\psi_1=0$ and $\psi_2=-2u$, $\psi_3=w$, $\psi_4=4v$. Thus
 \[
- F(xa+yb)=y^2(-6ux+wy),\qquad
- \ip F F=(6+24)uv+\Big(1+\frac{6}{4}\Big)w^2 .
+             I=30(-2u)(4v)-20w^2=-20(12uv+w^2).
 \]
-For the second formula, raising an index interchanges $a$ and $a'$. The six terms in $T(a,b,b)T(a',b,b)$ contribute $24uv$ and the six in $T(a,a',b)^2$ contribute $6w^2/4$.
-
-Singularity at $a$ means $u=0$. Then nullity is equivalent to $w=0$, i.e.\ to $L$ being a component. For $u\ne0$, take the third intersection as $b$ and recompute. Now $w=0$, so nullity means $v=0$. On the other tangent $F(b+ta')=-6vt+O(t^2)$.
+Singularity means $u=0$. Then nullity means $w=0$, equivalently that $L$ is a component, or that the root has order at least four. For $u\ne0$, take the third intersection as $b$. Now $w=0$, so nullity means $v=0$. On the other tangent $F(b+ta')=-6vt+O(t^2)$.
 \end{proof}
-In fact $F(a+tb-\frac{1}{2}t^2a')=-\frac{15}{2}ut^2+\frac{5}{2}wt^3+O(t^4)$. Thus the second tangent is needed only for a double root. A root of order at least three gives a null sextic precisely when its order is at least four.
 \newpage
 \section{A contour for each axis}
-Now suppose we are given just two disjoint sets $A,B$. Can we recognise the tangent plane without finding its equation? A contour on the twistor line $K$ will do this.
-
-For a unit vector $u$ put $h_u=u\cdot n$. With the parametrisation of \S2,
+The face values can be read directly from the sextic $\psi=F\circ n$. For a unit vector $u$ put
 \[
- h_u(z)=(-u_1+iu_2)z^2+2u_3z+u_1+iu_2,\qquad
- \operatorname{disc} h_u=4\,u\cdot u .
+ h_u(z)=u\cdot n(z)=(-u_1+iu_2)z^2+2u_3z+u_1+iu_2 .
 \]
-Choose the chart so both zeros are finite. The derivatives there are $2$ and $-2$, since their squares equal the discriminant. About the first zero draw a small positive circle $\Gamma_u$. For a sextic $f$ put
+Choose the chart so both zeros are finite. The derivatives there are $2$ and $-2$, since their squares equal the discriminant $4u\cdot u$. Draw a small positive circle $\Gamma_u$ about the first zero and put
 \[
  R_u(f)=\frac{1}{2\pi i}\oint_{\Gamma_u}\frac{f(z)}{h_u(z)^4}\,dz.
 \]
 This is the spin-three pairing in Penrose's contour formula \cite{P,T}. On the cover by the complements of the two poles, $h_u^{-4}$ represents a class in $H^1(\PP^1,\OO(-8))$. The sextic brings the degree to $-2$, as a differential requires.
 
-We could differentiate three times. It is quicker to move a simple pole. Replace $u$ by $u-sv$, with $v$ another unit vector. For small $s$ just one zero stays inside the circle. The derivative there is still determined by the discriminant, with the sign fixed at $s=0$. Thus
+To evaluate the fourth-order residue, move a simple pole. For another unit vector $v$ and small $s$, just one zero of $h_u-sh_v$ stays inside the circle. Its derivative is the square root of the discriminant with value $2$ at $s=0$. Thus
 \[
  \frac{1}{2\pi i}\oint_{\Gamma_u}\frac{dz}{h_u-sh_v}
    =\frac{1}{2\sqrt{1-2s\,u\cdot v+s^2}} .
 \]
-The geometric series converges uniformly on the circle. Its cubic term is $s^3h_v^3/h_u^4$. On the right put $t=u\cdot v$ and take the cubic terms in the binomial series. We get
+The geometric series converges uniformly on the circle. Its cubic term is $s^3h_v^3/h_u^4$. On the right, put $t=u\cdot v$ and expand by the binomial theorem. We obtain
 \[
- 2R_u(h_v^3)=\frac{3}{8}(-4t)+\frac{5}{16}(8t^3)
-              =\frac{5t^3-3t}{2}=P_3(t).
+ 2R_u(h_v^3)=\frac{3}{8}(-4t)+\frac{5}{16}(8t^3)=\frac{5t^3-3t}{2}=P_3(t).
 \]
-In the seven-dimensional space $V$ of harmonic cubics, $h_v^3$ corresponds to
+The harmonic extension of $h_v^3$ is $k_v(x)=(v\cdot x)^3-\frac35(v\cdot v)(v\cdot x)(x\cdot x)$. The trace term pairs to zero, so $\ip F{k_v}=F(v)$ \cite[(1)]{H07}. Hence the $k_v$ span $V$. Since $k_v(u)=\frac25 P_3(t)$, linearity and the face formula give
 \[
- k_v(x)=(v\cdot x)^3-\frac{3}{5}(v\cdot v)(v\cdot x)(x\cdot x).
+              R_u(\psi)=\frac54 F(u),\qquad
+              I(\psi)=-\frac{144}{25}\sum_d R_d(\psi)^2 .
 \]
-Indeed $\Delta(v\cdot x)^3=6(v\cdot v)(v\cdot x)$ and $\Delta((v\cdot x)(x\cdot x))=10(v\cdot x)$. Pairing with a trace-free tensor kills the second term, so $\ip F{k_v}=F(v)$ \cite[(1)]{H07}. In particular the $k_v$ span $V$. Since $k_v(u)=\frac{2}{5}P_3(u\cdot v)$ for unit vectors, the contour recovers evaluation, $R_u(F\circ n)=\frac{5}{4}F(u)$.
 
 \section{Six axes}
-The $k_a$ for $a\in A$ span $U=U_A$, since their common orthogonal space $W$ consists of the cubics through $A$. Any three axes suffice. Indeed, distinct unit representatives in $A$ have dot product $\pm1/\sqrt5$, so their three-by-three $P_3$ matrix has diagonal $1$, off-diagonal entries $\mp1/\sqrt5$ and, writing $x,y,z$ for those above the diagonal, determinant
+Given just the two disjoint sets $A,B$, can we test for tangency without finding the cubic? Take any three unit representatives from each, say $u_1,\ldots,u_6$, and form
 \[
- 1-x^2-y^2-z^2+2xyz=\frac{2}{5}\pm\frac{2}{5\sqrt5}\ne0 .
+ M_{ij}=2R_{u_i}(h_{u_j}^3)=P_3(u_i\cdot u_j)=\frac52\ip{k_{u_i}}{k_{u_j}} .
 \]
+The leading block $M_A$ has diagonal $1$ and off-diagonal entries $\mp1/\sqrt5$ since distinct vertex axes have dot product $\pm1/\sqrt5$. Its determinant is $1-3/5\pm2/(5\sqrt5)\ne0$. Thus the first three $k_{u_i}$ span $U$, and likewise the last three span $U_B$.
 
-Choose three unit representatives from each of $A,B$ and call them $u_1,\ldots,u_6$. The only cubics in $V$ orthogonal to the six $k_{u_i}$ are multiples of $F$. Thus these six vectors span $F^\perp$ and, by dimension, form a basis. The radical of the restricted form is $F^\perp\cap\CC F$. Thus the usual Gram determinant test for tangency \cite[Thm.~5.3]{Sot} reads
+Subtract from each of the last three vectors its projection onto $U$. Denote the projection of $k_v$ onto $W$ by $p_v$. Since $\ip{p_v}{q_i}=q_i(v)$, the Gram matrix in \S2 gives
 \[
- \psi_{ABCDEF}\psi^{ABCDEF}=0
- \quad\Longleftrightarrow\quad
- \det\big[2 R_{u_i}(h_{u_j}^3)\big]_{i,j=1}^6=0 .
+        p_v=\frac{24}{5}\sum_i q_i(v)q_i,\qquad
+        \frac52\ip{p_v}{p_w}=12\sum_i q_i(v)q_i(w).
 \]
-There is also a test with no choices of triples. For any representatives $v_i$ of all twelve axes, the cubes $v_i^{\otimes3}$ span $F^\perp$ in the ten-dimensional space of all cubics. Its radical is again $F^\perp\cap\CC F$, so $[(v_i\cdot v_j)^3]$ has rank eight in the null case and nine otherwise.
+Thus if $Y$ has rows $(q_i(u_j))_{i=1}^5$ for $j=4,5,6$, block elimination gives
+\[
+       \det M=12^3\det M_A\,\det(YY^\top).
+\]
+Projecting all six vectors of $B$ gives the same span, since three suffice for $U_B$. The rows of $Y$ thus span $H_F$ projectively. Their Gram determinant vanishes just when the restricted form is degenerate, i.e.\ when $H_F$ is tangent to $Q$ \cite[Thm.~5.3]{Sot}.
 
+For the twelve axes $v_i$ the pure cubes $v_i^{\otimes3}$ span $F^\perp$ in the ten-dimensional space of all cubics, by uniqueness. Its radical is $F^\perp\cap\CC F$. Thus $[(v_i\cdot v_j)^3]$ has rank eight in the null case and nine otherwise.
 \newpage
 \section{An example with six simple roots}
 Here is a null sextic in Hitchin's pencil of a line and a conic \cite[\S7, (4)]{H07}. Take the cyclic permutations of $(0,\pm1,\phi)$, where $\phi=\frac{1+\sqrt5}{2}$. Rotate them about the vertical axis by $(x,y)\mapsto(cx-sy,sx+cy)$, with $c^2+s^2=1$, $cs\ne0$ and $t=s/c$.
@@ -160,7 +157,7 @@ The two equatorial axes stay in $z=0$. The four others lie on every conic of the
 \[
  0=(\phi^2-\phi^{-2})s^2-ksc,\qquad k=\sqrt5\,t .
 \]
-At $(c\phi,s\phi,1)$ we get $-\phi^2$ times the same expression, independently of the sign of the last coordinate. Thus $F_t=zG$ contains both sets and is harmonic since $\phi^2+\phi^{-2}=3$. The coefficient of $x^2z$ is shared by three tensor entries and that of $xyz$ by six. Hence
+At $(c\phi,s\phi,1)$ we get $-\phi^2$ times the same expression, independently of the sign of the last coordinate. Thus $F_t=zG$ vanishes on both sets and is harmonic since $\phi^2+\phi^{-2}=3$. The coefficient of $x^2z$ is shared by three tensor entries and that of $xyz$ by six. Hence
 \[
  \ip{F_t}{F_t}=1+\frac{\phi^{-4}+\phi^4}{3}+\frac{5t^2}{6}
               =\frac{5}{6}(4+t^2).
@@ -169,18 +166,18 @@ Take $c=i/\sqrt3$ and $s=-2/\sqrt3$. All six rotated axes are nonreal, so the se
 \[
     F_t(n(z))=2z(-\sqrt5+10z^2+3\sqrt5\,z^4).
 \]
-The quadratic in $z^2$ has discriminant $160$. Thus all six roots, including $0$ and $\infty$, are simple. The vertical axis is an axis of symmetry. How many solutions would a general axis give?
+The quadratic in $z^2$ has discriminant $160$. Thus all six roots, including $0$ and $\infty$, are simple. Here we turned about a line through opposite edge midpoints. How many rotations give a null sextic if we turn about a general axis?
 
 \section{The surface of rotations}
 Fix a real icosahedron $A$. A complex rotation is a projective two-by-two matrix $[g]$ with $D=\det g\ne0$, acting by $\Sym^2(g)/D$. In quaternion coordinates $g=w+x\mathbf i+y\mathbf j+z\mathbf k$ this is conjugation on pure quaternions and $D=w^2+x^2+y^2+z^2$. A pencil is a line in this projective space. Omit singular matrices and rotations for which $A$ and $gA$ share an axis.
 
 \principalresult
 \begin{theorem}
-The rotations for which the common cubic is null have irreducible closure. Its equation is the invariant $f_{24}$ of Calvo, Huizenga and Szemberg \cite{CHS}. At each of the sixty rotations preserving $A$ the projectivised tangent cone is the plane model of Bring's curve given by
+The rotations for which the common cubic is null are dense in an irreducible surface of degree $24$, defined by the invariant $f_{24}$ of Calvo, Huizenga and Szemberg \cite{CHS}. At each of the sixty rotations preserving $A$ the projectivised tangent cone is the plane model of Bring's curve given by
 \[
                            \sum_{i=1}^5 q_i(b)^2=0 .
 \]
-A general pencil gives a null spinor at $24$ parameters. For a general pencil through the identity there are $18$, in nine inverse pairs.
+A general pencil meets the surface in $24$ points. A general pencil through the identity gives $18$ further points, in nine inverse pairs.
 \end{theorem}
 
 On sextics the action is $\Sym^6(g)/D^3$. For three unit axes of $A$ write $k_j=k_{u_j}$ and put $\tau=k_1\wedge k_2\wedge k_3$. The common cubic is normal to the two triples. Choose its scale by setting
@@ -198,7 +195,7 @@ where $u_{i+3}=g u_i$ for $1\le i\le3$ under the rotation. Disjoint real sets gi
 
 \newpage
 \section{Which invariant?}
-The stabiliser of $A$ acts orthogonally on $U$, hence by a sign on $\tau$. Therefore left and right multiplication by its binary lifts preserve $N$. The adjugate also preserves $N$, since it preserves $D$ and inverts the rotation, exchanging the two triples up to a common rotation. The $120$ binary lifts are the roots of $H_4$ \cite[\S3]{CL}. For a unit root $a$, $\CC$-linear quaternion conjugation $\bar g=\operatorname{adj}(g)$ gives
+The stabiliser of $A$ acts orthogonally on $U$, hence by a sign on $\tau$. Left and right multiplication by its binary lifts therefore preserve $N$. The adjugate also preserves $N$, since it preserves $D$ and inverts the rotation, exchanging the two triples up to a common rotation. The $120$ binary lifts are the roots of $H_4$ \cite[\S3]{CL}. For a unit root $a$, $\CC$-linear quaternion conjugation $\bar g=\operatorname{adj}(g)$ gives
 \[
  (g\bar a+a\bar g)a=2(g\cdot a)a,\qquad
  g-2(g\cdot a)a=-a\bar g a .
@@ -213,23 +210,24 @@ Near the identity subtract each fixed column from its moving counterpart. All th
 Their orders at the identity are $0,2,4,6$. In a linear combination the least order present cannot cancel. Hence $N$ is proportional to $f_{24}$. As $D,f_{12},f_{20},f_{30}$ are algebraically independent, $D$ does not divide $N$ in the invariant ring. Any quotient $N/D$ would itself be invariant, so the intersection with $D=0$ is only a curve.
 
 Over the reals, $N$ vanishes precisely when the two sets share an axis, for then $U\cap gU$ contains the corresponding $k_a$. Fix one unit representative per axis. For each pair $a,a'$ and each sign, $ga=\pm a'g$ cuts out a projective line. Given one solution $g_0$, the rest have the form $g_0(w+ta)$. Two independent vectors and their images determine a rotation. Thus the $6\cdot6\cdot2$ choices give distinct lines. Compare \cite[\S7]{Sarti}.
-\section{When the two icosahedra coincide}
+\section{The tangent cone and Bring’s curve}
 To find the tangent cone, turn one icosahedron infinitesimally about $b$. Write $L_b$ for the resulting operator on $V$. For distinct axes of $A$ with unit representatives $a,a'$ we have
 \[
                P'_3(a\cdot a')=\frac{3}{2}\big(5(a\cdot a')^2-1\big)=0 .
 \]
 Thus $\ip{k_a}{k_{a'}}$ is stationary when we move the first axis alone. For $a=a'$ this follows from skew symmetry. Hence $L_bU\subset W$ \cite[Prop.~3]{H07}.
 
-For general $b$, the kernel of $L_b$ on $V$ is the line $\CC k_b$ (rotate $b$ to the vertical axis and take the weight-zero sextic). Let $p_b$ be the orthogonal projection of $k_b$ onto $W$. It represents evaluation at $b$ on $W$. Indeed $\ip{q_i}{p_b}=q_i(b)$, so the Gram calculation on the first page gives $p_b=\frac{24}{5}\sum_i q_i(b)q_i$. In particular $p_b\ne0$ off the six axes. Hence $L_b U$ has dimension three for general $b$, and its normal in $W$ is $p_b$, since $L_b$ is skew and kills $k_b$.
+For general $b$, $\ker L_b=\CC k_b$. Indeed, turn $b$ to the vertical and take the weight-zero sextic. The projection $p_b$ of \S4 is nonzero off the six base points, so $k_b\notin U$. Thus $L_b U$ has dimension three. Its normal in $W$ is $p_b$, since $L_b$ is skew and kills $k_b$.
 
-Expand the three subtracted columns at $g=1+b$, where $b$ is pure. Their linear parts are $2L_b k_j$, since conjugation has differential $x\mapsto 2b\times x$. Thus the cubic term of $C(1+b)$ is
+Conjugation by $1+b$ has linear term $x\mapsto 2b\times x$. The first term of $C(1+b)$ is therefore the cubic
 \[
        8\,\star(\tau\wedge L_b k_1\wedge L_b k_2\wedge L_b k_3).
 \]
-This vector spans $\CC p_b$. It is a constant multiple of $p_b$ since both have degree three and the coordinates of $p_b$ have no common factor. This is the infinitesimal map of Hitchin \cite[\S8.1]{H09}. Taking the norm gives the asserted sextic at the identity and hence at all sixty points.
+For general $b$ this spans $\CC p_b$. The multiplier has degree zero and no denominator, since the coordinates of $p_b$ have no common factor. It is therefore constant. This is Hitchin's infinitesimal map \cite[\S8.1]{H09}. Taking the norm gives $\sum q_i(b)^2=0$ at all sixty points by symmetry.
 
-On blowing up the six axes, $\rho_A$ gives the Clebsch cubic $\sum X_i^3=0$ \cite{H07}. Its section by the Schur quadric $Q$ is the smooth irreducible curve of genus four called Bring's curve \cite{D,DK}. Blowing back down gives the sextic above, irreducible and reduced since the map is an isomorphism away from the exceptional lines and the six base points.
+Blow up the six axes. Then $\rho_A$ identifies the resulting surface with the Clebsch cubic $S\colon \sum X_i^3=0$ \cite{H07}. Its section $\Gamma=S\cap Q$ is Bring's curve, smooth and irreducible of genus four \cite{D,DK}. Blowing down gives our sextic. It is reduced and irreducible since the map is an isomorphism off the six exceptional lines and their images.
 
+The ten face axes reappear as Eckardt points $\rho_A(d_{ij})=[e_i-e_j]$ on $S$. Indeed, in the tangent plane $X_i+X_j=0$ the other three coordinates sum to zero. The sum of their cubes is three times their product, giving three lines through the point.
 \newpage
 \section{Irreducibility}
 At each of the sixty points just one irreducible factor of $N$ vanishes, and it occurs once, by irreducibility of the tangent cone. Each such factor has degree at least six, so there are at most four. Left multiplication by $A_5$ acts transitively on the sixty points but trivially on these factors, since the simple group $A_5$ of order $60$ cannot embed in $S_4$ of order $24$. One factor therefore contains all sixty points and is preserved up to scale by the full reflection group.
@@ -238,48 +236,53 @@ Call this factor $G$. If a reflection $s$ sends $G$ to $cG$, then $(c-1)G$ vanis
 
 Rotations taking a specified axis to another form a one-dimensional family. Removing these finitely many families and $D=0$ thus leaves a dense open part of the surface. This proves the assertion about the closure.
 \section{Counting by integration}
-Let $\ell$ be a general pencil. By polarity the points of $Q$ parametrise the null cubics in $\PP(W)$. To count the rotations we integrate over this quadric. We seek pairs $([g],[F])\in\ell\times Q$ for which $F$ vanishes on the moving axes. There are only three conditions.
-
-The two points of $\ell$ on $D=0$ have independent images and distinct kernels. Thus $g=r\operatorname{diag}(s,t)l$ with $r,l$ fixed and invertible. In the three-space $\Sym^6(l)U$ choose sextics $p_i(X,Y)$ with exact vanishing orders $i,2-i$ at $Y=0,X=0$, respectively, for $i=0,1,2$. To see why this is possible, the Wronskian of three independent sextics is nonzero, so the orders at a general point are $0,1,2$. At two general points the member vanishing twice at either is nonzero at the other. These are the two extreme members. The one vanishing at both therefore has two simple zeros there.
-
-The three columns
+We counted icosahedra on a fixed cubic by integrating $c_3(E^*)$. Now fix one icosahedron and let the other move in a pencil $\ell$. By polarity the null cubics through the fixed one form the quadric $Q\subset\PP(W)$. We must count the pairs
 \[
-       \Sym^6(r)\,\frac{p_i(sX,tY)}{s^{2-i}t^i}
-\]
-are quartic and independent even at the endpoints. Indeed, before applying $\Sym^6(r)$ the surviving monomials are $X^{6-i}Y^i$ at $t=0$ and $X^{2-i}Y^{4+i}$ at $s=0$. Pairing with $F$ gives three divisors of bidegree $(4,1)$. Write $a,h$ for the two hyperplane classes. The wedge of the quartic columns is $T(g)$ up to scale, since their denominators multiply to $(st)^3$. A general line avoids the excluded curves on $N=0$ and meets the surface transversely. Locally in $\ell\times\PP(W)$ the equations cut out the graph $[F]=[C(g)]$, on which $Q$ has equation $N(g)=0$. Now $a^2=h^3=0$, and two general hyperplanes cut the quadric in two points. Hence
-\[
-              \int_{\ell\times Q}(4a+h)^3
-                 =3\cdot4\int_{\ell\times Q}a h^2=3\cdot4\cdot2=24 .
+       ([g],[F])\in\ell\times Q\qquad\text{with}\qquad F\perp gU .
 \]
 
-What if we turn about a fixed axis? Take the line $1+\lambda b$ with $b$ general and pure. The two eigenlines are still general, and we may take $r=l^{-1}$. When $s=t$ the two icosahedra coincide. Every $F\in W$ then vanishes on the moving axes, so $s-t$ divides each equation.
+The exterior product $T$ of \S6 can vanish only on the curve $D=N=0$, which a general line $\ell$ misses. Thus the planes $gU$ extend across the two singular matrices to a bundle $\mathcal U$ on $\ell$. Its determinant line has degree $-12$, since the Pl\"ucker coordinates $T$ have degree $12$ without common zeros.
 
-Divide by $s-t$ and put $s=t$. We are pairing $F$ with the velocities of the three columns. Changing the moving basis adds vectors in $U$, invisible to $F$. Thus only the rotation contributes, and we obtain $F\perp L_bU$. By \S8 this forces $[F]=[p_b]$, off the quadric for general $b$. Nothing remains over the identity. The count is now
+The pairing is a section of $\mathcal U^*\boxtimes\OO_Q(1)$. Write $a,h$ for the hyperplane classes of the line and quadric. If $\alpha_i$ are the Chern roots of $\mathcal U^*$, the top class is $\prod(h+\alpha_i)=h^2\sum\alpha_i$ since $a^2=h^3=0$. Hence
 \[
-               \int_{\ell\times Q}(3a+h)^3=3\cdot3\cdot2=18 .
+        \int_{\ell\times Q} c_3\big(\mathcal U^*\boxtimes\OO_Q(1)\big)
+        =\int_{\ell\times Q}12a h^2=12\cdot2=24 .
 \]
-Each of the three equations lost one degree. The quadric doubles the loss.
+Indeed $\ell$ misses the excluded curves and meets $N=0$ transversely. In $\ell\times\PP(W)$ the three conditions cut out the graph $[F]=[C(g)]$ near each solution. On this graph the equation of $Q$ is $N(g)=0$, so each solution contributes once.
 
-\newpage
-\section{Nine inverse pairs}
+Take instead the line $1+\lambda b$ with $b$ general and pure. The same bundle extends over this line. At the identity every cubic in $W$ vanishes on the moving axes. Divide the section by a linear form vanishing there. The new bundle on the line is $\mathcal U^*(-1)$, of degree $12-3=9$.
+
+At $\lambda=0$ we now pair $F$ with the velocities of the three columns. Changing the moving basis adds vectors of $U$, invisible to $F$. Thus the remaining condition is $F\perp L_bU$, forcing $[F]=[p_b]$ by \S8. For general $b$ this point is off $Q$. Nothing remains over the identity, and the integral becomes
+\[
+        \int_{\ell\times Q} c_3\big(\mathcal U^*(-1)\boxtimes\OO_Q(1)\big)
+        =\int_{\ell\times Q}9a h^2=18 .
+\]
+Each of the three conditions loses one degree. The quadric doubles the loss.
+
+
 Projection from the identity has degree $24-6=18$. Its general fibre is reduced in characteristic zero and misses the excluded curves. Inversion exchanges $\lambda$ and $-\lambda$, since
 \[
            (1+\lambda b)(1-\lambda b)=1+\lambda^2(b\cdot b).
 \]
 We have removed $0$, and the plane at infinity cannot lie on our irreducible surface. Thus about a general axis there are nine inverse pairs of complex rotations.
-\par\smallskip
+
+\newpage
 \noindent\includegraphics[width=\linewidth]{figures/sections.pdf}
 \noindent\makebox[.333\linewidth]{$\epsilon=\frac{1}{4}$}\makebox[.333\linewidth]{$\epsilon=\frac{1}{32}$}\makebox[.333\linewidth]{$\epsilon=0$}\par
 \smallskip
 \noindent{\small
-The three \textcolor{crimson}{crimson} dots end at the identity, on the right rim. For the axes of \S5 take $g=1+\epsilon(2,-1,1)+\lambda(1,2,3)$. Each dot represents a \emph{conjugate} pair. We plot the upper root at $(1+i\sqrt{14}\,\lambda)/(1-i\sqrt{14}\,\lambda)$. Solid arcs show the path already travelled. In the last disc inversion acts on upper representatives by $\lambda\mapsto-\bar\lambda$, a reflection across the horizontal diameter in the picture.\par}
+For the axes of \S5 take $g=1+\epsilon(2,-1,1)+\lambda(1,2,3)$. Each dot is a conjugate pair, plotted at $(1+i\sqrt{14}\,\lambda)/(1-i\sqrt{14}\,\lambda)$ for the upper root. The three \textcolor{crimson}{crimson} dots end at the identity on the right rim. Inversion in the last disc is reflection in the horizontal diameter.\par}
 
 \medskip
-Return to Dunajski and Penrose's question. Cut Bring's curve by $H_F$. These six points need not be the images $\rho_A(B)$ that determined the plane. If $H_F$ is tangent to $Q$, it cuts out two ruling lines, each carrying a triple on the Clebsch cubic. Conversely, a line carrying a triple lies on $Q$, since a quadratic on it has three zeros counted with multiplicity. Every plane through such a line is tangent to $Q$.
+\section{The pentagonal pyramid}
+Suppose again that the sextic has six simple roots. When do the two icosahedra coalesce? At $A$ the derivative of the section in \S2 sends $b$ to the functional $u\mapsto\ip F{L_bu}$ on $U$. Its determinant is cubic in $c$. It is not identically zero, since a general cubic has two simple zeros and either can be rotated to $A$. For $F=p_b$ it vanishes by \S8. As $[p_b]$ sweeps out $S$, the determinant is proportional to $\sum c_i^3$. Thus $A$ counts twice just when $[c]\in S$ \cite[\S8.3]{H09}.
 
-So when the six points are distinct, it suffices to find three on a line.
+Cut Bring's curve by $H_F$. Three collinear points force their line to lie on $Q$, so $H_F$ is tangent. Conversely, for a null sextic $H_F$ cuts $Q$ in the two ruling lines through $[c]$, each carrying a triple. The triples meet just when $[c]\in S$. Thus \emph{the two icosahedra coalesce precisely when the two triples meet}.
 
-\medskip
+Take Dunajski and Penrose's pentagonal pyramid \cite[(3.8)]{DP}, given by $z^5=1$ and $\infty$. Its rotation of order five fixes $[F]$ and hence each icosahedral set, since there are at most two. It cycles the five cubes on the first page. So $c$ is an eigenvector of a five-cycle with $\sum c_i=0$. Its entries are the fifth roots of unity up to scale. Both $\sum c_i^2$ and $\sum c_i^3$ vanish.
+
+The sextic is null. Its six roots are distinct, but its two icosahedra coincide.
+
 \smallskip
 \noindent{\small\textit{AI assistance.}\enspace Helped with illustrations of this short note.}
 \vfill

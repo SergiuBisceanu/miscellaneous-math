@@ -4,6 +4,7 @@ import TwoIcosahedra.Tangency
 import TwoIcosahedra.Invariant
 import TwoIcosahedra.Pencil
 import TwoIcosahedra.Example
+import TwoIcosahedra.Faces
 
 /-!
 The six-axis contour test of §4. Given the harmonic evaluation formula
