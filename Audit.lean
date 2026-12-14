@@ -1,0 +1,131 @@
+import StableBall
+import TwoIcosahedra
+import Lean.Util.CollectAxioms
+
+/-! Fail if a named theorem depends on any axiom outside the three standard
+ones below. This includes proof placeholders and unchecked native evaluation. -/
+open Lean Elab Command
+
+elab "audit_theorem " decl:ident : command => do
+  let name := decl.getId
+  unless (← getEnv).contains name do
+    throwError "unknown declaration {name}"
+  let axioms ← collectAxioms name
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  for ax in axioms do
+    unless allowed.contains ax do
+      throwError "{name} uses the unexpected axiom {ax}"
+  logInfo m!"{name}: {axioms}"
+
+audit_theorem TwoIcosahedra.gram_det_zero_iff_null
+audit_theorem TwoIcosahedra.gram_rank_add_radical
+audit_theorem TwoIcosahedra.twelve_axis_rank
+audit_theorem TwoIcosahedra.twelve_axis_cubic_rank
+audit_theorem TwoIcosahedra.legendre_three_axis
+audit_theorem TwoIcosahedra.three_axis_det
+audit_theorem TwoIcosahedra.six_axis_det_iff_null
+audit_theorem TwoIcosahedra.schur_tangent_iff
+audit_theorem TwoIcosahedra.gram_off_diagonal
+audit_theorem TwoIcosahedra.five_cubic_row
+audit_theorem TwoIcosahedra.five_cubic_norm
+audit_theorem TwoIcosahedra.five_cubic_tangency
+audit_theorem TwoIcosahedra.six_point_plane
+audit_theorem TwoIcosahedra.common_cubic_tangency
+
+audit_theorem TwoIcosahedra.axisQuad_conic
+audit_theorem TwoIcosahedra.axisQuad_discriminant
+audit_theorem TwoIcosahedra.axis_pencil_discriminant
+audit_theorem TwoIcosahedra.derivative_sq_at_root
+audit_theorem TwoIcosahedra.quadratic_circleIntegral
+audit_theorem TwoIcosahedra.axis_pencil_circleIntegral
+audit_theorem TwoIcosahedra.axisQuad_hasDerivAt
+audit_theorem TwoIcosahedra.axis_pole_radius
+audit_theorem TwoIcosahedra.legendre_contour
+audit_theorem TwoIcosahedra.contour_evaluation
+audit_theorem TwoIcosahedra.inverse_sqrt_coefficients
+
+audit_theorem TwoIcosahedra.Example.r_sq
+audit_theorem TwoIcosahedra.Example.r_ne
+audit_theorem TwoIcosahedra.Example.golden
+audit_theorem TwoIcosahedra.Example.axes
+audit_theorem TwoIcosahedra.Example.pullback
+audit_theorem TwoIcosahedra.Example.moved_axes
+audit_theorem TwoIcosahedra.Example.tensor_symmetric
+audit_theorem TwoIcosahedra.Example.tensor_cubic
+audit_theorem TwoIcosahedra.Example.tensor_trace
+audit_theorem TwoIcosahedra.Example.tensor_norm
+audit_theorem TwoIcosahedra.Example.null_rotation
+audit_theorem TwoIcosahedra.Example.common_axes
+audit_theorem TwoIcosahedra.Example.disjoint_axes
+audit_theorem TwoIcosahedra.Example.binary_formula
+audit_theorem TwoIcosahedra.Example.charts
+audit_theorem TwoIcosahedra.Example.affine_separable
+audit_theorem TwoIcosahedra.Example.six_simple_roots
+
+audit_theorem TwoIcosahedra.cancel_determinant_cube
+audit_theorem TwoIcosahedra.cancel_identity_factor
+audit_theorem TwoIcosahedra.three_columns
+audit_theorem TwoIcosahedra.norm_order_six
+audit_theorem TwoIcosahedra.quaternion_reflection
+audit_theorem TwoIcosahedra.reflection_invariance
+audit_theorem TwoIcosahedra.degree24_span
+audit_theorem TwoIcosahedra.degree24_order_six_iff
+audit_theorem TwoIcosahedra.invariant_norm
+audit_theorem TwoIcosahedra.one_factor_through_roots
+audit_theorem TwoIcosahedra.mirror_fixes_factor
+audit_theorem TwoIcosahedra.RootFactors.fixed
+audit_theorem TwoIcosahedra.irreducible_degree24
+audit_theorem TwoIcosahedra.norm_identification
+
+audit_theorem TwoIcosahedra.gram_incidence
+audit_theorem TwoIcosahedra.eval_incidencePolynomial
+audit_theorem TwoIcosahedra.incidencePolynomial_zero_iff
+audit_theorem TwoIcosahedra.incidencePolynomial_degree
+audit_theorem TwoIcosahedra.incidencePolynomial_factor
+audit_theorem TwoIcosahedra.residual_nonzero
+audit_theorem TwoIcosahedra.incidencePolynomial_multiplicity
+audit_theorem TwoIcosahedra.mem_parameters
+audit_theorem TwoIcosahedra.parameter_count
+audit_theorem TwoIcosahedra.parameter_integral
+audit_theorem TwoIcosahedra.general_pencil
+audit_theorem TwoIcosahedra.mem_residual
+audit_theorem TwoIcosahedra.identity_pencil
+audit_theorem TwoIcosahedra.axisLine_adjugate
+audit_theorem TwoIcosahedra.axisLine_injective
+audit_theorem TwoIcosahedra.clearedGram_adjugate
+audit_theorem TwoIcosahedra.axisLine_even
+audit_theorem TwoIcosahedra.nine_inverse_pairs
+
+audit_theorem TwoIcosahedra.six_contours_iff_null
+
+
+#check TwoIcosahedra.common_cubic_tangency
+#check TwoIcosahedra.legendre_contour
+#check TwoIcosahedra.six_contours_iff_null
+#check TwoIcosahedra.Example.six_simple_roots
+#check TwoIcosahedra.norm_identification
+#check TwoIcosahedra.general_pencil
+#check TwoIcosahedra.nine_inverse_pairs
+
+audit_theorem StableBall.stable_ball_lower
+audit_theorem StableBall.stable_ball_remainder
+audit_theorem StableBall.stable_ball_gt_model
+audit_theorem StableBall.polar
+audit_theorem StableBall.Fibers.le_of_span
+audit_theorem StableBall.BlockData.abs_det
+audit_theorem StableBall.phase_pointwise
+audit_theorem StableBall.cap_joint_bounds
+audit_theorem StableBall.jacobian_moments_verified
+audit_theorem StableBall.jacobian_gain_verified
+audit_theorem StableBall.Spectral.Dh_gradient
+audit_theorem StableBall.Spectral.Dw_gradient
+audit_theorem StableBall.bolza_harmonic_polar_bound
+audit_theorem StableBall.modelBall_measure
+audit_theorem StableBall.torusPair_normalized_volume_eq_iff
+audit_theorem StableBall.pinch_volume_upper
+
+open StableBall
+#check stable_ball_lower
+#check stable_ball_remainder
+#print StableBall.Surface
+#print StableBall.Realization

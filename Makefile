@@ -3,7 +3,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(SPIN)/paper.pdf papers/stable-ball/paper.pdf
 
-.PHONY: all papers check checks figures
+.PHONY: all papers check checks figures proofs audit
 all: papers
 papers: $(PAPERS)
 
@@ -23,3 +23,9 @@ figures:
 	cd $(FIGS) && $(PYTHON) -B sections.py
 	cd $(FIGS) && $(PYTHON) -B tracks.py
 	cd $(FIGS) && $(PYTHON) -B sections_plot.py
+
+proofs:
+	lake build
+
+audit: proofs
+	lake env lean Audit.lean

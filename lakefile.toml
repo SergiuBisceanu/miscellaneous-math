@@ -1,0 +1,14 @@
+name = "miscellaneousMath"
+version = "0.1.0"
+defaultTargets = ["StableBall", "TwoIcosahedra"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "StableBall"
+
+[[lean_lib]]
+name = "TwoIcosahedra"
