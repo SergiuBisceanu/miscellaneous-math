@@ -1,19 +1,25 @@
 PYTHON ?= python3
-PAPER = papers/two-icosahedra
-FIGS = $(PAPER)/figures
+SPIN = papers/two-icosahedra
+FIGS = $(SPIN)/figures
+PAPERS = $(SPIN)/paper.pdf papers/stable-ball/paper.pdf
 
-.PHONY: all papers check figures
+.PHONY: all papers check checks figures
 all: papers
-papers: $(PAPER)/paper.pdf
+papers: $(PAPERS)
 
-$(PAPER)/paper.pdf: $(PAPER)/paper.tex papers/folio-style.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf
-	cd $(PAPER) && tectonic paper.tex
+papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
+	cd $(@D) && tectonic paper.tex
 
-check:
-	$(PYTHON) checks/pencils.py
-	$(PYTHON) checks/chs_check.py
+$(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf
+
+check: checks
+checks:
+	$(PYTHON) -B checks/pencils.py
+	$(PYTHON) -B checks/chs_check.py
+	$(PYTHON) -B checks/verify.py
 
 figures:
-	cd $(FIGS) && $(PYTHON) rectangles.py
-	cd $(FIGS) && $(PYTHON) sections.py
-	cd $(FIGS) && $(PYTHON) sections_plot.py
+	cd $(FIGS) && $(PYTHON) -B rectangles.py
+	cd $(FIGS) && $(PYTHON) -B sections.py
+	cd $(FIGS) && $(PYTHON) -B tracks.py
+	cd $(FIGS) && $(PYTHON) -B sections_plot.py

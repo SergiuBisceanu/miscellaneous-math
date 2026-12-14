@@ -3,6 +3,7 @@
 from itertools import combinations, permutations, product
 
 import numpy as np
+from palette import CRIMSON, GRAPHITE, SLATE
 from reportlab.lib.colors import HexColor
 from reportlab.pdfgen.canvas import Canvas
 
@@ -62,39 +63,75 @@ def poly(c, points, stroke, width=0.5, fill=None, opacity=1, cl=True):
     c.restoreState()
 
 
-colors = ["#06736F", "#C17521", "#93425A"]
-ink = "#1E2937"
-
-
-def icosahedra(d=(1, 1, 1)):
-    c = Canvas("rectangles.pdf", pagesize=(430, 85), invariant=True)
+def icosahedra(d=(1.1635, 0.1702, 0.2865)):
+    """Select the rectangle through a fixed diameter, vertices 0 and 3."""
+    c = Canvas("rectangles.pdf", pagesize=(430, 82), invariant=True)
     view = camera(d)
     P = V @ view.T
-    for i, group in enumerate(groups):
+    U = P[:, :2] * 20.2
+    edges = [
+        (i, j)
+        for i, j in combinations(range(12), 2)
+        if np.linalg.norm(V[i] - V[j]) < 2.01
+    ]
+    assert len(edges) == 30
+    faces = [
+        list(f)
+        for f in combinations(range(12), 3)
+        if all(e in edges for e in combinations(f, 2))
+    ]
+    assert len(faces) == 20
+    # Cycle the five choices around the same fixed vertex.
+    c.setLineCap(1)
+    c.setLineJoin(1)
+
+    def angle(g):
+        v = next(V[j] for j in g[0] if j not in (0, 3) and V[0] @ V[j] > 0)
+        return np.arctan2(*(camera(V[0]) @ v)[:2][::-1])
+
+    order = sorted(groups, key=angle)
+    start = order.index(groups[0])
+    for i, group in enumerate(order[start:] + order[:start]):
+        assert 0 in group[0] and 3 in group[0]
         c.saveState()
-        c.translate(43 + 86 * i, 42.5)
-        U = P[:, :2] * 20.5
-        for a, b in combinations(range(12), 2):
-            if np.linalg.norm(V[a] - V[b]) > 2.01:
-                continue
+        c.translate(43 + 86 * i, 41)
+        for f in faces:
+            normal = np.mean(P[f], axis=0)
+            if normal[2] > 0:
+                poly(
+                    c,
+                    U[f],
+                    None,
+                    fill=SLATE,
+                    opacity=0.035 + 0.11 * (1 - normal[1] / 1.6),
+                )
+        for a, b in edges:
+            c.setDash([] if P[a, 2] + P[b, 2] > 0 else [1.05, 1.65])
             poly(
                 c,
                 U[[a, b]],
-                "#B7BFC6" if P[a, 2] + P[b, 2] > 0 else "#D4D9DD",
-                0.43,
+                "#A6A7A9" if P[a, 2] + P[b, 2] > 0 else "#C6C7C9",
+                0.40,
                 cl=False,
             )
-        for k, r in enumerate(group):
-            ordered = sorted(r, key=lambda j: np.arctan2(*U[j, ::-1]))
-            poly(c, U[ordered], None, fill=colors[k], opacity=0.12)
-        for k, r in enumerate(group):
-            ordered = sorted(r, key=lambda j: np.arctan2(*U[j, ::-1]))
-            poly(c, U[ordered], colors[k], 0.91)
-        c.setLineWidth(0.38)
+        c.setDash([])
+        for k, r in reversed(list(enumerate(group))):
+            corners = sorted(r, key=lambda j: np.arctan2(*U[j, ::-1]))
+            color = [CRIMSON, "#626568", "#8B8D90"][k]
+            poly(c, U[corners], None, fill=color, opacity=[0.135, 0.070, 0.075][k])
+            for a, b in zip(corners, corners[1:] + corners[:1]):
+                front = P[a, 2] + P[b, 2] > 0
+                c.setDash([] if front else [2.4, 1.2])
+                poly(c, U[[a, b]], color, [1.12, 0.67, 0.67][k], cl=False)
+        c.setDash([])
+        c.setLineWidth(0.48)
         c.setStrokeColorRGB(1, 1, 1)
-        c.setFillColor(HexColor(ink))
-        for x, y in U:
-            c.circle(x, y, 1.57, fill=1)
+        for j, (x, y) in enumerate(U):
+            color = CRIMSON if j in group[0] else GRAPHITE if P[j, 2] > 0 else SLATE
+            c.setFillColor(HexColor(color))
+            c.circle(
+                x, y, 2.1 if j in (0, 3) else 1.53 if j in group[0] else 1.26, fill=1
+            )
         c.restoreState()
     c.save()
 

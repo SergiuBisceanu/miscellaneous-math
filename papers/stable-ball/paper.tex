@@ -1,0 +1,519 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
+\usepackage{tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep20\p@\relax}{}{}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\input{../folio-style.tex}
+\renewcommand{\bibliofont}{\normalfont\small}
+\geometry{left=.68in,right=.65in,top=.61in,bottom=.64in}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\KVol}{KVol}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\pa}[1]{[#1]}
+\title{The volume of the stable ball in genus two}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\begin{abstract}
+The unit ball of the stable norm on a closed orientable surface of genus two and area one has volume strictly greater than $2\pi^2/3$. Two equal flat tori joined by a thin neck approach this bound. We prove a sharp square-root estimate for convergence of the norms. The proof pairs an exact correction of harmonic forms with a change of variables in cohomology. The same construction gives an exponential improvement over harmonic averaging in large genus.
+\end{abstract}
+\maketitle
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+
+\section{The cost of changing handles}
+How far can a long thread wind around two handles? Count its turns with signs per unit length. On two flat tori joined at a point the answer is particularly simple. Give each torus area $\frac12$ and dilate its period lattice to covolume one. For a displacement $z=(z_1,z_2)$ the two lengths add, so the cost is
+\[
+            N_*(z)=\frac{|z_1|+|z_2|}{\sqrt2}.
+\]
+The unit ball has volume
+\[
+  4\pi^2\int_0^{\sqrt2} r\int_0^{\sqrt2-r}s\dd s\dd r=\frac{2\pi^2}{3}.
+\]
+On a smooth genus-two surface of area one this volume is always larger.
+
+Let $S$ be a closed connected oriented Riemannian surface of genus two and area $A$. The stable norm of $z\in H_1(S,\R)$ is the infimum of $\sum_i|a_i|\ell(\gamma_i)$ over finite sums $z=\sum_i a_i[\gamma_i]$ with real coefficients and oriented rectifiable closed curves. Measure its unit ball $B$ with the integral lattice of covolume one. In the maximal abelian cover, Gromov's volume formula \cite[\S7.5, p.~99]{G} reads
+\[
+ \Omega(S)=\lim_{R\to\infty}\frac{\area B(\tilde x,R)}{R^4}=A|B|.
+\]
+For earlier estimates see \cite[Corollary 6.5]{BM} and \cite[Corollary 2.8]{BKP}. The Hodge comparison \cite[Theorem 1]{GM} and Hebda's full-rank inequality \cite[Theorem 5.1]{H} give $A^2|B|\ge\pi^2/2$.
+
+\principalresult
+\begin{theorem}\label{volume}
+We have $A\,\Omega(S)=A^2|B|>2\pi^2/3$, with sharp constant. Put $\delta=A^2|B|/\kappa_4-4/3$, where $\kappa_4=\pi^2/2$. Rescale to area one. In suitable unitary Hodge coordinates the stable norm $N$ and the length density $\rho$ relative to canonical area $\mu$ satisfy
+\[
+  \sup_{|z|=1}|N(z)-N_*(z)|+\|\rho-1\|_{L^2(\mu)}
+                  \le C\sqrt{\delta}.
+\]
+The exponent cannot be increased, even for the norm alone. Every minimizing sequence leaves all compact subsets of conformal moduli.
+\end{theorem}
+
+Write $\KVol(S)=A\sup |[\alpha]\cdot[\beta]|/(\ell(\alpha)\ell(\beta))$ over nonconstant closed curves. The dot counts signed crossings. By bilinearity and passage to the infimum on each side, $\KVol/A$ is the norm of the intersection form on $B\times B$.
+
+\begin{theorem}\label{int}
+In genus two, $\inf_S\KVol(S)>20/17$. On every minimizing sequence for Theorem~\ref{volume}, $\KVol(S)\to2$.
+\end{theorem}
+
+Cheboui, Kessi and Massart \cite[Proposition 5]{CKM} obtained the limit $2$ for a family of translation surfaces in $\mathcal H(2)$. The exact infimum in Massart and Muetzel's Question~1.3 \cite{MM} remains open.
+
+\section{A sphere of differentials}
+Normalize $A=1$. On the resulting Riemann surface take a basis $\eta_1,\eta_2$ of holomorphic differentials orthonormal for $\frac i2\int\eta\wedge\bar\eta$. The canonical metric is $\frac12(|\eta_1|^2+|\eta_2|^2)$, with probability area $\mu$. It is positive since the canonical system has no base points. The original metric multiplies lengths by $\rho$, where $\int\rho^2\dd\mu=1$.
+
+Identify $\C^2$ with harmonic real one-forms by $Mu=\Re\sum u_j\eta_j$, and then with homology by Poincar\'e duality. This is a real Hodge isometry. The intersection form becomes the standard symplectic form up to sign, so the integral lattice has covolume one. Write $N$ for the stable norm in these coordinates. For any smooth real function $\phi$,
+\begin{equation}\label{co}
+       N(u)\le\int_S\rho\,|Mu+d\phi|\dd\mu .
+\end{equation}
+For integral periods, integrate $Mu+d\phi$ to a map to $\R/\Z$. Each oriented regular fiber, taken in full, represents the dual class. Its mean length is the right side of \eqref{co} by coarea. Clear denominators for rational periods, scaling $\phi$ as well, then pass to real classes by continuity. Taking $\phi=0$ gives $N(u)\le|u|$ by Cauchy--Schwarz.
+
+On cotangent planes $i\Re(f\,dz)=\Re(if\,dz)$, so $i$ acts by minus the Hodge star. For $r\in\R^3$ put
+\[
+ \pa r=\begin{pmatrix}r_3&r_1-ir_2\\r_1+ir_2&-r_3\end{pmatrix},
+ \qquad \pa r^2=|r|^2 I.
+\]
+For $\eta_j=a_j\,dz$, evaluation has $M_\xi^*M_\xi=2(\bar a_j a_k)_{jk}/\sum|a_j|^2$, of rank one and trace two. For $|u|=1$ write
+\[
+ M_\xi^*M_\xi=I+\pa x,\qquad 2uu^*=I+\pa s,\qquad
+ |Mu|^2=2t=1+x\cdot s .
+\]
+The unit vectors $x(\xi),s(u)\in\R^3$ record the lines $(\ker M_\xi)^\perp$ and $\C u$. Average over uniform $u$ on $S^3$, writing $\E$ for expectation. By unitary invariance $s$ is uniform on $S^2$, hence $t$ is uniform on $[0,1]$ at each point. Globally $M^*M=I$, so $\int x\dd\mu=0$. Put
+\[
+ T=\int xx^{\top}\dd\mu,\qquad D=(3T-I)/2,\qquad
+ m=\tfrac23\tr D^2,\qquad p=1-\lambda_{\max}(T).
+\]
+We have $\tr T=1$ and $0\le m\le1$. Both $p$ and $1-m$ measure departure from a single axis. For independent canonical points $x,x'$,
+\[
+  p\le\iint |x\times x'|^2\dd\mu\dd\mu'=1-\tr T^2=\tfrac23(1-m)\le 2p,
+\]
+since $(1-p)^2\le\tr T^2\le1-p$. In fact $p>0$, since $p=0$ would confine $x$ to two poles, whereas $x$ is, up to conjugation, the canonical map onto the sphere. The two tori correspond to $x$ taking two antipodal values with equal weights, so $p=0$ and $m=1$.
+
+The harmonic cost $H(u)=\int\rho\,|Mu|\dd\mu$ majorizes $N$, with $\E H\le2\sqrt2/3$. Thus $|B|\ge\kappa_4\E H^{-4}\ge81\pi^2/128$. Is Jensen's inequality the only loss?
+
+\begin{example}[The Bolza surface]
+Give $w^2=z^5-z$ its canonical metric, so $\rho=1$. The forms $dz/w,z\,dz/w$ are orthogonal with equal norms. Indeed $(iz,e^{i\pi/4}w)$ acts diagonally with distinct eigenvalues and $(1/z,iw/z^3)$ swaps the forms up to a factor $i$. Thus $z$ is a stereographic coordinate on the canonical sphere up to conjugation and rotation. The six branch values form a regular octahedron \cite[\S4]{KKSV}. Its rotations lift and preserve $\mu$, so $T=I/3$.
+
+Fix $s$ and put $r=|Mu|=\sqrt{1+x\cdot s}$. Then $\int r^2\dd\mu=1$ and $\int r^4\dd\mu=4/3$. Interpolation gives $1=\|r\|_2^3\le\|r\|_1\|r\|_4^2$, hence $\sqrt3/2\le H\le1$. Use the chord of $z^{-4}$ on this interval and $\E H=2\sqrt2/3$. It follows that
+\[
+  \frac{|\{H\le1\}|}{\kappa_4}=\E H^{-4}
+  \le 1+\frac79\,\frac{1-2\sqrt2/3}{1-\sqrt3/2}
+  <\frac43 .
+\]
+Thus even the full harmonic ball falls short of the desired volume.
+\end{example}
+
+\section{An exact correction}
+A harmonic form minimizes mean square. To reduce mean length, make its large values larger and its small values smaller. Subtract $aY$ with $Y=(2-3t)Mu$. The multiplier changes sign and has mean zero for $t\dd t$. Indeed $\E|Mu-aY|=(2\sqrt2/3)(1-a/5)$ for $0<a<1/2$, while $\E|Mu-aY|^2=1+a^2/2$. This saves length to first order. The difficulty is that $Y$ need not be closed.
+
+Let $P=MM^*$ be harmonic projection, $v=Y-PY$, and let $U$ on the orthogonal complement of the harmonics be exact projection minus coexact projection. This is a real isometry and is conjugate-linear, since the Hodge star exchanges the two spaces. Thus $v+Uv$ is twice the exact part of $v$, with a smooth potential by elliptic regularity. Direct integration gives
+\[
+ M^*Y=\tfrac12(I-3\pa{Ts})u=-\pa{Ds}u,
+ \qquad \E\|v\|_2^2=\tfrac12(1-m).
+\]
+Indeed $\pa s u=u$, $\E\|Y\|_2^2=\int_0^1 2t(2-3t)^2\dd t=1/2$ and $\E\|PY\|_2^2=\E |Ds|^2=m/2$.
+
+To absorb $PY$, change the argument of the norm. Set $q(u)=u+a\pa{Ds}u$ and extend radially by positive homogeneity. Subtract $a(v+Uv)$ from $Mq(u)$ in \eqref{co}. This gives
+\begin{equation}\label{move}
+ N(q(u))\le\int\rho\,|A(t)Mu+Q|\dd\mu,\quad
+ A(t)=1-2a+3at,\quad Q=-aUv .
+\end{equation}
+As $u$ runs around its phase circle the two terms inside the absolute value rotate in opposite directions. Where $Mu\ne0$, the first variation in $Q$ thus averages to zero.
+
+At each point $Q$ is a spherical harmonic of bidegree $(1,2)$ in $u,\bar u$. Indeed, in a unitary frame with $t=|u_1|^2$, $Y$ is proportional to $u_1(2|u_2|^2-|u_1|^2)$, a harmonic cubic. Expand $Y$ in a fixed basis of harmonic cubics in $u$. The operators $P,U$ act on the coefficient forms, and $U$ conjugates the cubics. The squared moduli of an orthonormal basis for the resulting space are
+\begin{equation}\label{profiles}
+ P_j(t):\quad 4t(2-3t)^2,\quad 4(1-t)(1-3t)^2,\quad
+ 12t(1-t)^2,\quad 12t^2(1-t).
+\end{equation}
+Conjugate the cubic above, its coordinate interchange and $u_2^2\bar u_1,u_1^2\bar u_2$, then normalize. The dimension is $6-2=4$ and $\sum P_j=4$. Distinct torus characters give orthogonality for any radial weight $G(t)$. Thus for $b^2=\E|Q|^2$ and $G\ge0$,
+\begin{equation}\label{modes}
+ |Q|^2\le4b^2,\quad \E G(t)|Q|^2\le b^2\max_j\int_0^1G P_j,\quad
+ \int b^2\dd\mu=a^2(1-m)/2 .
+\end{equation}
+
+\section{Matching the two tori}
+For the sharp estimate fix $a=7/50$ and put $f(t)=\sqrt{2t}A(t)$. First make the comparison exact on the two tori. Let $e$ be a top unit eigenvector of $T$, $y=e\cdot s$, $\tau=(1+y)/2$, and write a star for evaluation at $T_*=ee^{\top}$. In coordinates with $e$ the north pole,
+\[
+ q_*=(A(\tau)u_1,A(1-\tau)u_2),\qquad
+ h(y)=N_*(q_*)=\tfrac12\big(f(\tau)+f(1-\tau)\big).
+\]
+Let $J$ be the real Jacobian of $q$. We verify in \S7 that $q$ is a diffeomorphism off zero and $J>0$. Write $d=N(q(u))$. The inverse image of $B$ meets the ray through $u$ in an interval of length $1/d$. Polar integration gives
+\begin{equation}\label{polar}
+ V:=\frac{|B|}{\kappa_4}=\E\frac{J}{d^4}.
+\end{equation}
+For $q_*$ the phases stay fixed. The squared radii $r_1,r_2$ become $r_1A(\tau)^2,r_2A(1-\tau)^2$, with $\tau=r_1/(r_1+r_2)$. The resulting determinant is $J_*=C(C+6a(2-a)\tau(1-\tau))$, where $C=A(\tau)A(1-\tau)$. How much volume do we lose by increasing the cost on a ray? Differentiating $J_*/d^4$ at $d=h$ gives $-4w$, where
+\[
+  w=\frac{J_*}{h^5},\qquad c=\E wh=\frac43 .
+\]
+Here we have applied \eqref{polar} to the two tori.
+
+Put $r=(J-J_*)/J_*$ and keep track of the weighted cost on the surface,
+\[
+ W(\xi,u)=|A(t)Mu+Q|,\qquad F_Q(\xi)=\E_u w W,\qquad
+ D_0(u)=\int\rho W\dd\mu-d\ge0 .
+\]
+The gain from the Jacobian must cover the extra cost of the correction.
+
+\begin{lemma}\label{est}
+We have $r\ge-1/6$ and
+\[
+  \E wh\left(r-\tfrac9{20}r^2\right)
+   \ \ge\ \tfrac32\Big(\int F_Q^2\dd\mu-c^2\Big)+\frac{p+1-m}{10^4}.
+\]
+\end{lemma}
+
+We defer the comparison to \S\S6--7. To see the origin of its two sides, put $t_0=d/h$. For $r\ge-1/6$,
+\[
+ \frac{1+r}{t_0^4}+4t_0\ \ge\ 5(1+r)^{1/5}
+                          \ \ge\ 5+r-.45r^2 .
+\]
+The first step is AM--GM. For the second, put $g(r)=5(1+r)^{1/5}$. Then $(g(r)-5-r)/r^2=\int_0^1(1-s)g''(sr)\dd s$ increases since $g'''>0$. At $-1/6$ the assertion is $(1157/1200)^5<5/6$.
+
+Multiply by $wh$ and average. The left side becomes $V+4\E wd$. By Fubini, $\E wd=\int\rho F_Q\dd\mu-\E wD_0$. Completing the square gives
+\[
+ 4\int\rho F_Q\dd\mu
+ =4c+\tfrac32\Big(\int F_Q^2\dd\mu-c^2\Big)-\tfrac32\|F_Q-c\rho\|_2^2 .
+\]
+Lemma~\ref{est} now gives
+\begin{equation}\label{gap}
+ \delta\ \ge\ \frac{p+1-m}{10^4}+4\E wD_0+\tfrac32\|F_Q-c\rho\|_2^2.
+\end{equation}
+All terms on the right are nonnegative, and $p>0$. This proves the strict lower bound.
+
+\emph{Sharpness.} Cut a vertical slit of length $\epsilon$ in each of two unit square tori and join the boundaries by a flat cylinder of circumference and width $2\epsilon$. Montealegre \cite[Proposition 6.2]{Mo} proves that the stable norms on the two slit tori add whenever the width exceeds the slit length. His formula extends to real classes by continuity. See also Massart and Parlier \cite[\S2.4]{MP} on separating necks. Closing each slit can only shorten curves. Thus the stable ball lies in $\{|z_1|+|z_2|\le1\}$, of volume $\pi^2/6$. The area is $2+4\epsilon^2$. Each cone has angle $3\pi$, so its length density is a constant times $|z|^{1/2}$ in a local conformal coordinate. Approximate it from above by smooth positive densities. The area converges and the ball can only shrink. We obtain the upper bound $(2+4\epsilon^2)^2\pi^2/6$ for the infimum, as required.
+
+\section{Rigidity and the square root}
+It suffices to treat small $\delta$, since $N\le|\cdot|$ and $\|\rho\|_2=1$. By \eqref{gap}, $p+1-m=O(\delta)$, so the conformal classes must escape as $\delta\to0$. Indeed $p$ is frame independent and continuous in moduli by continuous dependence of harmonic forms. Its minimum on each compact set is positive. Take $e$ as north pole. Then $T=ee^\top+O(\delta)$ and $q=q_*+O(\delta)$ in $C^1$ on the unit sphere. Next $\E D_0=O(\delta)$ since $\min w>0$. Finally $\|F_Q-c\rho\|_2=O(\sqrt\delta)$.
+
+Send $x$ to its nearer pole. The mean square distance moved is $2\int(1-|e\cdot x|)\dd\mu\le2p$. Since $\int e\cdot x\dd\mu=0$, the masses of the two poles differ by at most $p$. Now $f(t)$ is uniformly Lipschitz in $x$, since $\sqrt{2t}=|x+s|/\sqrt2$. At either pole $\E w f(t)=c$ by symmetry. Thus \eqref{modes} gives $\|F_Q-c\|_2=O(\sqrt\delta)$ and hence the asserted density bound. For the reverse order of averaging, the pointwise part of \eqref{modes} gives
+\[
+  \sup_u\int\rho|Q|\dd\mu\le 2\|\rho\|_2\|b\|_2=O(\sqrt\delta).
+\]
+Replace $\rho$ by $1$ in the other term and move $x$ to the poles. Uniformly in $u$,
+\[
+  \int\rho W\dd\mu=h(y)+O(\sqrt\delta)
+                  =N_*(q(u))+O(\sqrt\delta).
+\]
+In particular $N\le N_*+O(\sqrt\delta)$ on bounded sets.
+
+For the reverse inequality one might try to pass from the mean of $D_0$ to its maximum by Lipschitz continuity. This would give a fourth root. The flat faces of the model give a square root instead. Suppose $N_*(z)-N(z)=d>0$ at $|z|=1$, with $d$ larger than a sufficiently large multiple of $\sqrt\delta$. Add to $z$ any vector $v$ with $1\le |v_j|\le2$ and arguments within $\epsilon\sqrt d$ of the corresponding arguments of $z$ (choose any argument at zero). Projecting on the two rays gives
+\[
+ N_*(z+v)\ge N_*(z)+N_*(v)-C\epsilon^2d,\qquad
+ N(z+v)\le N_*(z)-d+N_*(v)+O(\sqrt\delta).
+\]
+Fix a small absolute $\epsilon$. The two sectors give four-volume $9\epsilon^2d$ on which the gap is at least $d/2$. Write $z+v=rq(u)$. Since $r$ stays between positive absolute constants and $J$ is bounded above, the directions $u$ have probability $\gg d$ by polar integration. On them $D_0(u)\ge d/(2r)-O(\sqrt\delta)\gg d$. Thus $d^2\ll\E D_0\ll\delta$. The intersection norm for $N_*$ is two, attained on one coordinate, so $\KVol=2+O(\sqrt\delta)$.
+
+To test the exponent, join two flat square tori of areas $\frac12\pm t$ by a neck of radius and length $O(\epsilon)$. Smooth the collars within radius $2\epsilon$ by a fixed scaled interpolation. Collapse the neck and collars to the wedge point. Map each annulus $2\epsilon\le r\le\sqrt\epsilon$ onto the disk of radius $\sqrt\epsilon$ by an affine change of radius, leaving the rest fixed. This map identifies the homology lattices and has Lipschitz constant $1+O(\sqrt\epsilon)$. Thus it carries the stable ball into $1+O(\sqrt\epsilon)$ times the ball of the wedge. The wedge cost has weights $\sqrt{\frac12\pm t}$ in place of $1/\sqrt2$. Its ball has volume $(2\pi^2/3)/(1-4t^2)$. Since the area changes by $O(\epsilon^2)$ we have $\delta=O(t^2+\sqrt\epsilon)$. Take $\epsilon=t^6$. On the smaller square, of side $\ell=\sqrt{\frac12-t}$, take a horizontal loop missing the neck. Its harmonic Poincar\'e dual has period one on each untouched vertical circle. Cauchy--Schwarz along these circles gives squared Hodge norm at least $(\ell-4\epsilon)/\ell$. Hence after normalization $\min_{|z|=1}N(z)\le\ell/\sqrt{A(1-4\epsilon/\ell)}=\ell+o(t)$, whereas the model minimum is $1/\sqrt2$ in every unitary frame. This proves sharpness.
+
+\clearpage
+\section{The cost of the correction}
+We separate the cost of moving $x$ off the poles from that of the reflected cubic. Put
+\[
+ F(x)=\E_s w(e\cdot s) f((1+x\cdot s)/2)
+     =\E_s w(e\cdot s) h(x\cdot s).
+\]
+The second equality uses evenness of $w$. Thus $F(\pm e)=c$. Write $\lambda=e\cdot x$. We will show that
+\begin{equation}\label{pointwise}
+ F_Q^2\le F(x)^2+\tfrac{17}4 b^2,\qquad
+ F(x)^2\le c^2+.0094(1-\lambda^2).
+\end{equation}
+All terminating decimals in estimates denote rationals.
+
+\emph{Moving the pole.} For even $g$ on $[-1,1]$ put $g_e(s)=g(e\cdot s)$ and
+$\mathcal D_g=\langle(1-y^2)g'(y)^2\rangle$, where brackets denote the uniform mean on $[-1,1]$. Suppose $g_e$ is Lipschitz on the sphere. If $x$ makes angle $\theta$ with $e$, then
+\[
+  \E(g_e-g_x)^2\le\tfrac12\sin^2\theta\,\mathcal D_g.
+\]
+Indeed rotate $e$ towards $x$ on their great circle. For each $s$ the resulting function has period $\pi$. By Parseval the mean squared increment through $\theta$ is at most $\sin^2\theta$ times the mean squared derivative, since $|\sin k\theta|\le |k\sin\theta|$. Averaging over $s$ removes the choice of starting point. Given $e\cdot s=y$, the mean square of the component of $s$ along the initial tangent is $(1-y^2)/2$, proving the claim. This applies to $h$ and $w$ since $\sqrt{1-(e\cdot s)^2}=|e\times s|$.
+
+Now $F-c=-\frac12\E(w_e-w_x)(h_e-h_x)$. The quadratic parts of $w$ and $h$ have the same sign and help us. Put $L(y)=(3y^2-1)/2$ and $g_2=\langle gL\rangle$. By averaging over azimuth, $\E g_e L_x=g_2 L(\lambda)$. Removing $5g_2 L$ decreases $\mathcal D_g$ by $30g_2^2$ by integration by parts. Applying the increment bound and Cauchy--Schwarz to the remainders gives
+\begin{equation}\label{conv}
+ \left|\frac{F(x)-c}{1-\lambda^2}+\frac{15}2 h_2w_2\right|
+ \le\frac14\sqrt{(\mathcal D_h-30h_2^2)(\mathcal D_w-30w_2^2)}
+ \qquad(|\lambda|<1).
+\end{equation}
+The one-variable integrals in \S10 give $1.326\le F\le c+.0035(1-\lambda^2)$, proving the second part of \eqref{pointwise}.
+
+\emph{The reflected cubic.} For $r\ge0$ write $\mathcal A(r)$ for the circular mean of $|1+r e^{i\theta}|$. We use
+\[
+                        \mathcal A(r)\le 1+.31r^2.
+\]
+Indeed for $r<1$, Parseval applied to the square root gives $\mathcal A(r)=\sum_{j\ge0}\binom{1/2}{j}^2 r^{2j}$. Since $\mathcal A(1)=4/\pi$, positivity gives $\mathcal A(r)\le1+.28r^2$ up to $1$. For $r=1+z\ge1$ use $\mathcal A(r)=r\mathcal A(1/r)\le r+.28/r$ and
+\[
+ 100r(1+.31r^2-r-.28/r)=(3z-1)^2(3z+1)+4z^3+2(z-1)^2 .
+\]
+The relative phase makes two turns as $u$ makes one. Here $f>0$ almost surely and $1/f=O(t^{-1/2})$ is integrable. Thus
+\[
+ F_Q\le F+.31\,\E\frac{w|Q|^2}{f}\le F+1.43 b^2.
+\]
+For the last step split $w\le1.57+G$, $G=(w-1.57)_+$. By \eqref{modes} it suffices to check
+\[
+ \max_j\int_0^1P_j/f\le2.78,\qquad \E(G/f)\le.06,
+\]
+since $.31(1.57\cdot2.78+4\cdot.06)<1.43$. For the first put $t=z^2$, bound $1/A(t)$ by its chord and integrate the four polynomials.
+
+For the second write $R=\sqrt{1-y^2}$. Then
+\[
+ h=\sqrt{(1+R)/2}\,(1.14-.21R),\quad
+ J_*=(.8208+.0441R^2)(.8208+.4347R^2).
+\]
+As a function of $R$, $w=J_*/h^5$ is log-convex, since $\log(C+DR^2)$ is convex for $C\ge D>0$ on $[0,1]$. At $R=0,1/5,1$ its values are below $1.98,1.55,1.57$ respectively. Put $v=\sqrt{1-|y|}$. For $R\le1/5$ we have $R=v\sqrt{2-v^2}\ge1.4v$. The two chords therefore give $G\le(.42-3v)_+$. Now $v$ and $z=\sqrt t$ both have density $2z$ on $[0,1]$, and $f\ge z$. The product of two decreasing functions has largest mean when the arguments agree, since then their upper level sets are nested. Hence
+\[
+ \E(G/f)\le 2\int_0^1(.42-3z)_+\dd z<.06 .
+\]
+For $b^2\le1/5$ square $F+1.43b^2$ and use $F\le1.34$. For $b^2\ge1/5$ apply Cauchy--Schwarz directly. By \S10, $\langle w^2\rangle<2.15$, so phase cancellation gives
+\[
+ F_Q^2\le\langle w^2\rangle(1+a^2/2+b^2)
+      \le 1.326^2+\tfrac{17}4 b^2 .
+\]
+This proves \eqref{pointwise}. Integrate over the surface and use \eqref{modes} to obtain
+\begin{equation}\label{cost}
+ \int F_Q^2\dd\mu-c^2\le .0094p+\tfrac{17}8a^2(1-m).
+\end{equation}
+
+\section{The gain in the Jacobian}
+It remains to show that the change of variables gains enough volume. Put $X=s\cdot Ds$, $Z=s\cdot D^2s$, $d=\det D$. Then
+\begin{equation}\label{jac}
+ J=1-2aX-3a^2m+a^3\big((6Z-3m)X+4d\big)+a^4(3Z^2+4Xd).
+\end{equation}
+By unitary equivariance rotate $u$ to $(1,0)$ and, in the induced frame, write $D=\left(\begin{smallmatrix}H&b\\b^{\top}&X\end{smallmatrix}\right)$. In the real coordinates of the two complex entries the differential has diagonal blocks $(1+aX)I$ and $(1-aX)I+2aH$. The off-diagonal blocks are $a(3b,b^\perp)^{\top}$ and $a(b,b^\perp)$, where $b^\perp$ rotates $b$ through $\pi/2$. The Schur complement gives
+\[
+ J=\det\big((1-a^2 Z)I+2a(1+aX)H-2a^2bb^{\top}\big).
+\]
+Use $\tr H=-X$, $\det H=Z-3m/4$ and $b^{\top}\operatorname{adj}(H)b=X\det H-d$ to obtain \eqref{jac}.
+
+To see why this determinant is positive, order the eigenvalues of $T$ increasingly and write them as
+\[
+ (1-\alpha-\beta)(0,0,1)+\alpha(0,\tfrac12,\tfrac12)+\beta(\tfrac13,\tfrac13,\tfrac13),
+ \qquad \alpha,\beta\ge0,\quad \alpha+\beta\le1 .
+\]
+Put $\Phi(u)=|u|^4(1+aX)/4$, so $\nabla\Phi=|u|^2q(u)$ by differentiation. Its Hessian is positive definite off zero. In fact with $\lambda_j$ the eigenvalues of $T$, $r_j=u^*\pa{e_j}u$ in an eigenframe,
+\[
+ \Phi=(1-a/2)|u|^4/4+(3a/8)\sum_j\lambda_j r_j^2 .
+\]
+On the unit sphere,
+\[
+ \nabla^2\Phi[v,v]\ge(1-a/2)|v|^2-(3a/2)\sum_j\lambda_j|r_j||v|^2\ge(1-2a)|v|^2.
+\]
+The radial column of the Hessian is three times that of $Dq$ and the tangential columns agree. Hence $J=\det(\nabla^2\Phi)/3$ there.
+Since $|q(u)|\ge(1-a)|u|$, this local diffeomorphism of $\R^4\setminus\{0\}$ is proper. It is therefore a covering, hence bijective by simple connectivity.
+
+The Hessian depends affinely on $T$. By concavity of log determinant on positive matrices, $J$ is at least the minimum at the three vertices of the triangle. These give $J_*$, the axial determinant with parameter $-a/2$ about the first axis, and $1$. The axial formula in \S4 gives $J_*<1.09$. At parameter $-a/2$ the product is a concave quadratic in $\tau(1-\tau)$ with negative initial slope. Its minimum at $\tau=1/2$ exceeds $.91$. Thus $r=(J-J_*)/J_*>-1/6$.
+
+Write $\Delta=J-J_*$ and $K=.0094p+\frac{17}8a^2(1-m)$, the right side of \eqref{cost}. We are left with one polynomial inequality,
+\begin{equation}\label{poly}
+ \E\left(\frac{\Delta}{h^4}-\frac{9\Delta^2}{20 h^4 J_*}\right)
+                 -\tfrac32 K-\frac{p+1-m}{10^4}\ge0 .
+\end{equation}
+Here $p=\alpha/2+2\beta/3$. The left side of \eqref{poly} is a polynomial of degree at most $8$ in $\alpha,\beta$. In its degree-$8$ Bernstein expansion the coefficient at the origin is zero. All other $44$ coefficients exceed $1/1000$. As the basis functions are nonnegative, this proves \eqref{poly} and completes Lemma~\ref{est}. We give the arithmetic in \S10.
+
+\section{An intersection estimate}
+We turn to Theorem~\ref{int}. Here we can dispense with the weight. Take $a=1/5$ and $f(t)=\sqrt{2t}A(t)$, with $q$ and $Q$ as in \S3. Since $q(iu)=iq(u)$, intersection gives $|q|^2\le\KVol\, N(q)N(iq)$. Also $\E|q|\ge1+a\E(s\cdot Ds)=1$. Take square roots and average, using $\sqrt{N(q)N(iq)}\le(N(q)+N(iq))/2$. This gives $\KVol\ge(\E N(q))^{-2}$.
+
+With $x=\sqrt t$ we have $f=3\sqrt2\,x(1+x^2)/5$. The circle bound of \S6 is good except near a zero of $f$. There we use the elementary estimate
+\[
+ f\mathcal A(r/f)\le\sqrt{f^2+r^2}\le\frac{h^2+f^2+r^2}{2h}
+\]
+for $0<h\le2$, with value $r$ on the left at $f=0$. Use this for $x\le h/2$ and $f+.31r^2/f$ elsewhere, taking $r=|Q|$. By \eqref{modes} the local mean $M=\E|A(t)Mu+Q|$ is at most $E_h+D_h b^2$, where
+\begin{align*}
+ E_h&=\int_0^{h/2}(h^2+f^2)\frac{x\dd x}h+\int_{h/2}^1 2xf\dd x,\\
+ D_h&=\max_j\left(\int_0^{h/2}P_j(x^2)\frac{x\dd x}h+
+ \frac{31\sqrt2}{60}\int_{h/2}^1\frac{P_j(x^2)}{1+x^2}\dd x\right).
+\end{align*}
+Use $1/(1+x^2)\le1-3x^2/4+x^4/4$ and $\sqrt2<99/70$. Integrating the polynomials for $h=1/4,1/2$, and using the mean square for a third bound, gives, with $s=b^2$,
+\[
+ M^2\le\min\left\{
+   \left(\tfrac{29}{32}+\tfrac34s\right)^2,
+   \left(\tfrac{11}{12}+\tfrac9{16}s\right)^2,
+   \tfrac{51}{50}+s\right\}
+ \le\left(\tfrac{29}{32}\right)^2+\tfrac75s .
+\]
+Use the three bounds in order, switching at $1/16$ and $1/2$. Convexity reduces the first two comparisons to the endpoints. By Cauchy--Schwarz in \eqref{move},
+\[
+ (\E N(q))^2\le\int M^2\dd\mu\le (29/32)^2+7/250<17/20,
+\]
+as $\int b^2\dd\mu\le1/50$. This proves Theorem~\ref{int}.
+
+\clearpage
+\section{A gain in every genus}
+Do $g$ equal flat tori still give the infimum in genus $g$? This question turns out to be equivalent to a question about a single limit. For a surface of genus $g$ and area $A$, the coefficient of $R^{2g}$ in the growth of the homology cover is $A|B|$. Let $\kappa_{2g}=\pi^g/g!$. Write
+\[
+ v_g=\inf_S\left(A^g|B|/\kappa_{2g}\right)^{1/g},\quad
+ a_g=4g\left(\frac{\binom{2g}{g}}{4^g}\right)^2,\quad
+ b_g=2g\left(\frac{g!}{(2g)!}\right)^{1/g}.
+\]
+Hebda's bound is $v_g\ge1$. Averaging harmonic forms gives $v_g\ge a_g$. The upper bound $b_g$ comes from the $g$ tori. On the volume itself our improvement over $a_g$ is exponential in $g$.
+
+\principalresult
+\begin{theorem}\label{all}
+For $g\ge2$,
+\[
+ a_g\exp\left(\frac{27}{1000}-\frac1{24g}\right)
+       <v_g\le b_g,\qquad
+ \frac{4e^{.027}}\pi\le\lim_{g\to\infty}v_g\le\frac e2.
+\]
+The limit is $e/2$ if and only if $v_g=b_g$ in every genus.
+\end{theorem}
+
+In particular $K_g:=\inf_{\mathrm{genus}\,g}\KVol\ge v_g$ and $\liminf K_g\ge4e^{.027}/\pi$. Indeed in area one the unimodular intersection form maps $B$ into $\KVol\, B^\circ$. Thus $|B|^2\le\KVol^{2g}|B||B^\circ|\le\KVol^{2g}\kappa_{2g}^2$ by Blaschke--Santal\'o.
+
+\begin{proof}
+Again take $A=1$. In the notation of \S2 with $g$ differentials, canonical metric $\sum|\eta_j|^2/g$ and $u$ uniform on the sphere of $\C^g$, put $t=|Mu|^2/g$. Its density at every point is $(g-1)(1-t)^{g-2}$. In particular
+\[
+ c_g=\E\sqrt{gt}=\frac{\sqrt g\,\Gamma(3/2)\Gamma(g)}{\Gamma(g+1/2)}
+      =a_g^{-1/2}.
+\]
+This explains the harmonic bound by \eqref{co} and Jensen applied to $\E N^{-2g}$. We use $c_g^{-2}<4/\pi<9/7$ since $a_g$ increases to $4/\pi$ by the central binomial estimate.
+
+We keep track of the part of the cubic correction left after harmonic projection. Set $a=1/15$, $c_0=1-2a$ and
+\[
+ Y=(2-(g+1)t)Mu,\quad v=(I-P)Y,\quad V=\E\|v\|_2^2,\quad
+ q(u)=u-a M^*Y .
+\]
+Extend $q$ by homogeneity of degree one. Just as in \eqref{move},
+\[
+ N(q)\le\int\rho\,|(c_0+a(g+1)t)Mu-aUv|\dd\mu .
+\]
+The term $V$ costs length. It also decreases the distortion of $q$. We shall choose a cutoff so the gain in the second estimate pays for the loss in the first.
+
+\emph{Length.} Write $f=\sqrt{gt}(c_0+a(g+1)t)$ and $W=\max(f,b)$ for $b>0$. By Cauchy--Schwarz on the product of the surface and sphere, with weights $\rho\sqrt W$ and $1/\sqrt W$, and cancellation of the cross term under phase averaging,
+\begin{align*}
+ \E N(q)&\le\sqrt{\E W\left(\E(f^2/W)+a^2 V/b\right)}
+   \le \E f+\frac{\E(b-f)_+^2+a^2V}{2b}\\
+ &\le c_g\left(1-a\,\frac{g-1}{2g+1}\right)
+       +\frac{(g-1)b^3}{12g c_0^2}+\frac{a^2 V}{2b}.
+\end{align*}
+For the middle step use $W+f^2/W=2f+(b-f)_+^2/b$. Also $\E t^{3/2}/\E\sqrt t=3/(2g+1)$ and the density of $r=\sqrt{gt}$ is at most $2(g-1)r/g$, while $f\ge c_0 r$.
+
+\emph{Jacobian.} For arbitrary $z\in\C^g$ put
+\[
+  B_3(z)=\frac{g+1}{g}M^*(|Mz|^2Mz),\qquad S=DB_3(u).
+\]
+The real matrix $S$ is positive semidefinite by convexity of the fourth power, and $Su=3B_3(u)$. On the unit sphere $q=c_0u+aB_3(u)$. Correcting the radial derivative for homogeneity gives
+\[
+ J=\det(c_0I+aS)\ \left\langle u,
+          \frac{c_0I+aS/3}{c_0I+aS}u\right\rangle .
+\]
+This follows from the rank-one determinant formula, since the correction is $-2a B_3(u)u^\top$ in real coordinates. Both factors are positive and $\langle q,u\rangle\ge c_0$. We again have a proper local diffeomorphism off zero, hence a global change of variables as in \S7.
+
+The three moments we need are
+\[
+ \E\langle Su,u\rangle=6,\quad \E\tr S=4(g+1),\quad
+ \E\tr S^2=20(g+1)-6(g+2)V.
+\]
+The first follows from $\E t^2=2/(g(g+1))$. For the others let $Z(z)=2|z|^2z-B_3(z)$. Each component is harmonic as a real homogeneous cubic. Indeed pointwise in a unitary frame the unprojected polynomial is proportional to $z_1(2|z|^2-(g+1)|z_1|^2)$. Thus $\E DZ=0$ and $\E\langle Z,u\rangle=0$ by orthogonality. Since $S=2I+4uu^\top-DZ$ and $DZ\,u=3Z$ on the sphere, the mixed terms vanish on average. The mean squared Hilbert--Schmidt norm of $DZ$ is
+\[
+ (9+3(2g+1))\E|Z|^2=6(g+2)\left(\frac{2(g-1)}{g+2}-V\right),
+\]
+by radial differentiation and the spherical eigenvalue in degree three. Here $Z=M^*Y$ on the sphere and $\E\|Y\|_2^2=2(g-1)/(g+2)$ by integration. Adding $\tr(2I+4uu^\top)^2=8g+32$ proves the formula.
+
+Put $d=11a^2/20$. For $\lambda\ge0$,
+\[
+ \log(c_0+a\lambda)\ge a(\lambda-2)-d(\lambda-2)^2 .
+\]
+Indeed $\log(1+x)\ge x-11x^2/20$ for $x\ge-2/15$. For $x=-u\le0$ use $1/2+u/3+u^2/(4(1-u))<11/20$ and for $x\ge0$ use Taylor's formula. For the other factor of $J$ take the spectral measure of $S$ at $u$. By concavity of log, the log of this factor is at least the integral of
+$\log((c_0+a\lambda/3)/(c_0+a\lambda))$. This scalar function is convex. Averaging over $u$ gives at least its value at six. Consequently
+\[
+ \frac{\E\log J}{g}\ge-12d+\frac{4a-4d}g
+                    -\frac{\log(1+4a)}g+6d\,\frac{g+2}{g}V.
+\]
+
+\emph{Cancellation.} By polar integration and Jensen,
+\[
+ \frac1g\log\frac{|B|}{\kappa_{2g}a_g^g}
+ \ge\frac{\E\log J}{g}-2\log\frac{\E N(q)}{c_g}
+ \ge\frac{\E\log J}{g}+2\left(1-\frac{\E N(q)}{c_g}\right).
+\]
+Choose
+\[
+ b=\frac{a^2g}{6d\,c_g(g+2)}=\frac{10g}{33c_g(g+2)}.
+\]
+The two terms in $V$ cancel exactly. Since $4a-4d-\log(1+4a)>1/50$ by the fifth Taylor polynomial and $(10/33)^3/(6c_0^2c_g^4)<31/3000$, we obtain
+\[
+ \log\frac{v_g}{a_g}>
+ -\frac{11}{375}+\frac1{50g}+\frac{2(g-1)}{15(2g+1)}
+       -\frac{31}{3000}\frac{(g-1)g^2}{(g+2)^3}.
+\]
+This tends to $27/1000$. To see that the shortfall is less than $1/(24g)$, subtract $27/1000-1/(24g)$ and multiply by $3000g(2g+1)(g+2)^3$. The coefficients in ascending powers of $g-2$ are $1000,1220,2710,1398,204$.
+
+\emph{Joining surfaces.} Write $F_g=\kappa_{2g}v_g^g=\inf_S A^g|B|$ and put
+\[
+             D_g=\frac{(2g)!}{g^g}\,F_g .
+\]
+We claim $D_{p+q}\le D_pD_q$ for $p,q\ge1$.
+
+Give surfaces of genera $p,q$ areas $p,q$ and join them through a thin neck as in \S5. The same collapse map to their wedge has Lipschitz constant $1+o(1)$ since in normal coordinates the metric distortion tends to one. The area tends to $p+q$.
+
+The stable norm on the wedge is the sum of the two norms. Indeed the wedge distance is the sum of the two projected distances. Taking common refinements of partitions gives the same identity for lengths. Project cycles for one inequality and add nearly minimizing cycles in the two summands for the other. Its unit ball has volume
+\[
+ |B_p||B_q|\int_0^1 2p\,t^{2p-1}(1-t)^{2q}\,dt
+       =|B_p||B_q|\frac{(2p)!(2q)!}{(2p+2q)!}.
+\]
+The pinching map carries the stable ball of the smooth surface into $1+o(1)$ times this ball. Taking infima proves the claim. In particular $D_g\le D_1^g=(2\pi)^g$, since $N\le|\cdot|$ in area one with equality on a flat torus. Thus $v_g\le b_g$ and
+\[
+          \frac{v_g}{b_g}=\frac{D_g^{1/g}}{2\pi}.
+\]
+Fekete's lemma gives $\lim_g v_g/b_g=\inf_{h\ge1} v_h/b_h$, and $b_g\to e/2$ by Stirling. Thus $v_g$ has a limit. It equals $e/2$ if and only if $v_g=b_g$ in every genus. A single better example in any genus would therefore persist in large genus.
+
+\end{proof}
+
+\section{Thirteen integrals}
+Here are details for checking the arithmetic in \S\S6--7. Only thirteen one-variable integrals are needed. The first five, in the notation of \S6, satisfy
+\[
+ \begin{gathered}
+ .008<-h_2<.009,\qquad .0239<-w_2<.025,\\
+ \mathcal D_h<.0043,\qquad \mathcal D_w<.179,\qquad
+ \langle w^2\rangle<2.15.
+ \end{gathered}
+\]
+For the other eight put $z=y^2$ and let $v$ be the squared cosine of the azimuth. In \eqref{jac} the squared coordinates of $s$ are $((1-z)v,(1-z)(1-v),z)$. Expand $\Delta^\ell$, replace $v^j$ by $\binom{2j}{j}/4^j$ and replace $z^k$ by
+\[
+ I_{\ell k}=\int_0^1\frac{y^{2k}\dd y}{h(y)^4 J_*(y)^{\ell-1}}
+ \quad(1\le\ell\le2,\ 0\le k\le2\ell).
+\]
+Carry both endpoints of each interval through the expansion, interchanging them for negative multipliers. To obtain the Bernstein coefficients of \eqref{poly}, multiply each monomial $\alpha^i\beta^j$ by $(\alpha+\beta+d)^{8-i-j}$, where $d=1-\alpha-\beta$, and divide each resulting coefficient by the corresponding multinomial coefficient. The smallest away from the origin occurs at $\alpha^8$ and exceeds $.001$.
+
+\emph{One substitution for all thirteen.} Write each integral as a uniform mean in $y$, using evenness. Set $y=\cos(4\arctan x)$ for $0\le x\le1$. Then
+\[
+ R=\frac{4x(1-x^2)}{(1+x^2)^2},\qquad
+ \sqrt{\frac{1+R}2}=\frac{1+2x-x^2}{\sqrt2(1+x^2)},\qquad
+ (1-y^2)g_y^2=y^2g_R^2.
+\]
+Thus all integrands are rational up to a factor $\sqrt2$. After centering by $x=(1+t)/2$, write the rational part as $P(t)/Q(t)$ with $Q\ge d>0$. For any polynomial $C$,
+\[
+ \left|\frac12\int_{-1}^1\frac P Q\dd t-\sum_{j\ge0}\frac{C_{2j}}{2j+1}\right|
+ \le\frac1d\sum_j |(P-QC)_j|.
+\]
+Subscripts denote coefficients. This follows at once from $|t|\le1$. To find $C$ divide in ascending powers through degree $356$, rounding each coefficient to a multiple of $10^{-30}$ before continuing. Only the residual enters the proof. The factors in the denominators are bounded below using $1+x^2,1+2x-x^2\ge1$ and $0\le R\le1$. The errors before restoring $\sqrt2$ are at most $10^{-7}$ for the first five and $10^{-11}$ for the last eight. The file \texttt{checks/verify.py} carries out these operations over the rationals and checks the lower bounds for the denominators by their Bernstein coefficients. It also compares the result with a second calculation by Taylor expansion in $R-\frac12$ and interpolation of the Hessian determinant.
+
+\medskip
+\noindent\emph{AI acknowledgment.} Helped with most of the tedious computations in this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BM} I. Babenko and D. Massart, \href{https://doi.org/10.1007/s40879-017-0181-1}{On systolic zeta functions}, Eur. J. Math. \textbf{3} (2017), 899--915.
+\bibitem{BKP} F. Balacheff, S. Karam and H. Parlier, \href{https://doi.org/10.1007/s00208-021-02150-5}{The minimal length product over homology bases of manifolds}, Math. Ann. \textbf{380} (2021), 825--854.
+\bibitem{CKM} S. Cheboui, A. Kessi and D. Massart, \href{https://doi.org/10.5802/crmath.153}{Algebraic intersection for translation surfaces in the stratum $\mathcal H(2)$}, C. R. Math. Acad. Sci. Paris \textbf{359} (2021), 65--70.
+\bibitem{G} M. Gromov, \href{https://doi.org/10.4310/jdg/1214509283}{Filling Riemannian manifolds}, J. Differential Geom. \textbf{18} (1983), 1--147.
+\bibitem{GM} E. Gutkin and D. Massart, \href{https://www.cimat.mx/BiblioAdmin/RTAdmin/reportes/enlinea/I-02-02.pdf}{Stable norm and $L^2$ norm on homology of surfaces}, CIMAT, 2002.
+\bibitem{H} J. J. Hebda, \href{https://doi.org/10.2140/pjm.2023.325.105}{Stable systoles of higher rank in Riemannian manifolds}, Pacific J. Math. \textbf{325} (2023), 105--126.
+\bibitem{KKSV} K. Katz, M. Katz, M. M. Schein and U. Vishne, \href{https://doi.org/10.1080/10586458.2015.1073642}{Bolza quaternion order and asymptotics of systoles along congruence subgroups}, Exp. Math. \textbf{25} (2016), 399--415.
+\bibitem{MM} D. Massart and B. Muetzel, \href{https://arxiv.org/abs/1302.4692}{On the intersection form of surfaces}, Manuscripta Math. \textbf{143} (2014), 19--49.
+\bibitem{MP} D. Massart and H. Parlier, \href{https://doi.org/10.1093/imrn/rnw086}{On the homology length spectrum of surfaces}, Int. Math. Res. Not. IMRN \textbf{2017}, 2367--2401.
+\bibitem{Mo} P. Montealegre, \href{https://doi.org/10.24033/bsmf.2909}{On the stable norm of slit tori and the Farey sequence}, Bull. Soc. Math. France \textbf{153} (2025), 723--765.
+\end{thebibliography}
+\end{document}

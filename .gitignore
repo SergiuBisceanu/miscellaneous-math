@@ -5,3 +5,9 @@ __pycache__/
 *.out
 *.log
 .DS_Store
+.lake/
+*.olean
+*.ilean
+*.synctex.gz
+*.fls
+*.fdb_latexmk
