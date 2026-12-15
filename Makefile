@@ -42,3 +42,4 @@ proofs:
 
 audit: proofs
 	lake env lean Audit.lean
+	lake env lean -DwarningAsError=true checks/WholeIdealCheck.lean
