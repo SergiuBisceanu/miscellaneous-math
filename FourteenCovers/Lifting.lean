@@ -316,13 +316,23 @@ theorem centralizer (v : Basis Axis K (V B)) (t : B) (C : Matrix Axis Axis K)
   simpa [Algebra.smul_def] using congrArg Prod.fst (ha (1,0,0))
 
 
+/-- Either use the rotation action or give the multiplication table directly. -/
+theorem matrix_form (v : Basis Axis K (V B)) (t : B) (C : Matrix Axis Axis K)
+    (nonscalar : ∀ a : K, t ≠ algebraMap K B a)
+    (diag : ∀ i, C i i = 0) (off : ∀ i j, i ≠ j → C i j = 1 ∨ C i j = -1)
+    (data : AxisSymmetry v t C ∨ axisMatrix v t = C) :
+    ∃ a b : K, b ≠ 0 ∧ axisMatrix v t = a • (1 : Matrix Axis Axis K) + b • C := by
+  rcases data with rot | eq
+  · exact centralizer v t C nonscalar diag off rot
+  · exact ⟨0,1,one_ne_zero,by simp [eq]⟩
+
 /-- The non-eigenvector test applies to multiplication by any nonscalar t.
 No choice of a square root or matching of geometric eigenspaces is required. -/
 theorem signed_mixed (hp : 5 < p) (v : Basis Axis K (V B)) (t : B) (C : Matrix Axis Axis K)
     (nonscalar : ∀ a : K, t ≠ algebraMap K B a)
     (diag : ∀ i, C i i = 0) (off : ∀ i j, i ≠ j → C i j = 1 ∨ C i j = -1)
     (sq : C * C = (5 : K) • (1 : Matrix Axis Axis K))
-    (rot : AxisSymmetry v t C) (f : V B →ₗ[K] K) (s : Finset Axis)
+    (rot : AxisSymmetry v t C ∨ axisMatrix v t = C) (f : V B →ₗ[K] K) (s : Finset Axis)
     (hz : ∀ i ∉ s, f (v i) = 0) (hs : ∀ i ∈ s, f (v i) = 1 ∨ f (v i) = -1)
     (size : s.card = 1 ∨ s.card = 2 ∨ s.card = 3 ∨ s.card = 5) :
     ¬ ∃ c : K, ∀ x, f (t • x) = c * f x := by
@@ -334,7 +344,7 @@ theorem signed_mixed (hp : 5 < p) (v : Basis Axis K (V B)) (t : B) (C : Matrix A
     rw [map_sum, hc] at eq
     simp_rw [f.map_smul, smul_eq_mul] at eq
     exact eq
-  obtain ⟨a,b,hb,hm⟩ := centralizer v t C nonscalar diag off rot
+  obtain ⟨a,b,hb,hm⟩ := matrix_form v t C nonscalar diag off rot
   rw [hm, add_mulVec, smul_mulVec, one_mulVec, smul_mulVec] at he
   apply signed_not_eigen hp C diag off sq w s hz hs size
   refine ⟨b⁻¹ * (c - a), ?_⟩
@@ -346,7 +356,7 @@ theorem Filtration.signed_square (F : Filtration G B) (H : Subgroup G) (e₂ : 2
     (nonscalar : ∀ a : K, t ≠ algebraMap K B a)
     (diag : ∀ i, C i i = 0) (off : ∀ i j, i ≠ j → C i j = 1 ∨ C i j = -1)
     (sq : C * C = (5 : K) • (1 : Matrix Axis Axis K))
-    (rot : AxisSymmetry v t C) (f : V B →ₗ[K] K) (s : Finset Axis)
+    (rot : AxisSymmetry v t C ∨ axisMatrix v t = C) (f : V B →ₗ[K] K) (s : Finset Axis)
     (hz : ∀ i ∉ s, f (v i) = 0) (hs : ∀ i ∈ s, f (v i) = 1 ∨ f (v i) = -1)
     (size : s.card = 1 ∨ s.card = 2 ∨ s.card = 3 ∨ s.card = 5)
     (first : ∀ x, f x = 0 → F.Hit H 1 x) : F.P 2 ≤ H := by

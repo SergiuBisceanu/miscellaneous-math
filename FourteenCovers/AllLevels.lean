@@ -270,7 +270,7 @@ structure Axes (K B : Type*) [Field K] [CommRing B] [Algebra K B] where
   diag : ∀ i, C i i = 0
   off : ∀ i j, i ≠ j → C i j = 1 ∨ C i j = -1
   sq : C * C = (5 : K) • (1 : Matrix Axis Axis K)
-  rot : AxisSymmetry v t C
+  rot : AxisSymmetry v t C ∨ axisMatrix v t = C
 
 open Matrix
 
@@ -295,7 +295,7 @@ theorem Axes.mixed (ax : Axes K B) (hp : 5 < p) (f : V B →ₗ[K] K) (s : Finse
     rw [map_sum, hc] at eq
     simp_rw [f.map_smul, smul_eq_mul] at eq
     exact eq
-  obtain ⟨a,b,hb,hm⟩ := centralizer ax.v ax.t ax.C ax.nonscalar ax.diag ax.off ax.rot
+  obtain ⟨a,b,hb,hm⟩ := matrix_form ax.v ax.t ax.C ax.nonscalar ax.diag ax.off ax.rot
   rw [hm, add_mulVec, smul_mulVec, one_mulVec, smul_mulVec] at he
   let u := b⁻¹ * (c - a)
   have eig : ax.C *ᵥ w = u • w := by

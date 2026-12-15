@@ -1,7 +1,15 @@
 import FourteenCovers.AllLevels
+import FourteenCovers.AxisMatrices
+import FourteenCovers.AxisTable
+import FourteenCovers.FirstLayer
 import FourteenCovers.Lifting
+import FourteenCovers.MatrixLayer
 import FourteenCovers.Powers
 import FourteenCovers.Residual
 import FourteenCovers.Spheres
 import FourteenCovers.SpheresCount
 import FourteenCovers.SpheresSlopes
+import FourteenCovers.Voltage
+import FourteenCovers.VoltageCover
+import FourteenCovers.VoltageKernel
+import FourteenCovers.VoltageOrder

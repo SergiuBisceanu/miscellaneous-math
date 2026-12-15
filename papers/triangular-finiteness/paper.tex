@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=8.02in,paperheight=11.18in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
+\geometry{paperwidth=7.96in,paperheight=11.27in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\CC}{\mathbb C}
 \newcommand{\OO}{\mathcal O}
@@ -38,10 +38,14 @@
 \title{Finiteness for two classes of triangular modular covers}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
-\linespread{1.04}
+\linespread{1.06}
+\ifdefined\readingheight
+  \geometry{paperheight=\readingheight,top=.54in,bottom=.54in}
+  \hypersetup{pdfstartview={FitH \hypercalcbp{\paperheight}}}
+\fi
 \begin{document}
-\setlength{\abovedisplayskip}{5.5pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{5.5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{5.7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5.7pt plus 2pt minus 2pt}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\m}{M}
@@ -50,11 +54,16 @@
 \newcommand{\ax}{\mathcal A}
 \newcommand{\cy}[1]{C_{#1}}
 \begin{abstract}
-We bound the degree $n$ of a triangular modular cover of genus $g$ when the three orders survive at every residue prime. Exactly five maps in this class occur for infinitely many signatures. When the image contains the full product of the local special projective groups we prove
+We bound the degree $n$ of a triangular modular cover of genus $g$ when the three orders survive at every residue prime. Apart from five maps, each cover in this class determines its ordered signature. Each exception occurs for infinitely many signatures. When the image contains the full product of the local special projective groups we prove
 $2g-2\ge\frac{n}{42}-O_\epsilon(n^{\frac{4}{5}+\epsilon})$.
 Both results allow arbitrary intermediate subgroups. The limiting upper bound $84$ for $\frac{n}{g}$ is sharp in both classes.
 \end{abstract}
-\maketitle\thispagestyle{folio}
+\maketitle
+\ifdefined\readingheight
+  \pagestyle{empty}\thispagestyle{empty}
+\else
+  \thispagestyle{folio}
+\fi
 \section{An order at a prime and at its square}
 The element of order $35$ in $\Delta(2,3,35)$ has order five at the prime above seven. At the square of the prime it has order $35$ again. There is a genus-zero congruence cover of degree $420$ at this level, obtained by substituting $z^7$ in Klein's icosahedral function \cite{K}. The residue group has order $60$, far short of the $58\,800$ elements of $\PSL(\F_{49})$.
 
@@ -71,6 +80,8 @@ Suppose that at every prime of $F$ over $\N$ the three projective residue orders
 \[
             \frac{2g-2}{n}=1-\sum_{i=1}^3\frac{1}{s_i}+o(1).
 \]
+Outside the five maps of \S15, the three branch permutations have orders $s_i$. If $s=\max_i s_i\ge50$, such a map has absolute error at most $\frac{7}{s-1}$ and
+$n\le45(g-1)$. Hence in genus zero or one, only the five exceptions can have $s\ge50$.
 \end{theorema}
 The order hypothesis holds under \cite[Def.~2.8]{DV1}. At residue characteristic $p$, an eigenvalue ratio of order prime to $p$ retains its order. If $p\mid s_i$, that definition requires $s_i=p$. The reduction is then nontrivial unipotent projectively. Indeed a scalar generator would leave a cyclic projective image, whose lifts could not span the full matrix algebra. Conversely, an element of $\PGL$ over a field of characteristic $p$ whose finite order is divisible by $p$ is projectively unipotent, of order $p$. For finite signatures at levels prime to $\beta$, the two conditions are therefore equivalent. Theorem~A gives finiteness for maps in this earlier formulation without a maximality hypothesis. The distinction between maps and signatures is essential even for maximal triangles, as we show in \S15.
 
@@ -297,22 +308,45 @@ For fixed genus the Guralnick--Thompson theorem \cite{FM} already bounds the non
 
 For Theorem~A pull the stabilizer back to the simultaneous determinant-one image $G$ of $\widetilde\Delta$ at the prime powers in $\N\OO_F$. Two lifts and $-I$ generate $G$. A residue image may be defined over a proper subfield.
 
-Every projective residue group fixes no point over the algebraic closure, since the lifts span the matrix algebra. Nor can it preserve an unordered pair. In the normalizer of a torus, two of the three generators would have to be outside the torus, hence involutions, contrary to hyperbolicity and retention of the orders. A subgroup contained in the torus fixes a point. By Dickson's classification the image is therefore of order at most $60$ or is conjugate to $\PSL(\F_q)$ or $\PGL(\F_q)$ in the residue characteristic.
+Every projective residue group fixes no point over the algebraic closure, since the lifts span the matrix algebra. Nor can it preserve an unordered pair. In the normalizer of a torus, two of the three generators would have to be outside the torus, hence involutions, contrary to hyperbolicity and retention of the orders. A subgroup contained in the torus fixes a point. Dickson's list \cite[Thm.~D]{Fa} leaves
+\[
+                        A_5,\qquad \PSL(\F_q),\qquad \PGL(\F_q)
+                        \qquad(q\ge4).
+\]
+Here is why the two smaller polyhedral groups drop out. In $A_4$ no order exceeds three. In $S_4$ hyperbolicity and the signs of the generators leave only $(4,4,3)$ up to cyclic order. The characteristic must be odd. The squares of the two four-cycles are distinct, since four-cycles with the same square belong to one cyclic group. Their product is therefore an involution. But the standard determinant-one lifts $X,Y$ have trace $\sqrt2$ and $\operatorname{tr}(XY)=-1$ by \cite[\S5, before (5.3)]{CV}. Cayley--Hamilton gives
+\[
+             \operatorname{tr}(X^2Y^2)=2\operatorname{tr}(XY)-2-2+2=-4,
+\]
+whereas a projective involution has trace zero. The $S_4$ example at three in \cite[\S10]{CV} is at a discriminant prime, since $\beta(3,4,4)=3$.
 
-Fix an integer $Q>11$. Call coordinates of the latter type with $q>Q$ large. Denote the raw simultaneous projection onto them by $P$ and its projective residue image by $B$. The derived group of $B$ is subdirect in the product of the simple groups $\PSL(\F_q)$. Thus it is a product of simple diagonal groups $S_j$ on disjoint blocks of coordinates. Indeed on adding a coordinate the kernel over the old product is normal in the new simple group. It is the whole group or trivial. In the latter case the old product surjects onto the new group through one simple factor. Within a block the values of $q$ agree. For $q>11$ an involution centralizer in $\PSL(\F_q)$ is abelian for even $q$ and nonabelian dihedral for odd $q$, by the unipotent and torus descriptions. Once parity is fixed the group order determines $q$.
+Each residue group $R$ thus has a nonabelian simple normal subgroup $S$ of index at most two with trivial centralizer. For the projective groups take $S=\PSL(\F_q)$, whose upper and lower unipotents already have trivial common centralizer. Every nontrivial normal subgroup of $R$ contains $S$, by taking commutators with $S$.
 
-Each $S_j$ is normal in $B$ since conjugation preserves support. In $P$ take the preimage of $S_j$ and pass to the stable term $D_j$ of its derived series. It is perfect, maps onto $S_j$, and is supported on that block, since the projections elsewhere are solvable. Its kernel above $S_j$ is a $p$-group times central signs. Indeed the kernel of ordinary residual reduction is a $p$-group, and over odd residue characteristic the preimage of the scalar signs in the ambient product splits as the product of the signs and the principal groups. A subgroup splits across these coprime factors. In characteristic two the whole kernel is a $2$-group.
+Group the coordinates in blocks with the same kernel $M_j$ in $G$ of projective residue reduction. Write $R_j=G/M_j$ and $S_j$ for its simple subgroup. Distinct kernels are incomparable, since every proper quotient of $R_j$ has order at most two. We will use the following observation twice.
+\begin{lemma}
+If a normal subgroup $K$ of $G$ has nontrivial image in $R_j$, then
+$K\cap\bigcap_{i\ne j}M_i$ maps onto a subgroup containing $S_j$.
+\end{lemma}
+\begin{proof}
+Intersect with one $M_i$ at a time. Both images contain $S_j$, so the commutators, which lie in the intersection, still map onto a subgroup containing $[S_j,S_j]=S_j$.
+\end{proof}
+Take $D_j$ to be the stable term of the derived series of $\bigcap_{i\ne j}M_i$. It is normal and perfect and maps onto $S_j$. Outside its block even the raw projections of $D_j$ are trivial, since the kernels above projective residues are solvable.
 
-The $D_j$ also occur in $G$ with identity on every small coordinate. By Goursat's lemma it suffices to show that every common quotient of $P$ and the small projection kills $D_j$. A nontrivial image of $D_j$ is perfect and has $S_j$ as a composition factor, since its remaining factors are solvable. No small projection has this composition factor. For a joint projection this follows by adjoining coordinates successively, since the kernel in each step projects to a normal subgroup of the added coordinate. This proves the assertion. The supported $D_j$ are normal in $G$.
+Fix $Q\ge48$. A block is large if it has a coordinate of projective type with $q>Q$. All its coordinates then have the same $q$. Indeed the order of the simple group excludes the small coincidences, and an involution centralizer is abelian in even characteristic and nonabelian dihedral in odd characteristic at these sizes. Given parity, the group order determines $q$. On such a block the kernel of $D_j\to S_j$ is a $p$-group times central signs, where $p$ is the residue characteristic. In odd characteristic this follows by splitting a subgroup of the product of the signs and the principal groups across the coprime factors. At two the whole kernel is a $2$-group.
 
 \section{A moving block}
 Suppose $D_j$ moves a letter. For $t\in G$ with nonidentity projective residue in every coordinate of that block,
 \[
-                               \fpr(t)=o(1)\qquad(q\to\infty)
+                              \fpr(t)\le\frac{7}{3q}.
 \]
-uniformly. Indeed all $D_j$-orbits have the same size, greater than one. In an orbit containing a fixed letter let $J$ be its stabilizer in $D_j$. With this origin $t$ acts by conjugation on $D_j/J$. Write $S=S_j$, let $B_0$ be the image of $J$ in $S$, and write $y$ for a projective residue of $t$ in one coordinate.
+All $D_j$-orbits have the same size, greater than one. In an orbit containing a fixed letter let $J$ be its stabilizer in $D_j$. With this origin $t$ acts by conjugation on $D_j/J$. Write $S=S_j$, let $B_0$ be the image of $J$ in $S$, and write $y$ for a projective residue of $t$ in one coordinate.
 
-If $B_0<S$, pass to $S/B_0$. A fixed coset requires an $S$-conjugate of $y$ in $B_0y$. Since $y$ normalizes $B_0$, the group $\langle B_0,y\rangle$ cannot contain $S$. Otherwise $B_0$ is trivial by simplicity and the group cyclic. By Dickson's classification \cite[Thm.~D]{Fa} it fixes a projective point or has order at most $60q^{\frac{3}{2}}$. Indeed a proper subfield has size at most $\sqrt q$. In the first case the proportion is at most $\frac{2}{q+1}$. Otherwise use $|y^S|\ge \frac{|S|}{2(q+1)}$ by the Jordan forms. Both bounds tend to zero.
+If $B_0<S$, pass to $S/B_0$. A fixed coset requires an $S$-conjugate of $y$ in $B_0y$. Since $y$ normalizes $B_0$, the group $H=\langle B_0,y\rangle$ cannot contain $S$. Otherwise $B_0$ is trivial by simplicity and $H$ cyclic. If $H$ fixes a point of $\PP^1(\F_q)$ the proportion is at most $\frac{2}{q+1}$, by mapping the cosets to that line.
+
+In every other case $|H\cap y^S|\le\frac{8q}{7}$. In a torus normalizer at most two elements in the torus have the prescribed eigenvalue ratio up to inversion. Outside the torus all elements are involutions, and at most one involution lies inside it. This gives at most $q+2$. In $A_4,S_4,A_5$ at most $24$ elements have any one nonidentity order.
+
+Dickson's remaining case is a subgroup of a conjugate of $\PGL(\F_b)$ with $b^2\le q$. Here $b(b+1)\le q+\sqrt q\le\frac{8q}{7}$. There are $b^2-1$ nonidentity unipotents. For a fixed semisimple eigenvalue ratio up to inversion there are at most $b(b+1)$ elements. The eigenlines are either both rational or conjugate, as determined by the ratio unless it is $-1$. There are at most two choices per unordered pair, and for $-1$ just one per pair of either kind, giving $b^2$ involutions in odd characteristic.
+
+Finally $|y^S|\ge\frac{q(q-1)}{2}$. A unipotent has centralizer of order $q$ in $S$. For a semisimple element the centralizer is contained in a torus of order at most $\frac{q+1}{\gcd(2,q-1)}$ in $S$, doubled at most for an involution. Thus uniform conjugation gives a fixed fraction at most $\frac{16}{7(q-1)}\le\frac{7}{3q}$.
 
 Suppose $B_0=S$. Put $N=\ker(D_j\to S)$. We have $D_j=NJ$, so the orbit is a quotient of $N$. It maps equivariantly for $t$ to
 \[
@@ -324,23 +358,53 @@ Filter $N$ first by scalar signs and then by principal layers, one coordinate at
 
 Modulo scalars this last space is simple even over $\F_p$. Given a nonscalar vector, conjugate it to have lower entry $c\ne0$. Taking the second difference of its upper unipotent conjugates at $-z,0,z$ gives $-2cz^2 E_{12}$. In odd characteristic squares span the field additively. At two the first difference gives $cz^2 E_{12}$ modulo scalars. Lower unipotents and the Weyl element supply the rest.
 
-Refine the induced filtration of $A$ to composition factors for $\langle J,t\rangle$. By Jordan--Hölder some factor must have this nontrivial type. Otherwise the perfect group $S$ would act through a solvable group. At two, conjugation by $Y$ acts on the two off-diagonal entries by $\frac{Y^{(2)}}{\det Y}$, with entries squared in the numerator. The kernel consists of scalars. In odd characteristic the centralizer of the traceless matrices is likewise scalar. On that section $t$ acts nontrivially and linearly over $\F_q$, so at most a fraction $\frac{1}{q}$ is fixed. Fixed fractions on a finite abelian group are at most those on any invariant section, by counting in cosets. This proves the estimate.
+Refine the induced filtration of $A$ to composition factors for $\langle J,t\rangle$. By Jordan--Hölder some factor must have this nontrivial type. Otherwise the perfect group $S$ would act through a solvable group. At two, conjugation by $Y$ acts on the two off-diagonal entries by $\frac{Y^{(2)}}{\det Y}$, with entries squared in the numerator. The kernel consists of scalars. In odd characteristic the centralizer of the traceless matrices is likewise scalar. On that section $t$ acts nontrivially and linearly over $\F_q$. Choose a vector $w$ that it moves. Lifts of the $q$ multiples of $w$ give disjoint translates of the fixed subgroup in $A$, since no nonzero difference projects to a fixed vector. This gives the stronger bound $\frac{1}{q}$ in this case.
 
-\section{What remains after the perfect groups are removed}
-Put $D=\prod D_j$. We claim that $|P/D|$ is bounded absolutely. A bound on the number of generators alone would say little about the principal congruence kernels, which can have arbitrarily many layers.
+\section{The cost of losing an order}
+Let $P$ be the raw projection of $G$ on any nonempty collection of prime powers. Write $z$ for the common sign $-I$. The following observation controls the effect of all the higher powers at once.
+\begin{lemma}
+Suppose $K\triangleleft P$ has nontrivial image in every projective residue group of the collection. Then $P/\langle K,z\rangle$ is elementary abelian of order at most four. In particular $|P/K|\le8$.
+\end{lemma}
+\begin{proof}
+Take $g\in P$. Multiply it on the left by an element of $K$ so that every projective residue becomes an involution. Indeed, each coset of $S_j$ in $R_j$ contains one. In the general projective group use $\left(\begin{smallmatrix}0&a\\1&0\end{smallmatrix}\right)$ with the appropriate determinant class. The lemma of \S7 applied to $P$ lets us make the adjustments independently at one representative of each block. Equal kernels give equal orders on the rest of the block.
 
-Let $N$ be the projective residual kernel in $P$, and $N_0$ the ordinary residual kernel. Then $P/DN$ is elementary abelian of order at most eight, by determinant square classes and the three generators. Also $N/N_0$ embeds in the group of scalar signs. We show that the image of $N_0$ in $P/D$ has exponent dividing two.
+A determinant-one lift of a projective involution squares to $-I$. Thus in $P/\langle K,z\rangle$ every square comes from the kernel $N_0$ of ordinary residue reduction. We show that its image has order a power of two.
 
-The group $N_0$ is nilpotent. Fix its Sylow $p$-subgroup $U$, supported in characteristic $p$. In each such block choose in $S_j$ a torus element of odd prime order different from $p$. Such an order divides one of $q-1,q+1$ for $q>11$. Lift it in $D_j$ with the same order, by Schur--Zassenhaus applied to the inverse image of the cyclic group. Lift also an element inverting it, using the Weyl element of the split or nonsplit torus. By conjugacy of complements we can adjust this second lift by the kernel so it inverts the first lift exactly. Taking products across the blocks gives $d,w\in D$, with $d$ of order prime to $p$ and $wdw^{-1}=d^{-1}$.
+Filter $N_0$ by raising one prime exponent at a time. Each step injects its successive quotient into the additive group of traceless matrices over the residue field. In odd characteristic the image of $K$ contains a four-group. This is clear for $A_5$. In $\PSL(\F_q)$ use the classes of
+\[
+             \begin{pmatrix}0&1\\-1&0\end{pmatrix},
+             \qquad\begin{pmatrix}a&b\\b&-a\end{pmatrix},
+             \qquad a^2+b^2=-1 .
+\]
+The two sets of values of $a^2$ and $-1-b^2$ each have size $\frac{q+1}{2}$.
 
-Each class of $U/(U\cap D)$ contains a representative commuting with $d$. Indeed for $u\in U$ the subgroups $\langle d\rangle$ and $u\langle d\rangle u^{-1}$ are complements in $(U\cap D)\langle d\rangle$, since $[u,d]\in U\cap D$. After adjusting $u$ by an element of $U\cap D$ it normalizes $\langle d\rangle$. It then centralizes $d$, as its commutator lies in $\langle d\rangle\cap (U\cap D)=1$. On every relevant coordinate, $d$ has distinct residual eigenvalues, even in a diagonal block. After an unramified extension its eigenlines split. A determinant-one matrix commuting with it is diagonal in this basis. The element $w$ exchanges the two lines and hence inverts the representative. But $w$ acts trivially modulo $D$. This proves the exponent assertion.
+The two distinct commuting projective involutions have anticommuting lifts. Indeed in an eigenbasis of the first, the second must exchange the eigenlines, since a torus has only one involution. Over the algebraic closure, rescaling the basis makes the second lift the first displayed matrix. Their conjugations on the three entries $(u,v,w)$ of a traceless matrix are then
+\[
+              (u,-v,-w),\qquad (-u,-w,-v).
+\]
+The four translates, including the original vector, sum to zero. Consequently the product of a group element in this step with its three conjugates by lifts in $K$ lies one step deeper. Modulo $K$ this product is its fourth power. The image of the layer therefore vanishes, since it also has odd order. Only layers in characteristic two can contribute.
 
-There are now three successive elementary abelian sections, starting with a quotient of order at most eight. Schreier's generator bound first bounds the number of generators in the kernel of this quotient, then the order of its elementary abelian quotient, and then the number of generators in the last section. Thus $|P/D|$ is bounded, as claimed.
+If all residue characteristics are odd, every square is now trivial modulo $\langle K,z\rangle$. Otherwise the quotient is a $2$-group, and retention at a dyadic prime allows no even period except two. At most one period is two. The other two generators have odd order before passage to this quotient of the triangle group, so the quotient is trivial. In either case two generators suffice, giving the assertion.
+\end{proof}
 
 \section{Only fixed places remain}
-Suppose Theorem~A fails along a sequence with $n\to\infty$. Since $t_i^{s_i}$ acts trivially, the discrepancy in the formula of Theorem~A has just one sign. By \eqref{cycles}, with equality, after taking a subsequence some nonidentity power $t_i^a$, $0<a<s_i$, has fixed proportion bounded below by a constant $\delta>0$. The power and signature are allowed to vary.
+If a large $D_j$ moves a letter, every power $t_i^a$ with $0<a<s_i$ satisfies the estimate of \S8 by retention. Equality in \eqref{cycles} gives
+\[
+             0\le 1-\sum_i\frac{1}{s_i}-\frac{2g-2}{n}\le\frac{7}{q}.
+\]
+In particular let $s=\max_i s_i\ge50$ and take $Q=48$. Every coordinate is large, since projective orders over $\F_q$ are at most $q+1$. If no $D_j$ moves, the lemma of \S9 applied to $K=\prod D_j$ gives one of the five actions of \S15. Otherwise the displayed error is at most $\frac{7}{s-1}$.
 
-Choose $Q$ for the estimate in \S8 with threshold $\delta$. Every $D_j$ must act trivially, since the power in question is projectively nonidentity at \emph{every} prime. Thus the action factors through the small projection together with the bounded group $P/D$. There must be a small coordinate. Its bounded projective residue group sees all three orders, so after passage to a subsequence the signature, index $i$ and exponent $a$ are fixed.
+We can keep the exact weights. Put $D_0=1-\sum_i\frac{1}{s_i}$. The other two periods cannot both be two, so $D_0\ge1-\frac{1}{2}-\frac{1}{3}-\frac{1}{50}=\frac{11}{75}$. Since $\frac{7}{3q}\le\frac{1}{21}$, the nonidentity terms in \eqref{cycles} give
+\[
+            \frac{2g-2}{n}\ge D_0-\frac{2+D_0}{21}
+                     \ge\frac{2}{45},\qquad n\le45(g-1).
+\]
+
+Here $2+D_0$ is the sum of the three weights $1-\frac{1}{s_i}$ of the nonidentity terms. Replacing each weight by one would lose the bound at $s=50$.
+
+Suppose now that the asymptotic in Theorem~A fails along a sequence with $n\to\infty$. Passing to a subsequence in \eqref{cycles}, some power $t_i^a$, $0<a<s_i$, has fixed fraction at least $\delta>0$. Both the power and the signature may vary.
+
+Choose $Q\ge48$ with $\frac{7}{3Q}<\delta$. Every large $D_j$ acts trivially. For the raw projection $P$ onto the large blocks put $D=\prod_{j\ \mathrm{large}}D_j$. Then $|P/D|\le8$ by \S9, also when the product is empty. Since $D$ is supported there, the action factors through the joint image in the small projection and $P/D$. Eventually there must be a small coordinate. Its bounded projective residue group sees all three orders, so after passage to a subsequence the signature, index $i$ and exponent $a$ are fixed.
 
 Only finitely many places of the fixed field $F$ have such a small image. Otherwise take an infinite-order element of the triangle group and raise its lift to a common multiple of the bounded residual group orders. It would be scalar at infinitely many primes and therefore scalar in characteristic zero, by taking coordinates in an $F$-basis of the algebra. Pass to a fixed set of small places, and fix the bounded auxiliary group and the images of the marked generators there, up to isomorphism. The remaining finite actions now come from one compact group.
 
@@ -409,11 +473,11 @@ The orders survive and the residual group fixes no point or pair. Only $\PSL(\F_
 
 In its action on $\PP^1(\F_q)$ each nontrivial power below the corresponding order fixes at most two letters. Hence $\frac{2g-2}{n}\to\frac{1}{42}$ and $\frac{n}{g}\to84$.
 
-The same group also puts a limit on the error term. Take the action on unordered pairs of points, as in \cite[\S8.2]{JZ}. The involution has either no fixed points or two. In the first case each transposition supplies a fixed pair. In the second the two fixed points supply the extra pair. In both cases there are $\frac{q+1}{2}$ fixed pairs. Riemann--Hurwitz therefore gives
+The same group rules out a uniform error $o(\sqrt n)$ in Theorem~B. Take the action on unordered pairs of points, as in \cite[\S8.2]{JZ}. The involution has either no fixed points or two. In the first case each transposition supplies a fixed pair. In the second the two fixed points supply the extra pair. In both cases there are $\frac{q+1}{2}$ fixed pairs. Riemann--Hurwitz therefore gives
 \[
          n=\frac{q(q+1)}{2},\qquad \frac{n}{42}-(2g-2)\ge\frac{q+1}{4}.
 \]
-A uniform error $o(\sqrt n)$ is impossible.
+
 
 \section{Fourteen letters}
 Jones and Zvonkin \cite[\S5]{JZ} draw the degree-fourteen Hurwitz dessins. The genus-zero list in \cite[Appendix~A]{DV} includes $(2,3,7)$ at thirteen. To see the action on fourteen letters take the matrices over $\F_{13}$
@@ -437,19 +501,16 @@ The discussion after Conjecture~1.5 of \cite{DV1} treats a family of double cove
 
 \principalresult
 \begin{prop}
-Exactly five maps in Theorem~A occur for infinitely many signatures, even if the triangle groups must be maximal. They are the identity, the three double covers and the four-group quotient
+Every map in Theorem~A determines its ordered signature by its branch orders, with just five exceptions. These are the identity, the three double covers and the four-group quotient
 \[
                         z\longmapsto\frac{(z^2+1)^2}{4z^2}.
 \]
+Each exception occurs for infinitely many signatures, even for maximal triangle groups.
 \end{prop}
 \begin{proof}
-Fix a map of degree $n$ and let the largest period tend to infinity. Every residue group grows since it sees that period. Eventually all coordinates are large in the sense of \S7 and every $D_j$ acts trivially. Indeed a nontrivial image of $D_j$ in the symmetric group would have a simple factor of order greater than $n!$. By \S9 the permutation image is a $2$-group.
+Suppose a single branch order drops. Then $t_i^a$ acts trivially for some $0<a<s_i$, yet has nontrivial projective residue at every prime. The kernel of the permutation action therefore satisfies the lemma of \S9 with $P=G$. The common sign acts trivially, so the permutation group is elementary abelian of order at most four.
 
-If a residue has characteristic two, the only even period possible is two. At most one period equals two by hyperbolicity. The product relation precludes a quotient of order two, so the image is trivial. Otherwise the ordinary residual kernel has odd order and acts trivially.
-
-Take any element of the lift group. Multiply it by elements of the $D_j$ so that it becomes a projective involution in one coordinate per block. Indeed both determinant classes contain involutions, represented by $\left(\begin{smallmatrix}0&a\\1&0\end{smallmatrix}\right)$. Within a diagonal block the coordinates induce the same automorphism of the simple group under their identifications. Since the projective centralizer is trivial, every coordinate is now a projective involution. Its determinant-one lift squares to $-I$ in each residue. This common sign acts trivially.
-
-Thus the permutation group has exponent dividing two. It is generated by two elements, hence abelian of order at most four. A transitive abelian permutation group acts regularly. In degree two we choose which of the three generators is trivial. In degree four they are the three different involutions in some order. Any permutation of these three extends to an automorphism, so there is just one such map. In the displayed formula the deck group is generated by $z\mapsto-z$ and $z\mapsto\frac{1}{z}$.
+A transitive abelian permutation group acts regularly. In degree two we choose which of the three generators is trivial. In degree four they are the three different involutions in some order. Any permutation of these three extends to an automorphism, so there is just one such map. In the displayed formula the deck group is generated by $z\mapsto-z$ and $z\mapsto\frac{1}{z}$.
 
 For existence take $(2,4,2r)$ with $r\ge7$ prime. The triangle is maximal. An overgroup has a cone order divisible by $2r$, hence area at least $2\pi(\frac{1}{6}-\frac{1}{2r})$ by the signature formula. Our area divided by $2\pi$ is $\frac{1}{4}-\frac{1}{2r}<2(\frac{1}{6}-\frac{1}{2r})$.
 

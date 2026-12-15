@@ -16,7 +16,7 @@ Use `make audit` to repeat the build and audit. To typeset all papers run `make 
 
 Run `make check` with Python 3 and SymPy 1.14. The stable-ball checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
 
-For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit covers 65 named theorems for the first paper and 140 for the second. These are partial formalizations. The tables below distinguish conclusions checked by the kernel from inputs proved in the papers.
+For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit covers 186 named theorems for the first paper and 246 for the second. These are partial formalizations. The tables below distinguish conclusions checked by the kernel from inputs proved in the papers.
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
@@ -24,11 +24,21 @@ Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20
 
 ## Fourteen covers from Klein’s icosahedron
 
-[Paper](papers/fourteen-covers/paper.pdf) · [TeX](papers/fourteen-covers/paper.tex) · [Lean imports](FourteenCovers.lean) · [Calculations](checks/fourteen-covers)
+[Print PDF](papers/fourteen-covers/paper.pdf) · [Continuous PDF](papers/fourteen-covers/reading.pdf) · [TeX](papers/fourteen-covers/paper.tex) · [Lean imports](FourteenCovers.lean) · [Calculations](checks/fourteen-covers)
 
 Put two opposite vertices at the poles. In $I(z^7)$ there are two cycles of length $35$ and seventy of length five above the vertex value. Thus the third order is $35$. At a residue prime above seven it is only five. This is the distinction between the **whole ideal** condition after (1.5) in [Duque-Rosero and Voight](https://arxiv.org/pdf/2203.08593v2#page=3) and their [earlier Definition 2.8](https://arxiv.org/pdf/2203.08593v1#page=6). The counterexamples count covers over the ordered line. The paper does not claim that their underlying complex source curves are distinct.
 
-Start with [§§14–17 in Lean](FourteenCovers/AllLevels.lean). In the namespace `FourteenCovers.AllLevels`, `sphere_iff` works at arbitrary finite depth at least two. On the left is genus zero for the original stabilizer. On the right are three conditions.
+For a concrete example start with [VoltageCover](FourteenCovers/VoltageCover.lean). Given only a prime $p>5$, `Voltage.family` constructs three permutations of $60p$ letters with product one, transitive action and orders $2,3,5p$. The cycles have lengths and multiplicities
+
+$$
+2^{30p},\qquad 3^{20p},\qquad 5^{10p}(5p)^2.
+$$
+
+Their counts sum to $60p+2$. The sphere equation holds unconditionally. `genus_zero` takes the Riemann–Hurwitz identity to interpret it as genus zero. `unbounded` supplies examples above every degree bound. [Voltage](FourteenCovers/Voltage.lean) checks the signed steps on the sixty flags. [VoltageKernel](FourteenCovers/VoltageKernel.lean) and [VoltageOrder](FourteenCovers/VoltageOrder.lean) prove that the kernel on the flags consists of six independent translations and that the monodromy group has order $60p^6$. The identification of this permutation action with $I(z^p)$ and with the arithmetic quotient is in §6.
+
+For the all-level theorem, start with [MatrixLayer](FourteenCovers/MatrixLayer.lean). `FourteenCovers.MatrixLayer.Lift.sphere_iff` applies at every finite depth at least two. The input `Lift` specifies a determinant-one lift and its trace relation, the residue matrices and quadratic coefficient algebra, invertibility of the complementary factor, and how to read and conjugate leading coefficients. The proof calculates the fifth power, produces a basis of six conjugates and proves that the first layer is full. It constructs the signed matrix for multiplication by $2x-1$ and feeds these data into [AllLevels](FourteenCovers/AllLevels.lean).
+
+On the left of the equivalence is genus zero for the original stabilizer. On the right are three conditions.
 
 1. Every ordinary block acts trivially.
 2. The projected stabilizer contains the kernel $P_2$ of reduction to the square.
@@ -38,13 +48,13 @@ The proof passes to the square by genus monotonicity and uses commutators to com
 
 | Part | Checked in Lean | Supplied by the paper |
 |---|---|---|
-| §§4–6 | [Residual](FourteenCovers/Residual.lean) derives the fifth power from the quadratic relation and the order $5p$ from the residual and fifth-power orders. | The order and trace fields, the local uniformizer, the actual reductions, the two characters and their identification with the six axes. |
+| §§4–6 | [Residual](FourteenCovers/Residual.lean) and [AxisMatrices](FourteenCovers/AxisMatrices.lean) prove the fifth-power identities. [FirstLayer](FourteenCovers/FirstLayer.lean) inverts the six columns over the prime field. [AxisTable](FourteenCovers/AxisTable.lean) gives the signed matrix, its square and its action. | The cyclotomic and trace fields, local uniformizer, actual reductions and identification of the lifts with the arithmetic generators. |
 | §§7–12 | [Spheres](FourteenCovers/Spheres.lean) proves the criterion $b=2$ in the nonresidual case and the gap $2g\ge p-1$ otherwise. Equality is characterized by $r=1$, $b=4$, $d=2$. | `SphereData` includes both Riemann–Hurwitz formulas, parity, fixed-point estimates, restrictions on the quotient group and the involution count. |
 | §§10, 12 | [SpheresCount](FourteenCovers/SpheresCount.lean) checks the finite signed permutations, cyclic kernels, eligible supports, reversals and the fourteen rows by kernel reduction. [SpheresSlopes](FourteenCovers/SpheresSlopes.lean) counts the slope parameters for every prime $p\ge7$, giving $\frac{7p-1}{2}$. | The correspondence between covers up to isomorphism and these parameter sets, including the reduction to the candidate kernels. The table counts a specified model. |
-| §§13–14 | [Lifting](FourteenCovers/Lifting.lean) and [AllLevels](FourteenCovers/AllLevels.lean) prove the signed non-eigenvector test, the bracket decomposition and the lifting argument. | `Axes`, `Filtration` and `SquareData` require the signed rotation representation, the first-layer basis, the coefficient laws and the branch data. Fullness of the first layer is an input. |
+| §§13–14 | [Lifting](FourteenCovers/Lifting.lean) and [AllLevels](FourteenCovers/AllLevels.lean) prove the signed non-eigenvector test, the bracket decomposition and the lifting argument. | `Filtration` and `SquareData` require the coefficient and commutator laws, the membership test at the square and the geometric data connecting vertex images to branch orbits. |
 | §§15–17 | [AllLevels](FourteenCovers/AllLevels.lean) derives the cycle obstruction from fixed-letter bounds, eliminates the indicated blocks and accounts for the common sign. [Residual](FourteenCovers/Residual.lean) includes the equality case at $(q,r)=(25,13)$. | The arithmetic decomposition, existence of supported subgroups, the class and subgroup estimates, genus monotonicity and Klein’s residual sphere. |
 
-For a shorter route to the example in §1, see [Powers](FourteenCovers/Powers.lean). Given a full first layer and the commutator laws, `Lifting.Filtration.abelian_square` shows that every homomorphism from the principal group to an abelian group kills $P_2$. In characteristic $p$ on the coefficient ring, `prime_obstruction` forces the order of every nontrivial image element to be $p$. The paper explains why a congruence realization of $I(z^m)$ would supply such an element of order $m$.
+For a shorter route to the example in §1, see [Powers](FourteenCovers/Powers.lean). With the full first layer obtained above and the commutator laws, `Lifting.Filtration.abelian_square` shows that every homomorphism from the principal group to an abelian group kills $P_2$. In characteristic $p$ on the coefficient ring, `prime_obstruction` forces the order of every nontrivial image element to be $p$. The paper explains why a congruence realization of $I(z^m)$ would supply such an element of order $m$.
 
 Minimality among arbitrary ideals, the geometric identification of the fourteen maps, their fields of moduli and descent, and the interpretation of admissibility are proved or discussed in the text. The Lean results do not construct the triangle group reductions from number fields.
 
@@ -52,27 +62,27 @@ Minimality among arbitrary ideals, the geometric identification of the fourteen 
 
 ## Finiteness for two classes of triangular modular covers
 
-[Paper](papers/triangular-finiteness/paper.pdf) · [TeX](papers/triangular-finiteness/paper.tex) · [Lean imports](TriangularFiniteness.lean) · [Calculations](checks/triangular-finiteness)
+[Print PDF](papers/triangular-finiteness/paper.pdf) · [Continuous PDF](papers/triangular-finiteness/reading.pdf) · [TeX](papers/triangular-finiteness/paper.tex) · [Lean imports](TriangularFiniteness.lean) · [Calculations](checks/triangular-finiteness)
 
 All names here are in `TriangularFiniteness`. The two results have separate hypotheses. A primewise order condition can hold without knowing the image at higher powers. A full product can contain a coordinate where an order drops.
 
 ### Theorem A and the recurring maps
 
-[Retained](TriangularFiniteness/Retained.lean) starts with a family of finite permutation triples, their periods and Riemann–Hurwitz. `Retained.Inputs` requires three estimates from §§7–12.
+The strongest endpoints are [Moving](TriangularFiniteness/Moving.lean) and [Reduction](TriangularFiniteness/Reduction.lean). For a single action, `Reduction.Presentation.lost_power` proves that if even one branch order drops, the action is one of the five models of degrees $1,2,2,2,4$. `signature` proves equality of the ordered signatures of two presentations related by relabelling outside these models. [Recurring](TriangularFiniteness/Recurring.lean) supplies the classification up to conjugacy.
 
-* A sufficiently large moving block makes all the relevant nontrivial powers fix an arbitrarily small proportion.
-* With the moving block sizes bounded, the signatures are bounded once the degrees are large enough.
-* For a given block cutoff, signature, generator and power, the fixed proportion tends to zero with degree.
+* **Residues and layers, §§7, 9 and 15.** Supply the projective residue maps with their retained orders, separated kernels, simple normal subgroups, centralizer and involution properties. Supply the common sign, the square of a simultaneous involution modulo the ordinary kernel, the parity alternative and the coefficient laws of the filtration. Lean isolates the required elements in the action kernel, adjusts all the residues at once and proves the exponent argument. [HalfTurns](TriangularFiniteness/HalfTurns.lean) checks the trace obstruction and the two adjoint matrices. Dickson’s classification, realization of the local data, and existence of infinitely many maximal signatures for each exceptional action remain in the paper.
+* **Moving blocks, §§8–10.** `Moving.Model` supplies a presentation, a period bound at a residue killing the action kernel, and orbit decompositions with the tests in `Moving.Test`. These require the geometric projections, the class size and intersection estimates, or a nontrivial linear section. Lean proves the counting inequalities and sums over the orbits. `Moving.Model.large_period` gives an absolute error at most $\frac{7}{s-1}$ for a period $s\ge50$ outside the five maps. By keeping the exact weights in the cycle count, `Moving.Model.large_degree` also proves $g\ge2$ and $n\le45(g-1)$ in this range.
+* **Fixed places, §§10–12.** [FixedPlace](TriangularFiniteness/FixedPlace.lean) uses finitely many compact presentations for each cutoff, signature and word beyond bounded degree. The arithmetic construction, congruence and scalar approximation laws, irreducibility on open subgroups and nontrivial action of the word are external. Lean extracts a compact limit, differentiates commutators, clears denominators and passes from Haar measure to fixed letters. The proof uses [Tangent](TriangularFiniteness/Tangent.lean) and [Layers](TriangularFiniteness/Layers.lean) to obtain the uniform index bound.
 
-`uniform_powers` makes the last estimate uniform in the signature and exponent. `asymptotic` proves convergence of $\frac{2g-2}{n}$ to the varying defect $1-\sum_i\frac{1}{s_i}$ in the sense that their difference tends to zero. `degree_bound` and `finite_markings` bound the degree and prove finiteness of the labelled permutation triples in bounded genus.
-
-Two supporting arguments for the third input have their own certificates. [Tangent](TriangularFiniteness/Tangent.lean) proves the translated commutator identity and derivative, the positive-measure thinning and open-stabilizer arguments, and `tangent_full_of_sequences` under the stated irreducibility, covariance and realization hypotheses. [Layers](TriangularFiniteness/Layers.lean) proves stabilization, saturation and propagation from one layer. `Coefficients.uniform_index` uses coefficient extraction, convergence of finite images and equality of rational spans expressed by clearing powers of the prime. The paper supplies the compact group and limiting subgroup, irreducibility of the projections and the passage from these lemmas to the arithmetic family. The moving-block and bounded-quotient arguments remain in the paper.
-
-[Recurring](TriangularFiniteness/Recurring.lean) classifies transitive triples of involutions allowing the identity, with product one. `Triple.classification` gives a unique model up to relabelling. The five models have degrees $1,2,2,2,4$. Reduction to exponent two and realization for infinitely many maximal signatures use §15 of the paper. The genus-fourteen example in §16 concerns Theorem B.
+From `Moving.Model` and `FixedPlace.Presentations`, `Moving.inputs` proves all three estimates required by [Retained](TriangularFiniteness/Retained.lean). `Moving.asymptotic` gives convergence of the difference between $\frac{2g-2}{n}$ and the varying defect $1-\sum_i\frac{1}{s_i}$ to zero. `Moving.finite_markings` gives finiteness of the labelled triples in bounded genus. The inputs include the Riemann–Hurwitz identity. They contain no assumption that fixed-letter proportions tend to zero.
 
 ### Theorem B from the local action to the genus
 
-Start with [Chain](TriangularFiniteness/Chain.lean). `Chain.genus_bound` gives, uniformly in the chain, for each $\epsilon>0$ a constant $B>0$ such that
+Start with [FullAction](TriangularFiniteness/FullAction.lean). In `ProductAction.FullTriple`, `degree_bound`, `genus_bound` and `finite_markings` apply to any transitive action on a nonempty finite set of labelled letters. Supply a generating triple with product one and the Riemann–Hurwitz identity for its action. [ProjectiveProduct](TriangularFiniteness/ProjectiveProduct.lean) takes the joint embedding, projective matrix representatives, the separately supported special factors, the ring sizes and the laws in `Local.Depth`. It derives normality and shows that every square lies in the subgroup generated by the special factors.
+
+Two inputs about reduction remain external. [ResidueLine](TriangularFiniteness/ResidueLine.lean) uses a common line of $q+1$ points for each residue size. Only the identity fixes three distinct points, and each reduced special group acts transitively and contains an element fixing exactly one point. The test in §5 uses a finite quotient killing elements scalar at depth one for $q>5$, or depth three for $q\le5$ and $e\ge3$. The three image orders must form a hyperbolic triple. For $q\le5$ and $e<3$ no such test is needed. [OrbitQuotient](TriangularFiniteness/OrbitQuotient.lean) and [SuccessiveOrbits](TriangularFiniteness/SuccessiveOrbits.lean) construct the orbit tower, bound the final degree by four and count at most $q^3$ steps of each residue size. [SpecialOrbit](TriangularFiniteness/SpecialOrbit.lean) and [OrbitRealization](TriangularFiniteness/OrbitRealization.lean) prove $2m\ge q+1$ at every retained step and construct the local determinant-one actions on the fibres. Thus `FullTriple.exists_chain` supplies the input to [Chain](TriangularFiniteness/Chain.lean).
+
+`Chain.genus_bound` gives, uniformly in the chain, for each $\epsilon>0$ a constant $B>0$ such that
 
 $$
 2g-2\ge\frac{n}{42}-B n^{\frac{4}{5}+\epsilon}.
@@ -88,7 +98,7 @@ $$
 | [Chain](TriangularFiniteness/Chain.lean) | Equivariant projections of finite sets give a product of degrees. The proof sums actual fixed-letter counts over fixed fibres. For a missed order with a fixed letter, `Realized` supplies an orbit with those counts, the residue size and the depth condition. Lean derives the local inequality. |
 | [GlobalCycles](TriangularFiniteness/GlobalCycles.lean), [GlobalOrbits](TriangularFiniteness/GlobalOrbits.lean) and [Global](TriangularFiniteness/Global.lean) | Prove cycle averaging, the hyperbolic defect gap, the pair and orbit counting lemmas, multiplicative fixed-point decay, the weighted choice of three orders and both global bounds. |
 
-The paper constructs the chain from the product inclusions. The chain takes the local realizations, uniform projection sizes, the last size at most four, the bounds on repeated residue sizes and orbit sizes, hyperbolicity at large steps and Riemann–Hurwitz as inputs. Instantiating these data and the valuation laws for the concrete groups remains outside the certificate. The examples establishing sharpness also belong to the paper.
+Instantiating the projective and valuation laws for the concrete local rings remains outside the certificate. The examples establishing sharpness and the genus-fourteen example also belong to the paper.
 
 <a id="two-icosahedra-and-twenty-four-rotations"></a>
 

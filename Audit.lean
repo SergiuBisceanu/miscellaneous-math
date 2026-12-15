@@ -164,6 +164,69 @@ audit_theorem FourteenCovers.AllLevels.pullback
 audit_theorem FourteenCovers.AllLevels.sphere_iff
 audit_theorem FourteenCovers.AllLevels.factors
 
+audit_theorem FourteenCovers.AxisMatrices.ad_apply
+audit_theorem FourteenCovers.AxisMatrices.adjugate
+audit_theorem FourteenCovers.AxisMatrices.square_of_det_one
+audit_theorem FourteenCovers.AxisMatrices.anticommutator
+audit_theorem FourteenCovers.AxisMatrices.ad_one
+audit_theorem FourteenCovers.AxisMatrices.ad_self
+audit_theorem FourteenCovers.AxisMatrices.ad_mul
+audit_theorem FourteenCovers.AxisMatrices.half_of_double
+audit_theorem FourteenCovers.AxisMatrices.Pair.trace_H
+audit_theorem FourteenCovers.AxisMatrices.Pair.trace_RH
+audit_theorem FourteenCovers.AxisMatrices.Pair.trace_J
+audit_theorem FourteenCovers.AxisMatrices.Pair.square_R
+audit_theorem FourteenCovers.AxisMatrices.Pair.square_T
+audit_theorem FourteenCovers.AxisMatrices.Pair.square_H
+audit_theorem FourteenCovers.AxisMatrices.Pair.exchange
+audit_theorem FourteenCovers.AxisMatrices.Pair.swap
+audit_theorem FourteenCovers.AxisMatrices.Pair.sandwich
+audit_theorem FourteenCovers.AxisMatrices.Pair.ad_R_R
+audit_theorem FourteenCovers.AxisMatrices.Pair.ad_R_H
+audit_theorem FourteenCovers.AxisMatrices.Pair.ad_R_J
+audit_theorem FourteenCovers.AxisMatrices.Pair.ad_T_H
+audit_theorem FourteenCovers.AxisMatrices.Pair.twice_ad_T_R
+audit_theorem FourteenCovers.AxisMatrices.Pair.ad_T_R
+audit_theorem FourteenCovers.AxisMatrices.Pair.mul_JH
+audit_theorem FourteenCovers.AxisMatrices.Pair.twice_ad_T_J
+audit_theorem FourteenCovers.AxisMatrices.Pair.ad_T_J
+audit_theorem FourteenCovers.AxisMatrices.Pair.mul_RJ
+audit_theorem FourteenCovers.AxisMatrices.Pair.mul_JR
+audit_theorem FourteenCovers.AxisMatrices.Pair.square_J
+audit_theorem FourteenCovers.AxisMatrices.Pair.trace_HR
+audit_theorem FourteenCovers.AxisMatrices.Pair.trace_JR
+audit_theorem FourteenCovers.AxisMatrices.Pair.trace_JH
+audit_theorem FourteenCovers.AxisMatrices.Pair.inverse
+audit_theorem FourteenCovers.AxisMatrices.Pair.inverse_two
+audit_theorem FourteenCovers.AxisMatrices.Pair.independent
+audit_theorem FourteenCovers.AxisMatrices.Pair.linearIndependent
+audit_theorem FourteenCovers.AxisMatrices.Pair.twice_J_mul
+audit_theorem FourteenCovers.AxisMatrices.Pair.reconstruction
+audit_theorem FourteenCovers.AxisMatrices.Pair.spans
+audit_theorem FourteenCovers.AxisMatrices.Pair.triple_sum
+audit_theorem FourteenCovers.AxisMatrices.Pair.triple_independent
+audit_theorem FourteenCovers.AxisMatrices.Pair.triple_spans
+audit_theorem FourteenCovers.AxisMatrices.Pair.basis_apply
+audit_theorem FourteenCovers.AxisMatrices.fifth_expansion
+audit_theorem FourteenCovers.AxisMatrices.Pair.cube_RT
+audit_theorem FourteenCovers.AxisMatrices.Pair.fifth_T
+
+audit_theorem FourteenCovers.FirstLayer.conference_diag
+audit_theorem FourteenCovers.FirstLayer.conference_off
+audit_theorem FourteenCovers.FirstLayer.conference_sq
+audit_theorem FourteenCovers.FirstLayer.vectors_action
+audit_theorem FourteenCovers.FirstLayer.axisMatrix_eq
+
+audit_theorem FourteenCovers.FirstLayer.pentagon
+audit_theorem FourteenCovers.FirstLayer.inverse
+audit_theorem FourteenCovers.FirstLayer.Frame.coordinates
+audit_theorem FourteenCovers.FirstLayer.Frame.spans
+audit_theorem FourteenCovers.FirstLayer.Frame.basis_axis
+audit_theorem FourteenCovers.FirstLayer.Frame.table
+audit_theorem FourteenCovers.FirstLayer.Frame.nonscalar
+audit_theorem FourteenCovers.FirstLayer.Seed.hits
+audit_theorem FourteenCovers.FirstLayer.Seed.full
+
 audit_theorem FourteenCovers.Lifting.matrix_bracket
 audit_theorem FourteenCovers.Lifting.sum_two
 audit_theorem FourteenCovers.Lifting.find_z
@@ -178,8 +241,23 @@ audit_theorem FourteenCovers.Lifting.Filtration.square
 audit_theorem FourteenCovers.Lifting.signed_not_eigen
 audit_theorem FourteenCovers.Lifting.axis_transport
 audit_theorem FourteenCovers.Lifting.centralizer
+audit_theorem FourteenCovers.Lifting.matrix_form
 audit_theorem FourteenCovers.Lifting.signed_mixed
 audit_theorem FourteenCovers.Lifting.Filtration.signed_square
+
+audit_theorem FourteenCovers.MatrixLayer.recover
+audit_theorem FourteenCovers.MatrixLayer.entries_matrix
+audit_theorem FourteenCovers.MatrixLayer.build_trace
+audit_theorem FourteenCovers.MatrixLayer.bijective
+audit_theorem FourteenCovers.MatrixLayer.flip
+audit_theorem FourteenCovers.MatrixLayer.rotate
+audit_theorem FourteenCovers.MatrixLayer.Data.two_half
+audit_theorem FourteenCovers.MatrixLayer.Data.chart
+audit_theorem FourteenCovers.MatrixLayer.Data.full
+audit_theorem FourteenCovers.MatrixLayer.Data.sphere_iff
+audit_theorem FourteenCovers.MatrixLayer.Lift.two_half
+audit_theorem FourteenCovers.MatrixLayer.Lift.fifth
+audit_theorem FourteenCovers.MatrixLayer.Lift.sphere_iff
 
 audit_theorem FourteenCovers.Lifting.Filtration.abelian_square
 audit_theorem FourteenCovers.Lifting.Filtration.pow_mem_square
@@ -218,6 +296,57 @@ audit_theorem FourteenCovers.Slopes.signed_swaps
 audit_theorem FourteenCovers.Slopes.degree_thirty
 audit_theorem FourteenCovers.Slopes.first_positive_count
 
+audit_theorem FourteenCovers.Voltage.rotation_steps
+audit_theorem FourteenCovers.Voltage.returns
+audit_theorem FourteenCovers.Voltage.relation
+audit_theorem FourteenCovers.Voltage.spanning
+audit_theorem FourteenCovers.Voltage.Step.trace_base
+audit_theorem FourteenCovers.Voltage.Step.lift_apply
+audit_theorem FourteenCovers.Voltage.Step.lift_power
+audit_theorem FourteenCovers.Voltage.product_one
+audit_theorem FourteenCovers.Voltage.square
+audit_theorem FourteenCovers.Voltage.cube
+audit_theorem FourteenCovers.Voltage.fifth_power
+
+audit_theorem FourteenCovers.Voltage.degree
+audit_theorem FourteenCovers.Voltage.fifth_multiple
+audit_theorem FourteenCovers.Voltage.full_power
+audit_theorem FourteenCovers.Voltage.lift_path
+audit_theorem FourteenCovers.Voltage.five_ne_zero
+audit_theorem FourteenCovers.Voltage.orbit
+audit_theorem FourteenCovers.Voltage.transitive
+audit_theorem FourteenCovers.Voltage.period_R
+audit_theorem FourteenCovers.Voltage.period_S
+audit_theorem FourteenCovers.Voltage.base_period
+audit_theorem FourteenCovers.Voltage.period_multiple
+audit_theorem FourteenCovers.Voltage.polar_nonzero
+audit_theorem FourteenCovers.Voltage.period_T
+audit_theorem FourteenCovers.Voltage.orders
+audit_theorem FourteenCovers.Voltage.cycles_R
+audit_theorem FourteenCovers.Voltage.cycles_S
+audit_theorem FourteenCovers.Voltage.cycles_T
+audit_theorem FourteenCovers.Voltage.sphere_equation
+audit_theorem FourteenCovers.Voltage.genus_zero
+audit_theorem FourteenCovers.Voltage.distinct
+audit_theorem FourteenCovers.Voltage.family
+audit_theorem FourteenCovers.Voltage.unbounded
+
+audit_theorem FourteenCovers.Voltage.rep_value
+audit_theorem FourteenCovers.Voltage.pole_weights
+audit_theorem FourteenCovers.Voltage.toPole_mem
+audit_theorem FourteenCovers.Voltage.toPole_action
+audit_theorem FourteenCovers.Voltage.translation_apply
+audit_theorem FourteenCovers.Voltage.translation_injective
+audit_theorem FourteenCovers.Voltage.translation_add
+audit_theorem FourteenCovers.Voltage.coordinate_mem
+audit_theorem FourteenCovers.Voltage.translation_mem
+audit_theorem FourteenCovers.Voltage.monodromy_lower
+
+audit_theorem FourteenCovers.Voltage.monodromy_upper
+audit_theorem FourteenCovers.Voltage.monodromy_order
+audit_theorem FourteenCovers.Voltage.kernel_iff
+audit_theorem FourteenCovers.Voltage.split_action
+
 audit_theorem TriangularFiniteness.Local.Depth.samples
 audit_theorem TriangularFiniteness.Local.Depth.total_samples
 audit_theorem TriangularFiniteness.Local.Depth.Orbit.transport
@@ -254,6 +383,39 @@ audit_theorem TriangularFiniteness.Local.Depth.kept_spec
 audit_theorem TriangularFiniteness.Local.Depth.kept_card
 audit_theorem TriangularFiniteness.Local.Depth.local_estimate
 
+audit_theorem TriangularFiniteness.FixedPlace.freeze
+audit_theorem TriangularFiniteness.FixedPlace.uniform_congruence
+audit_theorem TriangularFiniteness.FixedPlace.compact_limit
+audit_theorem TriangularFiniteness.FixedPlace.Model.approximants
+audit_theorem TriangularFiniteness.FixedPlace.Model.comm_eq
+audit_theorem TriangularFiniteness.FixedPlace.Model.cov
+audit_theorem TriangularFiniteness.FixedPlace.Model.depth
+audit_theorem TriangularFiniteness.FixedPlace.Model.differentiate
+audit_theorem TriangularFiniteness.FixedPlace.Model.late
+audit_theorem TriangularFiniteness.FixedPlace.Model.limit_mem
+audit_theorem TriangularFiniteness.FixedPlace.Model.limits_closed
+audit_theorem TriangularFiniteness.FixedPlace.Model.limits_zero
+audit_theorem TriangularFiniteness.FixedPlace.Model.limits_add
+audit_theorem TriangularFiniteness.FixedPlace.Model.denominator
+audit_theorem TriangularFiniteness.FixedPlace.Model.clear
+audit_theorem TriangularFiniteness.FixedPlace.Model.decay
+audit_theorem TriangularFiniteness.FixedPlace.event_open
+audit_theorem TriangularFiniteness.FixedPlace.sum_events
+audit_theorem TriangularFiniteness.FixedPlace.event_bound
+audit_theorem TriangularFiniteness.FixedPlace.letter_bound
+audit_theorem TriangularFiniteness.FixedPlace.Place.index_finite
+audit_theorem TriangularFiniteness.FixedPlace.Place.rare
+audit_theorem TriangularFiniteness.FixedPlace.ProductAction.move_index
+audit_theorem TriangularFiniteness.FixedPlace.ProductAction.degree
+audit_theorem TriangularFiniteness.FixedPlace.product_decay
+audit_theorem TriangularFiniteness.FixedPlace.fixed
+
+audit_theorem TriangularFiniteness.ProductAction.FullTriple.two_generators
+audit_theorem TriangularFiniteness.ProductAction.FullTriple.exists_chain
+audit_theorem TriangularFiniteness.ProductAction.FullTriple.degree_bound
+audit_theorem TriangularFiniteness.ProductAction.FullTriple.genus_bound
+audit_theorem TriangularFiniteness.ProductAction.FullTriple.finite_markings
+
 audit_theorem TriangularFiniteness.fibreBound_of_local
 audit_theorem TriangularFiniteness.weight_pos_iff
 audit_theorem TriangularFiniteness.Tower.fixed_decay
@@ -278,6 +440,11 @@ audit_theorem TriangularFiniteness.cycleCount_eq_card_parts
 audit_theorem TriangularFiniteness.pair_count
 audit_theorem TriangularFiniteness.orbit_size
 audit_theorem TriangularFiniteness.pair_count_of_projections
+
+audit_theorem TriangularFiniteness.Reduction.tr_zero_of_involution
+audit_theorem TriangularFiniteness.Reduction.trace_squares
+audit_theorem TriangularFiniteness.Reduction.exclude_octahedral
+audit_theorem TriangularFiniteness.Reduction.adjoint_half_turns
 
 audit_theorem TriangularFiniteness.Layers.Filtration.layer_mono
 audit_theorem TriangularFiniteness.Layers.Filtration.layer_le_top
@@ -327,6 +494,46 @@ audit_theorem TriangularFiniteness.Local.Depth.product_coset
 audit_theorem TriangularFiniteness.Local.Depth.right_coset_bound
 audit_theorem TriangularFiniteness.Local.Depth.determinant_one_bound
 
+audit_theorem TriangularFiniteness.Moving.compare
+audit_theorem TriangularFiniteness.Moving.linear_section
+audit_theorem TriangularFiniteness.Moving.class_bound
+audit_theorem TriangularFiniteness.Moving.Intersection.bound
+audit_theorem TriangularFiniteness.Moving.Test.bound
+audit_theorem TriangularFiniteness.Moving.Partition.bound
+audit_theorem TriangularFiniteness.Moving.estimate
+audit_theorem TriangularFiniteness.Moving.Model.alternatives
+audit_theorem TriangularFiniteness.Moving.Model.tests
+audit_theorem TriangularFiniteness.Moving.Model.large_period
+audit_theorem TriangularFiniteness.Moving.short_cycles
+audit_theorem TriangularFiniteness.Moving.large_defect
+audit_theorem TriangularFiniteness.Moving.Model.large_degree
+audit_theorem TriangularFiniteness.Moving.asymptotic
+audit_theorem TriangularFiniteness.Moving.finite_markings
+
+audit_theorem TriangularFiniteness.ProductAction.Action.exists_step
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.kills
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.preserves
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.mem
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.same_card
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.card
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.fixed_over
+audit_theorem TriangularFiniteness.ProductAction.Action.Step.pretransitive
+
+audit_theorem TriangularFiniteness.ProductAction.Coordinate.min_size
+audit_theorem TriangularFiniteness.ProductAction.Coordinate.realized
+
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.assoc
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.det_mul
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.id_left
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.id_right
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.inv_exists
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.conjugator
+audit_theorem TriangularFiniteness.ProductAction.MatrixTools.normalize_square
+audit_theorem TriangularFiniteness.ProductAction.Full.at_place
+audit_theorem TriangularFiniteness.ProductAction.Full.away
+audit_theorem TriangularFiniteness.ProductAction.Full.square_at
+audit_theorem TriangularFiniteness.ProductAction.Full.square
+
 audit_theorem TriangularFiniteness.Recurring.Triple.law
 audit_theorem TriangularFiniteness.Recurring.Triple.orbit
 audit_theorem TriangularFiniteness.Recurring.Triple.regular
@@ -342,12 +549,42 @@ audit_theorem TriangularFiniteness.Recurring.Triple.degrees
 audit_theorem TriangularFiniteness.Recurring.Triple.fixed_total
 audit_theorem TriangularFiniteness.Recurring.Triple.genus_zero
 
+audit_theorem TriangularFiniteness.Reduction.Residues.projects
+audit_theorem TriangularFiniteness.Reduction.Residues.isolate
+audit_theorem TriangularFiniteness.Reduction.Residues.supported
+audit_theorem TriangularFiniteness.Reduction.Residues.adjust
+audit_theorem TriangularFiniteness.Reduction.Turns.sum_zero
+audit_theorem TriangularFiniteness.Reduction.Step.fourth
+audit_theorem TriangularFiniteness.Reduction.Layers.exp_two
+audit_theorem TriangularFiniteness.Reduction.Layers.odd_killed
+audit_theorem TriangularFiniteness.Reduction.Lift.square_image
+audit_theorem TriangularFiniteness.Reduction.Lift.odd_generator
+audit_theorem TriangularFiniteness.Reduction.Lift.generators
+audit_theorem TriangularFiniteness.Reduction.five
+audit_theorem TriangularFiniteness.Reduction.Presentation.of_visible
+audit_theorem TriangularFiniteness.Reduction.Presentation.lost_power
+audit_theorem TriangularFiniteness.Reduction.Presentation.dichotomy
+audit_theorem TriangularFiniteness.Reduction.Presentation.signature
+
+audit_theorem TriangularFiniteness.ProductAction.Line.size
+audit_theorem TriangularFiniteness.ProductAction.Line.centralizer
+
 audit_theorem TriangularFiniteness.Retained.defect_lower
 audit_theorem TriangularFiniteness.Retained.cycle_squeeze
 audit_theorem TriangularFiniteness.Retained.uniform_powers
 audit_theorem TriangularFiniteness.Retained.asymptotic
 audit_theorem TriangularFiniteness.Retained.degree_bound
 audit_theorem TriangularFiniteness.Retained.finite_markings
+
+audit_theorem TriangularFiniteness.ProductAction.SL.det
+audit_theorem TriangularFiniteness.ProductAction.SL.inj
+audit_theorem TriangularFiniteness.ProductAction.SL.U_zero
+audit_theorem TriangularFiniteness.ProductAction.SL.U_add
+audit_theorem TriangularFiniteness.ProductAction.SL.conjugate
+audit_theorem TriangularFiniteness.ProductAction.SL.scale
+audit_theorem TriangularFiniteness.ProductAction.SL.generated
+audit_theorem TriangularFiniteness.ProductAction.SL.square_pack
+audit_theorem TriangularFiniteness.ProductAction.SL.min_size
 
 audit_theorem TriangularFiniteness.Local.Depth.basis_mul
 audit_theorem TriangularFiniteness.Local.Depth.basis_det
@@ -357,6 +594,15 @@ audit_theorem TriangularFiniteness.Local.Depth.success_estimate
 audit_theorem TriangularFiniteness.Local.Depth.triangular_covariance
 audit_theorem TriangularFiniteness.Local.Depth.conjugate_det
 audit_theorem TriangularFiniteness.Local.Depth.matrix_estimate
+
+audit_theorem TriangularFiniteness.ProductAction.Run.preserves
+audit_theorem TriangularFiniteness.ProductAction.Run.build
+audit_theorem TriangularFiniteness.ProductAction.Family.multiplicity
+audit_theorem TriangularFiniteness.ProductAction.Family.final_size
+audit_theorem TriangularFiniteness.ProductAction.Family.exists_chain
+audit_theorem TriangularFiniteness.ProductAction.Family.degree_bound
+audit_theorem TriangularFiniteness.ProductAction.Family.genus_bound
+audit_theorem TriangularFiniteness.ProductAction.Family.finite_markings
 
 audit_theorem TriangularFiniteness.Tangent.directions_le
 audit_theorem TriangularFiniteness.Tangent.in_directions
@@ -403,3 +649,34 @@ audit_theorem TriangularFiniteness.Tangent.tangent_full_of_sequences
 #check TriangularFiniteness.Chain.degree_bound
 #check TriangularFiniteness.Chain.genus_bound
 #check TriangularFiniteness.Chain.finite_markings
+#print FourteenCovers.Voltage.Passport
+#check FourteenCovers.Voltage.family
+#check FourteenCovers.Voltage.sphere_equation
+#check FourteenCovers.Voltage.genus_zero
+#check FourteenCovers.Voltage.unbounded
+#check FourteenCovers.Voltage.monodromy_order
+#print FourteenCovers.AxisMatrices.Pair
+#print FourteenCovers.MatrixLayer.Data
+#check FourteenCovers.MatrixLayer.Data.full
+#check FourteenCovers.MatrixLayer.Data.sphere_iff
+#print FourteenCovers.MatrixLayer.Lift
+#check FourteenCovers.MatrixLayer.Lift.fifth
+#check FourteenCovers.MatrixLayer.Lift.sphere_iff
+#print TriangularFiniteness.Reduction.Residues
+#print TriangularFiniteness.Reduction.Lift
+#print TriangularFiniteness.Reduction.Presentation
+#check TriangularFiniteness.Reduction.Presentation.dichotomy
+#check TriangularFiniteness.Reduction.Presentation.signature
+#print TriangularFiniteness.Moving.Test
+#print TriangularFiniteness.Moving.Model
+#check TriangularFiniteness.Moving.Model.large_period
+#check TriangularFiniteness.Moving.Model.large_degree
+#print TriangularFiniteness.FixedPlace.Presentations
+#check TriangularFiniteness.FixedPlace.fixed
+#check TriangularFiniteness.Moving.asymptotic
+#check TriangularFiniteness.Moving.finite_markings
+#print TriangularFiniteness.ProductAction.FullTriple
+#check TriangularFiniteness.ProductAction.FullTriple.exists_chain
+#check TriangularFiniteness.ProductAction.FullTriple.degree_bound
+#check TriangularFiniteness.ProductAction.FullTriple.genus_bound
+#check TriangularFiniteness.ProductAction.FullTriple.finite_markings
