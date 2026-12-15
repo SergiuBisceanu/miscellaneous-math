@@ -1,0 +1,3 @@
+Fixed columns: [(1, 0), (1, 4)]
+Fixed rows: [(1, 0)]
+Fixed letters: 2 of 72

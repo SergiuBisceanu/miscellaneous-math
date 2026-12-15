@@ -1,0 +1,3 @@
+Z2[sqrt(2)]/(sqrt(2))^3  GL=1536 selected=1172 all triples=600064 retained at e=369216 max-fibre (3 entries)=336
+Z2[sqrt(2)]/(sqrt(2))^4  GL=24576 selected=18728 all triples=76709888 retained at e=61091072 max-fibre (3 entries)=3360
+GR(4,2)  GL=46080 selected=37452 all triples=153403392 retained at e=119350656 max-fibre (3 entries)=3360

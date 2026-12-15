@@ -1,0 +1,7 @@
+Z/512 unit count 256 peak counts by precision [256, 256, 256, 128, 64, 32, 16, 8, 4]
+Z/243 unit count 162 peak counts by precision [162, 54, 18, 6, 2]
+Z/625 unit count 500 peak counts by precision [250, 50, 10, 2]
+Z2[sqrt(2)]/(16) unit count 128 peak counts by precision [128, 128, 64, 64, 64, 32, 16, 8]
+GR(16,2) unit count 192 peak counts by precision [64, 64, 32, 8]
+F2[u]/(u^9) unit count 256 peak counts by precision [256, 256, 128, 128, 64, 64, 32, 32, 16]
+Unit and scalar precision tests passed.

@@ -1,0 +1,3 @@
+Verified 12 vertices, 30 edges and 20 faces.
+For each fixed C2 and C3, exactly two pairs of antipodal orbits qualify.
+Both projected ratios equal phi. All marks clear unrelated vertices.

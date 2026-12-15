@@ -1,0 +1,6 @@
+p = 7 planes with [plane, sl2] = sl2: 57
+Mixed pairs in two copies: 3249
+p = 11 planes with [plane, sl2] = sl2: 133
+p = 13 planes with [plane, sl2] = sl2: 183
+p = 19 planes with [plane, sl2] = sl2: 381
+Four small-field lower bounds: 29/7875 0 76/2925 2/325

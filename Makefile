@@ -3,12 +3,15 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit
+.PHONY: all papers check checks figures proofs audit check-mixed
 all: papers proofs
 papers: $(PAPERS)
 
 papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
 	cd $(@D) && tectonic paper.tex
+
+papers/fourteen-covers/paper.pdf: $(wildcard papers/fourteen-covers/*.tex)
+papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/*.tex)
 
 $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf $(FIGS)/tangents.pdf
 
@@ -19,6 +22,13 @@ checks:
 	$(PYTHON) -B checks/pencils.py
 	$(PYTHON) -B checks/chs_check.py
 	$(PYTHON) -B checks/verify.py
+	$(PYTHON) -B checks/triangular.py
+
+check-mixed:
+	@set -e; temp=$$(mktemp -d); trap 'rm -f "$$temp/test" "$$temp/results"; rmdir "$$temp"' EXIT; \
+	$(CXX) -O3 -std=c++17 checks/triangular-finiteness/mixed.cpp -o "$$temp/test"; \
+	"$$temp/test" > "$$temp/results"; \
+	diff -u checks/triangular-finiteness/mixed.txt "$$temp/results"
 
 figures:
 	cd $(FIGS) && $(PYTHON) -B rectangles.py

@@ -1,3 +1,5 @@
+import FourteenCovers
+import TriangularFiniteness
 import StableBall
 import TwoIcosahedra
 import Lean.Util.CollectAxioms
@@ -141,3 +143,263 @@ open StableBall
 #check stable_ball_remainder
 #print StableBall.Surface
 #print StableBall.Realization
+
+/- Triangular covers. Check every named public theorem in the new modules. -/
+
+audit_theorem FourteenCovers.AllLevels.cycles_bound
+audit_theorem FourteenCovers.AllLevels.positive_of_estimates
+audit_theorem FourteenCovers.AllLevels.killed
+audit_theorem FourteenCovers.AllLevels.killed_le
+audit_theorem FourteenCovers.AllLevels.Blocks.eliminate
+audit_theorem FourteenCovers.AllLevels.Blocks.remove_sign
+audit_theorem FourteenCovers.AllLevels.no_exception
+audit_theorem FourteenCovers.AllLevels.hit_square
+audit_theorem FourteenCovers.AllLevels.Axes.mixed
+audit_theorem FourteenCovers.AllLevels.two_orbits
+audit_theorem FourteenCovers.AllLevels.SquareData.vertex
+audit_theorem FourteenCovers.AllLevels.square_rigid
+audit_theorem FourteenCovers.AllLevels.Tower.down
+audit_theorem FourteenCovers.AllLevels.Sheets.kernel
+audit_theorem FourteenCovers.AllLevels.pullback
+audit_theorem FourteenCovers.AllLevels.sphere_iff
+audit_theorem FourteenCovers.AllLevels.factors
+
+audit_theorem FourteenCovers.Lifting.matrix_bracket
+audit_theorem FourteenCovers.Lifting.sum_two
+audit_theorem FourteenCovers.Lifting.find_z
+audit_theorem FourteenCovers.Lifting.correction
+audit_theorem FourteenCovers.Lifting.mixed_brackets
+audit_theorem FourteenCovers.Lifting.Filtration.hit_add
+audit_theorem FourteenCovers.Lifting.Filtration.hit_bracket
+audit_theorem FourteenCovers.Lifting.Filtration.fill_next
+audit_theorem FourteenCovers.Lifting.Filtration.fill_layers
+audit_theorem FourteenCovers.Lifting.Filtration.descend
+audit_theorem FourteenCovers.Lifting.Filtration.square
+audit_theorem FourteenCovers.Lifting.signed_not_eigen
+audit_theorem FourteenCovers.Lifting.axis_transport
+audit_theorem FourteenCovers.Lifting.centralizer
+audit_theorem FourteenCovers.Lifting.signed_mixed
+audit_theorem FourteenCovers.Lifting.Filtration.signed_square
+
+audit_theorem FourteenCovers.Lifting.Filtration.abelian_square
+audit_theorem FourteenCovers.Lifting.Filtration.pow_mem_square
+audit_theorem FourteenCovers.Lifting.Filtration.prime_obstruction
+
+audit_theorem FourteenCovers.fifth_power
+audit_theorem FourteenCovers.order_at_square
+audit_theorem FourteenCovers.residual_margin
+audit_theorem FourteenCovers.moving_block_positive_genus
+
+audit_theorem FourteenCovers.SphereData.fibre_bound
+audit_theorem FourteenCovers.SphereData.two_points
+audit_theorem FourteenCovers.SphereData.scalar_excess
+audit_theorem FourteenCovers.SphereData.higher_strict
+audit_theorem FourteenCovers.SphereData.genus_gap
+audit_theorem FourteenCovers.SphereData.sphere_iff
+
+audit_theorem FourteenCovers.Vertices.rotation_table
+audit_theorem FourteenCovers.Vertices.rotation_generators
+audit_theorem FourteenCovers.Vertices.kernel_two
+audit_theorem FourteenCovers.Vertices.kernel_three
+audit_theorem FourteenCovers.Vertices.kernel_five
+audit_theorem FourteenCovers.Vertices.singleton
+audit_theorem FourteenCovers.Vertices.sphere_table
+audit_theorem FourteenCovers.Vertices.fourteen
+audit_theorem FourteenCovers.Vertices.pair_stabilizer
+audit_theorem FourteenCovers.Vertices.generator_types
+audit_theorem FourteenCovers.Vertices.no_larger_kernel
+
+audit_theorem FourteenCovers.Slopes.value_injective
+audit_theorem FourteenCovers.Slopes.mem_representatives
+audit_theorem FourteenCovers.Slopes.representatives_cover
+audit_theorem FourteenCovers.Slopes.representatives_unique
+audit_theorem FourteenCovers.Slopes.inverse_count
+audit_theorem FourteenCovers.Slopes.signed_swaps
+audit_theorem FourteenCovers.Slopes.degree_thirty
+audit_theorem FourteenCovers.Slopes.first_positive_count
+
+audit_theorem TriangularFiniteness.Local.Depth.samples
+audit_theorem TriangularFiniteness.Local.Depth.total_samples
+audit_theorem TriangularFiniteness.Local.Depth.Orbit.transport
+audit_theorem TriangularFiniteness.Local.Depth.Orbit.density
+audit_theorem TriangularFiniteness.Local.Depth.scalar_mono
+audit_theorem TriangularFiniteness.Local.Depth.scalar_invariant
+audit_theorem TriangularFiniteness.Local.Depth.inverse_basis
+audit_theorem TriangularFiniteness.Local.Depth.Orbit.translate
+audit_theorem TriangularFiniteness.Local.Depth.Orbit.index
+audit_theorem TriangularFiniteness.Local.Depth.Orbit.fixed_bound
+audit_theorem TriangularFiniteness.Local.Depth.Orbit.fibre
+
+audit_theorem TriangularFiniteness.Average.supporting_line
+audit_theorem TriangularFiniteness.Average.mean_lower
+audit_theorem TriangularFiniteness.Average.geometric
+audit_theorem TriangularFiniteness.Average.fibre_upper
+audit_theorem TriangularFiniteness.Average.comparison
+audit_theorem TriangularFiniteness.Average.aggregate
+audit_theorem TriangularFiniteness.Average.unit_saving
+audit_theorem TriangularFiniteness.Average.trivial_range
+
+audit_theorem TriangularFiniteness.Realized.bound
+audit_theorem TriangularFiniteness.Chain.step
+audit_theorem TriangularFiniteness.Chain.degree
+audit_theorem TriangularFiniteness.Chain.maps
+audit_theorem TriangularFiniteness.Chain.degree_bound
+audit_theorem TriangularFiniteness.Chain.genus_bound
+audit_theorem TriangularFiniteness.Chain.finite_markings
+
+audit_theorem TriangularFiniteness.Local.Depth.lost_class
+audit_theorem TriangularFiniteness.Local.Depth.xs_card
+audit_theorem TriangularFiniteness.Local.Depth.zs_card
+audit_theorem TriangularFiniteness.Local.Depth.kept_spec
+audit_theorem TriangularFiniteness.Local.Depth.kept_card
+audit_theorem TriangularFiniteness.Local.Depth.local_estimate
+
+audit_theorem TriangularFiniteness.fibreBound_of_local
+audit_theorem TriangularFiniteness.weight_pos_iff
+audit_theorem TriangularFiniteness.Tower.fixed_decay
+audit_theorem TriangularFiniteness.Tower.select_orders
+audit_theorem TriangularFiniteness.Tower.prime_loss
+audit_theorem TriangularFiniteness.Tower.genus_weighted
+audit_theorem TriangularFiniteness.Tower.small_steps
+audit_theorem TriangularFiniteness.Tower.weight_lower
+audit_theorem TriangularFiniteness.Tower.cutoff_log
+audit_theorem TriangularFiniteness.Tower.degree_large_weight
+audit_theorem TriangularFiniteness.Tower.degree_bound
+audit_theorem TriangularFiniteness.Tower.genus_all_weights
+audit_theorem TriangularFiniteness.Tower.genus_bound
+audit_theorem TriangularFiniteness.Tower.finite_markings
+
+audit_theorem TriangularFiniteness.cycle_lower
+audit_theorem TriangularFiniteness.cycles_le_average
+audit_theorem TriangularFiniteness.cycle_upper
+audit_theorem TriangularFiniteness.defect_gap
+audit_theorem TriangularFiniteness.cycleCount_eq_card_parts
+
+audit_theorem TriangularFiniteness.pair_count
+audit_theorem TriangularFiniteness.orbit_size
+audit_theorem TriangularFiniteness.pair_count_of_projections
+
+audit_theorem TriangularFiniteness.Layers.Filtration.layer_mono
+audit_theorem TriangularFiniteness.Layers.Filtration.layer_le_top
+audit_theorem TriangularFiniteness.Layers.Filtration.stabilize
+audit_theorem TriangularFiniteness.Layers.Filtration.layer_of_approx
+audit_theorem TriangularFiniteness.Layers.Filtration.propagate
+audit_theorem TriangularFiniteness.Layers.Filtration.approximate_deeper
+audit_theorem TriangularFiniteness.Layers.Filtration.contains_of_approx
+audit_theorem TriangularFiniteness.Layers.Filtration.contains_of_one_layer
+audit_theorem TriangularFiniteness.Layers.Filtration.one_level
+audit_theorem TriangularFiniteness.Layers.Filtration.finite_index
+audit_theorem TriangularFiniteness.Layers.Filtration.uniform_index
+audit_theorem TriangularFiniteness.Layers.Filtration.not_tendsto_index
+audit_theorem TriangularFiniteness.Layers.Coefficients.saturated
+audit_theorem TriangularFiniteness.Layers.Coefficients.clear_denominator
+audit_theorem TriangularFiniteness.Layers.Coefficients.stable_image
+audit_theorem TriangularFiniteness.Layers.Coefficients.equal_limits
+audit_theorem TriangularFiniteness.Layers.Coefficients.uniform_index
+audit_theorem TriangularFiniteness.Layers.Coefficients.not_tendsto_index
+audit_theorem TriangularFiniteness.Layers.power_coeff
+audit_theorem TriangularFiniteness.Layers.power_layer
+audit_theorem TriangularFiniteness.Layers.Congruence.coefficient
+
+audit_theorem TriangularFiniteness.Local.Triple.entries
+audit_theorem TriangularFiniteness.Local.Triple.product_eq
+audit_theorem TriangularFiniteness.Local.Triple.diff_eq
+audit_theorem TriangularFiniteness.Local.Triple.quadratic
+audit_theorem TriangularFiniteness.Local.Triple.x_eq
+audit_theorem TriangularFiniteness.Local.Triple.recover
+audit_theorem TriangularFiniteness.Local.Depth.close
+audit_theorem TriangularFiniteness.Local.Depth.two_balls
+audit_theorem TriangularFiniteness.Local.Depth.square_roots
+audit_theorem TriangularFiniteness.Local.Depth.separated
+audit_theorem TriangularFiniteness.Local.Depth.fixed_fibre
+audit_theorem TriangularFiniteness.Local.Depth.unit_precision
+audit_theorem TriangularFiniteness.Local.Depth.unit_count
+audit_theorem TriangularFiniteness.Local.Depth.unit_D
+audit_theorem TriangularFiniteness.Local.Depth.strata
+
+audit_theorem TriangularFiniteness.Local.Depth.local_count
+audit_theorem TriangularFiniteness.Local.Depth.end_depth
+audit_theorem TriangularFiniteness.Local.Depth.isUnit_iff_zero
+audit_theorem TriangularFiniteness.Local.Depth.units_card
+audit_theorem TriangularFiniteness.Local.Depth.local_count_units
+audit_theorem TriangularFiniteness.Local.Depth.diagonal_entries
+audit_theorem TriangularFiniteness.Local.Depth.product_coset
+audit_theorem TriangularFiniteness.Local.Depth.right_coset_bound
+audit_theorem TriangularFiniteness.Local.Depth.determinant_one_bound
+
+audit_theorem TriangularFiniteness.Recurring.Triple.law
+audit_theorem TriangularFiniteness.Recurring.Triple.orbit
+audit_theorem TriangularFiniteness.Recurring.Triple.regular
+audit_theorem TriangularFiniteness.Recurring.Triple.coincide
+audit_theorem TriangularFiniteness.Recurring.Triple.isomorphic_iff
+audit_theorem TriangularFiniteness.Recurring.Shape.model_pattern
+audit_theorem TriangularFiniteness.Recurring.Shape.distinct
+audit_theorem TriangularFiniteness.Recurring.Shape.model_degree
+audit_theorem TriangularFiniteness.Recurring.Shape.exactly_five
+audit_theorem TriangularFiniteness.Recurring.Triple.pattern
+audit_theorem TriangularFiniteness.Recurring.Triple.classification
+audit_theorem TriangularFiniteness.Recurring.Triple.degrees
+audit_theorem TriangularFiniteness.Recurring.Triple.fixed_total
+audit_theorem TriangularFiniteness.Recurring.Triple.genus_zero
+
+audit_theorem TriangularFiniteness.Retained.defect_lower
+audit_theorem TriangularFiniteness.Retained.cycle_squeeze
+audit_theorem TriangularFiniteness.Retained.uniform_powers
+audit_theorem TriangularFiniteness.Retained.asymptotic
+audit_theorem TriangularFiniteness.Retained.degree_bound
+audit_theorem TriangularFiniteness.Retained.finite_markings
+
+audit_theorem TriangularFiniteness.Local.Depth.basis_mul
+audit_theorem TriangularFiniteness.Local.Depth.basis_det
+audit_theorem TriangularFiniteness.Local.Depth.basis_choice
+audit_theorem TriangularFiniteness.Local.Depth.mem_successes
+audit_theorem TriangularFiniteness.Local.Depth.success_estimate
+audit_theorem TriangularFiniteness.Local.Depth.triangular_covariance
+audit_theorem TriangularFiniteness.Local.Depth.conjugate_det
+audit_theorem TriangularFiniteness.Local.Depth.matrix_estimate
+
+audit_theorem TriangularFiniteness.Tangent.directions_le
+audit_theorem TriangularFiniteness.Tangent.in_directions
+audit_theorem TriangularFiniteness.Tangent.overlap
+audit_theorem TriangularFiniteness.Tangent.minimal_invariant
+audit_theorem TriangularFiniteness.Tangent.open_stabilizer
+audit_theorem TriangularFiniteness.Tangent.coordinate_elimination
+audit_theorem TriangularFiniteness.Tangent.tangent_full
+audit_theorem TriangularFiniteness.Tangent.thin
+audit_theorem TriangularFiniteness.Tangent.rescale
+audit_theorem TriangularFiniteness.Tangent.derivative
+audit_theorem TriangularFiniteness.Tangent.translated_commutator
+audit_theorem TriangularFiniteness.Tangent.realized_derivative
+audit_theorem TriangularFiniteness.Tangent.tangent_full_of_sequences
+
+#print FourteenCovers.SphereData
+#print FourteenCovers.Lifting.Filtration
+#print FourteenCovers.AllLevels.Blocks
+#print FourteenCovers.AllLevels.SquareData
+#check FourteenCovers.Lifting.Filtration.prime_obstruction
+#check FourteenCovers.AllLevels.no_exception
+#check FourteenCovers.AllLevels.sphere_iff
+#check FourteenCovers.AllLevels.factors
+#check FourteenCovers.Vertices.sphere_table
+#check FourteenCovers.Slopes.first_positive_count
+
+#print TriangularFiniteness.Retained.Cover
+#print TriangularFiniteness.Retained.Inputs
+#check TriangularFiniteness.Retained.asymptotic
+#check TriangularFiniteness.Retained.finite_markings
+#check TriangularFiniteness.Tangent.tangent_full_of_sequences
+#check TriangularFiniteness.Layers.Coefficients.uniform_index
+#print TriangularFiniteness.Local.Depth
+#check TriangularFiniteness.Local.Depth.local_estimate
+#print TriangularFiniteness.Tower
+#check TriangularFiniteness.Tower.degree_bound
+#check TriangularFiniteness.Tower.genus_bound
+#check TriangularFiniteness.Tower.finite_markings
+#check TriangularFiniteness.Recurring.Triple.classification
+#print TriangularFiniteness.Local.Depth.Orbit
+#check TriangularFiniteness.Local.Depth.Orbit.fixed_bound
+#print TriangularFiniteness.Realized
+#print TriangularFiniteness.Chain
+#check TriangularFiniteness.Chain.degree_bound
+#check TriangularFiniteness.Chain.genus_bound
+#check TriangularFiniteness.Chain.finite_markings

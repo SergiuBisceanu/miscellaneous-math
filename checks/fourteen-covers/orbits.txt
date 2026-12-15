@@ -1,0 +1,10 @@
+Fixed classes and conjugate pairs, excluding residual covers
+ p  h        g=0             g=h      rank-3 classes
+ 7  3        6  4            0 12           0
+11  5        6  4            0 19           6
+13  6        6  4            5 20           0
+17  8        6  4            5 27           0
+19  9        6  4            0 33           6
+29 14        6  4            5 48           6
+31 15        6  4            0 54           6
+41 20        6  4            5 69           6

@@ -10,11 +10,85 @@ lake build
 lake env lean Audit.lean
 ```
 
-The first command downloads mathlib's compiled cache. The proofs use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, two structures of geometric hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
+The first command downloads mathlib's compiled cache. The proofs use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, key structures of hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
 
-Use `make audit` to repeat the build and audit. To typeset both papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The PDFs and vector figures are included.
+Use `make audit` to repeat the build and audit. To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The PDFs and vector figures are included.
 
 Run `make check` with Python 3 and SymPy 1.14. The stable-ball checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
+
+For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit covers 65 named theorems for the first paper and 140 for the second. These are partial formalizations. The tables below distinguish conclusions checked by the kernel from inputs proved in the papers.
+
+Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
+
+<a id="fourteen-covers"></a>
+
+## Fourteen covers from Klein’s icosahedron
+
+[Paper](papers/fourteen-covers/paper.pdf) · [TeX](papers/fourteen-covers/paper.tex) · [Lean imports](FourteenCovers.lean) · [Calculations](checks/fourteen-covers)
+
+Put two opposite vertices at the poles. In $I(z^7)$ there are two cycles of length $35$ and seventy of length five above the vertex value. Thus the third order is $35$. At a residue prime above seven it is only five. This is the distinction between the **whole ideal** condition after (1.5) in [Duque-Rosero and Voight](https://arxiv.org/pdf/2203.08593v2#page=3) and their [earlier Definition 2.8](https://arxiv.org/pdf/2203.08593v1#page=6). The counterexamples count covers over the ordered line. The paper does not claim that their underlying complex source curves are distinct.
+
+Start with [§§14–17 in Lean](FourteenCovers/AllLevels.lean). In the namespace `FourteenCovers.AllLevels`, `sphere_iff` works at arbitrary finite depth at least two. On the left is genus zero for the original stabilizer. On the right are three conditions.
+
+1. Every ordinary block acts trivially.
+2. The projected stabilizer contains the kernel $P_2$ of reduction to the square.
+3. It contains $P_1$, or the first-layer quotient has rank one and two branch orbits survive.
+
+The proof passes to the square by genus monotonicity and uses commutators to come back up. `factors` puts the square kernel in the kernel of the entire permutation action. Without an icosahedral block, `no_exception` forces the full stabilizer. In the paper, any shallower level can first be enlarged to include the square.
+
+| Part | Checked in Lean | Supplied by the paper |
+|---|---|---|
+| §§4–6 | [Residual](FourteenCovers/Residual.lean) derives the fifth power from the quadratic relation and the order $5p$ from the residual and fifth-power orders. | The order and trace fields, the local uniformizer, the actual reductions, the two characters and their identification with the six axes. |
+| §§7–12 | [Spheres](FourteenCovers/Spheres.lean) proves the criterion $b=2$ in the nonresidual case and the gap $2g\ge p-1$ otherwise. Equality is characterized by $r=1$, $b=4$, $d=2$. | `SphereData` includes both Riemann–Hurwitz formulas, parity, fixed-point estimates, restrictions on the quotient group and the involution count. |
+| §§10, 12 | [SpheresCount](FourteenCovers/SpheresCount.lean) checks the finite signed permutations, cyclic kernels, eligible supports, reversals and the fourteen rows by kernel reduction. [SpheresSlopes](FourteenCovers/SpheresSlopes.lean) counts the slope parameters for every prime $p\ge7$, giving $\frac{7p-1}{2}$. | The correspondence between covers up to isomorphism and these parameter sets, including the reduction to the candidate kernels. The table counts a specified model. |
+| §§13–14 | [Lifting](FourteenCovers/Lifting.lean) and [AllLevels](FourteenCovers/AllLevels.lean) prove the signed non-eigenvector test, the bracket decomposition and the lifting argument. | `Axes`, `Filtration` and `SquareData` require the signed rotation representation, the first-layer basis, the coefficient laws and the branch data. Fullness of the first layer is an input. |
+| §§15–17 | [AllLevels](FourteenCovers/AllLevels.lean) derives the cycle obstruction from fixed-letter bounds, eliminates the indicated blocks and accounts for the common sign. [Residual](FourteenCovers/Residual.lean) includes the equality case at $(q,r)=(25,13)$. | The arithmetic decomposition, existence of supported subgroups, the class and subgroup estimates, genus monotonicity and Klein’s residual sphere. |
+
+For a shorter route to the example in §1, see [Powers](FourteenCovers/Powers.lean). Given a full first layer and the commutator laws, `Lifting.Filtration.abelian_square` shows that every homomorphism from the principal group to an abelian group kills $P_2$. In characteristic $p$ on the coefficient ring, `prime_obstruction` forces the order of every nontrivial image element to be $p$. The paper explains why a congruence realization of $I(z^m)$ would supply such an element of order $m$.
+
+Minimality among arbitrary ideals, the geometric identification of the fourteen maps, their fields of moduli and descent, and the interpretation of admissibility are proved or discussed in the text. The Lean results do not construct the triangle group reductions from number fields.
+
+<a id="triangular-finiteness"></a>
+
+## Finiteness for two classes of triangular modular covers
+
+[Paper](papers/triangular-finiteness/paper.pdf) · [TeX](papers/triangular-finiteness/paper.tex) · [Lean imports](TriangularFiniteness.lean) · [Calculations](checks/triangular-finiteness)
+
+All names here are in `TriangularFiniteness`. The two results have separate hypotheses. A primewise order condition can hold without knowing the image at higher powers. A full product can contain a coordinate where an order drops.
+
+### Theorem A and the recurring maps
+
+[Retained](TriangularFiniteness/Retained.lean) starts with a family of finite permutation triples, their periods and Riemann–Hurwitz. `Retained.Inputs` requires three estimates from §§7–12.
+
+* A sufficiently large moving block makes all the relevant nontrivial powers fix an arbitrarily small proportion.
+* With the moving block sizes bounded, the signatures are bounded once the degrees are large enough.
+* For a given block cutoff, signature, generator and power, the fixed proportion tends to zero with degree.
+
+`uniform_powers` makes the last estimate uniform in the signature and exponent. `asymptotic` proves convergence of $\frac{2g-2}{n}$ to the varying defect $1-\sum_i\frac{1}{s_i}$ in the sense that their difference tends to zero. `degree_bound` and `finite_markings` bound the degree and prove finiteness of the labelled permutation triples in bounded genus.
+
+Two supporting arguments for the third input have their own certificates. [Tangent](TriangularFiniteness/Tangent.lean) proves the translated commutator identity and derivative, the positive-measure thinning and open-stabilizer arguments, and `tangent_full_of_sequences` under the stated irreducibility, covariance and realization hypotheses. [Layers](TriangularFiniteness/Layers.lean) proves stabilization, saturation and propagation from one layer. `Coefficients.uniform_index` uses coefficient extraction, convergence of finite images and equality of rational spans expressed by clearing powers of the prime. The paper supplies the compact group and limiting subgroup, irreducibility of the projections and the passage from these lemmas to the arithmetic family. The moving-block and bounded-quotient arguments remain in the paper.
+
+[Recurring](TriangularFiniteness/Recurring.lean) classifies transitive triples of involutions allowing the identity, with product one. `Triple.classification` gives a unique model up to relabelling. The five models have degrees $1,2,2,2,4$. Reduction to exponent two and realization for infinitely many maximal signatures use §15 of the paper. The genus-fourteen example in §16 concerns Theorem B.
+
+### Theorem B from the local action to the genus
+
+Start with [Chain](TriangularFiniteness/Chain.lean). `Chain.genus_bound` gives, uniformly in the chain, for each $\epsilon>0$ a constant $B>0$ such that
+
+$$
+2g-2\ge\frac{n}{42}-B n^{\frac{4}{5}+\epsilon}.
+$$
+
+`Chain.degree_bound` gives $n\le\max\{2^{2^{226}},168(g-1)\}$ and `Chain.finite_markings` gives finiteness in bounded genus. The effective constant is far too large for enumeration.
+
+| Stage | What the proof checks |
+|---|---|
+| [Action](TriangularFiniteness/Action.lean) | `Local.Depth.Orbit.fixed_bound` starts with a transitive determinant-one action with a fixed origin and the twisting automorphism induced by $T$. It derives the sampling identity, the stabilizer index estimate, invariance of scalar depth and the bound $m\delta^5\le629856q^{7h}$. |
+| [Success](TriangularFiniteness/Success.lean) and [Exclusions](TriangularFiniteness/Exclusions.lean) | Choose among three changes of basis, average over triangular translations, remove at most one class for $x$ and three for $z$ and count the surviving triples. |
+| [Local](TriangularFiniteness/Local.lean), [LocalCount](TriangularFiniteness/LocalCount.lean) and [Average](TriangularFiniteness/Average.lean) | Multiply using the adjugate, recover the differences, bound the two root classes, count units at each available precision and sum the fibres. The truncated valuation and ball-size laws are listed in `Local.Depth`. |
+| [Chain](TriangularFiniteness/Chain.lean) | Equivariant projections of finite sets give a product of degrees. The proof sums actual fixed-letter counts over fixed fibres. For a missed order with a fixed letter, `Realized` supplies an orbit with those counts, the residue size and the depth condition. Lean derives the local inequality. |
+| [GlobalCycles](TriangularFiniteness/GlobalCycles.lean), [GlobalOrbits](TriangularFiniteness/GlobalOrbits.lean) and [Global](TriangularFiniteness/Global.lean) | Prove cycle averaging, the hyperbolic defect gap, the pair and orbit counting lemmas, multiplicative fixed-point decay, the weighted choice of three orders and both global bounds. |
+
+The paper constructs the chain from the product inclusions. The chain takes the local realizations, uniform projection sizes, the last size at most four, the bounds on repeated residue sizes and orbit sizes, hyperbolicity at large steps and Riemann–Hurwitz as inputs. Instantiating these data and the valuation laws for the concrete groups remains outside the certificate. The examples establishing sharpness also belong to the paper.
 
 <a id="two-icosahedra-and-twenty-four-rotations"></a>
 

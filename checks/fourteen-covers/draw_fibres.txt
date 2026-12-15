@@ -1,0 +1,4 @@
+Half-turn sign 1 cycles in one fixed base fibre [(-3,), (-2,), (-1,), (0,), (1,), (2,), (3,)]
+Half-turn sign -1 cycles in one fixed base fibre [(-3, 3), (-2, 2), (-1, 1), (0,)]
+Support 1 widths at degree 84 {7: 2, 5: 14}
+Support 5 widths at degree 84 {1: 14, 35: 2}

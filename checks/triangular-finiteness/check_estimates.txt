@@ -1,0 +1,3 @@
+Cycle inequality and equality criterion through 150. Riemann-Hurwitz constants agree.
+Trace identity and first noncentral coefficient of the double commutator verified.
+Weighted cutoff examples: 19872 including 1132 at the least defect.

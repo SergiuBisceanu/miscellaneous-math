@@ -1,0 +1,15 @@
+r = 7 residue primes 29 41 nonsquare columns 110,101
+r = 11 residue primes 397 241 nonsquare columns 110,101
+r = 13 residue primes 53 233 nonsquare columns 110,101
+r = 17 residue primes 613 577 nonsquare columns 110,101
+r = 19 residue primes 229 113 nonsquare columns 110,101
+r = 23 residue primes 277 137 nonsquare columns 110,101
+r = 29 residue primes 349 521 nonsquare columns 110,101
+r = 31 residue primes 373 433 nonsquare columns 110,101
+Hurwitz pairs q = 29 degree 435 genus 2
+Hurwitz pairs q = 43 degree 946 genus 6
+Hurwitz pairs q = 71 degree 2556 genus 22
+Hurwitz pairs q = 113 degree 6441 genus 63
+Hurwitz pairs q = 127 degree 8128 genus 81
+Hurwitz pairs q = 197 degree 19503 genus 208
+New density constant and cutoff checked.

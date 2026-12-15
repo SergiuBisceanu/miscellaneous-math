@@ -1,0 +1,5 @@
+The seven outlined points form precisely the preimage of vertex 3.
+18 near edges.
+12 far edges.
+Verified all ring coordinates, poles, 10 fibres of size 7 and all 30 edges of the regular icosahedron.
+Maximum coordinate error 5.93949e-06 pt. Minimum source gap between black dots 1.005 pt.

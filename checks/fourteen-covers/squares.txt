@@ -1,0 +1,4 @@
+p=7 inert signed orbit=12 rank=6, 212 hyperplanes generate ranks 6,6 at u²,u³
+p=11 split signed orbit=12 rank=6, 212 hyperplanes generate ranks 6,6 at u²,u³
+p=13 inert signed orbit=12 rank=6, 212 hyperplanes generate ranks 6,6 at u²,u³
+p=19 split signed orbit=12 rank=6, 212 hyperplanes generate ranks 6,6 at u²,u³

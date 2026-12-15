@@ -1,0 +1,14 @@
+Klein invariant identity verified over the integers.
+ p  type   |A5|  orbit  rank  deg   last cycles
+ 7  inert   60    12     6    420   5^70 (35)^2
+11  split   60    12     6    660   5^110 (55)^2
+13  inert   60    12     6    780   5^130 (65)^2
+17  inert   60    12     6   1020   5^170 (85)^2
+19  split   60    12     6   1140   5^190 (95)^2
+23  inert   60    12     6   1380   5^230 (115)^2
+29  split   60    12     6   1740   5^290 (145)^2
+31  split   60    12     6   1860   5^310 (155)^2
+37  inert   60    12     6   2220   5^370 (185)^2
+41  split   60    12     6   2460   5^410 (205)^2
+43  inert   60    12     6   2580   5^430 (215)^2
+47  inert   60    12     6   2820   5^470 (235)^2

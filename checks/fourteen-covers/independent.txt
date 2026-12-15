@@ -1,0 +1,16 @@
+PSL2(5) on nonzero vectors modulo sign. p = 7
+J   stable W    orbits    residual   new g=0    g=1    g=2    g=3   least positive
+1    61946920   1041920           1         1      0      0      0 6
+C2      36520     18760           1         3      0      0      6 3
+C3       1000       550           1         2      0      0      0 4
+V4       1000       340           1         2      0      0      6 3
+C5         20        20           1         2      0      0      0 6
+S3        100       100           1         2      0      0      6 3
+D10        20        20           1         2      0      0      6 3
+A4         10        10           1         0      0      0      0 113
+A5          2         2           1         0      0      0      0 8093
+All conjugacy classes, including residual: 1061722
+Nonresidual genus 0: 14 covers. Degree -> count: {42: 2, 70: 2, 84: 2, 105: 2, 140: 2, 210: 3, 420: 1}
+Nonresidual genus 1: 0 covers. Degree -> count: {}
+Nonresidual genus 2: 0 covers. Degree -> count: {}
+Nonresidual genus 3: 24 covers. Degree -> count: {42: 6, 70: 6, 105: 6, 210: 6}

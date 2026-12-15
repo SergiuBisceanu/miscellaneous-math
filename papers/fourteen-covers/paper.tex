@@ -1,0 +1,450 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz,booktabs}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.9in,paperheight=11.03in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SO}{\operatorname{SO}}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{prop}{Proposition}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Fourteen covers from Klein's icosahedron}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\linespread{1.07}
+\begin{document}
+\setlength{\abovedisplayskip}{5.5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5.5pt plus 2pt minus 2pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\m}{M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\slt}{\mathrm{sl}_2}
+\newcommand{\ax}{\mathcal A}
+\newcommand{\cy}[1]{C_{#1}}
+\begin{abstract}
+Let $c$ be prime to six and divisible by five and by another prime. We determine all genus-zero congruence covers for $(2,3,c)$, at all levels. Apart from the identity there are none unless $c=5p^a$. Then nine maps, including the identity, come from Klein's icosahedron and fourteen more from its six axes. The largest is $I(z^p)$. A golden rectangle distinguishes the four Galois pairs among the fourteen.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\section{Two vertices out of twelve}
+Put two opposite vertices of an icosahedron at $0$ and $\infty$. Klein's function $I$ identifies the twelve vertices. What happens to this fibre if one first takes the seventh power?
+
+Each of the ten vertices off the axis has seven preimages. Each pole has one. Klein's map has local degree five at a vertex. Precomposition by the seventh power leaves this degree unchanged off the axis and multiplies it by seven at the poles.
+\par\medskip
+\noindent\vbox{\centerline{\input{plate.tex}}\vskip3pt
+\centerline{\small\itshape The seven open circles map to the open vertex. The two solid \textcolor{crimson}{poles} give the long cycles.}}\par
+\medskip
+
+The map $I(z^7)$ has degree $420$. Around the vertex value there are seventy cycles of length five and two of length thirty-five. Replace the seventh power by the forty-ninth. Each ring grows to $245$ points. The first map is a congruence cover for $(2,3,35)$. The second is never a congruence cover for $(2,3,245)$, however deep one takes the level.
+
+\section{All levels}
+Write $\Delta_c=\Delta(2,3,c)$ for the orientation-preserving triangle group. Count connected covers up to isomorphism over the fixed three-pointed line. A congruence cover is an intermediate cover of a reduction of $\Delta_c$ modulo a nonzero ideal in the ring of integers of its invariant trace field, as in \S3. We allow all levels, whether or not the orders survive.
+\principalresult
+\begin{theorem}
+For $c=5^b m$ with $b\ge1$, $m>1$ and $(m,30)=1$, a nontrivial genus-zero congruence cover exists if and only if $c=5p^a$ for a prime $p>5$ and $a\ge1$. In that case the list is independent of $a$. It consists of the nine intermediate covers of Klein's quotient, including the identity, and fourteen others. These fourteen have the same Galois closure and the same least level
+\[
+                        \N=\m^2,\qquad \m=\prod_{\mathcal P\mid p}\mathcal P .
+\]
+The largest is $I(z^p)$. Six of the fourteen have field of moduli $\Q$ and the remaining eight form four pairs over $\Q(\sqrt5)$.
+\end{theorem}
+In particular, for $m>1$ prime to $30$, the map $I(z^m)$ is a congruence cover for $\Delta_{5m}$ exactly when $m$ is prime. If $m=p^a$ with $a>1$, its degree $60m$ exceeds the maximum $60p$. With two distinct prime factors in $m$ the list contains only the identity.
+
+At the level $\N$ the least positive genus is $\frac{p-1}{2}$. Exactly $\frac{7p-1}{2}$ intermediate covers attain it. At seven these are six covers in each of degrees $42,70,105,210$. In degree $210$ one sign takes the genus from zero to three.
+
+\section{Which levels are admissible?}
+First take $c=5p$ and $\Delta=\Delta_c$. Let $X$ denote the regular cover given by projective reduction at $\N=\m^2$. Call an intermediate cover \emph{residual} if its monodromy factors through reduction at $\m$. Duque-Rosero and Voight \cite[Conj.~1.10]{DV} write
+\begin{quote}\itshape
+\textquotedblleft For all $g\in\mathbb Z_{\geq 0}$, there are only finitely many admissible triangular modular curves of genus $g$.\textquotedblright
+\end{quote}
+Here we count maps over the ordered three-point line. Theorem~1.9 of \cite{DV} records $69$ genus-zero $X_0$ cases. All have the same complex source $\PP^1$. The question of identifying general quotients across signatures need not be settled for our example, since even the degrees differ. We take $\Gamma(\N)\le\Gamma\le\Delta$ as in the definition of congruence and (1.8) there. The inclusion immediately before the conjecture appears reversed.
+
+We allow either projective reduction or reduction of lifts modulo a common sign. For projective reduction $\pi_{\N}$ in \cite[(1.4)]{DV}, the ideal must be prime to the reduced discriminant of the order generated by squares and the relative discriminant of the trace field over $E$. Admissibility after (1.5) asks that the three elliptic generators retain their orders modulo the \emph{whole ideal} $\N$. Here the third generator must have order $5p$ at the square.
+
+\emph{With these conventions Conjecture~1.10 fails in genus zero.} The degrees $60p$ of $I(z^p)$ distinguish infinitely many covers. Even the orders on the covers themselves are $2,3,5p$. At every prime dividing $\N$, however, the last order is only five.
+
+The earlier Conjecture~1.5 of \cite{DV1} assumes maximality and uses Definition~2.8. A prime below the level dividing an elliptic order must equal it. Here $p\mid5p$ but $p\ne5p$. Duque-Rosero \cite[\S5.2, pp.~61--65]{DR} tests the orders at the whole ideal and studies their recovery at prime powers. Her Algorithm~5.4.1 also tests for the full special projective image. At seven our residue image has order $60$, whereas $|\mathrm{PSL}_2(\F_{49})|=58\,800$. Thus the whole-ideal order test alone cannot imply the image assertion of \cite[Thm.~5.2.8]{DR}. Her Remark~5.2.9 sets aside nonhyperbolic reductions. In our example the reduction is spherical at the prime and hyperbolic at its square. The good-level hypothesis of Clark--Voight \cite[Theorem~C]{CV}, as corrected in \cite{Err}, excludes our level. The prime-level Borel theorem \cite[Thm.~1.9]{DV} is unaffected. The \href{https://github.com/SergiuBisceanu/miscellaneous-math/blob/main/papers/triangular-finiteness/paper.pdf}{companion paper} proves finiteness under either primewise order retention or full product containment.
+
+The triangle group here is maximal even among discrete orientation-preserving groups. Any overgroup of this kind is cocompact and has a cone point of order $m$ divisible by $5p$. Its area divided by $2\pi$ is at least $\frac{1}{6}-\frac{1}{m}$, by the signature formula. On the sphere with three cone points the smallest hyperbolic choice for the other two is $(2,3)$, and the other signatures give larger area. Our triangle group attains the bound at $m=5p$. Area scales with index.
+
+\section{The two residue characters}
+Put $\zeta=\zeta_{5p}$, $\lambda=\zeta+\zeta^{-1}$ and $x=\zeta_{10p}+\zeta_{10p}^{-1}$ with compatible roots. Since $5p$ is odd, both trace fields are $E=\Q(\lambda)=\Q(x)$, and $x^2=2+\lambda$ \cite[\S5]{CV}. We have $\OO_E=\mathbb Z[\lambda]$ by taking inversion invariants in $\mathbb Z[\zeta]=\mathbb Z[\lambda]+\zeta\mathbb Z[\lambda]$. At every prime over $p$ a uniformizer is
+\[
+ \pi=\lambda^2+\lambda-1=\zeta^{-2}\frac{1-\zeta^5}{1-\zeta}.
+\]
+In the full cyclotomic field the numerator has valuation one and the denominator is a unit. Inversion is outside the inertia group, since it moves a primitive fifth root and distinct fifth roots remain distinct modulo $p$. The extension over the real subfield therefore has ramification index one, so $p$ has ramification index $p-1$ in $E$. Since $[E:\Q]=2(p-1)$,
+\[
+ B=\OO_E/\m=\F_p[t]/(t^2+t-1),\qquad \lambda\longmapsto t .
+\]
+For $p=7$ this is $\F_{49}$. For $p=11$ it is $\F_{11}\times\F_{11}$. In either case there are two geometric characters. Multiplication by $\pi$ identifies $B$ with $\m/\m^2$.
+
+Take determinant-one lifts $R,S,T$ of the standard generators of traces $0,1,x$ and product $-I_2$. The order they generate has reduced discriminant generated by $x^2-3=\lambda-1$ \cite[Lemma~5.4]{CV}. In fact both $x$ and $\lambda-1$ are units. Indeed
+\[
+  x^2=(1+\zeta)(1+\zeta^{-1}),\qquad
+  \lambda-1=\zeta^{-1}\frac{1+\zeta^3}{1+\zeta}.
+\]
+For $w=\zeta,\zeta^3$, the numerator and denominator of $\frac{1-w^2}{1-w}$ are conjugate, so $1+w$ has norm one. Now $S=S^2+I_2$ and $T=\frac{T^2+I_2}{x}$ belong to the order generated by squares, and recover $R$. The orders agree and are split maximal at the primes above $p$.
+
+Modulo $\m$ the projective orders are $2,3,5$. For $T$ the eigenvalue ratio reduces to a primitive fifth root. The image is a nontrivial quotient of the spherical group $(2,3,5)$, hence $A_5$ by simplicity. Even when $B$ splits the simultaneous image is one copy of $A_5$.
+
+There is a sign to check when $B$ splits. In \cite[(2.14)--(2.15)]{DV} the reduction of lifts is taken modulo a common sign. Projectivization can lose more at a composite level \cite[Remark~3.8]{DV}. Here the kernels agree. Modulo $\m$ the eigenvalues of $T$ are primitive tenth roots, so
+\[
+               R^2=S^3=T^5=RST=-I_2 .
+\]
+Every word trivial projectively modulo $\m$ is a product of conjugates of these spherical relators and their inverses. Thus its sign is the same at both primes. A determinant-one scalar modulo $\mathcal P^2$ is $\pm I_2$, with sign determined modulo $\mathcal P$ since $p$ is odd. This proves agreement also at $\N$.
+
+\section{The fifth power of the third generator}
+Let $G$ be the projective image modulo $\N$ and $V$ the kernel of $G\to A_5$. Matrices $I_2+\pi D$ multiply by addition of $D$ modulo scalars. Subtracting half the trace times $I_2$ identifies $V$ with a submodule of $\slt(B)$. Write $v$ for the class of $T^5$. Cayley--Hamilton gives
+\[
+  T^5=(x^4-3x^2+1)T-(x^3-2x)I_2
+     =\textcolor{crimson}{\pi}\,T-(x^3-2x)I_2.
+\]
+The scalar coefficient is a unit modulo $\m$ and $T$ is nonscalar at both characters. Thus $v$ is nonzero in both summands and $T$ has projective order $5p$. This proves admissibility.
+
+Over $\overline{\F}_p$ the two three-dimensional summands are irreducible. Indeed each action is faithful and semisimple, and $A_5$ has no nontrivial character or faithful two-dimensional representation. Such a representation would have determinant one, allowing only one nonidentity involution. For a determinant-one matrix with eigenvalues $a,a^{-1}$ the trace on traceless matrices is $a^2+1+a^{-2}$. For $T$ this is $x^2-1=1+t$ at the two distinct roots. The summands are therefore inequivalent. A submodule projecting onto both contains both by semisimplicity. Hence the orbit of $v$ spans all six dimensions.
+
+\section{One coordinate per axis}
+The subgroup of order five generated by the image of $T$ fixes $v$. An element of its normalizer inverting that generator takes $v$ to $-v$. In each geometric eigenbasis of $T$ the vector is diagonal and traceless, and inversion exchanges the eigenlines. There are six subgroups of order five, so at most six vectors up to sign. Since they span, the orbit consists of
+\[
+                     \pm v_1,\ldots,\pm v_6
+\]
+for a basis of $V$. Schur--Zassenhaus gives $G=V\rtimes A_5$. Label the twelve vertices by these twelve vectors, equivariantly. Opposite vertices get opposite signs.
+
+The quotient $R_0=X/V$ is a sphere, and the map from it to the base is Klein's quotient by the spherical group $(2,3,5)$. The cover $X\to R_0$ ramifies just at the vertices. At the two ends of the $i$th axis its inertia is $\F_pv_i$, the intersection of $V$ with a conjugate of $\langle T\rangle$. This identifies $X$ with the regular map $M_a$ in Jones \cite[\S\S2.4, 6]{J}. Use the face centres of the dodecahedron, the twelve vertices of its dual. In the mod-$p$ homology of their complement in $R_0$, the positive peripheral classes $e_a$ have just the relation $\sum e_a=0$. Rotations transport positive loops to positive loops. The image of one such loop is $v$, and reversing its axis takes this to $-v$. Thus the quotient defining $X$ is
+\[
+ H_1(R_0\setminus\{\text{vertices}\},\F_p)\big/\langle e_a+e_{-a}\rangle
+       \simeq V .
+\]
+This is Jones's rank-six quotient. His complementary $M_{a'}$ has rank five. The calculation of $T^5$ realizes the former by congruence reduction.
+
+Divide $X$ by the span of $v_2,\ldots,v_6$. The resulting cyclic cover of $R_0$ has degree $p$ and ramifies just at the poles of the first axis. In coordinates at the poles it is $w=z^p$. Thus the composite is $I(z^p)$.
+
+The six conjugate coordinate hyperplanes intersect trivially. The monodromy of this composite is therefore all of $G$. No proper divisor of $\N$ gives it, since reduction at such a divisor kills a nonzero part of the full tangent space $\slt(B)$.
+
+\section{What a subgroup can forget}
+Let $H\le G$. Set $W=H\cap V$, $U=V/W$, $J=H/W\le A_5$. Conjugating by a translation, we may suppose $H=W\rtimes J$. Indeed $J$ preserves $W$ by normality of $H\cap V$ in $H$. The image of $H$ in $U\rtimes J$ fixes the average of an orbit on $U$, since $p\nmid |J|$. Thus the conjugacy classes in question are precisely the $A_5$-orbits of pairs $(W,J)$ with $J$ preserving $W$.
+
+If $U=0$ the cover is residual and has genus zero. Otherwise put $|U|=p^r$, let $J_0$ be the kernel on $U$, and write $D=J/J_0$. Consider
+\[
+ Y=(X/W)/J_0 \ \longrightarrow\ R=R_0/J_0,\qquad
+ X/H=Y/D.
+\]
+The arrow is a connected $U$-cover of a line, as $J_0$ centralizes $U$. Its branch points are exactly the $J_0$-orbits of vertices whose vectors have nonzero image in $U$. Indeed their inertia has order $p$, which survives division by $J_0$. Elsewhere the ramification index in the composite down to $R$ is prime to $p$, so the $U$-cover is unramified there.
+
+Write $b$ for the number of these orbits. It is positive and even. No element of $J_0$ can carry a surviving vertex to its opposite, as their images in $U$ differ by sign. If $b=2$, the fundamental group of a twice-punctured sphere gives $r=1$, and both $Y$ and $Y/D$ are spheres.
+
+\section{A bound from the fixed fibres}
+Suppose $b\ge4$. For $1\ne h\in D$ put $c(h)=\operatorname{codim}_U U^h\ge1$. On $R$ the action of $D$ is faithful by Galois correspondence. Hence $h$ can fix points of $Y$ only over two points of $R$. Each unramified fibre over such a point is a $U$-torsor. Choosing an origin makes the action affine with linear part $h$. The fixed point equation has either no solution or a coset of $U^h$ as its solution set, giving at most $p^{r-c(h)}$ fixed points.
+
+On a ramified fibre the bound still holds. The fibre is a torsor under $U/L$ for an inertia line $L$. If $h$ fixes a point there it centralizes $L$, since a point stabilizer on a complex curve is cyclic. Thus its fixed space on $U/L$ has dimension $r-c(h)-1$ by semisimplicity. There are $p^{r-1}$ points over each of the $b$ branch points, all of index $p$. Hence
+\[
+ 2g(Y)-2=-2p^r+b(p-1)p^{r-1}.
+\]
+Subtract the fixed point counts for $D$ and apply Riemann--Hurwitz a second time. With $g=g(X/H)$ we get
+\begin{equation}\label{ineq}
+ |D|(2g-2)\ \ge\ p^{r-1}
+ \left((b-2)p-b-2\sum_{1\ne h\in D}p^{1-c(h)}\right).
+\end{equation}
+
+Two simple estimates suffice. First suppose $r=1$. Then $D$ acts by scalars and is cyclic. It acts freely on the $b$ branch points, since an element fixing one would fix the unique point above it and centralize the whole inertia group $U$. The branch points are paired by antipodes. For $|D|=3,5$ their number is therefore at least $2|D|$, and for $|D|=2$ this follows from $b\ge4$. Indeed the only possible orders are $1,2,3,5$ if $J_0=1$, and $|D|\le2$ otherwise, as we check below. For $d=|D|\ge2$,
+\[
+                 2g-2\ge 2p-4-\frac{2p-2}{d}\ge p-3.
+\]
+For $d=1$ the bound is $2p-4$. Equality at $p-3$ requires $d=2$ and $b=4$.
+
+Here is the observation about $J_0$. A four-group reverses all six axes. Each of its three involutions reverses two, by counting the five reversing involutions in each axis stabilizer. Distinct involutions in the same dihedral group of order ten never commute. Thus $J_0$ contains no four-group. If nontrivial it is $C_2,C_3,C_5,S_3$ or dihedral of order ten. Its normalizer has at most twice its order, as claimed.
+
+Now suppose $r\ge2$. Unless $J=A_5$ we have $|D|\le b$. Only $J_0=1$ needs checking. The action on vertices is free unless $5\mid |J|$. A proper subgroup containing a fivefold rotation is $C_5$ or $D_{10}$. The rotation gives two poles and two opposite pentagons. As $b\ge4$ both pentagons survive. Thus
+\[
+  2g-2\ge p^{r-1}\left(p-3-\frac{2p-2}{b}\right)
+                 \ge \frac{p(p-5)}{2}>p-3 .
+\]
+For $J=A_5$, $b=12$ and $r\ge3$. Every nonidentity element has $c(h)\ge2$ since it is semisimple of determinant one. Hence $60(2g-2)\ge p^2\bigl(10p-12-\frac{118}{p}\bigr)>60(p-3)$ for $p\ge7$.
+
+\section{One sign changes the genus}
+Take the ends $v_1,v_2$ of an edge. Let $J$ be generated by the half-turn interchanging them, and write $v_i^*$ for the dual basis. Consider the two hyperplanes
+\[
+ W_+=\ker(v_1^*+v_2^*),\qquad W_-=\ker(v_1^*\textcolor{crimson}{-}v_2^*).
+\]
+For $W_+$ we have $J_0=J$ and $b=2$, giving a sphere. For $W_-$ we have $J_0=1$ and $b=4$. The half-turn fixes two points off the vertices on $R_0$. On either fibre its linear part is $-1$, giving one fixed point. Thus equality holds in \eqref{ineq}, and $g=\frac{p-1}{2}$. At $p=7$ both covers have degree $210$. One sign takes the genus from zero to three.
+
+Here is the change on the sheets. Over the involution value, fixed sheets can occur only above the two fixed points of the half-turn on $R_0$. With the plus sign it fixes all seven points of each fibre, since a translation of order dividing two is trivial. With the minus sign it fixes one. Thus $1^{14}\,2^{98}$ becomes $1^2\,2^{104}$. The cycles over the other two values are unchanged, since the half-turn fixes no points there. The six lost cycles account for the change in genus.
+\par\medskip
+\noindent\vbox{\centerline{\input{sign.tex}}\vskip6pt
+\centerline{\small\itshape On either fibre a \textcolor{crimson}{loop} marks a fixed sheet. An arc joins two sheets exchanged by the half-turn.}}\par
+\medskip
+
+\section{Counting the spheres}
+It remains to count $b=2$. Identify $U$ with $\F_p$, choosing the scale so one surviving vertex maps to $1$. Its $J_0$-orbit $S$ maps to $1$. The other orbit $-S$ maps to $-1$. All other vertices map to zero. This determines $W$ uniquely, since the six axes give a basis. Conversely take any nonempty set $S$ of vertices with $S\cap(-S)=\varnothing$ and a rotation subgroup $J$ preserving $\{S,-S\}$. The indicated values define a linear form up to sign. Its kernel works precisely when the subgroup $J_0$ preserving $S$ acts transitively on $S$.
+
+A half-turn interchanges the ends of an edge. Take these ends for $S$, as for $W_+$ above. One can also take the ends of a longer chord, short of a diameter. The same two lengths distinguish the two sorts of equilateral triangles. These lengths distinguish covers even when the cycle types agree. At seven the two chords both give degree $210$ for $J=C_2$, with cycle types $1^{14}\,2^{98}$, $3^{70}$ and $5^{28}\,35^2$. No rotation takes one chord to the other.
+
+To find all four sets in the drawing, write $\phi=\frac{1+\sqrt{5}}{2}$ and take the cyclic permutations of $(\pm1,\pm\phi,0)$. A half-turn about the third axis gives the pairs
+\[
+             (0,\pm1,\phi),\qquad(\pm\phi,0,1).
+\]
+Cyclic permutation of the coordinates gives the triangles through $(1,\phi,0)$ and $(1,-\phi,0)$. Their squared sides are $1+(\phi\mp1)^2+\phi^2$, hence $4$ and $4\phi^2$. The same two lengths occur in both pictures.
+\par\medskip
+\noindent\vbox{\centerline{\input{choices.tex}}\vskip3pt
+\centerline{\small\itshape A half-turn on the left, a third-turn on the right. Both length ratios are $\frac{1+\sqrt{5}}{2}$.}}\par
+
+\[
+\renewcommand{\arraystretch}{1.04}\begin{array}{@{}ccclcr@{}}
+ \toprule
+ |S| & J_0 & \text{choices} & J & \frac{\text{degrees}}{p} & \text{covers}\\
+ \midrule
+ 1 & 1   &1& 1,\ C_2         &60,\ 30&2\\
+ 1 & C_5 &1& C_5,\ D_{10}    &12,\ 6&2\\
+ 2 & C_2 &2& C_2,\ C_2^2     &30,\ 15&4\\
+ 3 & C_3 &2& C_3,\ S_3       &20,\ 10&4\\
+ 5 & C_5 &1& C_5,\ D_{10}    &12,\ 6&2\\
+ \bottomrule
+\end{array}
+\]
+\centerline{\small\itshape Choices are counted up to the normalizer of $J_0$. Here $|D_{10}|=10$.}
+
+\medskip
+For $|S|=1$ the stabilizer of the chosen vertex is cyclic of order five. Its axis stabilizer has order ten, with all five reversing involutions conjugate under rotations about the axis. This gives the first two rows.
+
+For $|S|>1$ a subgroup $S_3$ cannot occur as $J_0$. Its three involutions reverse all six axes, since two reversing the same axis would have product of order five. A $D_{10}$ has orbits of sizes two and ten, both containing antipodes. This leaves cyclic $J_0$ of orders two, three and five. Subgroups of each order are conjugate. At order two discard the two orbits of antipodal vertices. The four remaining orbits pair up under negation. At order three there are also four orbits, paired in the same way. At order five discard the two poles and one pair of pentagons remains.
+
+In each case the normalizer has twice the order of $J_0$. For each eligible vertex there is an involution outside $J_0$ in its normalizer taking that vertex to its opposite. At orders two and three this follows from the four-group and $S_3$ calculations, respectively. At order five the two pentagons are exchanged by the reversing involutions. Thus the normalizer preserves each pair and exchanges its members. We may take $J$ equal to $J_0$ or to its normalizer. The list is exhaustive. The degree is $\frac{60p}{|J|}$, giving the stated degrees.
+
+In the second row no cycle has length $5p$. Dividing by $C_5$ leaves cycles of length $p$ at the poles and of length five elsewhere in the vertex fibre. The branch permutation still has order $5p$, the least common multiple. In fact every nonresidual cover retains all three orders. Its kernel in $G$ projects trivially to $A_5$, since otherwise it contains $[A_5,V]=V$. Nor can it contain $T^5$, whose conjugates span $V$.
+
+\section{Two pairs of cusps}
+The two rows of degree $12p$ can be distinguished on the classical modular curve $X^1(5)$. Indeed $X(5)\to X(1)$ has the spherical group $A_5$ and orders $2,3,5$, so after normalizing the branch values it is Klein's quotient. A cyclic subgroup of order five gives $R_0/C_5=X^1(5)$. The two poles give cusps of width one. The two pentagons give cusps of width five.
+
+Take $n=p$ in the construction of Atkin, Li and Long \cite[\S\S2.1--2.2]{ALL}. Their $X_p$ is the cyclic $p$-cover of $X^1(5)$ ramified just at the width-five cusps. There is only one such cover up to isomorphism over this line. This identifies the entry $|S|=5$, $J=C_5$ in the last row. Their diamond involution interchanges the two branch points. Its quotient gives the degree-$6p$ entry of the same row, since the lifts of the interchange differ by translations and are conjugate for odd $p$. In the second row, $|S|=1$, the branching takes place at the width-one pair instead. Congruence here refers throughout to $\Delta(2,3,5p)$.
+\par\medskip
+\noindent\vbox{\centerline{\input{cusps.tex}}\vskip6pt
+\centerline{\small\itshape Read upwards from the four cusp widths on $X^1(5)$. A \textcolor{crimson}{single lift} has index seven.}}\par
+\medskip
+At $p=7$ both maps have degree $84$. The left diagram gives $7^2\,5^{14}$ over the vertex value, the right $1^{14}\,35^2$. Both permutations have order $35$.
+
+\section{Counting the first positive genus}
+Equality $2g-2=p-3$ in the lower bound occurs precisely when
+\[
+                        r=1,\qquad b=4,\qquad D=C_2.
+\]
+Necessity was proved in \S8. Conversely the involution acts by $-1$ on $U$. It cannot fix a branch point on $R$, since then it would fix the unique point above it and centralize inertia. Its two fixed base points therefore give one fixed point each on $Y$. Equality follows.
+
+If $J_0=C_2,C_3$ or $C_5$, there are exactly two eligible pairs of opposite orbits. For $C_5$ these are the poles and the pentagons. Both pairs must survive. Choose one orbit in each pair and give them values $1,\alpha$ with $\alpha\in\F_p^\times$. The opposite orbits take the negative values. We must have $J=N_{A_5}(J_0)$, whose nontrivial coset reverses both pairs together. Thus different $\alpha$ give different covers. Each of the three groups contributes $p-1$.
+
+For $J_0=1$ the support consists of two axes. Their unordered pairs form one orbit since a rotation about one axis cycles the other five. The pair stabilizer has order four. A half-turn interchanges the chosen ends, and one other half-turn reverses both axes. Hence the stabilizer acts as $\pm I$ and the two signed interchanges $\pm\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. For $J$ generated by simultaneous reversal, the slope $\alpha$ is identified with $\alpha^{-1}$. This gives $\frac{p+1}{2}$ choices. Each interchange has just one negative eigenline, and the two subgroups remain distinct since the stabilizer is abelian. Altogether the multiplicities are
+\[
+\renewcommand{\arraystretch}{1.22}\begin{array}{@{}c|rrrr@{\qquad}r@{}}
+ \text{degree}&6p&10p&15p&30p&\text{total}\\
+ \midrule
+ \text{covers}&p-1&p-1&p-1&\frac{p+5}{2}&\textcolor{crimson}{\frac{7p-1}{2}}.
+\end{array}
+\]
+
+\section{The common Galois closure}
+Why should a cover of degree $6p$ still see the entire group of the cover of degree $60p$? Choose one end on each axis. Form the symmetric matrix $C$ with diagonal zero and off-diagonal entries $1$ for adjacent chosen ends and $-1$ otherwise. Changing an end negates the corresponding row and column. Hence $C$ commutes with the signed rotation action, and
+\[
+                               C^2=5I_6 .
+\]
+Indeed the Gram matrix of the six real unit vectors is $I_6+\frac{C}{\sqrt{5}}$. The sum of their outer products is scalar by icosahedral symmetry and has trace six, so the Gram matrix squares to twice itself. The resulting integer identity holds also over $\F_p$.
+
+Over $\overline{\F}_p$ the two eigenspaces are the two inequivalent constituents of the signed module, identified with its dual by the coordinate pairing. For every sphere in \S10 $W=\ker f$, where $f$ has entries $0,\pm1$ with support of size $1,2,3$ or $5$. It cannot be an eigenvector. For odd support take a zero coordinate. There $Cf$ is a sum of an odd number of signs, at most five, hence nonzero. For support two, either nonzero coordinate would force the eigenvalue to be $\pm1$.
+
+Thus $f$ has a nonzero component in each eigenspace. Since the summands are simple and inequivalent, the orbit of $f$ spans the dual. Consequently the core of $H$ meets $V$ trivially. Being normal it centralizes $V$, whose centralizer is $V$ by faithfulness of the $A_5$-action. Thus the core is trivial.
+
+\section{Why the list stops at the square}
+Now let $c=5p^a$. The calculation in \S\S4--6 is unchanged. Replace $5p$ by $5p^a$ in the roots of unity and $p-1$ by $\varphi(p^a)$ in the ramification index and field degree. Again $1-\zeta^5$ is a uniformizer in the full field. The first-order formula for $T^5$ is unchanged.
+
+In particular the cover at $\m^2$ is the same antipodal cover of Klein's sphere. It has third order $5p$, even if $a>1$.
+
+Work first at a level $\m^e$, $e\ge2$. Write $P_i$ for the kernel of reduction to $\m^i$ in the projective image. Each layer $P_i/P_{i+1}$ embeds in $\slt(B)$, by taking the traceless part of the coefficient of $\pi^i$. For $i+j<e$ the commutator of two elements starting with $1+\pi^i A$ and $1+\pi^j B'$ has first possible term
+\[
+                  1+\pi^{i+j}(AB'-B'A).
+\]
+Since the first layer is full and the traceless matrices are spanned by brackets, induction gives every layer in full.
+
+Take the stabilizer $H$ of a genus-zero cover and put $W$ equal to the image of $H\cap P_1$ in the first layer. The quotient for $HP_2$ is still a sphere by Riemann--Hurwitz. Thus $W$ is the whole layer or a hyperplane from the list of fourteen. We claim in either case that
+\[
+                \textcolor{crimson}{[W,W]=\slt(B)}
+\]
+where brackets denote their linear span. Here is a way to write down the brackets in the hyperplane case. Let $L$ be multiplication by $t$ on $\slt(B)$. It commutes with the rotations. In the signed basis any such operator is a linear combination of $I$ and $C$. Indeed the diagonal is constant, and for $i\ne j$ the ratio $\frac{L_{ij}}{C_{ij}}$ is unchanged by a rotation since both entries acquire the same signs. A rotation about one axis cycles the other five, so there is only one orbit of ordered pairs. As $t$ is nonscalar in $B$, the coefficient of $C$ is nonzero.
+
+Write $W=\ker f$. By \S13 the two forms $f$ and $fL$ are independent. Choose $z$ with $f(z)=0$ and $f(Lz)=1$. Subtracting $f(x)Lz$ projects $x$ onto $W$. Write $x'=x-f(x)Lz$ and put $u=L(f(x)y-f(y)x)$. Then
+\[
+                  [x,y]=[x',y']+[z,u'].
+\]
+Indeed $[Lz,y]=[z,Ly]$ and $[z,Lz]=0$. All four entries on the right belong to $W$. This proves the claim over $\F_p$, for a split or an inert prime.
+
+Thus $H\cap P_2$ fills the second layer if present. Bracketing with $H\cap P_1$ fills each successive layer. Working back from $P_e=1$ gives $P_2\subset H$. The obstruction to further lifting is the same one that gave a common Galois closure. Each of the fourteen forms sees both characters.
+
+Every level supported over $p$ divides some $\m^e$. The same proof for $W$ equal to the whole layer shows that no extra cover can lie above a residual sphere. There are nine residual covers, since $A_5$ has nine conjugacy classes of subgroups, including $1$ and $A_5$.
+
+\section{Primes away from the six axes}
+Return to $c=5^b m$ of \S2. The unit calculation of \S4 works with $\zeta_c$ in place of $\zeta_{5p}$ because $(c,6)=1$. Both orders are split maximal at every finite place. The group $\Delta_c$ is perfect by pairwise coprimality. So is its determinant-one lift. Its abelianization could only be generated by $-I_2$, but the latter is a square.
+
+At residue characteristic $\ell$ the projective orders are $2,3,r$, where $r=\frac{c}{\ell^{v_\ell(c)}}$. Indeed $r>1$ and is the order of the reduced eigenvalue ratio. A scalar generator would force the lifts to span a commutative algebra. By Dickson's classification \cite[Thm.~D]{Fa} the perfect projective residue group for $r>5$ is $S=\mathrm{PSL}_2(\F_q)$ in characteristic $\ell$, possibly over a subfield. In fact $\frac{\operatorname{tr}(T)^2}{\det T}-2=\lambda$ generates the residue field and is projectively invariant, so the subfield is the whole field. For $r=5$ the image is $A_5$. This occurs exactly for $c=5p^a$ at $\ell=p$.
+
+A list of Frohardt, Guralnick and Magaard \cite{FGM}, given in \cite[\S4.3]{Bu}, already restricts the groups $\mathrm{PSL}_2(\F_q)$ which can be composition factors of genus-zero monodromy. Among $q\ge49$ only $64$ occurs. In our problem this would still leave $(q,r)=(64,65)$ and, below $49$, $(25,13)$. We give a direct argument covering all $q$.
+
+Here is why reductions at several places cannot hide one another. Work in the simultaneous group of lifts before dividing by signs. Its projective residue image is a product of simple diagonal groups. Indeed on adding a simple factor to a subdirect product the new kernel is either the whole factor or trivial. In the latter case the new coordinate is a quotient of one earlier factor. Call the coordinates belonging to one diagonal group a block. For $r>5$ one has $q\ge25$, since $r\mid\frac{q\pm1}{\gcd(2,q-1)}$ and either $\ell=5$ or $r\ge25$. Within a block with $r>5$, $q$ is constant. Even and odd $q$ are distinguished by abelian and nonabelian involution centralizers respectively, and within each parity the order determines $q$.
+
+Take the inverse image of one simple diagonal group and repeatedly take commutator subgroups until the result $D$ is perfect. It still maps onto the simple group and is trivial off its block, since the residual kernels are solvable. The product of these supported subgroups is the whole group, as the remaining quotient is both perfect and solvable. This also handles a common sign. If only the icosahedral block survives, the common minus sign dies there and \S4 applies at every depth.
+
+\section{How many sheets can a rotation fix?}
+Suppose a block with $r>5$ moves a letter. For a group element $t$ write $f(t)$ for the fraction of letters it fixes. Write $y$ for its projection in $S$. For $y\ne1$ one of the following bounds holds uniformly.
+\[
+ \renewcommand{\arraystretch}{1.29}\begin{array}{ll}
+ \text{either}& f(t)\le \frac{1}{q}\quad\text{for all such }t,\\
+ \text{or}& f(t)\le \frac{|y^S\cap U|}{|y^S|}\quad\text{for one fixed }U<S .
+ \end{array}
+\]
+If the full point stabilizer maps to a proper subgroup $U<S$, project onto $S/U$ to get the second bound. Otherwise let $J$ be the stabilizer in $D$. Its image is normal in $S$. All $D$-orbits have the same size, greater than one. In any orbit having a $t$-fixed origin, $t$ acts by conjugation on the cosets of the stabilizer there. If $J$ has trivial image this projects to conjugation by $y$ on $S$, giving $\frac{1}{|y^S|}\le \frac{1}{q}$, the first bound.
+
+Suppose $J$ maps onto $S$. Put $N=\ker(D\to S)$, a nilpotent group since it lies in a product of principal $\ell$-groups and central signs. Take $J$ at a fixed origin as above. Then $D=NJ$, so $N$ is transitive on this orbit. Collapse the cosets to the abelian quotient
+\[
+                   A=N/\bigl([N,N](N\cap J)\bigr).
+\]
+It is nonzero, since a proper subgroup of a finite nilpotent group lies in a normal maximal subgroup of prime index. Conjugation by $J$ acts through $S$. Some simple constituent of $A$ is nontrivial as an $S$-module. Otherwise $S$ acts through a solvable group, hence trivially, and $D=NJ$ maps onto $A$, contradicting perfection.
+
+The only nontrivial constituent is the traceless space over $\F_q$ modulo its scalars, up to a change of coordinate on $S$. Indeed filter the principal kernels one coordinate and one power at a time. The sign layers are trivial as modules. Each principal layer lies in a traceless matrix space, a sum of copies over $\F_q$ after choosing a basis of the residue extension. A single copy modulo scalars is simple even over $\F_\ell$. Conjugate a nonscalar vector to have lower entry $d\ne0$. Conjugation by upper unipotents of parameter $z$ and $-z$, followed by subtraction of twice the original vector, gives $-2dz^2 E_{12}$ in odd characteristic. Squares span the field additively. In characteristic two one difference gives $dz^2E_{12}$ modulo scalars. The opposite unipotents now give the remaining directions.
+
+\looseness=-1 Refine the filtration on $A$ to composition factors for $\langle J,t\rangle$. By Jordan--Hölder a nontrivial factor for $S$ is one of the modules just described. In characteristic two the action of a representative $Y$ on the two off-diagonal entries is $\frac{Y^{(2)}}{\det Y}$, where the superscript squares each entry. Its kernel consists of scalars. On the chosen factor $t$ acts as $y$, since the other blocks commute with $D$ and $N$ acts trivially on its abelianization. Every nonidentity $y$ acts nontrivially and linearly over $\F_q$, so at most a fraction $\frac{1}{q}$ is fixed. This bound passes back to $A$ and the original orbit, since fixed fractions on a finite abelian group are at most those on any invariant section.
+
+\section{Excluding a sphere}
+Let $n$ denote the degree. On a cycle of length $l$ the powers with exponents $0\le i<d$ fix its letters $\,\bigl\lceil\frac{d}{l}\bigr\rceil$ times. Thus the number of cycles divided by $n$ is at most the average of $f(t^i)$ over these exponents, even if $d$ is only the order in a projection. If $F_2,F_3,F_r$ bound the respective fixed fractions for $0<i<d$, Riemann--Hurwitz gives
+\[
+ \frac{2g-2}{n}\ge\frac{1}{6}-\frac{1}{r}-
+       \left(\frac{F_2}{2}+\frac{2F_3}{3}+
+                             \frac{r-1}{r}F_r\right).
+\]
+\looseness=-1 For $q\ge49$ all three bounds may be taken to be $\frac{2}{q-1}$. Enlarge $U$ to a maximal proper subgroup. A point stabilizer gives at most $\frac{2}{q+1}$. By Dickson the other possibilities lie in a torus normalizer, an exceptional group of order at most $60$, or $\mathrm{PGL}_2(\F_s)$ with $s^2\le q$. A nontrivial class has at least $\frac{q(q-1)}{2}$ elements, and a semisimple class of order greater than two has at least $q(q-1)$, by the split and nonsplit centralizers. For a torus normalizer there are at most two in a noninvolution class. There are at most $\frac{q+3}{2}$ involutions for odd $q$, and at most $q+1$ for even $q$, when the involution class has size $q^2-1$. In the subfield group there are at most $s^2$ involutions, $s^2-1$ nonidentity unipotents and $s(s+1)$ elements of a given semisimple class of order greater than two. For the last count we distinguish two cases. The eigenlines are both rational or conjugate over a quadratic extension. Each unordered pair allows two eigenvalue ratios. In $A_4,S_4,A_5$ there are at most $24$ elements of any one order.
+
+If $\ell\ne5$, then $r\ge25$ and $r\mid\frac{q\pm1}{\gcd(2,q-1)}$. Thus $q\ge49$, since for even $q$ we have $r=c\ge35$ and $q\ge64$. The parenthesis is at most $\frac{13}{3(q-1)}<\frac{1}{6}-\frac{1}{r}$. For $\ell=5$ we have $r=m\ge7$. The same inequality works for $q\ge625$, and for $q=125$ unless $r=7$. For $q=25,125$ divisibility permits only $r=13$ and $r\in\{7,31\}$ respectively. We use the following bounds.
+{\small\[
+\renewcommand{\arraystretch}{1.49}\begin{array}{@{}cclccc@{}}
+ \toprule
+ q&r&\text{action or bound}& F_2&F_3&F_r\\
+ \midrule
+ 125&7&\text{all}&\frac{1}{63}&\frac{1}{125}&\frac{1}{125}\\
+ 25&13&\text{point stabilizer}&\frac{1}{13}&\frac{1}{13}&0\\
+ &&\text{other maximal subgroups}&\frac{1}{13}&\frac{1}{30}&\frac{1}{300}\\
+ &&\text{first bound of \S16}&\frac{1}{25}&\frac{1}{25}&\frac{1}{25}\\
+ \bottomrule
+\end{array}
+\]}
+At $125$ the elements of orders three and seven are nonsplit, with class size $15500$. Outside a point stabilizer the possible groups have at most twenty elements of order three and at most two in a class of order seven. At $25$ the three class sizes are $325,650,600$. Apart from the point stabilizer, subfield and exceptional groups have at most $25$ involutions and $20$ elements of order three, and none of order thirteen. The torus normalizers have orders $24,26$ and at most $13$ involutions each. At $q=5$ no such $r$ occurs.
+
+In each row the right side is nonnegative. The point stabilizer at $25$ gives exactly zero. For $c=65$ its action at a prime over five has cycle types $1^2\,2^{12}$, $1^2\,3^8$ and $13^2$. The genus is one. At the square over thirteen the least positive genus is six. This is why the positive-genus statement in \S2 specifies a level.
+
+Thus a sphere kills every block except the possible one at $p$ for $c=5p^a$. Together with \S14 this proves the classification.
+
+It also proves minimality. At any proposed level we can discard the other blocks. Omitting a prime above $p$, or taking it only once, loses its three-dimensional constituent in the first layer after enlarging to $\m^e$. Indeed a first-layer vector supported at the missing prime can be lifted to be identically trivial at the other prime, correcting one coefficient at a time by fullness of the deeper layers. The fourteen hyperplanes use both geometric constituents. In the inert case the single prime must likewise occur at least twice. Hence $\m^2$ divides every level giving one of the fourteen.
+
+There is a shorter answer to the question about $I(z^{49})$ in \S1. It also works for $I(z^m)$ whenever $m>1$ and $(m,30)=1$. If this is a congruence map for $\Delta_{5m}$, then the intermediate map $I(w)$, with $w=z^m$, gives a quotient $A_5$ of the realizing group. The residue kernels are solvable. Thus \S15 forces $m=p^a$. The only block mapping onto $A_5$ is the one at $p$.
+
+Above the $w$-line the cyclic cover has degree $m$. The kernel of the quotient onto $A_5$ therefore has a cyclic quotient of order $m$. The other perfect blocks die in this quotient, as does the common sign. Enlarge the level at $p$ to $\m^e$ with $e\ge2$. In the projective block the kernel is now $P_1$, and the bracket calculation of \S14 gives $[P_1,P_1]=P_2$. Thus its abelianization has exponent $p$. We must have $m=p$, which excludes $49$.
+
+\section{The golden rectangle}
+Choose two axes. Their four ends form a rectangle. After scaling the short side to one, the long side is $\phi=\frac{1+\sqrt{5}}{2}$, by the usual coordinates $(\pm1,\pm\phi,0)$ and their cyclic permutations. Write $-u$ for the antipode of $u$ on the sphere. For these four points a squared length ratio gives a projective invariant.
+\[
+ [u,-u;v,-v]=-\frac{\|u-v\|^2}{\|u+v\|^2}
+                      \ \in\ \{-\phi^{-2},-\phi^2\}.
+\]
+Indeed rotate $u$ to the stereographic coordinate zero. If $v$ has coordinate $z$, its antipode has coordinate $-\frac{1}{\bar z}$, so the cross-ratio is $-|z|^2$. The two chord squares add to the squared diameter.
+\par\medskip
+\noindent\vbox{\centerline{\scalebox{0.94}{\input{rectangle.tex}}}\vskip4pt
+\centerline{\small\itshape Follow the \textcolor{crimson}{marked side}. The two cross-ratios are the roots of $X^2+3X+1$.}}\par\medskip
+
+The rectangle is visible to Galois. In the coordinate $w$ on Klein's sphere the ten nonpolar vertices are
+\[
+      A_j=\phi^{-1}\xi^j,\qquad B_j=-\phi\xi^j,
+                   \qquad \xi=\zeta_5,\quad j\in\mathbb Z/5 .
+\]
+They are the roots of $w^{10}+11w^5-1$, with $A_j$ opposite $B_j$. The generator $\sigma:\xi\mapsto\xi^2$ exchanges the two rings, doubles their indices and fixes the poles. It preserves antipodes. By the cross-ratio it exchanges every edge with a long chord. Its square is the antipodal permutation followed by the half-turn $w\mapsto-\frac{1}{w}$.
+
+\section{The arithmetic of every intermediate cover}
+The field of moduli of a cover is the fixed field of the automorphisms preserving its isomorphism class over the marked line. For every intermediate cover at $\m^2$ this field is $\Q$ or $\Q(\sqrt5)$, and the cover has a model over that field.
+
+To see the action, take the splitting field of $I(z^p)=t$ over $\overline{\Q}(t)$, with $w=z^p$ and $t=I(w)$. Its geometric group is $V\rtimes A_5$. Every automorphism $\gamma$ of the constants lifts fixing $w$, since the splitting field is normal over $\Q(t)$. The choices differ by $V$. Fix a complement $A$ to $V$. The translations act simply transitively on the complements, by Schur--Zassenhaus and $V^A=0$. Thus exactly one lift preserves $A$. Uniqueness gives a continuous group section, since the closed subgroup of such lifts maps bijectively to the compact Galois group.
+
+On the inertia vectors this lift acts by
+\[
+                          v_u\longmapsto\chi_p(\gamma)v_{\gamma u},
+\]
+where $\chi_p$ describes the action on $p$th roots of unity. This follows by taking a local parameter upstairs in which the positive inertia generator acts by multiplication by $\exp\bigl(\frac{2\pi i}{p}\bigr)$. A scalar preserves every subspace. The action on a pair $(W,J)$ is therefore the signed permutation of the axes and its conjugation on the rotations. Compare the multiplier calculation for a different family of dessins in \cite{ST}.
+
+The antipode acts by a scalar and rotations preserve each class. Thus $\sigma^2$ acts trivially on classes. For the fourteen spheres, the singletons and pentagons give six fixed classes. The two lengths in \S10 are interchanged, giving four conjugate pairs. This proves the field assertion of the theorem.
+
+For descent over $\Q(\sqrt5)$, correct the lifts over $\sigma^2$ by the half-turn above. Its square is one and it commutes with $\sigma^2$, so the corrected lifts still form a section and now preserve $W\rtimes J$. For a rational class choose a rotation $g$ such that $\tau=g\sigma$ preserves the pair. Then $\tau^2$ is the antipode times a rotation of order $1,2,3$ or $5$. Thus $\tau^{60}=1$. Replace $\tau$ by $\tau^{45}$. It preserves the pair and lies in the same coset since $45\equiv1\bmod4$, and now $\tau^4=1$. Thus, with the new $g$,
+\[
+                        g\,\sigma(g)\,\sigma^2(g)\,\sigma^3(g)=1
+\]
+by faithfulness on the vertices. Correct lifts over $\sigma$ by $g$ and over its powers by the successive products. This identity is exactly the compatibility required of a section. In both cases the section stabilizes the subfield fixed by $W\rtimes J$. Choose finitely many generators for this field over $\overline{\Q}(t)$. By continuity an open normal subgroup fixes them and the coefficients of their defining relations. They give a model over its fixed number field. The section gives descent data for the remaining finite Galois group. Its invariants give the desired model. The assertion concerns the map, without a choice of coordinate on the source.
+
+\section{Five or none}
+A second arithmetic distinction occurs at the first positive genus. Exactly \emph{five} of those covers have rational field of moduli if $p\equiv1\bmod4$, and \emph{none} if $p\equiv3\bmod4$.
+
+Consider the slopes in \S12. A signed permutation induced by $\sigma$ anticommutes with $C$ because it exchanges the two lengths. For $J_0$ of order two or three compose with a rotation so as to preserve $J_0$. On its fixed plane in the dual, take the short orbit first and orient the other so that the off-diagonal entries are positive. The diagonal entries count neighbours minus non-neighbours. With $C^2=5I$ this gives the following restrictions.
+\[
+ C_2:\begin{pmatrix}1&2\\2&-1\end{pmatrix},\qquad
+ C_3:\begin{pmatrix}2&1\\1&-2\end{pmatrix},\qquad
+ C_5:\begin{pmatrix}0&5\\1&0\end{pmatrix}.
+\]
+For the last matrix take the pole and its adjacent pentagon. In the first two planes the signed interchange must have opposite signs by anticommutation. The slope therefore goes to $-\frac{1}{\alpha}$. On the last plane $\sigma$ fixes the pole and exchanges the pentagons, giving $-\alpha$.
+
+When $J_0=1$, take the pole axis and the axis through $A_0$. The permutation $\sigma$ reverses just the second. It interchanges the two signed interchanges and takes $[\alpha]$ to $[-\alpha]$ modulo inversion for simultaneous reversal. Thus $\alpha^2=-1$ contributes two roots in each of the first two planes and one unordered pair in the last calculation.
+
+These same matrices locate the covers with smaller Galois closure. If five is a square modulo $p$, each plane has two eigenlines, both of nonzero finite slope. For support two an eigenvector is impossible, since the corresponding principal submatrix squares to the identity. Thus exactly six covers at the first positive genus see just one three-dimensional constituent, in three conjugate pairs. If five is a nonsquare all see both constituents.
+
+At eleven take the first matrix. Its eigenvalues are $4$ and $-4$, and its eigenlines have slopes $7$ and $3$. Indeed $7\cdot3=-1$ in $\F_{11}$. The conjugation that interchanged an edge and a long chord now exchanges two covers of genus five and degree $165$.
+
+\section{The two poles again}
+In Klein's coordinates \cite{K} write $u=z^{5p}$ and put
+\[
+ P=u^4-228u^3+494u^2+228u+1,\qquad
+ Q=u^6+522u^5-10005u^4-10005u^2-522u+1.
+\]
+Then
+\[
+ I(z^p)=1+\frac{P^3}{1728u(u^2+11u-1)^5}
+       =\frac{Q^2}{1728u(u^2+11u-1)^5}.
+\]
+The two rings in the opening diagram come from the two roots of $u^2+11u-1$. At zero the denominator has order $5p$ in $z$. At each point on the rings it has order five. At infinity the numerator has degree $60p$ and the denominator degree $55p$, giving the other pole of order $5p$. The three cycle types in order over $0,1,\infty$ are
+\[
+                  2^{30p},\qquad 3^{20p},\qquad 5^{10p}(5p)^2 .
+\]
+
+For $\Delta_{5p}$ each of the $10p$ short cycles over the vertex value gives a cone point of order $p$ on the source orbifold. The two long cycles give ordinary points. For $\Delta_{5p^a}$ these orders become $p^a$ and $p^{a-1}$ respectively. The map is unchanged.
+
+\par\medskip
+\noindent\textit{AI acknowledgment.} Astra 6.2 and more recently, Astra 6.3, have substantially helped improve and extend my hypotheses present in their final form in this paper.
+
+\begin{thebibliography}{99}
+\bibitem{ALL} A. O. L. Atkin, W.-C. W. Li and L. Long, \href{https://arxiv.org/pdf/math/0512614}{On Atkin and Swinnerton-Dyer congruence relations (2)}, Math. Ann. \textbf{340} (2008), 335--358.
+\bibitem{Bu} T. C. Burness, \href{https://seis.bristol.ac.uk/~tb13602/docs/burness_proceedings_4.pdf\#page=36}{Simple groups, fixed point ratios and applications}, \S4.3.
+\bibitem{CV} P. L. Clark and J. Voight, \href{https://jvoight.github.io/articles/triangle-031622.pdf}{Algebraic curves uniformized by congruence subgroups of triangle groups}, Trans. Amer. Math. Soc. \textbf{371} (2019), 33--82.
+\bibitem{Err} P. L. Clark and J. Voight, \href{https://jvoight.github.io/articles/triangle-errata.pdf}{Errata and addenda to \emph{Algebraic curves uniformized by congruence subgroups of triangle groups}}, 6 June 2026, items 1, 2 and 5.
+\bibitem{DR} J. Duque-Rosero, \href{https://juanitaduquer.github.io/Documents/PhDThesis.pdf\#page=68}{Triangular modular curves of low genus and geometric quadratic Chabauty}, Ph.D. thesis, Dartmouth College, 2023.
+\bibitem{DV1} J. Duque-Rosero and J. Voight, \href{https://arxiv.org/pdf/2203.08593v1}{Triangular modular curves of small genus}, arXiv:2203.08593v1, 16 March 2022, pp.~2, 4, 6.
+\bibitem{DV} J. Duque-Rosero and J. Voight, \href{https://doi.org/10.1007/s40993-022-00395-w}{Triangular modular curves of small genus}, Res. Number Theory \textbf{9} (2023), article 3. See also \href{https://arxiv.org/pdf/2203.08593v2\#page=3}{arXiv:2203.08593v2}, pp.~2--4.
+\bibitem{Fa} X. Faber, \href{https://arxiv.org/pdf/1112.1999\#page=4}{Finite $p$-irregular subgroups of $\mathrm{PGL}_2(k)$}, arXiv:1112.1999.
+\bibitem{FGM} D. Frohardt, R. Guralnick and K. Magaard, \emph{Genus 0 actions of groups of Lie rank 1}, Proc. Sympos. Pure Math. \textbf{70} (2002), 449--483.
+\bibitem{J} G. A. Jones, \href{https://arxiv.org/pdf/1201.5245\#page=13}{Elementary abelian regular coverings of Platonic maps. Case I, ordinary representations}, J. Algebraic Combin. \textbf{41} (2015), 461--491.
+\bibitem{K} F. Klein, \emph{Vorlesungen \"uber das Ikosaeder und die Aufl\"osung der Gleichungen vom f\"unften Grade}, Teubner, Leipzig, 1884, Part I.
+\bibitem{ST} L. Schneps and D. Tiwari, \href{https://hexagonmath.org/2611.01472v1}{Cyclotomic Galois actions on nonregular dessins}, Hexagon 2611.01472v1 (2026), Theorem~1.4.
+\end{thebibliography}
+\end{document}

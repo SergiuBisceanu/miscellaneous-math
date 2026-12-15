@@ -4,7 +4,11 @@ Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBiscean
 
 | Paper | Result | Source and proof |
 |---|---|---|
+| [Fourteen covers from Klein’s icosahedron](papers/fourteen-covers/paper.pdf) | The seventh power gives a congruence sphere of degree $420$. The forty-ninth fails at every level. The paper classifies the spheres for $(2,3,c)$ when $c$ is prime to six and divisible by five and another prime. | [TeX](papers/fourteen-covers/paper.tex) · [Lean](THEOREMS.md#fourteen-covers) · [Calculations](checks/fourteen-covers) |
+| [Finiteness for two classes of triangular modular covers](papers/triangular-finiteness/paper.pdf) | The degree is bounded in fixed genus under primewise order retention or full local product containment. In the first class exactly five maps recur for infinitely many signatures. | [TeX](papers/triangular-finiteness/paper.tex) · [Lean](THEOREMS.md#triangular-finiteness) · [Calculations](checks/triangular-finiteness) |
 | [Null sextics and Hitchin’s icosahedron](papers/two-icosahedra/paper.pdf) | The plane of the cubic is tangent to the Schur quadric precisely when the sextic is null. | [Question](https://arxiv.org/pdf/1504.07998v1#page=8) · [TeX](papers/two-icosahedra/paper.tex) · [Lean](THEOREMS.md#null-sextics-and-hitchins-icosahedron) |
 | [The volume of the stable ball in genus two](papers/stable-ball/paper.pdf) | At area one the sharp infimum is $2\pi^2/3$. Two equal flat tori joined by a thin neck approach it. | [TeX](papers/stable-ball/paper.tex) · [Lean](THEOREMS.md#the-volume-of-the-stable-ball-in-genus-two) |
+
+The two triangular papers count maps over the ordered three-point line. The first uses order retention at the whole ideal for its counterexamples. The second explains how the conclusion changes under stronger hypotheses.
 
 The [theorem guide](THEOREMS.md) lists the hypotheses of each certificate and the commands for reproducing the proofs and calculations.

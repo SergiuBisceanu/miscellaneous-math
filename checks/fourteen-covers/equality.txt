@@ -1,0 +1,6 @@
+p= 7  genus zero: 14 full spans   genus  3:  24   degree/p -> count: {6: 6, 10: 6, 15: 6, 30: 6}
+p=11  genus zero: 14 full spans   genus  5:  38   degree/p -> count: {6: 10, 10: 10, 15: 10, 30: 8}
+p=13  genus zero: 14 full spans   genus  6:  45   degree/p -> count: {6: 12, 10: 12, 15: 12, 30: 9}
+p=19  genus zero: 14 full spans   genus  9:  66   degree/p -> count: {6: 18, 10: 18, 15: 18, 30: 12}
+p=29  genus zero: 14 full spans   genus 14: 101   degree/p -> count: {6: 28, 10: 28, 15: 28, 30: 17}
+p=31  genus zero: 14 full spans   genus 15: 108   degree/p -> count: {6: 30, 10: 30, 15: 30, 30: 18}

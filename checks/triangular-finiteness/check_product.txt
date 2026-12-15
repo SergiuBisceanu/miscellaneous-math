@@ -1,0 +1,10 @@
+Integral polynomial identities passed.
+Z/2: 5 matrices with v(c)=h, 0 retained triples.
+Z/4: 74 matrices with v(c)=h, 1520 retained triples.
+F2[u]/u^3: 1172 matrices with v(c)=h, 369216 retained triples.
+Z/3: 38 matrices with v(c)=h, 120 retained triples.
+F2[u]/u^5: 8 matrices with v(c)=h, 236928 retained triples.
+Z/32: 8 matrices with v(c)=h, 236800 retained triples.
+Z/27: 6 matrices with v(c)=h, 103950 retained triples.
+At delta >= 1/252, m <= 640094321897275392 q^(7h).
+Depth-three commutator and product estimate constants passed.

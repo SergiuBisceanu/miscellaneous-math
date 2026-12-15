@@ -1,0 +1,173 @@
+\begin{tikzpicture}[x=1pt,y=1pt,scale=1.065,line join=round,line cap=round,
+  pole axis/.style={draw=platecrimson,line width=.85pt},
+  near arc/.style={draw=black!48,line width=.46pt},
+  far arc/.style={draw=black!38,line width=.42pt,dash pattern=on 1.65pt off 1.6pt},
+  near edge/.style={draw=black!65,line width=.67pt},
+  far edge/.style={draw=black!41,line width=.48pt,dash pattern=on 2.45pt off 2pt}]
+  \definecolor{platecrimson}{HTML}{991F37}
+  % Inverse stereographic coordinates for w=z^7, with w=0 at the south pole.
+  % Set phi=(1+sqrt(5))/2. Vertex j has argument j*pi/5 and modulus
+  % phi^((-1)^(j+1)), so u=w^5 satisfies u^2+11u-1=0 away from the poles.
+  % The heights are +/-tanh(log(phi)/7) on the left and +/-1/sqrt(5) on
+  % the right. Project (X,Y,Z) to (X,Y sin(40 deg)+Z cos(40 deg)), with
+  % unit radius 72 pt. Both views then turn clockwise by 12 degrees.
+  \path[use as bounding box] (-201,-93) rectangle (201,75);
+  \begin{scope}[xshift=-127pt,rotate=-12.0]
+  \draw[draw=black!50,line width=.58pt] (0,0) circle (72pt);
+  % Two reference meridians of longitude +/-9*pi/35.
+  \begin{scope}[cm={0.69106,-0.4646,0,0.76604,(0,0)}]
+    \draw[black!24,line width=.39pt] (54.55174,-46.99051) arc[start angle=-40.74139,delta angle=180,radius=72pt];
+    \draw[black!23,line width=.38pt,dash pattern=on 1.65pt off 1.6pt] (-54.55174,46.99051) arc[start angle=139.25861,delta angle=180,radius=72pt];
+  \end{scope}
+  \begin{scope}[cm={0.69106,0.4646,0,0.76604,(0,0)}]
+    \draw[black!24,line width=.39pt] (54.55174,46.99051) arc[start angle=40.74139,delta angle=180,radius=72pt];
+    \draw[black!23,line width=.38pt,dash pattern=on 1.65pt off 1.6pt] (-54.55174,-46.99051) arc[start angle=220.74139,delta angle=180,radius=72pt];
+  \end{scope}
+  \draw[far arc] (71.71041,6.45109) arc[start angle=3.30947,end angle=176.69053,x radius=71.83021pt,y radius=46.17157pt];
+  \draw[near arc] (-71.71041,6.45109) arc[start angle=176.69053,end angle=363.30947,x radius=71.83021pt,y radius=46.17157pt];
+  \draw[far arc] (71.71041,-6.45109) arc[start angle=-3.30947,end angle=183.30947,x radius=71.83021pt,y radius=46.17157pt];
+  \draw[near arc] (-71.71041,-6.45109) arc[start angle=183.30947,end angle=356.69053,x radius=71.83021pt,y radius=46.17157pt];
+  \draw[pole axis] (0,55.1552) -- (0,-55.1552);
+  \node[text=platecrimson,fill=white,inner sep=.65pt,font=\small] at (0,64.1) {$\infty$};
+  \node[text=platecrimson,fill=white,inner sep=.65pt,font=\small] at (0,-64.1) {$0$};
+  \fill[platecrimson] (0,55.1552) circle (2.43pt);
+  \fill[platecrimson] (0,-55.1552) circle (2.43pt);
+  % Each group of seven maps to one target vertex, in order v0 to v9.
+  \fill[black]
+    (71.83021,-3.78566) circle (1.22pt)
+    (44.7854,32.31273) circle (1.22pt)
+    (-15.98372,41.22829) circle (1.22pt)
+    (-64.71678,16.24743) circle (1.22pt)
+    (-64.71678,-23.81875) circle (1.22pt)
+    (-15.98372,-48.79961) circle (1.22pt)
+    (44.7854,-39.88404) circle (1.22pt);
+  \fill[black]
+    (71.54104,7.92444) circle (1.22pt)
+    (39.57104,42.31921) circle (1.22pt)
+    (-22.19675,47.69743) circle (1.22pt)
+    (-67.24994,20.00918) circle (1.22pt)
+    (-61.66255,-19.89571) circle (1.22pt)
+    (-9.642,-41.96804) circle (1.22pt)
+    (49.63917,-29.58691) circle (1.22pt);
+  \fill[black]
+    (70.67586,4.45859) circle (1.22pt)
+    (34.03808,36.87282) circle (1.22pt)
+    (-28.23107,38.67038) circle (1.22pt)
+    (-69.24165,8.49768) circle (1.22pt)
+    (-58.11186,-30.92462) circle (1.22pt)
+    (-3.22265,-49.91073) circle (1.22pt)
+    (54.09328,-34.16372) circle (1.22pt);
+  \fill[black]
+    (69.24165,16.069) circle (1.22pt)
+    (28.23107,46.24169) circle (1.22pt)
+    (-34.03808,44.44413) circle (1.22pt)
+    (-70.67586,12.02991) circle (1.22pt)
+    (-54.09328,-26.5924) circle (1.22pt)
+    (3.22265,-42.33942) circle (1.22pt)
+    (58.11186,-23.35331) circle (1.22pt);
+  \fill[black]
+    (67.24994,12.43787) circle (1.22pt)
+    (22.19675,40.12611) circle (1.22pt)
+    (-39.57104,34.7479) circle (1.22pt)
+    (-71.54104,0.35313) circle (1.22pt)
+    (-49.63917,-37.15823) circle (1.22pt)
+    (9.642,-49.53936) circle (1.22pt)
+    (61.66255,-27.46702) circle (1.22pt);
+  \fill[black]
+    (64.71678,23.81875) circle (1.22pt)
+    (15.98372,48.79961) circle (1.22pt)
+    (-44.7854,39.88404) circle (1.22pt)
+    (-71.83021,3.78566) circle (1.22pt)
+    (-44.7854,-32.31273) circle (1.22pt)
+    (15.98372,-41.22829) circle (1.22pt)
+    (64.71678,-16.24743) circle (1.22pt);
+  \fill[black]
+    (61.66255,19.89571) circle (1.22pt)
+    (9.642,41.96804) circle (1.22pt)
+    (-49.63917,29.58691) circle (1.22pt)
+    (-71.54104,-7.92444) circle (1.22pt)
+    (-39.57104,-42.31921) circle (1.22pt)
+    (22.19675,-47.69743) circle (1.22pt)
+    (67.24994,-20.00918) circle (1.22pt);
+  \fill[black]
+    (58.11186,30.92462) circle (1.22pt)
+    (3.22265,49.91073) circle (1.22pt)
+    (-54.09328,34.16372) circle (1.22pt)
+    (-70.67586,-4.45859) circle (1.22pt)
+    (-34.03808,-36.87282) circle (1.22pt)
+    (28.23107,-38.67038) circle (1.22pt)
+    (69.24165,-8.49768) circle (1.22pt);
+  \fill[black]
+    (54.09328,26.5924) circle (1.22pt)
+    (-3.22265,42.33942) circle (1.22pt)
+    (-58.11186,23.35331) circle (1.22pt)
+    (-69.24165,-16.069) circle (1.22pt)
+    (-28.23107,-46.24169) circle (1.22pt)
+    (34.03808,-44.44413) circle (1.22pt)
+    (70.67586,-12.02991) circle (1.22pt);
+  \fill[black]
+    (49.63917,37.15823) circle (1.22pt)
+    (-9.642,49.53936) circle (1.22pt)
+    (-61.66255,27.46702) circle (1.22pt)
+    (-67.24994,-12.43787) circle (1.22pt)
+    (-22.19675,-40.12611) circle (1.22pt)
+    (39.57104,-34.7479) circle (1.22pt)
+    (71.54104,-0.35313) circle (1.22pt);
+  % Seven preimages of the circled vertex v3.
+  \draw[fill=white,draw=platecrimson,line width=.78pt]
+    (69.24165,16.069) circle (1.90pt)
+    (28.23107,46.24169) circle (1.90pt)
+    (-34.03808,44.44413) circle (1.90pt)
+    (-70.67586,12.02991) circle (1.90pt)
+    (-54.09328,-26.5924) circle (1.90pt)
+    (3.22265,-42.33942) circle (1.90pt)
+    (58.11186,-23.35331) circle (1.90pt);
+  \end{scope}
+  \draw[black,line width=.6pt,->,>=stealth] (-33,0) -- (33,0) node[midway,above=3pt] {$w=z^7$};
+  \begin{scope}[xshift=127pt,rotate=-12.0]
+  \coordinate (v0) at (64.39876,-24.66616);
+  \coordinate (v1) at (52.09969,48.99736);
+  \coordinate (v2) at (19.90031,14.70257);
+  \coordinate (v3) at (-19.90031,64.03488);
+  \coordinate (v4) at (-52.09969,-0.33495);
+  \coordinate (v5) at (-64.39876,24.66616);
+  \coordinate (v6) at (-52.09969,-48.99736);
+  \coordinate (v7) at (-19.90031,-14.70257);
+  \coordinate (v8) at (19.90031,-64.03488);
+  \coordinate (v9) at (52.09969,0.33495);
+  \coordinate (v10) at (0,55.1552);
+  \coordinate (v11) at (0,-55.1552);
+  % An edge is dashed exactly when both incident faces point away.
+  \draw[far edge]
+    (v0) -- (v2)   (v0) -- (v11)   (v1) -- (v2)
+    (v2) -- (v3)   (v2) -- (v4)   (v2) -- (v11)
+    (v3) -- (v4)   (v4) -- (v5)   (v4) -- (v6)
+    (v4) -- (v11)   (v6) -- (v11)   (v8) -- (v11);
+  \draw[near edge]
+    (v0) -- (v1)   (v0) -- (v8)   (v0) -- (v9)
+    (v1) -- (v3)   (v1) -- (v9)   (v1) -- (v10)
+    (v3) -- (v5)   (v3) -- (v10)   (v5) -- (v6)
+    (v5) -- (v7)   (v5) -- (v10)   (v6) -- (v7)
+    (v6) -- (v8)   (v7) -- (v8)   (v7) -- (v9)
+    (v7) -- (v10)   (v8) -- (v9)   (v9) -- (v10);
+  \draw[pole axis] (0,55.1552) -- (0,-55.1552);
+  \node[text=platecrimson,fill=white,inner sep=.65pt,font=\small] at (0,70.0) {$\infty$};
+  \node[text=platecrimson,fill=white,inner sep=.65pt,font=\small] at (0,-70.0) {$0$};
+  \fill[platecrimson] (0,55.1552) circle (2.43pt);
+  \fill[platecrimson] (0,-55.1552) circle (2.43pt);
+  \fill[black]
+    (v0) circle (1.84pt)
+    (v1) circle (1.84pt)
+    (v2) circle (1.84pt)
+    (v3) circle (1.84pt)
+    (v4) circle (1.84pt)
+    (v5) circle (1.84pt)
+    (v6) circle (1.84pt)
+    (v7) circle (1.84pt)
+    (v8) circle (1.84pt)
+    (v9) circle (1.84pt);
+  \draw[fill=white,draw=platecrimson,line width=1pt] (v3) circle (3.15pt);
+  \end{scope}
+  \node[font=\small] at (-127,-84) {Two rings of $35$};
+  \node[font=\small] at (127,-84) {Two pentagons};
+\end{tikzpicture}%

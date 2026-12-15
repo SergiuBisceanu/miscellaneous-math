@@ -1,6 +1,6 @@
 name = "miscellaneousMath"
 version = "0.1.0"
-defaultTargets = ["StableBall", "TwoIcosahedra"]
+defaultTargets = ["StableBall", "TwoIcosahedra", "FourteenCovers", "TriangularFiniteness"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,9 @@ name = "StableBall"
 
 [[lean_lib]]
 name = "TwoIcosahedra"
+
+[[lean_lib]]
+name = "FourteenCovers"
+
+[[lean_lib]]
+name = "TriangularFiniteness"

@@ -1,0 +1,53 @@
+\begin{tikzpicture}[x=1pt,y=1pt,scale=1.072,line cap=round,line join=round,
+  hidden wire/.style={draw=black!31,line width=.39pt,dash pattern=on 1.65pt off 1.45pt},
+  front wire/.style={draw=black!47,line width=.49pt},
+  chosen chord/.style={draw=choicecrimson,line width=1.26pt,
+    preaction={draw=white,line width=2.15pt}}]
+  \definecolor{choicecrimson}{HTML}{991F37}
+  \path[use as bounding box] (-200,-58) rectangle (200,38);
+  % Orthographic projection along (1,1,1) of cyclic permutations of (+/-1,+/-phi,0).
+  % The common roll puts the two triangles upright. In both pairs the length ratio is phi.
+  % The two sets on the left are orbits under (x,y,z) -> (-x,-y,z).
+  % The two on the right are orbits under (x,y,z) -> (z,x,y).
+  \foreach \shiftx/\firstv/\secondv/\thirdv in
+    {-166/5/7/-1,-69/10/11/-1,69/3/7/11,166/2/6/10}{
+    \begin{scope}[xshift=\shiftx pt]
+      \coordinate (q0) at (0,-21.93931);
+      \coordinate (q1) at (-30.74265,17.74927);
+      \coordinate (q2) at (30.74265,-17.74927);
+      \coordinate (q3) at (0,21.93931);
+      \coordinate (q4) at (19.00000,10.96966);
+      \coordinate (q5) at (0,-35.49855);
+      \coordinate (q6) at (0,35.49855);
+      \coordinate (q7) at (-19.00000,-10.96966);
+      \coordinate (q8) at (-19.00000,10.96966);
+      \coordinate (q9) at (30.74265,17.74927);
+      \coordinate (q10) at (-30.74265,-17.74927);
+      \coordinate (q11) at (19.00000,-10.96966);
+      \draw[hidden wire]
+        (q0) -- (q2)   (q0) -- (q4)   (q0) -- (q5)
+        (q0) -- (q8)   (q0) -- (q10)   (q1) -- (q8)
+        (q2) -- (q4)   (q4) -- (q6)   (q4) -- (q8)
+        (q4) -- (q9)   (q6) -- (q8)   (q8) -- (q10);
+      \draw[front wire]
+        (q1) -- (q3)   (q1) -- (q6)   (q1) -- (q7)
+        (q1) -- (q10)   (q2) -- (q5)   (q2) -- (q9)
+        (q2) -- (q11)   (q3) -- (q6)   (q3) -- (q7)
+        (q3) -- (q9)   (q3) -- (q11)   (q5) -- (q7)
+        (q5) -- (q10)   (q5) -- (q11)   (q6) -- (q9)
+        (q7) -- (q10)   (q7) -- (q11)   (q9) -- (q11);
+      \foreach \iv in {0,...,11} \fill[black!53] (q\iv) circle (.81pt);
+      \ifnum\thirdv<0
+        \draw[chosen chord] (q\firstv) -- (q\secondv);
+      \else
+        \draw[chosen chord] (q\firstv) -- (q\secondv) -- (q\thirdv) -- cycle;
+        \fill[choicecrimson] (q\thirdv) circle (2.12pt);
+      \fi
+      \fill[choicecrimson] (q\firstv) circle (2.12pt) (q\secondv) circle (2.12pt);
+    \end{scope}
+  }
+  \node[font=\small] at (-166,-49) {Edge};
+  \node[font=\small] at (-69,-49) {Long chord};
+  \node[font=\small] at (69,-49) {Face};
+  \node[font=\small] at (166,-49) {Long triangle};
+\end{tikzpicture}%
