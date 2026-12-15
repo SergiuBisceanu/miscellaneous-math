@@ -72,7 +72,19 @@ $$
 \operatorname{Sym}^6(r)\frac{p_i(sX,tY)}{s^{2-i}t^i}
 $$
 
-have degree four and remain independent at the two endpoints by their distinct surviving monomials. Pairing them with the fixed four-dimensional space $W$ gives the rows in the certificate. Their exterior product is $T$ up to scale, since the denominators multiply to $(st)^3$.
+have degree four and remain independent at the two endpoints by their distinct surviving monomials. The exterior product of the columns is $\Theta$ up to scale, since the denominators multiply to $(st)^3$. Pairing the columns with the fixed four-dimensional space $W$ gives the rows in the certificate.
+
+### The product on Bring’s curve
+
+The paper proves the birational description in §9, the criterion with two triples in §11 and the classification in §12. These geometric arguments are outside the Lean certificate.
+
+[The face product check](checks/face_product.py) verifies both examples in §11 and an identity on the whole curve. Use the frame of §11 with upward unit normals, put $e_5=\prod_i c_i$ and normalise the binary discriminant by $\delta(F_*)=2^6 5^5$. Then
+
+$$
+\delta(F)=2^5\left(3^{15}5^7\sqrt{5}\,P(F)-5^{10}e_5^2\right).
+$$
+
+The four basis cubics are $F_*,F_\infty$ and their images under $p\leftrightarrow q$. The script leaves their four coefficients free. A resultant multiplies the five face values in each orbit of the turn about the north pole. The Fourier expansion gives $\sum c_i=0$ automatically. Reducing the difference between the two sides modulo $\sum c_i^2=\sum c_i^3=0$ gives zero over the rationals.
 
 ### Reproducing the figures and checks
 
@@ -82,7 +94,7 @@ The [drawing of the two tangents](papers/two-icosahedra/figures/tangents.py) use
 
 The [calculation of three line sections](checks/pencils.py) uses exact arithmetic over $\mathbb Q(\sqrt{5})$ to check that the 24, 24 and 18 residual roots are simple and avoid singular matrices and shared axes. The [plotting code](papers/two-icosahedra/figures/tracks.py) derives the section polynomial in both variables exactly, then follows the roots numerically at two step sizes. The three highlighted paths agree to within $10^{-8}$ at the common steps.
 
-[The independent comparison](checks/chs_check.py) reconstructs the invariant from the published reflection generators. After clearing denominators the forms have degree 36. They agree up to scale on an interpolation simplex of 9,139 points over $\mathbb F_{10009}$. The proof over $\mathbb C$ is in §§6–7 of the paper.
+[The independent comparison](checks/chs_check.py) reconstructs the invariant from the published reflection generators. It checks which order of coordinates takes the 120 roots to unit quaternions preserving the vertex set of §5. In the published variables the quaternion coordinates read $(w,y,x,z)$. After clearing denominators the forms have degree 36. They agree up to scale on an interpolation simplex of 9,139 points over $\mathbb F_{10009}$. The proof over $\mathbb C$ is in §§6–7 of the paper.
 
 ## The volume of the stable ball in genus two
 
