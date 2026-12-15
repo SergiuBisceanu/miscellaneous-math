@@ -39,10 +39,6 @@
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \linespread{1.06}
-\ifdefined\readingheight
-  \geometry{paperheight=\readingheight,top=.54in,bottom=.54in}
-  \hypersetup{pdfstartview={FitH \hypercalcbp{\paperheight}}}
-\fi
 \begin{document}
 \setlength{\abovedisplayskip}{5.7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5.7pt plus 2pt minus 2pt}
@@ -58,12 +54,7 @@ We bound the degree $n$ of a triangular modular cover of genus $g$ when the thre
 $2g-2\ge\frac{n}{42}-O_\epsilon(n^{\frac{4}{5}+\epsilon})$.
 Both results allow arbitrary intermediate subgroups. The limiting upper bound $84$ for $\frac{n}{g}$ is sharp in both classes.
 \end{abstract}
-\maketitle
-\ifdefined\readingheight
-  \pagestyle{empty}\thispagestyle{empty}
-\else
-  \thispagestyle{folio}
-\fi
+\maketitle\thispagestyle{folio}
 \section{An order at a prime and at its square}
 The element of order $35$ in $\Delta(2,3,35)$ has order five at the prime above seven. At the square of the prime it has order $35$ again. There is a genus-zero congruence cover of degree $420$ at this level, obtained by substituting $z^7$ in Klein's icosahedral function \cite{K}. The residue group has order $60$, far short of the $58\,800$ elements of $\PSL(\F_{49})$.
 

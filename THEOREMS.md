@@ -24,7 +24,7 @@ Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20
 
 ## Fourteen covers from Klein’s icosahedron
 
-[Print PDF](papers/fourteen-covers/paper.pdf) · [Continuous PDF](papers/fourteen-covers/reading.pdf) · [TeX](papers/fourteen-covers/paper.tex) · [Lean imports](FourteenCovers.lean) · [Calculations](checks/fourteen-covers)
+[Print PDF](papers/fourteen-covers/paper.pdf) · [TeX](papers/fourteen-covers/paper.tex) · [Lean imports](FourteenCovers.lean) · [Calculations](checks/fourteen-covers)
 
 Put two opposite vertices at the poles. In $I(z^7)$ there are two cycles of length $35$ and seventy of length five above the vertex value. Thus the third order is $35$. At a residue prime above seven it is only five. This is the distinction between the **whole ideal** condition after (1.5) in [Duque-Rosero and Voight](https://arxiv.org/pdf/2203.08593v2#page=3) and their [earlier Definition 2.8](https://arxiv.org/pdf/2203.08593v1#page=6). The counterexamples count covers over the ordered line. The paper does not claim that their underlying complex source curves are distinct.
 
@@ -62,7 +62,7 @@ Minimality among arbitrary ideals, the geometric identification of the fourteen 
 
 ## Finiteness for two classes of triangular modular covers
 
-[Print PDF](papers/triangular-finiteness/paper.pdf) · [Continuous PDF](papers/triangular-finiteness/reading.pdf) · [TeX](papers/triangular-finiteness/paper.tex) · [Lean imports](TriangularFiniteness.lean) · [Calculations](checks/triangular-finiteness)
+[Print PDF](papers/triangular-finiteness/paper.pdf) · [TeX](papers/triangular-finiteness/paper.tex) · [Lean imports](TriangularFiniteness.lean) · [Calculations](checks/triangular-finiteness)
 
 All names here are in `TriangularFiniteness`. The two results have separate hypotheses. A primewise order condition can hold without knowing the image at higher powers. A full product can contain a coordinate where an order drops.
 

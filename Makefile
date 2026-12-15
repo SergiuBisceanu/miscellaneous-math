@@ -2,14 +2,10 @@ PYTHON ?= python3
 SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
-READING = $(patsubst %/reading.tex,%/reading.pdf,$(wildcard papers/*/reading.tex))
 
 .PHONY: all papers check checks figures proofs audit check-mixed
 all: papers proofs
-papers: $(PAPERS) $(READING)
-
-papers/%/reading.pdf: papers/%/reading.tex papers/%/paper.pdf
-	cd $(@D) && tectonic reading.tex
+papers: $(PAPERS)
 
 papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
 	cd $(@D) && tectonic paper.tex

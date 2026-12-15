@@ -28,10 +28,6 @@
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \linespread{1.09}
-\ifdefined\readingheight
-  \geometry{paperheight=\readingheight,top=.54in,bottom=.54in}
-  \hypersetup{pdfstartview={FitH \hypercalcbp{\paperheight}}}
-\fi
 \begin{document}
 \setlength{\abovedisplayskip}{5.5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5.5pt plus 2pt minus 2pt}
@@ -45,12 +41,7 @@
 \begin{abstract}
 Let $c$ be prime to six and divisible by five and by another prime. We determine all genus-zero congruence covers for $(2,3,c)$, at all levels. Apart from the identity there are none unless $c=5p^a$. Then nine maps, including the identity, come from Klein's icosahedron and fourteen more from its six axes. The largest is $I(z^p)$. A golden rectangle distinguishes the four Galois pairs among the fourteen.
 \end{abstract}
-\maketitle
-\ifdefined\readingheight
-  \pagestyle{empty}\thispagestyle{empty}
-\else
-  \thispagestyle{folio}
-\fi
+\maketitle\thispagestyle{folio}
 \section{Two vertices out of twelve}
 Put two opposite vertices of an icosahedron at $0$ and $\infty$. Klein's function $I$ identifies the twelve vertices. What happens to this fibre if one first takes the seventh power?
 
