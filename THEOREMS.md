@@ -68,7 +68,7 @@ make check-schedules
 make papers/continuous-schedules/paper.pdf
 ```
 
-The main [audit](Audit.lean) checks the axiom dependencies of all declarations in the imported `Schedules` modules, including private lemmas. [Replay](checks/continuous-schedules/Replay.lean) sends the declarations to a fresh Lean kernel environment importing mathlib. The Python checks use the standard library and cover the illustrated examples, collapsed intervals, prescribed signs and the three stages of the extension. Tectonic typesets the [four drawings](papers/continuous-schedules/figures) with the text.
+The main [audit](Audit.lean) checks the axiom dependencies of all declarations in the imported `Schedules` modules, including private lemmas. The target `make replay-schedules` first [traces the dependencies](checks/continuous-schedules/Dependencies.lean) of the statements in the table. For example, it checks that the proof of Theorem A actually uses the dyadic weights and the cutoff on volumes. [Replay](checks/continuous-schedules/Replay.lean) then sends the declarations to a fresh Lean kernel environment importing mathlib. The Python checks use the standard library and cover the illustrated examples, collapsed intervals, prescribed signs and the three stages of the extension. Tectonic typesets the [four drawings](papers/continuous-schedules/figures) with the text.
 
 The Lean statements concern unit cubes. The comments on the printed path proof and its change of parameter for Moore paths in §4 are outside these statements.
 

@@ -33,6 +33,7 @@ check-schedules:
 
 replay-schedules:
 	lake build Schedules
+	lake env lean -DwarningAsError=true checks/continuous-schedules/Dependencies.lean
 	lake env lean -DwarningAsError=true --run checks/continuous-schedules/Replay.lean
 
 check-mixed:
