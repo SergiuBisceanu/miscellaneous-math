@@ -42,29 +42,35 @@ theorem start_cont (g : G) : Continuous (start p g) := by
 theorem start_nonneg (g : G) (y : Y) : 0 ≤ start p g y :=
   Finset.sum_nonneg fun i _ => p.nonneg i y
 
-theorem start_right {g : G} {y : Y} (hg : 0 < p g y) :
+theorem start_right (g : G) (y : Y) :
     start p g y + p g y =
       ∑ i ∈ p.finsupport y with i ≤ g, p i y := by
-  have hm : g ∈ p.finsupport y := (p.mem_finsupport y).mpr hg.ne'
-  have he : (p.finsupport y).filter (· ≤ g) =
-      insert g ((p.finsupport y).filter (· < g)) := by
-    ext i
-    simp only [Finset.mem_filter, Finset.mem_insert]
-    by_cases h : i = g
-    · simp [h,hm]
-    simp [h, le_iff_lt_or_eq]
-  rw [he, Finset.sum_insert (by simp), add_comm]
-  rfl
+  by_cases hm : g ∈ p.finsupport y
+  · have he : (p.finsupport y).filter (· ≤ g) =
+        insert g ((p.finsupport y).filter (· < g)) := by
+      ext i
+      simp only [Finset.mem_filter, Finset.mem_insert]
+      by_cases h : i = g
+      · simp [h,hm]
+      simp [h, le_iff_lt_or_eq]
+    rw [he, Finset.sum_insert (by simp), add_comm]
+    rfl
+  have hz : p g y = 0 := by simpa [p.mem_finsupport, mem_support] using hm
+  rw [hz, add_zero, start]
+  apply Finset.sum_congr _ fun _ _ => rfl
+  apply Finset.filter_congr
+  intro i hi
+  exact lt_iff_le_and_ne.trans (and_iff_left (fun h => hm (h ▸ hi)))
 
-theorem right_le_one {g : G} {y : Y} (hg : 0 < p g y) :
+theorem right_le_one (g : G) (y : Y) :
     start p g y + p g y ≤ 1 := by
-  rw [start_right p hg, ← p.sum_finsupport (mem_univ y)]
+  rw [start_right p, ← p.sum_finsupport (mem_univ y)]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
     fun i _ _ => p.nonneg i y
 
-theorem right_le_start {g h : G} {y : Y} (hg : 0 < p g y) (hlt : g < h) :
+theorem right_le_start {g h : G} (y : Y) (hlt : g < h) :
     start p g y + p g y ≤ start p h y := by
-  rw [start_right p hg, start]
+  rw [start_right p, start]
   apply Finset.sum_le_sum_of_subset_of_nonneg _ (fun i _ _ => p.nonneg i y)
   exact Finset.monotone_filter_right _ fun _ h => lt_of_le_of_lt h hlt
 

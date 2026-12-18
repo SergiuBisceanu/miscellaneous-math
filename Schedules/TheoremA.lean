@@ -1,16 +1,22 @@
 import Schedules.Glue
-import Schedules.Converse
+import Schedules.VolumeCutoff
+import Schedules.PaperWeights
 
 /-! The continuous Schedule Theorem and the stronger, unreduced fitting lifts.
-The order of the weighted intervals is arbitrary here. Independently of this
-order, the label always comes from a grid of least level among the factors. -/
+On each closed set (1) use the first grid contributing a side of the box. -/
 noncomputable section
 namespace Schedules
 open Set
 variable {n : ℕ} {A X : Type} [TopologicalSpace X]
 
+/-- The definition in §2 only requires the positive locus to lie in the set. -/
 def Numerable (U : A → Set X) : Prop :=
-  ∃ u : PartitionOfUnity A X univ, u.IsSubordinate U
+  ∃ u : PartitionOfUnity A X univ, ∀ a x, 0 < u a x → x ∈ U a
+
+theorem Numerable.of_subordinate {U : A → Set X}
+    (h : ∃ u : PartitionOfUnity A X univ, u.IsSubordinate U) : Numerable U := by
+  obtain ⟨u,hu⟩ := h
+  exact ⟨u,fun a _ hx => hu a (subset_tsupport _ (Function.mem_support.mpr hx.ne'))⟩
 
 def HasChoice (n : ℕ) (U : A → Set X) : Prop :=
   ∃ h : C(Cube n, X) → Schedule n A, Continuous h ∧ ∀ f : C(Cube n, X), Fits U f (h f)
@@ -29,16 +35,16 @@ theorem schedule_lifts [NeZero n] {U : A → Set X} (hu : Numerable U) :
       (∀ f : C(Cube n, X), Fits U f (h f)) ∧ EqualAxisLifts U h := by
   classical
   obtain ⟨u,hu⟩ := hu
-  obtain ⟨p,hp⟩ := Weights.exists_weights (n := n) u hu
-  letI : LinearOrder (Grid n A) := linearOrderOfSTO WellOrderingRel
-  have fit (B : Finset (Slot n A)) (f : piece p B) : RawFits U f.val (raw p B f) :=
-    raw_fits p (f := fun z : C(Cube n, X) => z.toFun) hp f
-  refine ⟨select p, continuous_select p, fun f =>
-    (fit _ ⟨f,in_piece p f⟩).fits, Finset (Slot n A), piece p,
-    piece_lf p, fun _ => isClosed_closure,
-    fun f => ⟨active p f,in_piece p f⟩, ?_⟩
+  let p := PaperWeights.weights (n := n) u
+  let E : Eligibility p := ⟨PaperWeights.eligible u, PaperWeights.eligible_closed u,
+    PaperWeights.eligible_lf u, PaperWeights.weights_support u⟩
+  have fit (B : Finset (Slot n A)) (f : piece p E B) : RawFits U f.val (raw p E B f) :=
+    raw_fits p E (f := fun z : C(Cube n, X) => z.toFun) (PaperWeights.eligible_fits u hu) f
+  refine ⟨select p E, continuous_select p E, fun f =>
+    (fit _ ⟨f,in_piece p E f⟩).fits, Finset (Slot n A), piece p E,
+    piece_lf p E, piece_closed p E, fun f => ⟨active p f,in_piece p E f⟩, ?_⟩
   intro B
-  exact ⟨shape B, chart p B, chart_cont p B, fun y => ⟨agree p B y,fit B y,fun _ _ => rfl⟩⟩
+  exact ⟨shape B, chart p E B, chart_cont p E B, fun y => ⟨agree p E B y,fit B y,fun _ _ => rfl⟩⟩
 
 /-- Theorem A. This implication pair holds even without a separate openness
 hypothesis on the sets in the cover. -/
@@ -49,5 +55,5 @@ theorem theorem_A (n : ℕ) [NeZero n] (U : A → Set X) :
     obtain ⟨h,hc,hf,_⟩ := schedule_lifts (n := n) hu
     exact ⟨h,hc,hf⟩
   · rintro ⟨h,hc,hf⟩
-    exact Converse.necessary h hc hf
+    exact Numerable.of_subordinate (Converse.necessary_cutoff h hc hf)
 end Schedules

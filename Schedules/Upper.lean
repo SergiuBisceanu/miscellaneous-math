@@ -1,4 +1,5 @@
 import Schedules.TheoremA
+import Schedules.Affine
 
 /-!
 Quantitative fitting for the binary cover. Here `false` means minus and
@@ -499,37 +500,6 @@ end Motions
 
 variable {X : Type*} [TopologicalSpace X] {S : Shape n Bool}
 
-/-- Clamp to the closed box. This is continuous even at a collapsed
-interval. Its image is the whole box. -/
-def clamp (r : Chart S) (j : ∀ i, S.I i) (x : Cube n) : Cube n :=
-  fun i => projIcc 0 1 zero_le_one (max (r.val i (j i)).1 (min (r.val i (j i)).2 (x i : ℝ)))
-
-theorem clamp_inside (r : Chart S) (j : ∀ i, S.I i) (x : Cube n) :
-    Inside (box ⟨S, r⟩ j) (clamp r j x) := by
-  intro i
-  obtain ⟨h0, hh, h1⟩ := (r.property i).1 (j i)
-  have hlo := le_max_left (r.val i (j i)).1 (min (r.val i (j i)).2 (x i : ℝ))
-  have hhi := max_le hh (min_le_left (r.val i (j i)).2 (x i : ℝ))
-  unfold clamp
-  rw [projIcc_of_mem zero_le_one (show _ ∈ unitInterval from ⟨h0.trans hlo, hhi.trans h1⟩)]
-  exact ⟨hlo, hhi⟩
-
-theorem clamp_eq {r : Chart S} {j : ∀ i, S.I i} {x : Cube n}
-    (hx : Inside (box ⟨S, r⟩ j) x) : clamp r j x = x := by
-  funext i
-  have hh : (x i : ℝ) ∈ Icc (r.val i (j i)).1 (r.val i (j i)).2 := hx i
-  unfold clamp
-  rw [min_eq_right hh.2, max_eq_right hh.1, projIcc_of_mem zero_le_one (x i).property]
-
-theorem continuous_clamp {r : X → Chart S} {x : X → Cube n}
-    (hr : Continuous r) (hx : Continuous x) (j : ∀ i, S.I i) :
-    Continuous (fun y => clamp (r y) j (x y)) := by
-  apply continuous_pi
-  intro i
-  have ha := (continuous_apply (j i)).comp ((continuous_apply i).comp hr.subtype_val)
-  exact continuous_projIcc.comp
-    (ha.fst.max (ha.snd.min ((continuous_apply i).comp hx).subtype_val))
-
 theorem continuous_clearance (s : Bool) : Continuous (clearance s) := by
   cases s
   · exact continuous_const.sub continuous_subtype_val
@@ -542,10 +512,10 @@ theorem chart_margin {r : X → Chart S} {F : X → Maps n}
       ∀ y, Safe (F y) (q ⟨S, r y⟩) (e y) := by
   classical
   let V := fun (j : ∀ i, S.I i) (y : X) (x : Cube n) =>
-    clearance (S.label j) (F y (clamp (r y) j x))
+    clearance (S.label j) (F y (Chart.point (r y) j x))
   have hV (j : ∀ i, S.I i) : Continuous (Function.uncurry (V j)) :=
     (continuous_clearance _).comp ((hf.comp continuous_fst).eval
-      (continuous_clamp (hr.comp continuous_fst) continuous_snd j))
+      (Chart.continuous_point (hr.comp continuous_fst) continuous_snd j))
   have hk (j : ∀ i, S.I i) (y : X) : IsCompact (V j y '' univ) :=
     isCompact_univ.image ((hV j).comp (continuous_const.prodMk continuous_id))
   have aux (J : Finset (∀ i, S.I i)) :
@@ -561,7 +531,7 @@ theorem chart_margin {r : X → Chart S} {F : X → Maps n}
         apply lt_min (hp y)
         obtain ⟨x, _, hh⟩ := (hk j y).sInf_mem (univ_nonempty.image _)
         rw [← hh]
-        exact mem_cover.mp (hfit y j _ (clamp_inside (r y) j x))
+        exact mem_cover.mp (hfit y j _ (Chart.point_inside (r y) j x))
       · intro y l hl x
         rcases Finset.mem_insert.mp hl with rfl | hl
         · exact (min_le_right ..).trans (csInf_le (hk _ y).bddBelow (mem_image_of_mem _ (mem_univ x)))
@@ -571,10 +541,8 @@ theorem chart_margin {r : X → Chart S} {F : X → Maps n}
   intro y b s h x hx
   obtain ⟨j, _, hj⟩ := h
   cases hj
-  have h' := hb y j (Finset.mem_univ _) x
-  unfold V at h'
-  rw [clamp_eq hx] at h'
-  exact h'
+  obtain ⟨t, rfl⟩ := (Chart.mem_range_point_iff (r y) j x).mpr hx
+  exact hb y j (Finset.mem_univ _) t
 
 def HasCharts (U : Maps n → Binary n) : Prop :=
   ∃ (ι : Type) (A : ι → Set (Maps n)), LocallyFinite A ∧ (∀ i, IsClosed (A i)) ∧
@@ -640,8 +608,8 @@ theorem active_subset_closure {r : X → Chart S} (hr : Continuous r) (J : Patte
     exact h hm
   exact not_lt_of_ge (le_on_closure he hc.snd.continuousOn hc.fst.continuousOn hy) ha
 
-/-- Collapse is harmless on the closure of a fixed pattern. The clamp
-allows the estimate to be closed pointwise, without moving witnesses. -/
+/-- Collapse is harmless on the closure of a fixed pattern. Fix the affine parameter
+of the point in the limiting box, then pass the estimate to the closure. -/
 theorem closure_lift {r : X → Chart S} {F : X → Maps n} {e : X → ℝ}
     (hr : Continuous r) (hf : Continuous F)
     (he : Continuous e) (hp : ∀ y, 0 < e y) (hs : ∀ y, Safe (F y) (q ⟨S, r y⟩) (e y))
@@ -660,19 +628,18 @@ theorem closure_lift {r : X → Chart S} {F : X → Maps n} {e : X → ℝ}
   refine ⟨q_restrictChart J _ _, ?_⟩
   intro j x hx
   let k : ∀ i, S.I i := fun i => (j i).val
-  have hc : Continuous (fun z => clearance (S.label k) (F z (clamp (r z) k x))) :=
-    (continuous_clearance _).comp (hf.eval (continuous_clamp hr continuous_const k))
+  obtain ⟨t, rfl⟩ := (Chart.mem_range_point_iff (r y.val) k x).mpr hx
+  have hc : Continuous (fun z => clearance (S.label k) (F z (Chart.point (r z) k t))) :=
+    (continuous_clearance _).comp (hf.eval (Chart.continuous_point hr continuous_const k))
   have hb (z : X) (hz : z ∈ stratum r J) :
-      e z ≤ clearance (S.label k) (F z (clamp (r z) k x)) := by
+      e z ≤ clearance (S.label k) (F z (Chart.point (r z) k t)) := by
     have hpos : Schedules.Positive (box ⟨S, r z⟩ k) := by
       intro i
       change k i ∈ active (r z) i
       rw [show active (r z) = J from hz]
       exact (j i).property
-    exact hs z _ _ ⟨k, hpos, rfl⟩ _ (clamp_inside (r z) k x)
+    exact hs z _ _ ⟨k, hpos, rfl⟩ _ (Chart.point_inside (r z) k t)
   have hclosed := le_on_closure hb he.continuousOn hc.continuousOn y.property
-  have hx' : Inside (box ⟨S, r y.val⟩ k) x := hx
-  rw [clamp_eq hx'] at hclosed
   exact mem_cover.mpr ((hp _).trans_le hclosed)
 
 /-! ## Locally finite chart operations -/
@@ -791,6 +758,7 @@ theorem HasCharts.fitting {U : Maps n → Binary n} (h : HasCharts U) (hm : HasM
 
 theorem binary_fallback [NeZero n] : ∃ U : Maps n → Binary n, HasFittingCharts U := by
   have hn : Numerable binaryCover := by
+    apply Numerable.of_subordinate
     apply PartitionOfUnity.exists_isSubordinate isClosed_univ
     · intro s
       simp only [show binaryCover s = {x | 0 < clearance s x} from

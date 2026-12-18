@@ -239,7 +239,7 @@ The distances from $\alpha(D)$ to the endpoints add to at least $3\delta$. Hence
 
 The lemma gives a schedule $S$ of cost at most $M$. Let $B$ be a box of positive volume labelled $-$. On each cell $D$ meeting $B$ in positive volume we have $a_D>0$, hence $\alpha<1-\delta$. These closed cells cover $B$ by density of interior points off the grid walls. Similarly $\alpha>\delta$ on boxes labelled $+$ after deletion.
 
-\emph{Extending the choice.} Take $T$ from Theorem~A. Choose $\frac{L}{m}<r_0<r_1<1$. Use $S$ for $r\le r_0$, hence on the Lipschitz ball, and $T$ for $r\ge r_1$. Pass from $S$ to $T$ by sweeping a cut along the first axis. On each third of $[r_0,r_1]$ let $t$ run linearly from zero to one.
+\emph{Extending the choice.} Take $T$ from Theorem~A. Choose $\frac{L}{m}\le r_0<r_1<1$. Use $S$ for $r\le r_0$, hence on the Lipschitz ball, and $T$ for $r\ge r_1$. Pass from $S$ to $T$ by sweeping a cut along the first axis. On each third of $[r_0,r_1]$ let $t$ run linearly from zero to one.
 \begin{enumerate}
 \item On each axis except the first add to $S$ the cuts $tc$, where $c$ runs over the cuts of $T$ on that axis together with $1$.
 \item Keep this transverse refinement. Along the first axis use $T$ on $[0,t]$ and $S$ on $[t,1]$ in their original positions. Keep the cut at $t$. Clip cuts $c$ to $\min(c,t)$ in $T$ and $\max(c,t)$ in $S$.
@@ -252,7 +252,7 @@ Why include $1$? A cut tending to $1$ disappears there, but its multiple tends t
 On each piece group maps by which lengths are positive. Keep just these entries on the closure of each group. Even a box that collapses inherits the margin by continuity. The finitely many closures per piece give the required locally finite closed cover.
 \end{proof}
 \smallskip
-\noindent{\small\textit{Acknowledgment.}\enspace I used AI to prepare the illustrations.}
+\noindent{\small\textit{AI acknowledgment.}\enspace GPT 6.3 was used for the illustrations of this paper.}
 \begin{thebibliography}{KRS}
 \bibitem[B]{B} R. Brown, \href{https://mathoverflow.net/q/325716}{Globalising fibrations by schedules}, MathOverflow 325716 (2019).
 \bibitem[BKP]{BKP} R. Brown, K. H. Kamps and T. Porter, \href{https://arxiv.org/abs/math/0410398}{A homotopy double groupoid of a Hausdorff space II: a van Kampen theorem}, Theory Appl. Categ. \textbf{14} (2005), 200--220.

@@ -1845,6 +1845,9 @@ open Schedules
 
 #check theorem_A
 #check schedule_lifts
+#check Simplex.quotient
+#check Simplex.lifts_A
+#check Simplex.lifts_B
 #print Budgets
 #print Upper.UpperBound
 #check theorem_B
@@ -1857,6 +1860,24 @@ open Schedules
 
 audit_theorem Schedules.theorem_A
 audit_theorem Schedules.schedule_lifts
+audit_theorem Schedules.Simplex.quotient
+audit_theorem Schedules.Simplex.restore
+audit_theorem Schedules.Simplex.lifts_A
+audit_theorem Schedules.Simplex.lifts_B
+audit_theorem Schedules.PaperWeights.peak_continuous
+audit_theorem Schedules.PaperWeights.eligible_lf
+audit_theorem Schedules.PaperWeights.eligible_fits
+audit_theorem Schedules.PaperWeights.weights_support
+audit_theorem Schedules.Choice.piece_iff
+audit_theorem Schedules.Choice.piece_closed
+audit_theorem Schedules.Choice.piece_lf
+audit_theorem Schedules.Choice.owner_first
+audit_theorem Schedules.Choice.raw_fits
+audit_theorem Schedules.Choice.agree
+audit_theorem Schedules.Choice.continuous_select
+audit_theorem Schedules.Chart.continuous_subcubeIn
+audit_theorem Schedules.Chart.ext_subcube
+audit_theorem Schedules.Converse.necessary_cutoff
 audit_theorem Schedules.EqualAxisLifts.ordered
 audit_theorem Schedules.theorem_B
 audit_theorem Schedules.Upper.HasFittingCharts.ordered
@@ -1886,7 +1907,10 @@ run_cmd do
         unless roots.contains c.name do
           if let .thmInfo _ := c then thms := thms + 1
           roots := roots.insert c.name
-  unless roots.contains `Schedules.theorem_A && roots.contains `Schedules.theorem_B do
+  unless roots.contains `Schedules.theorem_A && roots.contains `Schedules.theorem_B &&
+      roots.contains `Schedules.Simplex.quotient && roots.contains `Schedules.Simplex.lifts_A &&
+      roots.contains `Schedules.Simplex.lifts_B && roots.contains `Schedules.Choice.piece_iff &&
+      roots.contains `Schedules.Converse.necessary_cutoff do
     throwError "Incomplete set of declarations"
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
   for ax in state.axioms do

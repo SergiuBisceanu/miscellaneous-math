@@ -20,7 +20,10 @@ def main : IO Unit := do
         if base.contains ci.name then
           throw <| IO.userError s!"Already imported {ci.name}"
         cs := cs.insert ci.name ci
-  unless cs.contains `Schedules.theorem_A && cs.contains `Schedules.theorem_B do
+  unless cs.contains `Schedules.theorem_A && cs.contains `Schedules.theorem_B &&
+      cs.contains `Schedules.Simplex.quotient && cs.contains `Schedules.Simplex.lifts_A &&
+      cs.contains `Schedules.Simplex.lifts_B && cs.contains `Schedules.Choice.piece_iff &&
+      cs.contains `Schedules.Converse.necessary_cutoff do
     throw <| IO.userError "Incomplete set of declarations"
   let dst ← Lean.Environment.replay cs base
   for (name, _) in cs do
