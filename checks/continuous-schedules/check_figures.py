@@ -7,18 +7,22 @@ from check_prescribed import prescribed
 
 
 def subdivision():
-    # Coordinates are in the 84-point square of subdivision.tex.
+    # The two grids in §1 have weights u and 1-u. Intersect the second
+    # grid with its share [u,1] before testing for positive length.
     for u, edges, rows in [
-        (0, (0, 42, 84), ("bc", "de")),
-        (14, (0, 14, 42, 84), ("aaa", "abc", "ade")),
-        (28, (0, 28, 42, 84), ("aaa", "abc", "ade")),
-        (42, (0, 42, 84), ("aa", "ae")),
+        (0, (0, 34, 68), ("bc", "de")),
+        (17, (0, 17, 34, 68), ("aaa", "abc", "ade")),
+        (34, (0, 34, 68), ("aa", "ae")),
+        (51, (0, 51, 68), ("aa", "ae")),
+        (68, (0, 68), ("a",)),
     ]:
-        assert tuple(sorted({0, u, 42, 84})) == edges
+        clipped = [(0, u), (u, 34), (max(u, 34), 68)]
+        assert tuple((a, b) for a, b in clipped if a < b) == tuple(zip(edges, edges[1:]))
+        assert len(rows) == len(edges) - 1 and all(len(row) == len(rows) for row in rows)
         for i, row in enumerate(rows):
             for j, letter in enumerate(row):
                 x, y = edges[j], edges[i]
-                wanted = "a" if min(x, y) < u else ("bc", "de")[y // 42][x // 42]
+                wanted = "a" if min(x, y) < u else ("bc", "de")[y // 34][x // 34]
                 assert wanted == letter
 
 
@@ -66,6 +70,17 @@ def quarters():
         compare(prescribed((2, 2), (1, -1, y, 0)), xcuts, ycuts, rows)
 
 
+def thresholds():
+    # Include the exact transition values as well as both open sides.
+    for j in range(-32, 33):
+        y = Q(j, 32)
+        half = prescribed((2, 1), (1, y))
+        square = prescribed((2, 2), (1, -1, y, 0))
+        assert (len(half.edges[0]) == 2) == (abs(y) <= Q(1, 4))
+        assert square.edges[0] == half.edges[0]
+        assert (len(square.edges[1]) == 4) == (Q(1, 8) < abs(y) < Q(1, 4))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O to enable the assertions")
@@ -73,4 +88,5 @@ if __name__ == "__main__":
     samples()
     halves()
     quarters()
-    print("All 15 panels agree with the cuts, samples and labels in the paper.")
+    thresholds()
+    print("All 16 panels and 65 parameter values agree with the paper.")

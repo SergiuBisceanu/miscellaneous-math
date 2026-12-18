@@ -118,8 +118,53 @@ def check_closures():
     print(counts)
 
 
+def check_closed_lists():
+    """Enumerate all lists allowed by (1), including optional point intervals."""
+    counts = Counter()
+    for levels in combinations_with_replacement(range(4), 3):
+        for scores in product(range(5), repeat=3):
+            high = max(scores)
+            if high == 0:
+                continue
+            # Integer multiples of 1/32 respect the dyadic bound through level 3.
+            shares = [max(2 * score - high, 0) for score in scores]
+            length = 8 * sum(shares)
+            widths = [length >> k for k in levels]
+            start = 0
+            positive, optional = [], []
+            for i, width in enumerate(widths):
+                stop = start + 8 * shares[i]
+                for j in range(0, length, width):
+                    lo, hi = max(start, j), min(stop, j + width)
+                    if lo > hi or 2 * scores[i] < high:
+                        continue
+                    slot = (i, j, lo, hi)
+                    (positive if lo < hi else optional).append(slot)
+                start = stop
+            # Since the positive terms sum to one, only the singleton
+            # intersections can be inserted or left out freely.
+            assert sum(b - a for i, j, a, b in positive) == length
+            for mask in product((False, True), repeat=len(optional)):
+                slots = sorted(positive + [s for s, keep in zip(optional, mask) if keep])
+                cursor = 0
+                for i, j, lo, hi in slots:
+                    assert cursor == lo <= hi and scores[i] > 0
+                    cursor = hi
+                    for k in range(levels[i] + 1):
+                        width = length >> k
+                        left = j // width * width
+                        assert left <= lo <= hi <= left + width
+                assert cursor == length
+                assert [s for s in slots if s[2] < s[3]] == positive
+                counts["admissible lists"] += 1
+                counts["optional points retained"] += sum(mask)
+            counts["score and level triples"] += 1
+    print(counts)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O to enable the assertions")
     check_endpoints()
     check_closures()
+    check_closed_lists()

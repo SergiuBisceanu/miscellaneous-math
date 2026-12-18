@@ -1,39 +1,38 @@
-% Units of one point, measured to the right and down.
+% Units are points. Both coordinates increase away from the top left.
 \centerline{\begin{tikzpicture}[cube schedule]
-  \foreach \x in {54,162,270}
-    \node[cube step] at (\x,42) {$\rightarrow$};
-  \begin{scope}[xshift=-42pt]
-    \draw[cube wall] (42,0)--(42,84) (0,42)--(84,42);
-    \node at (21,21) {$b$}; \node at (63,21) {$c$};
-    \node at (21,63) {$d$}; \node at (63,63) {$e$};
-    \draw[cube frame] (0,0) rectangle (84,84);
-    \node at (42,98) {$u=0$};
+  \foreach \x in {78,166,254,342}
+    \node[cube step] at (\x,34) {$\rightarrow$};
+  \begin{scope}
+    \draw[cube wall] (34,0)--(34,68) (0,34)--(68,34);
+    \node at (17,17) {$b$}; \node at (51,17) {$c$};
+    \node at (17,51) {$d$}; \node at (51,51) {$e$};
   \end{scope}
-  \foreach \x in {66,174}{
+  \begin{scope}[xshift=88pt]
+    \fill[cube tint] (0,0)--(68,0)--(68,17)--(17,17)--(17,68)--(0,68)--cycle;
+    \draw[cube wall] (34,0)--(34,68) (0,34)--(68,34);
+    \draw[cube moving] (17,0)--(17,68) (0,17)--(68,17);
+    \foreach \j in {8.5,25.5,51} \node[crimson] at (\j,8.5) {$a$};
+    \foreach \j in {25.5,51} \node[crimson] at (8.5,\j) {$a$};
+    \node at (25.5,25.5) {$b$}; \node at (51,25.5) {$c$};
+    \node at (25.5,51) {$d$}; \node at (51,51) {$e$};
+  \end{scope}
+  \foreach \x/\uval in {176/34,264/51}{
     \begin{scope}[xshift=\x pt]
-      \ifnum\x=66 \def\edge{14}\else\def\edge{28}\fi
-      \fill[cube tint] (0,0)--(84,0)--(84,\edge)--(\edge,\edge)--(\edge,84)--(0,84)--cycle;
-      \draw[cube wall] (42,0)--(42,84) (0,42)--(84,42);
-      \draw[cube moving] (\edge,0)--(\edge,84) (0,\edge)--(84,\edge);
-      \pgfmathsetmacro{\midA}{.5*\edge}
-      \pgfmathsetmacro{\midB}{21+.5*\edge}
-      \foreach \j in {\midA,\midB,63}
-        \node[crimson] at (\j,\midA) {$a$};
-      \foreach \j in {\midB,63}
-        \node[crimson] at (\midA,\j) {$a$};
-      \node at (\midB,\midB) {$b$}; \node at (63,\midB) {$c$};
-      \node at (\midB,63) {$d$}; \node at (63,63) {$e$};
-      \draw[cube frame] (0,0) rectangle (84,84);
-      \ifnum\x=66 \node at (42,98) {$u=\frac{1}{6}$};
-      \else \node at (42,98) {$u=\frac{1}{3}$};\fi
+      \fill[cube tint] (0,0)--(68,0)--(68,\uval)--(\uval,\uval)--(\uval,68)--(0,68)--cycle;
+      \draw[cube moving] (\uval,0)--(\uval,68) (0,\uval)--(68,\uval);
+      \pgfmathsetmacro{\p}{.5*\uval}
+      \pgfmathsetmacro{\q}{34+.5*\uval}
+      \node[crimson] at (\p,\p) {$a$}; \node[crimson] at (\q,\p) {$a$};
+      \node[crimson] at (\p,\q) {$a$}; \node at (\q,\q) {$e$};
     \end{scope}
   }
-  \begin{scope}[xshift=282pt]
-    \fill[cube tint] (0,0)--(84,0)--(84,42)--(42,42)--(42,84)--(0,84)--cycle;
-    \draw[cube moving] (42,0)--(42,84) (0,42)--(84,42);
-    \node[crimson] at (21,21) {$a$}; \node[crimson] at (63,21) {$a$};
-    \node[crimson] at (21,63) {$a$}; \node at (63,63) {$e$};
-    \draw[cube frame] (0,0) rectangle (84,84);
-    \node at (42,98) {$u=\frac{1}{2}$};
-  \end{scope}
+  \fill[cube tint] (352,0) rectangle (420,68);
+  \node[crimson] at (386,34) {$a$};
+  \foreach \x in {0,88,176,264,352}
+    \draw[cube frame] (\x,0) rectangle ++(68,68);
+  \node at (34,82) {$u=0$};
+  \node at (122,82) {$u=\frac{1}{4}$};
+  \node at (210,82) {$u=\frac{1}{2}$};
+  \node at (298,82) {$u=\frac{3}{4}$};
+  \node at (386,82) {$u=1$};
 \end{tikzpicture}}
