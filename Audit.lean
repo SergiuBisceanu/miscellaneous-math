@@ -2,6 +2,7 @@ import FourteenCovers
 import TriangularFiniteness
 import StableBall
 import TwoIcosahedra
+import Schedules
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -1838,3 +1839,58 @@ audit_theorem TriangularFiniteness.ProductAction.MatrixTriple.finite_markings
 #check TriangularFiniteness.TheoremA.finite_markings
 #check TriangularFiniteness.TheoremA.upper_slope
 #check TriangularFiniteness.TheoremA.projective_bound
+
+/- Continuous schedules for cubes. -/
+open Schedules
+
+#check theorem_A
+#check schedule_lifts
+#print Budgets
+#print Upper.UpperBound
+#check theorem_B
+#check minimax
+#check Lower.lower_on_ball
+#check Upper.prescribed_signs
+#check Lower.prescribed_lower
+#check Upper.costly_below
+#check Upper.no_common_optimum
+
+audit_theorem Schedules.theorem_A
+audit_theorem Schedules.schedule_lifts
+audit_theorem Schedules.EqualAxisLifts.ordered
+audit_theorem Schedules.theorem_B
+audit_theorem Schedules.Upper.HasFittingCharts.ordered
+audit_theorem Schedules.minimax
+audit_theorem Schedules.Lower.lower_on_ball
+audit_theorem Schedules.Lower.lower_bound
+audit_theorem Schedules.Upper.upper_bound
+audit_theorem Schedules.Upper.product_walls
+audit_theorem Schedules.Upper.prescribed_signs
+audit_theorem Schedules.Lower.prescribed_lower
+audit_theorem Schedules.Upper.costly_below
+audit_theorem Schedules.Upper.no_common_optimum
+audit_theorem Schedules.Harfe.fixed_point_unit_cube
+
+/- Check the full import closure of each Schedules declaration, including
+private lemmas, generated declarations and the cubical fixed-point port.
+Share the visited set across roots. -/
+run_cmd do
+  let env ← getEnv
+  let mut roots : NameSet := {}
+  let mut modules := 0
+  let mut thms := 0
+  for mod in env.header.moduleNames, md in env.header.moduleData do
+    if (`Schedules).isPrefixOf mod then
+      modules := modules + 1
+      for c in md.constants do
+        unless roots.contains c.name do
+          if let .thmInfo _ := c then thms := thms + 1
+          roots := roots.insert c.name
+  unless roots.contains `Schedules.theorem_A && roots.contains `Schedules.theorem_B do
+    throwError "Incomplete set of declarations"
+  let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
+  for ax in state.axioms do
+    unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+      throwError "Unexpected axiom {ax}"
+  logInfo m!"Schedules checked {roots.toList.length} declarations ({thms} theorems) in {modules} modules"
+  logInfo m!"Axioms {state.axioms}"

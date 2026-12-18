@@ -1,0 +1,9 @@
+% Black thirds give four cuts. The red sample points are at the halves.
+\begin{tikzpicture}[cube schedule]
+  \draw[cube wall] (24,0)--(24,72) (48,0)--(48,72)
+                    (0,24)--(72,24) (0,48)--(72,48);
+  \draw[cube frame] (0,0) rectangle (72,72);
+  \foreach \x in {0,36,72}
+    \foreach \y in {0,36,72}
+      \filldraw[fill=crimson,draw=white,line width=.6pt] (\x,\y) circle [radius=2.55pt];
+\end{tikzpicture}

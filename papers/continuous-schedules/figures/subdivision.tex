@@ -1,0 +1,39 @@
+% Units of one point, measured to the right and down.
+\centerline{\begin{tikzpicture}[cube schedule]
+  \foreach \x in {54,162,270}
+    \node[cube step] at (\x,42) {$\rightarrow$};
+  \begin{scope}[xshift=-42pt]
+    \draw[cube wall] (42,0)--(42,84) (0,42)--(84,42);
+    \node at (21,21) {$b$}; \node at (63,21) {$c$};
+    \node at (21,63) {$d$}; \node at (63,63) {$e$};
+    \draw[cube frame] (0,0) rectangle (84,84);
+    \node at (42,98) {$u=0$};
+  \end{scope}
+  \foreach \x in {66,174}{
+    \begin{scope}[xshift=\x pt]
+      \ifnum\x=66 \def\edge{14}\else\def\edge{28}\fi
+      \fill[cube tint] (0,0)--(84,0)--(84,\edge)--(\edge,\edge)--(\edge,84)--(0,84)--cycle;
+      \draw[cube wall] (42,0)--(42,84) (0,42)--(84,42);
+      \draw[cube moving] (\edge,0)--(\edge,84) (0,\edge)--(84,\edge);
+      \pgfmathsetmacro{\midA}{.5*\edge}
+      \pgfmathsetmacro{\midB}{21+.5*\edge}
+      \foreach \j in {\midA,\midB,63}
+        \node[crimson] at (\j,\midA) {$a$};
+      \foreach \j in {\midB,63}
+        \node[crimson] at (\midA,\j) {$a$};
+      \node at (\midB,\midB) {$b$}; \node at (63,\midB) {$c$};
+      \node at (\midB,63) {$d$}; \node at (63,63) {$e$};
+      \draw[cube frame] (0,0) rectangle (84,84);
+      \ifnum\x=66 \node at (42,98) {$u=\frac{1}{6}$};
+      \else \node at (42,98) {$u=\frac{1}{3}$};\fi
+    \end{scope}
+  }
+  \begin{scope}[xshift=282pt]
+    \fill[cube tint] (0,0)--(84,0)--(84,42)--(42,42)--(42,84)--(0,84)--cycle;
+    \draw[cube moving] (42,0)--(42,84) (0,42)--(84,42);
+    \node[crimson] at (21,21) {$a$}; \node[crimson] at (63,21) {$a$};
+    \node[crimson] at (21,63) {$a$}; \node at (63,63) {$e$};
+    \draw[cube frame] (0,0) rectangle (84,84);
+    \node at (42,98) {$u=\frac{1}{2}$};
+  \end{scope}
+\end{tikzpicture}}

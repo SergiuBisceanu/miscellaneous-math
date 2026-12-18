@@ -1,0 +1,35 @@
+% The left child always cuts at mid-height. The right child's cut
+% persists even when the vertical separator reaches the right edge.
+\centerline{\begin{tikzpicture}[cube schedule]
+  \foreach \x in {78,166,254,342}
+    \node[cube step] at (\x,34) {$\rightarrow$};
+  \foreach \x in {0,88,176,264,352}{
+    \begin{scope}[xshift=\x pt]
+      \fill[cube tint] (0,0) rectangle (68,34);
+      \ifnum\x=176
+        \node at (34,17) {$+$}; \node at (34,42.5) {$-$}; \node at (34,59.5) {$-$};
+        \draw[cube moving] (0,51)--(68,51);
+      \else\ifnum\x=264
+        \node at (34,17) {$+$}; \node at (34,51) {$-$};
+      \else
+        \ifnum\x=88 \def\sep{51}\else \def\sep{34}\fi
+        \ifnum\x=352
+          \fill[white] (\sep,0) rectangle (68,34);
+          \node at (51,17) {$-$}; \node at (51,51) {$-$};
+        \else
+          \fill[cube tint] (\sep,33.9) rectangle (68,68);
+          \node at ({34+.5*\sep},17) {$+$}; \node at ({34+.5*\sep},51) {$+$};
+        \fi
+        \node at ({.5*\sep},17) {$+$}; \node at ({.5*\sep},51) {$-$};
+        \draw[cube moving] (\sep,0)--(\sep,68);
+      \fi\fi
+      \draw[cube wall] (0,34)--(68,34);
+      \draw[cube frame] (0,0) rectangle (68,68);
+    \end{scope}
+  }
+  \node at (34,82) {$y=1$};
+  \node at (122,82) {$y=\frac{3}{8}$};
+  \node at (210,82) {$y=\frac{3}{16}$};
+  \node at (298,82) {$y=0$};
+  \node at (386,82) {$y=-1$};
+\end{tikzpicture}}

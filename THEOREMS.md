@@ -14,11 +14,51 @@ The first command downloads mathlib's compiled cache. The proofs use no Python, 
 
 Use `make audit` to repeat the build, audit and [degree 420 example](checks/WholeIdealCheck.lean). To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The PDFs and vector figures are included.
 
-Run `make check` with Python 3 and SymPy 1.14. The stable-ball checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
+Run `make check` with Python 3 and SymPy 1.14. The stable-ball and schedule checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
 
 For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit checks 878 named theorems for the first paper and 499 for the second. For the main statements see [the square test](FourteenCovers/SquareTest.lean), [Theorem A](TriangularFiniteness/TheoremA.lean) and [Theorem B](TriangularFiniteness/TheoremB.lean). The guide distinguishes the permutation and algebraic results from their interpretation as complex covers.
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
+
+<a id="continuous-schedules-for-cubes"></a>
+
+## Continuous schedules for cubes
+
+[Paper](papers/continuous-schedules/paper.pdf) · [TeX](papers/continuous-schedules/paper.tex) · [Lean imports](Schedules.lean) · [Calculations](checks/continuous-schedules)
+
+[Ronnie Brown](https://mathoverflow.net/q/325716) asked whether the Schedule Theorem of Dyer and Eilenberg extends from paths to cubes. Theorem A gives the choice for each positive dimension and recovers numerability from the constant cubes. Theorem B asks how many cuts continuity costs for the interval cover $[0,1)$, $(0,1]$.
+
+For a square with Lipschitz constant at most two, look at [the drawing in §5](papers/continuous-schedules/figures/samples.tex). The four cuts at the thirds work for a fixed map. The nine points with coordinates $0,\frac{1}{2},1$ can take arbitrary values independently. They give the lower bound for a continuous choice. The matching construction uses a binary tree with eight divisions and one more cut.
+
+| Paper | Lean declaration in `Schedules` | What it proves |
+|---|---|---|
+| §§2–3 | [`theorem_A`, `schedule_lifts`](Schedules/TheoremA.lean) | The equivalence and the existence of fitting lifts with the same cuts on every axis. The result holds for indexed families of sets in any topological space. |
+| §§2–3, 8 | [`EqualAxisLifts.ordered`, `Upper.HasFittingCharts.ordered`](Schedules/Ordered.lean) | A locally finite closed refinement fixes the order on each axis. Even boxes that collapse must fit. |
+| §5 | [`Lower.lower_bound`, `Lower.lower_on_ball`](Schedules/Lower.lean) | The lower bound holds even if the choice is defined only on the Lipschitz ball and no lifts are given. |
+| §6 | [`Upper.costly_below`, `Upper.no_common_optimum`](Schedules/AllScales.lean) | A fixed choice incurs at least $(k+1)^n$ cuts for radii arbitrarily close to a positive integer $k$ from below. No choice is optimal for every radius. |
+| §7 | [`Upper.product_walls`](Schedules/Tree.lean), [`Upper.prescribed_signs`](Schedules/TheoremB.lean), [`Lower.prescribed_lower`](Schedules/Lower.lean) | For $M$ cells of a product grid the sharp bounds are $M$ in the parameter cube and $M-1$ on its boundary. The latter lower bound also holds on each coordinate slice. |
+| §§2, 8 | [`theorem_B`, `Upper.upper_bound`](Schedules/TheoremB.lean), [`minimax`](Schedules/Minimax.lean) | In the maximum metric the least budget is $(\lfloor L\rfloor+1)^n$ for every $L\ge0$. The choice is defined on all continuous maps. Its budget applies on the Lipschitz ball. The infimum of suprema in the extended naturals is attained, even with fitting lifts. |
+
+### Which cuts count?
+
+[Space](Schedules/Space.lean) gives each interval a name and a pair of endpoints. On a closed piece where the names have a fixed order, successive differences give the lengths of §2. Partial sums recover the endpoints. There are finitely many orders on each chart, so pasting on these pieces gives the same quotient topology. The surviving labelled boxes recover the reduced lists by projection. A cut between two boxes bearing the same label survives. [Cost](Schedules/Upper.lean) counts the distinct positive left endpoints on each axis and adds these counts.
+
+[Weights](Schedules/Weights.lean) takes the partition vector into $\ell^1(A)$ and pulls back a partition from a metric space of cubes. The paper uses an explicit cutoff. Both give weights supported on fitting grids. In a tie between coarsest grids the paper uses the order on the grids and [Lean](Schedules/Glue.lean) uses the order on the axes. [The converse](Schedules/Converse.lean) uses the vector of labelled volumes.
+
+[Routing](Schedules/Routing.lean) places a whole plane for each division, even in a branch that no point visits. [CutGrid](Schedules/CutGrid.lean) sorts the cuts and checks the labels on the surviving boxes. [Motions](Schedules/Motions.lean) joins this choice to a global one outside the ball. The proof of the lower bound includes [a port of harfe’s cubical fixed-point theorem](Schedules/Harfe/README.md) under its [MIT licence](Schedules/Harfe/LICENSE).
+
+### Checking this paper
+
+```sh
+lake build Schedules
+make replay-schedules
+make check-schedules
+make papers/continuous-schedules/paper.pdf
+```
+
+The main [audit](Audit.lean) checks the axiom dependencies of all declarations in the imported `Schedules` modules, including private lemmas. [Replay](checks/continuous-schedules/Replay.lean) sends the declarations to a fresh Lean kernel environment importing mathlib. The Python checks use the standard library and cover the illustrated examples, collapsed intervals, prescribed signs and the three stages of the extension. Tectonic typesets the [four drawings](papers/continuous-schedules/figures) with the text.
+
+The Lean statements concern unit cubes. The comments on the printed path proof and its change of parameter for Moore paths in §4 are outside these statements.
 
 <a id="fourteen-covers"></a>
 

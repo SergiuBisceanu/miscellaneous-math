@@ -1,0 +1,31 @@
+% The separator follows the root cut in (2), with both constants equal to one half.
+\centerline{\begin{tikzpicture}[cube schedule]
+  \foreach \x in {78,166,254,342}
+    \node[cube step] at (\x,14) {$\rightarrow$};
+  \foreach \x in {0,88,176,264,352}{
+    \begin{scope}[xshift=\x pt]
+      \ifnum\x=176
+        \fill[cube tint] (0,0) rectangle (68,28);
+        \node at (34,14) {$+$};
+      \else
+        \ifnum\x=0 \def\sep{34}\else
+          \ifnum\x=352 \def\sep{34}\else \def\sep{51}\fi\fi
+        \ifnum\x<176
+          \fill[cube tint] (0,0) rectangle (\sep,28);
+          \node at ({34+.5*\sep},14) {$-$};
+        \else
+          \fill[cube tint] (0,0) rectangle (68,28);
+          \node at ({34+.5*\sep},14) {$+$};
+        \fi
+        \node at ({.5*\sep},14) {$+$};
+        \draw[cube moving] (\sep,0)--(\sep,28);
+      \fi
+      \draw[cube frame] (0,0) rectangle (68,28);
+    \end{scope}
+  }
+  \node at (34,42) {$y=-1$};
+  \node at (122,42) {$y=-\frac{3}{8}$};
+  \node at (210,42) {$y=0$};
+  \node at (298,42) {$y=\frac{3}{8}$};
+  \node at (386,42) {$y=1$};
+\end{tikzpicture}}
