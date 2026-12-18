@@ -44,21 +44,21 @@
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
 \begin{abstract}
-An open cover admits a continuous choice of labelled subdivisions of cubes precisely when it is numerable. For the cover $[0,1)$, $(0,1]$ the optimal worst-case number of cuts for $L$-Lipschitz maps of the unit $n$-cube in the maximum metric is $(\lfloor L\rfloor+1)^n$.
+An open cover admits a continuous choice of labelled subdivisions of singular cubes if and only if it is numerable. For the cover $[0,1)$, $(0,1]$ of $[0,1]$ the optimal worst-case number of cuts for $L$-Lipschitz $n$-cubes in the maximum metric is $(\lfloor L\rfloor+1)^n$.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{Brown's question}
-Put $I=[0,1]$ and let $\U=(U_a)_{a\in A}$ be an open cover of $X$. Given a square $\alpha\colon I^2\to X$, the Lebesgue lemma gives a subdivision $\alpha=[\alpha_{ij}]$ into rectangles, each mapping into some $U_a$. For a numerable cover, can we choose the cuts and the labels $a$ \emph{continuously} in $\alpha$? Brown \cite{B} asked this for cubes, and in particular for squares. Dyer and Eilenberg \cite{DE} proved the Schedule Theorem for paths.
+Let $I=[0,1]$ and let $\U=(U_a)_{a\in A}$ be an open cover of $X$. By the Lebesgue lemma any square $\alpha\colon I^2\to X$ has a subdivision $\alpha=[\alpha_{ij}]$ into rectangles, each with image in some $U_a$. If $\U$ is numerable, can we choose the cuts and the labels $a$ \emph{continuously} in $\alpha$? Brown \cite{B} asked this for cubes, particularly for squares. For paths this is the Schedule Theorem of Dyer and Eilenberg \cite{DE}.
 
-Suppose $\alpha$ maps the whole square into $U_a$ and its four quarters into $U_b,U_c,U_d,U_e$ in the order shown. Measure to the right and downwards. Give $a$ the first length $u$ on both axes. Outside these two strips read the old labels in their original positions. Watch what happens to the little square labelled~$b$.
+Suppose we have two choices. The whole square maps into $U_a$ and its four quarters map into $U_b,U_c,U_d,U_e$ as shown. How do we pass from one choice to the other? Give $a$ a strip of width $u$ along the top and another on the left. Keep the two midlines fixed and follow the square labelled~$b$.
 \par\medskip
 \input{figures/subdivision.tex}
-\centerline{\small\itshape The \textcolor{crimson}{moving cuts} meet the midlines. The row and column through $b$ disappear.}
+\centerline{\small\itshape When the \textcolor{crimson}{moving cuts} reach the midlines, the row and column through $b$ disappear.}
 
 \section{Schedules and the two theorems}
-A \emph{schedule} gives a finite list of nonnegative lengths summing to one on each axis, and a label for each box. For a fixed label array of shape $(r_1,\ldots,r_n)$ the lengths form a point of $\prod_i\Delta^{r_i-1}$. Take the disjoint union $S_n A$ over all arrays. In the quotient $q\colon S_n A\to\Sg$ delete zero lengths and their slices. Make no further identifications. In the last square the cut between the two $a$'s in the top row stays.
+A \emph{schedule} gives a finite list of nonnegative lengths adding up to one on each axis, and a label for each box. For a fixed label array of shape $(r_1,\ldots,r_n)$ the lengths give a point of $\prod_i\Delta^{r_i-1}$. Take the disjoint union $S_n A$ over all arrays. To \emph{reduce} a schedule delete each zero length and its slice of the array. This gives the quotient $q\colon S_n A\to\Sg$. In the last picture the two $a$'s in the top row still have a cut between them.
 
-Write $\alpha\parallel s$ if $\alpha$ maps each closed box of $s$ into the indicated $U_a$. A \emph{fitting lift} of $h$ on $F$ is a continuous $\widetilde h\colon F\to S_n A$ with $q\widetilde h=h|_F$ and $\alpha\parallel\widetilde h(\alpha)$, even on boxes of width zero. Use the compact-open topology. Call $\U$ numerable if it admits a locally finite partition of unity $(u_a)$ with $\supp u_a=\overline{\{u_a>0\}}\subseteq U_a$.
+Write $\alpha\parallel s$ if $\alpha$ maps each closed box of $s$ into the indicated $U_a$. A \emph{fitting lift} of $h$ on $F$ is a continuous $\widetilde h\colon F\to S_n A$ with $q\widetilde h=h|_F$ and $\alpha\parallel\widetilde h(\alpha)$, even on boxes of width zero. Give $\C$ the compact-open topology. Call $\U$ numerable if it admits a locally finite partition of unity $(u_a)$ with $\supp u_a=\overline{\{u_a>0\}}\subseteq U_a$.
 
 \principalresult
 \begin{theorema}
@@ -74,62 +74,62 @@ For $L\ge0$ and $n\ge1$, among continuous fitting choices on all of $C(I^n,I)$,
 \]
 For each $L$ the minimum is attained with fitting lifts on a locally finite closed cover.
 \end{theoremb}
-For example, four cuts suffice for any one $2$-Lipschitz square. A continuous choice must sometimes use at least nine.
+For a single $2$-Lipschitz square four cuts suffice, two on each axis at the thirds. Yet every continuous choice needs at least nine cuts on some such square.
 
 \section{From paths to cubes}
-For subdivisions of a given square see Brown, Kamps and Porter \cite[\S4]{BKP} and Martins and Picken \cite[\S5.1.1]{MP}. For smooth squares Glass \cite[\S2.1]{G} gives an open cover of the mapping space with one labelled grid on each open set. On an overlap, give each grid a share of the unit interval, as Dyer and Eilenberg \cite[\S\S5--6]{DE} did for words. Which grid labels a rectangle if one supplies its row and another its column?
+For subdivisions of a given square see Brown, Kamps and Porter \cite[\S4]{BKP} and Martins and Picken \cite[\S5.1.1]{MP}. For smooth squares Glass \cite[\S2.1]{G} covers the mapping space by open sets, each with a labelled grid. On an overlap we could give each grid a share of $I$, as Dyer and Eilenberg \cite[\S\S5--6]{DE} did for words. But if one grid supplies the row and another the column, which labels the rectangle?
 
 \begin{proof}[Proof of Theorem A]
-Take $(u_a)$ as in \S2 and write $v_+=\max(v,0)$. The hypothesis in \cite{DE} suffices. For a locally finite cover $U_a=\{f_a>0\}$ with continuous $f_a\ge0$, normalise $(f_a-\frac{1}{2}\max_b f_b)_+$ as in \cite[Lemma 13.1.4]{tD}. Let $\D_k$ consist of the closed dyadic intervals of length $2^{-k}$ in $I$. For each labelling $\sigma\colon\D_k^n\to A$, $k=k_\sigma\ge0$, put
+Take $(u_a)$ as in \S2 and write $v_+=\max(v,0)$. The hypothesis of \cite{DE} suffices. Indeed, for a locally finite cover $U_a=\{f_a>0\}$ with continuous $f_a\ge0$, normalise $(f_a-\frac{1}{2}\max_b f_b)_+$ as in \cite[Lemma 13.1.4]{tD}. Let $\D_k$ consist of the closed dyadic intervals of length $2^{-k}$ in $I$. For each labelling $\sigma\colon\D_k^n\to A$, $k=k_\sigma\ge0$, put
 \[
  w_\sigma(\alpha)=2^{-k}\min_{D\in\D_k^n}\min_{x\in D}u_{\sigma(D)}(\alpha(x)),
  \qquad W(\alpha)=\sup_\sigma w_\sigma(\alpha).
 \]
-If $w_\sigma(\alpha)>0$ the whole grid fits. Some grid has positive weight by the Lebesgue lemma applied to the open sets $\{x:u_a(\alpha(x))>0\}$.
+A positive weight means that the entire grid fits. Some weight is positive by the Lebesgue lemma applied to the open sets $\{x:u_a(\alpha(x))>0\}$.
 
-Each $w_\sigma$ is continuous since $\alpha\mapsto u_a\circ\alpha$ is continuous into $C(I^n,I)$ with the uniform norm. A neighbourhood of the compact image of $\alpha$ meets only finitely many supports. For maps landing there, only finitely many labellings at each level can have positive weight. The tail is bounded by $2^{-k}$ from level $k$ on. Thus $W$ is continuous.
+Each $w_\sigma$ is continuous since $\alpha\mapsto u_a\circ\alpha$ is continuous into $C(I^n,I)$ with the uniform norm. The compact set $\alpha(I^n)$ has a neighbourhood meeting only finitely many supports. For maps into that neighbourhood only finitely many labellings at each level can have positive weight. From level $k$ on all weights are at most $2^{-k}$. Hence $W$ is continuous.
 
-Normalise $(w_\sigma-\frac{1}{2}W)_+$ to sum to one, obtaining weights $p_\sigma$. Locally $W$ is bounded away from zero, so only finitely many levels survive. The factor $\frac{1}{2}$ lets us use a grid even at the instant its share disappears,
+Normalise $(w_\sigma-\frac{1}{2}W)_+$ to get a partition of unity $(p_\sigma)$. Locally $W$ is bounded away from zero, so only finitely many levels survive. Why take half the maximum? The grid still fits at the very moment its share vanishes, since
 \[
            \alpha\in\supp p_\sigma\quad\Longrightarrow\quad
            w_\sigma(\alpha)\ge \frac{W(\alpha)}{2}>0.                    \tag{1}
 \]
 
-Order grids by increasing level, settling ties once for all. Give $\sigma$ the interval $J_\sigma$ of length $p_\sigma$ starting at $\sum_{\tau<\sigma}p_\tau$. For $E\in\D_{k_\sigma}$ in order from left to right take
+Order grids by increasing level, breaking ties once for all. Give $\sigma$ the closed interval $J_\sigma$ of length $p_\sigma$ starting at $\sum_{\tau<\sigma}p_\tau$. For $E\in\D_{k_\sigma}$, from left to right, put
 \[
              \lambda_{\sigma,E}(\alpha)=|J_\sigma\cap E|.
 \]
-These lengths are continuous, locally finite and sum to one. In \S1 the side length of $b$ is $(\frac{1}{2}-u)_+$. Rescaling the quartered square to $[u,1]^2$ would put the cut at $\frac{1+u}{2}$. Then $b$ would cross both midlines.
+These lengths vary continuously, are locally finite and add up to one. In \S1 the side of $b$ has length $(\frac{1}{2}-u)_+$. Rescaling the quartered square to $[u,1]^2$ would put the new midlines at $\frac{1+u}{2}$ and carry $b$ outside the quarter where its label is justified.
 
-Use the positive lengths on every axis. For a box with factors indexed by $(\sigma_i,E_i)$ take the earliest of the $\sigma_i$, say $\sigma$. Write $E_i'$ for the unique interval of $\D_{k_\sigma}$ containing $E_i$. Since $p_\sigma>0$,
+Use the positive lengths on every axis. Suppose the $i$th side of a box comes from $(\sigma_i,E_i)$. Take the earliest $\sigma_i$, say $\sigma$. Its mesh is coarsest, so each $E_i$ lies in a unique $E_i'\in\D_{k_\sigma}$. The grid $\sigma$ fits since $p_\sigma>0$. Hence
 \[
   B:=\prod_i(J_{\sigma_i}\cap E_i)\subseteq D:=\prod_i E_i',\qquad
   \alpha(B)\subseteq\alpha(D)\subseteq U_{\sigma(D)} .
 \]
-Thus we label $B$ by $\sigma(D)$. At $u=\frac{1}{6}$ the upper right rectangle gets $a$ from its row.
+Give $B$ the label $\sigma(D)$. At $u=\frac{1}{6}$ in \S1 the upper right rectangle gets $a$ from its row.
 
-Group maps according to the set $\Lambda$ of indices $(\sigma,E)$ with $\lambda_{\sigma,E}>0$. Take the closure $F_\Lambda$ of each group. These form a locally finite closed cover since near any map only subsets of a fixed finite set occur. On $F_\Lambda$ retain exactly the list indexed by $\Lambda$, allowing its lengths to vanish. All omitted lengths remain zero.
+Group maps by the set $\Lambda$ of pairs $(\sigma,E)$ with $\lambda_{\sigma,E}>0$. The closures $F_\Lambda$ form a locally finite closed cover, since near any map only subsets of a fixed finite set occur. On $F_\Lambda$ keep the list $\Lambda$, allowing its lengths to vanish. Omitted lengths stay zero.
 
-The array is fixed on $F_\Lambda$. Each retained interval stays in its closed $E$, even on collapse, by continuity of its two ends. As $\lambda_{\sigma,E}\le p_\sigma$, we have $F_\Lambda\subseteq\supp p_\sigma$ for each retained index. Its grid still fits by (1). Thus we have fitting lifts. After deletion the positive intervals and their labels agree on overlaps, so closed pasting gives $h$.
+The array is now fixed. Even if an interval shrinks to a point, its two ends stay in the closed interval $E$. Since $\lambda_{\sigma,E}\le p_\sigma$, we have $F_\Lambda\subseteq\supp p_\sigma$ for each retained index. Its grid still fits by (1). This gives a fitting lift on $F_\Lambda$. On overlaps deletion leaves the same intervals with the same labels, so closed pasting gives $h$.
 
-Conversely, evaluate $h$ on the cube constant at $x$. Let $v_a(x)$ be the total volume labelled $a$. The vector $v$ is continuous into $\ell^1(A)$ since on each array volumes are polynomials and zero slices contribute nothing. Its entries sum to one and $v_a(x)>0$ implies $x\in U_a$. Normalise $(v_a-\frac{1}{2}\|v\|_\infty)_+$. The supports lie in $U_a$, and near $x$ only the finitely many labels present at $x$ can survive the cutoff.
+Conversely, apply $h$ to the cube constant at $x$. Let $v_a(x)$ be the total volume labelled $a$. The vector $v$ is continuous into $\ell^1(A)$, since on each array volumes are polynomials and zero slices contribute nothing. Its entries sum to one and $v_a(x)>0$ implies $x\in U_a$. Normalise $(v_a-\frac{1}{2}\|v\|_\infty)_+$. The supports lie in $U_a$. If $v_a(x)=0$, then $v_a(y)\le\|v(y)-v(x)\|_\infty$. Thus near $x$ only the finitely many labels present at $x$ can survive the cutoff.
 \end{proof}
 
 \section{Why zero lengths matter}
-Take the constant cubes $\alpha_x\equiv x$ in Theorem~B. Cut the first axis at $1-x$ and give the pieces the signs $-,+$. For $0<x<1$ both signs fit. At $x=0$ we have a perfectly good reduced schedule, but the second piece has length zero and its label $+$ fails at $0$. This is where a fitting lift asks for more.
+For the cover in Theorem~B take just the constant cubes $\alpha_x\equiv x$. Cut the first axis at $1-x$ and give the pieces the signs $-,+$. For $0<x<1$ both signs fit. What happens at $x=0$? After deletion we have the single sign $-$, as we should. Before deletion the second piece still bears $+$, yet its image is $\{0\}$.
 
-Use $-$ alone up to $x=\frac{1}{3}$. On the middle third move the cut from $1$ to $0$, then use $+$ alone on the last third. On the closed middle third both labels fit, even at the ends. These three closed pieces give fitting lifts.
+Instead use $-$ alone up to $x=\frac{1}{3}$. During the middle third move the cut from $1$ to $0$, then use $+$ alone. Both labels fit throughout the closed middle third, even at its ends. We now have fitting lifts on three closed intervals.
 
-In Dyer and Eilenberg \cite[pp.~133--134]{DE} the set $D_b$ requires the weights of the words in $b$ to sum to one. For the cover of $\{0,1\}$ by its singletons take the unit path constant at $0$. Adjoin to the positive words the one-letter word for $\{1\}$. The sum stays one, yet the formula retains the letter for $\{1\}$ at length zero, contrary to the fitting condition on p.~128. This is why in \S3 we fix the positive lengths before taking closures and use (1).
+The same difficulty occurs in \cite[pp.~133--134]{DE}. Membership in $D_b$ requires the weights of the words in $b$ to sum to one. Cover $\{0,1\}$ by its singletons and take the unit path constant at $0$. Adjoin to the words of positive weight the one-letter word for $\{1\}$. The sum stays one, yet the formula retains this letter at length zero, contrary to the fitting condition on p.~128. This is why in \S3 we first fix the positive lengths and only then take closures, using (1).
 
 For a Moore path $u$ of length $\ell\ge0$, apply the fitting lifts to $t\mapsto u(\ell t)$ on $I$ and multiply the lengths by $\ell$. When $\ell=0$ every label still fits at $u(0)$ and deletion gives the empty word.
 
 \section{Why continuity costs cuts}
 \noindent\begin{minipage}[c]{.765\linewidth}
-Put $m=\lfloor L\rfloor+1$ and $M=m^n$. For one $L$-Lipschitz map the grid of mesh $\frac{1}{m}$ suffices. On each cell the oscillation is at most $\frac{L}{m}<1$. Thus its image misses at least one endpoint of $I$. This costs $n(m-1)$ cuts.
+Put $m=\lfloor L\rfloor+1$ and $M=m^n$. For a single $L$-Lipschitz map cut each axis into $m$ equal parts. On each cell the oscillation is at most $\frac{L}{m}<1$. Thus its image misses at least one endpoint of $I$. We have used $n(m-1)$ cuts.
 
 \smallskip
-For $n=L=2$ these are the four cuts at the thirds. The nine \textcolor{crimson}{marked points} of $\{0,\frac{1}{2},1\}^2$ are at least $\frac{1}{2}$ apart. We may prescribe the value at each independently of the other eight.
+For $n=L=2$ these are the four cuts at the thirds. Now look at the nine \textcolor{crimson}{marked points} of $\{0,\frac{1}{2},1\}^2$. They are at least $\frac{1}{2}$ apart, so we can prescribe all nine values independently.
 \end{minipage}\hfill
 \begin{minipage}[c]{.213\linewidth}\centering
 \input{figures/samples.tex}
@@ -142,33 +142,33 @@ For $m>1$ take $m$ equally spaced points per axis, including both ends. Their sp
 \]
 This truncated McShane extension \cite{Mc} is $L$-Lipschitz and depends continuously on $z$. At $v_i$ all other cones are nonpositive, so $\alpha_z(v_i)=z_i$.
 
-How much of $z$ can we read from the schedule? A value of $1$ at the centre of the square forces every box containing the centre to bear $+$. A value of $0$ forces $-$. We need a continuous way to record the boxes bearing $+$, including when a cut passes through the centre.
+How much of $z$ can we read from the schedule? In the picture, if the value at the centre is $1$, every box containing the centre bears $+$. If it is $0$, each bears $-$. We want to follow the boxes labelled $+$ continuously, even as one of them shrinks to nothing.
 
-Let $\mathcal R$ be the compact space of closed axis-parallel boxes in $I^n$, with the maximum metric on their $2n$ endpoints. Let $Z$ consist of those of volume zero. Put
+Let $\mathcal R$ be the compact space of closed axis-parallel boxes in $I^n$, with the maximum metric on their $2n$ endpoints. To allow for a box disappearing, include all boxes of volume zero from the outset. Denote their set by $Z$ and put
 \[
   K(s)= Z\cup\{B:B\text{ is a box of }s\text{ labelled }+\},\qquad
   G(s)=d(\,\cdot\,,K(s))\in C(\mathcal R,\R).
 \]
-Deleting a collapsed box leaves $K(s)$ unchanged since it already belongs to $Z$. On a fixed array moving the cuts by at most $\eta$ moves each box by at most $\eta$, so changes $G$ by at most $\eta$ in the uniform norm. Thus $G$ descends continuously to the quotient. Its zero set recovers every positive-volume box labelled $+$.
+Deletion leaves $K(s)$ unchanged. On a fixed array moving the cuts by at most $\eta$ moves each box by at most $\eta$, hence changes $G$ by at most $\eta$ in the uniform norm. Thus $G$ descends continuously to the quotient. From its zero set we recover exactly which positive-volume boxes bear $+$.
 
-Put $g(z)=G(h(\alpha_z))$. At $z_i=1$ some such box contains $v_i$. At $z_i=0$ none does, since fitting holds on closed boxes. Thus $g$ takes opposite faces to disjoint compact sets $A_i,B_i$, for $z_i=0,1$ respectively.
+Put $g(z)=G(h(\alpha_z))$. At $z_i=1$ some such box contains $v_i$. At $z_i=0$ none does, even if $v_i$ lies on a cut, since the boxes are closed. Thus the images $A_i,B_i$ of the faces $z_i=0,1$ respectively are disjoint compact sets.
 
 Following \cite[Cor.~1.6]{K}, put $P_i(y)=d(y,A_i)$ and $F=P\circ g$. Then $F(I^M)$ contains the open rectangle $\prod_i(0,d(A_i,B_i))$. Indeed, given $w$ in that rectangle, apply Brouwer to $z\mapsto z+w-F(z)$ clipped to $I^M$. On $z_i=0$ we have $F_i(z)=0<w_i$, and on $z_i=1$ we have $F_i(z)\ge d(A_i,B_i)>w_i$. Thus a fixed point is interior and $F(z)=w$.
 
-Fewer than $M$ cuts allow only finitely many reduced arrays. On each, $P\circ G$ is Lipschitz in at most $M-1$ parameters. Their images have $M$-dimensional measure zero and cannot cover that rectangle. Only the restriction of $h$ to the Lipschitz ball was used.
+With fewer than $M$ cuts there are only finitely many reduced arrays. On each, $P\circ G$ is Lipschitz in at most $M-1$ cut positions. The images therefore have $M$-dimensional measure zero and cannot cover the rectangle. We used $h$ only on the Lipschitz ball.
 \end{proof}
 
 \section{From values to signs}
-Can one choice be optimal for all $L$? Fix any continuous fitting choice $h$. For each positive integer $k$ choose $\alpha$ with $\Lip(\alpha)\le k$ and $c(h(\alpha))\ge(k+1)^n$ by \S5. The locus $c\le d$ is closed, since on each array it is a finite union of faces. Hence, for all sufficiently small $\varepsilon>0$,
+Could the same $h$ be optimal for every $L$? Fix a continuous fitting choice $h$. For each positive integer $k$ choose $\alpha$ with $\Lip(\alpha)\le k$ and $c(h(\alpha))\ge(k+1)^n$ by \S5. The locus $c\le d$ is closed, since on each array it is a finite union of faces. Hence, for all sufficiently small $\varepsilon>0$,
 \[
    \Lip((1-\varepsilon)\alpha)\le (1-\varepsilon)k,\qquad
    c(h((1-\varepsilon)\alpha))\ge(k+1)^n.
 \]
-Thus $h$ already costs at least $(k+1)^n$ on balls of radius just below $k$, where the optimum will turn out to be $k^n$.
+So $h$ already needs at least $(k+1)^n$ cuts on balls of radius just below $k$. We shall see that $k^n$ suffice there if we may choose $h$ afresh.
 
-Fix $L$ and suppose first that $\Lip(\alpha)\le L$. Go back to the $M$ cells of mesh $\frac{1}{m}$. If we give a cell just one sign, a zero of $\alpha$ forces $-$ and a value of $1$ forces $+$. No cell contains both. On the other cells either sign will do. In \S8 we leave a little room at each endpoint.
+Fix $L$ and suppose first that $\Lip(\alpha)\le L$. Return to the $M$ cells of mesh $\frac{1}{m}$. If we give each cell one sign, a value of $0$ forces $-$ and a value of $1$ forces $+$. No cell contains both values. On the remaining cells either sign will do.
 
-With two cells, as soon as the right cell allows either sign, the left box can grow into it. How far should the cut move? Give each cell $D$ a number $z_D$ telling us when its sign is compulsory. The point $x$ ranges over the cube we are cutting. The vector $z$ ranges over a cube of dimension $M$.
+Consider two cells side by side. As soon as the right cell allows either sign, the left box can grow into it. How far should the cut move? Give each cell $D$ a number $z_D$ indicating when its sign is compulsory. We now have two cubes. The point $x$ lies in the cube we are cutting. The vector $z$ ranges over a cube of dimension $M$.
 
 \section{Prescribing signs on a rectangular grid}
 Let $\D$ be any product grid with $M$ cells of positive volume. Take $z\in[-1,1]^\D$. When $z_D=-1$ or $1$, prescribe the corresponding sign on $D$. This means that every output box meeting $D$ in positive volume must bear that sign. For $-1<z_D<1$ leave $D$ free.
@@ -176,19 +176,19 @@ Let $\D$ be any product grid with $M$ cells of positive volume. Take $z\in[-1,1]
 One can choose a reduced schedule continuously in $z$ respecting all prescriptions, with at most $M-1$ cuts on the boundary of the parameter cube and at most $M$ on the whole cube. Both bounds are sharp. The choice lifts to fixed arrays on a finite closed cover.
 \end{lemma}
 
-Divide a square into left and right halves. Along the edge $z=(1,y)$ of the parameter square the left half stays positive. Let the cut run to the right edge and back. The sign on the right can change while its strip has width zero.
+Divide a square into left and right halves. Along the edge $z=(1,y)$ of the parameter square the left half must bear $+$. How can the right half change sign? Let the cut run to the right edge and back, changing the sign when the strip has width zero.
 \par\medskip
 \input{figures/halves.tex}
 \centerline{\small\itshape At $y=0$ the right strip disappears. The cut comes back with $+$ on both sides.}
 \medskip
 
-\emph{Sharpness.} The proof of \S5 gives a little more. Fix \emph{any} one coordinate $z_D$, even at an interior value. Every continuous choice must somewhere on that slice use at least $M-1$ cuts. Indeed, the other $M-1$ coordinates are still independent. For each of their cells $E$, some positive-volume box meets $E$ in positive volume. At $z_E=1$ such a box occurs in $K(s)$, and at $z_E=-1$ none does. Thus $G$ separates opposite faces. Apply the rectangle argument with $M-1$ variables, or with all $M$ for the whole cube.
+\emph{Sharpness.} Fix any one coordinate $z_D$, even at an interior value. Every continuous choice must use at least $M-1$ cuts somewhere on this slice. Indeed, the other $M-1$ coordinates still vary independently. For each of their cells $E$, some box meets $E$ in positive volume. At $z_E=1$ such a box occurs in $K(s)$, and at $z_E=-1$ none does. Thus $G$ separates opposite faces. The rectangle argument of \S5 forces at least $M-1$ cuts on the slice. With all $M$ coordinates free it forces at least $M$ cuts somewhere in the cube.
 
-\emph{Which cuts should we keep?} The labelled products of simplices in the rainbow complexes of de Longueville and \v Zivaljevi\'c \cite[Def.~1]{LZ} retain the positions of zero entries. Here we delete them. Compare also the nested partitions of Karasev, Rold\'an-Pensado and Sober\'on \cite[\S3]{KRS}. Suppose we cut a square vertically and cut the right piece horizontally at height $c$. Let the right piece shrink to nothing. Its horizontal cut still crosses the whole left piece in a schedule.
+\emph{Which cuts should we keep?} The labelled products of simplices in the rainbow complexes of de Longueville and \v Zivaljevi\'c \cite[Def.~1]{LZ} retain the positions of zero entries. Here we delete them. Compare also the nested partitions of Karasev, Rold\'an-Pensado and Sober\'on \cite[\S3]{KRS}. Cut a square vertically and cut the right piece horizontally at height $c$. Now let the right piece shrink to nothing. Its horizontal cut remains, since every cut of a schedule runs all the way across the square.
 
-One might therefore try to slide the horizontal cut to the top edge as the right piece disappears. But there is no need to remove it. Start with one block and divide it in two, then divide either block, and so on. Each division adds one block. The tree with $M$ leaves has exactly $M-1$ divisions, precisely our allowance on the boundary.
+We might try to slide it to the top edge as the right piece disappears. In fact we can afford to keep it. Starting with the whole grid, divide one block at a time in two until each cell stands alone. Each division adds one block. The resulting tree has $M$ leaves and $M-1$ divisions, exactly our allowance on the boundary.
 
-Draw all $M-1$ cuts across the whole cube. To find the sign at a point off the cuts we need only the comparisons along one path down the tree. The other cuts may subdivide the region reached by this path. All its pieces get the same sign.
+Draw all $M-1$ cuts across the whole cube. To find the sign at a point off the cuts we need only the comparisons along one path down the tree. Other cuts may divide the region reached by this path into several boxes. Give them all the same sign.
 
 \begin{proof}[Construction for the lemma]
 Divide each block of two or more cells along an interior grid plane, starting with the whole grid. For a block $J$ at depth $j$, the root having depth zero, put
@@ -196,7 +196,7 @@ Divide each block of two or more cells along an interior grid plane, starting wi
   \rho_J=\max_{D\in J}|z_D|,\qquad d_J=2^{-j-1},\qquad
   \chi(r)=\min\{1,(2r-1)_+\}.
 \]
-Thus $\chi$ is zero up to $\frac{1}{2}$ and one from $1$ onwards. We shall arrange that a point can reach $J$ only if $\rho_J\ge d_J$.
+Thus $\chi$ is zero up to $\frac{1}{2}$ and one from $1$ onwards. We shall let a point reach $J$ only when $\rho_J\ge d_J$. At a leaf this will tell us that its sign is defined.
 
 \emph{The cuts.} Suppose $J$ divides into $P,Q$ at $x_i=c$, with $P$ to the left. Write $d=d_J$. Draw the plane $x_i=b$ across the \emph{whole cube}, where
 \[
@@ -204,9 +204,9 @@ Thus $\chi$ is zero up to $\frac{1}{2}$ and one from $1$ onwards. We shall arran
     v=\chi\left(\frac{\rho_Q}{d}\right),\qquad
     b=cu+(1-c)(1-v).                                      \tag{2}
 \]
-Measure $c$ in the original cube. If $u=v=1$ we get the original cut. Keeping $u=1$ and lowering $v$ to zero moves it to $1$. Keeping $v=1$ and lowering $u$ to zero moves it to $0$.
+Measure $c$ in the original cube. When $u=v=1$ the cut stays at $c$. Keep $u=1$ and let $v$ decrease to zero. The cut runs to the right edge, as in the two-cell example. With $v=1$ it runs to the left edge as $u$ decreases to zero.
 
-Make one further cut at $x_1=t=1-\chi(\rho_\D)$. For $M=1$ this is the only cut. We have at most $M$ interior cuts, and at most $M-1$ on the boundary since there $t=0$.
+Near $z=0$ we can give the whole cube the sign $+$. To let the tree take over from the right, make one further cut at $x_1=t=1-\chi(\rho_\D)$. For $M=1$ this is the only cut. There are at most $M$ interior cuts, and at most $M-1$ on the boundary where $t=0$.
 
 \emph{The labels.} Choose $x$ in the interior of an output box. If $x_1<t$, give the box the sign $+$. Otherwise start at the root and go left or right according as $x_i<b$ or $x_i>b$ at each division. At a leaf $D$ give the box the sign of $z_D$. All interior points of the box make the same decisions.
 
@@ -220,36 +220,38 @@ If $x$ reaches the root then $\rho_\D\ge\frac{1}{2}$, since otherwise $t=1$. Sup
 \centerline{\small\itshape At $y=\frac{3}{16}$ no point goes right. The \textcolor{crimson}{cut at height $\frac{3}{4}$} still separates two negative rows.}
 \smallskip
 
-In the middle picture the arguments of $\chi$ are $\frac{3}{8}$ and $\frac{3}{4}$. Their images are $0$ and $\frac{1}{2}$. The vertical cut has reached the edge. At $y=0$ the two horizontal cuts coincide and only one survives deletion.
+Indeed, at $y=\frac{3}{16}$ the two arguments of $\chi$ are $\frac{3}{8}$ and $\frac{3}{4}$. The cuts are therefore at $1$ and $\frac{3}{4}$. The second cut belongs to a branch we never visit. At $y=0$ it coincides with the left child's cut and only one survives deletion.
 
-\emph{The prescriptions.} If $|z_D|=1$, then $t=0$. Choose $x$ also interior to $D$. Whenever $D\in P$ we have $u=1$, hence $x_i<c\le b$. For $D\in Q$ we have $v=1$, hence $b\le c<x_i$. Thus $x$ reaches $D$. Such an $x$ exists for every output box meeting $D$ in positive volume.
+\emph{The prescriptions.} Suppose $|z_D|=1$, so $t=0$. If an output box meets $D$ in positive volume, choose $x$ interior to both. Whenever $D\in P$ we have $u=1$, hence $x_i<c\le b$. For $D\in Q$ we have $v=1$, hence $b\le c<x_i$. Thus $x$ reaches $D$ and the box gets the prescribed sign.
 
-\emph{Continuity.} Sort the cuts on each axis, keeping repetitions. The $j$th smallest is the minimum over the $j$-element sublists of their maxima. Thus the positions and their successive differences are continuous. For each sign array take the set where it agrees with our labelling on all boxes of positive volume. This set is closed. Indeed, a wrong label persists nearby. Fix one interior point. All comparisons, including the first at $t$, are strict and the sign at a reached leaf is nonzero. These finitely many closed sets cover the parameter cube. On overlaps the arrays agree after deletion.
+\emph{Continuity.} Sort the cuts on each axis, keeping repetitions. The $j$th smallest is the minimum over the $j$-element sublists of their maxima. Thus the successive lengths vary continuously. For each sign array take the set where it agrees with our rule on all boxes of positive volume. A wrong label persists nearby. Indeed, an interior point stays in the same box and follows the same path, since all comparisons are strict. At any leaf reached, $z_D\ne0$. We therefore have a finite closed cover. On overlaps the arrays agree after deletion.
 \end{proof}
 
 \section{Fitting the labels}
 \begin{proof}[Completion of the proof of Theorem B]
-On the grid of mesh $\frac{1}{m}$ put $r=\max_{D\in\D}\osc_D\alpha$. For $r<1$ put $\delta=\frac{1-r}{3}$ and
+On the grid of mesh $\frac{1}{m}$ let $r=\max_{D\in\D}\osc_D\alpha$. For $r<1$ leave a margin $\delta=\frac{1-r}{3}$ at either end of $I$. Put
 \[
  a_D=(1-\max_D\alpha-\delta)_+,\qquad
  b_D=(\min_D\alpha-\delta)_+,\qquad z_D=\frac{b_D-a_D}{a_D+b_D}.
 \]
 The distances from $\alpha(D)$ to the endpoints add to at least $3\delta$. Hence $a_D+b_D\ge\delta$ and $z$ varies continuously. If $a_D=0$, then $z_D=1$ forces $+$. Likewise $b_D=0$ forces $-$.
 
-The lemma gives a schedule $S$ of cost at most $M$. A box labelled $-$ meets $D$ in positive volume only if $a_D>0$, hence $\alpha<1-\delta$ on $D$. Similarly $\alpha>\delta$ for $+$. These estimates hold on the entire closed box. The finitely many closed cells it meets in positive volume cover it, by density of points off the grid walls.
+The lemma gives a schedule $S$ of cost at most $M$. Let $B$ be a box of positive volume labelled $-$. On each cell $D$ meeting $B$ in positive volume we have $a_D>0$, hence $\alpha<1-\delta$. These closed cells cover $B$ by density of interior points off the grid walls. Similarly $\alpha>\delta$ on boxes labelled $+$ after deletion.
 
-\emph{Extending the choice.} Take $T$ from Theorem~A. Choose $\frac{L}{m}<r_0<r_1<1$. Use $S$ for $r\le r_0$, thus on the entire Lipschitz ball, and $T$ for $r\ge r_1$. Call the first axis longitudinal and the others transverse. On each third of $[r_0,r_1]$ let $t$ run linearly from zero to one.
+\emph{Extending the choice.} Take $T$ from Theorem~A. Choose $\frac{L}{m}<r_0<r_1<1$. Use $S$ for $r\le r_0$, hence on the Lipschitz ball, and $T$ for $r\ge r_1$. Call the first axis longitudinal and the others transverse. On each third of $[r_0,r_1]$ let $t$ run linearly from zero to one.
 \begin{enumerate}
-\item On each transverse axis refine $S$ by the cuts $tc$, where $c$ runs over the cuts of $T$ on that axis together with $1$.
+\item On each transverse axis add to $S$ the cuts $tc$, where $c$ runs over the cuts of $T$ on that axis together with $1$.
 \item Keep the common transverse refinement. Use $T$ on $[0,t]$ and $S$ on $[t,1]$ in their original positions. Keep the cut at $t$. Clip longitudinal cuts $c$ to $\min(c,t)$ in $T$ and $\max(c,t)$ in $S$.
-\item On each transverse axis refine $T$ by the cuts $(1-t)c$, where $c$ runs over the cuts of $S$ on that axis together with $1$.
+\item On each transverse axis add to $T$ the cuts $(1-t)c$, where $c$ runs over the cuts of $S$ on that axis together with $1$.
 \end{enumerate}
-Why include $1$ in the first step? A cut tending to $1$ gives a cut tending to $t$. Including $1$ makes it a duplicate there. Clipping keeps each surviving box inside its parent. Intersect the two locally finite closed covers. On each piece sort the cuts in every possible order, each given by closed inequalities. The position in each list determines the parent and hence the label. Ties give zero lengths. At each join the answers agree after deletion.
+Why include $1$? A cut of $T$ tending to $1$ disappears there, but its multiple tends to $t$. Including $1$ makes it a duplicate at $t$. Clipping keeps each box inside its parent. Intersect the two locally finite closed covers. On each piece sort the cuts in every possible order, each given by closed inequalities. The order determines each parent and its label. Ties give zero lengths. At the joins the schedules agree after deletion.
 
-\emph{Fitting collapsed boxes.} For $T$ the least margin over its finitely many boxes before deletion is positive on each closed piece by Theorem~A. This margin varies continuously since we may parametrise each closed box affinely by $I^n$, even at collapse, and take a minimum on $I^n$. For $S$ use $\delta$. During the transition take the smaller margin.
+\emph{Fitting collapsed boxes.} The margin on a box $B$ is $1-\max_B\alpha$ for $-$ and $\min_B\alpha$ for $+$. It varies continuously since we can parametrise $B$ affinely by $I^n$ even at collapse. For $T$ take the minimum over all boxes before deletion, positive by Theorem~A on each closed piece. For $S$ use $\delta$. During the transition take the smaller margin.
 
-On each piece group maps by which lengths are positive, as in \S3. Drop the other entries and retain this array on the closure of the group. Every retained box, even if it collapses, inherits the margin by continuity. The finitely many closures per piece give the required locally finite closed cover.
+As in \S3, group maps on each piece by which lengths are positive. Keep just these entries on the closure of each group. Even a box that collapses inherits the margin by continuity. The finitely many closures per piece give the required locally finite closed cover.
 \end{proof}
+\smallskip
+\noindent{\small\textit{Acknowledgment.}\enspace I used AI to prepare the illustrations.}
 \begin{thebibliography}{KRS}
 \bibitem[B]{B} R. Brown, \href{https://mathoverflow.net/q/325716}{Globalising fibrations by schedules}, MathOverflow 325716 (2019).
 \bibitem[BKP]{BKP} R. Brown, K. H. Kamps and T. Porter, \href{https://arxiv.org/abs/math/0410398}{A homotopy double groupoid of a Hausdorff space II: a van Kampen theorem}, Theory Appl. Categ. \textbf{14} (2005), 200--220.
