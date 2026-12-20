@@ -1,0 +1,20 @@
+Bz at centre, Bz at reversal, reversal radius -2.7168146928204138 0.0 0.6101382861975342
+down and up flux magnitudes from direct quadrature 1.8204969614145388 1.820496961413615
+Bz at z=sqrt(3) on axis -8.21460183660255
+M and epsilon 9.0 0.28
+twice the integral of magnetic pressure over the annulus 0.5673187557698607
+sample resolution, radii, common volume 384 0.07924819167838998 0.3449615123764169 0.3572488653681695
+areas for 1, 2, 3, 5, 7, 9, 12, 24 [5.13006049, 5.14097526, 5.15881945, 5.21343952, 5.28983547, 5.38413847, 5.55240304, 6.43079869]
+integrated pressure for 2, 7, 24 [61.35465539875817, 61.5922446974153, 63.95478515679044]
+pressure slope from the surface integral 0.5673060813861596
+limiting area / m, by integration 0.12264186140465298
+limiting area / m, by endpoints 0.1226474283851357
+largest sampled radial derivative -0.4020944155413986
+twice the integral of magnetic pressure over the annulus 0.5673187557700663
+sample resolution, radii, common volume 768 0.07924819167838998 0.3449615123764169 0.3572488653681713
+areas for 1, 2, 3, 5, 7, 9, 12, 24 [5.13006066, 5.14097543, 5.15881961, 5.21343968, 5.28983562, 5.38413862, 5.55240319, 6.43079893]
+integrated pressure for 2, 7, 24 [61.35465535379044, 61.59224465089258, 63.95478512549218]
+pressure slope from the surface integral 0.5673155875024097
+limiting area / m, by integration 0.12264603895129961
+limiting area / m, by endpoints 0.12264742838515418
+largest sampled radial derivative -0.4020944155413986

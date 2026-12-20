@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbf B}
+\newcommand{\e}{\mathbf e}
+\newcommand{\bvec}{\mathbf b}
+\newcommand{\n}{\mathbf n}
+\newcommand{\K}{\mathbf K}
+\newcommand{\T}{\widetilde K}
+\newcommand{\OO}{\widetilde\Omega}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\di}{\mathrm d}
+\newcommand{\fig}[3]{\par\medskip\centerline{\includegraphics[width=#1\linewidth]{figures/#2.pdf}}%
+\smallskip{\centering\small\itshape #3\par}\medskip}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Two magnetic fields determine a solid torus}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\begin{abstract}
+Two independent applied fields determine a perfectly diamagnetic solid torus. It suffices to measure the same component of the magnetic field on an open patch of a surrounding sphere. For one applied field we construct tori of equal volume and zero flux through the hole. They produce identical exterior fields while their surface areas tend to infinity.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\section{The upright probe}
+I hide one of these three bodies inside a ball. You can move a magnetic probe anywhere outside the ball. It reads the vertical component of the field.
+
+\par\medskip
+\centerline{\includegraphics[width=\linewidth]{figures/gallery.pdf}}
+\nointerlineskip
+\newcommand{\underbody}[2]{\makebox[.3333\linewidth][c]{\small $m=#1\quad S_{#1}\simeq #2$}}
+\noindent\underbody{2}{5.141}\underbody{7}{5.290}\underbody{24}{6.431}\par
+\smallskip
+{\centering\small\itshape One field line per fold is shown in crimson. All three tori have volume $V\simeq0.35725$.\\
+Here $S_m$ is the area of the $m$-fold surface ($M=9$, $\epsilon=0.28$).\par}
+\medskip
+
+I apply a uniform field pointing down. Each body carries just enough current to make the net flux through its hole zero. I can replace the seven-fold torus by either of the others without changing a single reading, even if you record all three components.
+
+Now turn the applied field sideways. \emph{Keep the probe upright.} The applied field contributes nothing to the reading. All you see is the vertical field made by the body. The three maps differ even on a small patch of a surrounding sphere.
+
+The distinction between the tube and the hole matters. The material of the tube excludes the field. The hole is empty space. Let $K$ be a smooth closed solid torus, possibly knotted, with outward normal $\n$. In $\Omega=\R^3\setminus K$ the static field is smooth up to the boundary and
+\begin{equation}\label{model}
+ \nabla\times\B=0,\qquad \nabla\cdot\B=0,\qquad
+ \n\cdot\B|_{\partial K}=0,\qquad \B(x)\longrightarrow\bvec .
+\end{equation}
+Distant sources supply $\bvec$. A surface current supplies $\B-\bvec$. For fixed $K$, either the circulation round the tube or the flux through the hole selects a unique response \cite[\S2 and Thm.~2]{E}. A meridian circles the tube once. A preferred longitude runs once along the tube and has linking number zero with the core. Measure flux through any surface it bounds in $\overline\Omega$.
+
+\principalresult
+\begin{theorem}
+Let $U$ be a nonempty open patch of a sphere strictly enclosing all candidates. For any fixed unit vector $\e$ and known linearly independent applied fields $\bvec_1,\bvec_2$, the two functions $\e\cdot\B_1$ and $\e\cdot\B_2$ on $U$ determine $K$. The circulations may be unknown.
+
+For any one nonzero applied field there are real analytic solid tori with identical fields on their common exterior, the same volume and circulation, and zero flux through the hole. Their surface areas grow without bound.
+\end{theorem}
+
+\section{One component gives the field}
+Suppose two bodies give the same readings on $U$ for one applied field. The difference $\mathbf D$ of their fields has harmonic components and decays at infinity. By analyticity $\e\cdot\mathbf D$ vanishes on the whole sphere, hence outside it by the maximum principle. Since $\nabla\times\mathbf D=0$, we have $(\e\cdot\nabla)\mathbf D=\nabla(\e\cdot\mathbf D)=0$. Place the origin at the centre of the sphere. From $x$ outside, choose $\mathbf v=\pm\e$ so that $x\cdot\mathbf v\ge0$. Then
+\[
+ |x+t\mathbf v|^2=|x|^2+2t\,x\cdot\mathbf v+t^2\ge |x|^2\qquad(t\ge0).
+\]
+The entire ray stays outside. Along it $\mathbf D$ is constant and tends to zero. By continuation the fields agree on the unbounded component $G$ of the common exterior.
+
+\newpage
+\section{The field of a circular wire}\label{filament}
+Start with the field we want the probe to see. Take a circular wire of radius one, carrying unit current along $\e_{\hat\phi}$. Apply the field $-M\e_{\hat z}$. In Gaussian units with $c=1$, Biot--Savart gives on the axis
+\[
+ B^{\hat z}(0,z)=-M+\int_0^{2\pi}\frac{\dd t}{(1+z^2)^{3/2}}
+              =-M+\frac{2\pi}{(1+z^2)^{3/2}} .
+\]
+Every bit of wire is the same distance away. The horizontal fields cancel in pairs. For $M=9$ a probe at $z=\sqrt3$ reads $-9+\pi/4$. We shall remove the wire and keep every reading outside the ball of radius $3/2$.
+
+A half-plane bounded by the axis meets the wire at a single point. The field lines stay in the half-plane. Draw a closed one round the point and slowly turn the half-plane about the axis. At each angle we are free to choose a different closed field line. They all belong to the same field.
+
+In cylindrical coordinates the vector potential is the one-form $A=\Psi\dd\phi$, where \cite{M,W}
+\begin{equation}\label{psi}
+ \Psi(\varpi,z)=\varpi\int_{-\pi}^{\pi}
+ \frac{\cos t\dd t}{\sqrt{(\varpi-1)^2+z^2+2\varpi(1-\cos t)}}-\frac M2\varpi^2 .
+\end{equation}
+The factor $\cos t$ projects each wire element onto $\e_{\hat\phi}$ at the observation point. Taking the curl gives
+\[
+ \B=\frac{\nabla\Psi\times\e_{\hat\phi}}{\varpi},\qquad
+ \B\cdot\nabla\Psi=\B\cdot\nabla\phi=0 .
+\]
+Put $\varpi=1+r\cos\theta$, $z=r\sin\theta$. With $u=r/\sqrt{\varpi}$, integration by parts and $s=2\sin(t/2)$ give
+\[
+ P=\Psi+M\varpi^2/2=\sqrt{\varpi}\,F(u),\qquad
+ F(u)=2\int_0^2\frac{s^2\sqrt{1-s^2/4}}{(u^2+s^2)^{3/2}}\dd s .
+\]
+Replacing the square root by one costs $O(1)$, since $1-\sqrt{1-s^2/4}\le s^2/4$. Thus $P=2\log(1/r)+O(1)$. Differentiate and put $s=uv$ to get
+\[
+ -uF'(u)=6\int_0^{2/u}\frac{v^2\sqrt{1-u^2v^2/4}}{(1+v^2)^{5/2}}\dd v
+ \longrightarrow 6\int_0^\infty\frac{v^2\dd v}{(1+v^2)^{5/2}}=2 .
+\]
+Dominated convergence applies. Hence $rP_r\to-2$ uniformly in $\theta$.
+
+For large $M$, on $0<r\le M^{-2}$ we have $r\Psi_r=-2+o(1)$ since $Mr\le1/M$. The value of $\Psi$ falls from $+\infty$ to $-M/2+O(\log M)$. Each level $|s|\le1$ therefore gives a unique analytic radius $r=R(\theta,s)$ in this tube, with $R_s<0$.
+
+The drawings use $M=9$. For $|s|\le.28$ take the root in $0<r\le.35$. Here $\Psi_r<0$ and $\max_\theta\Psi|_{r=.35}<- .28$.\footnote{Put $\rho=\varpi$, $L=-uF'(u)$. Both $F$ and $L$ decrease (scale $s=uv$ for $L$). At $u_*=.35/\sqrt{.65}$, $2<F<2.01$ and $L>1.71$ by bounding $\sqrt{1-s^2/4}$ in each integral at the endpoints of $1024$ equal subintervals. Thus $2\sqrt\rho\,r\Psi_r=(\rho-1)F-(\rho+1)L-18\rho^{3/2}(\rho-1)<0$. For $\rho\le1$ the first two terms sum to less than $-3.42$ and the third is below $3.31$. For $\rho\ge1$ use $F\le2\operatorname{arsinh}(2/u)$ to get $rF<1.82$. At $r=.35$ the same bound and $L\le2$ give $\partial_\rho\Psi=(F+L)/(2\sqrt\rho)-9\rho<0$, so $\Psi\le\sqrt{.65}\,F(u_*)-4.5(.65)^2$.}
+
+\section{Taking out the wire}
+For any analytic $2\pi$-periodic $f$ in the allowed range, choose the level $s=f(\phi)$. Set
+\[
+        K_f=\{r\le R(\theta,f(\phi))\},\qquad
+        \Psi|_{\partial K_f}=f(\phi).
+\]
+Keep the field outside and set it to zero inside. Since $\B\cdot\nabla(\Psi-f)=0$, the field is tangent to the surface however fast $f$ varies. The jump calls for a sheet current \cite{H},
+\[
+                      4\pi\K=\n\times\B_{\rm out}.
+\]
+Ampère's law still gives circulation $4\pi$ on a positive meridian linking the tube once. The sheet has taken the place of the wire.
+
+\section{Flux through the hole}
+The inner rim bounds a flat opening $\Sigma$ in $z=0$. Since $\Psi/\varpi^2$ is smooth at the axis, $A$ is regular there. Stokes' theorem gives the upward flux
+\begin{equation}\label{aperture}
+       \Phi_{\rm hole}=\int_\Sigma\di A
+       =\oint_{\partial\Sigma}\Psi\dd\phi=\int_0^{2\pi}f(\phi)\dd\phi .
+\end{equation}
+
+\newpage
+\section{Zero flux}
+A flux measurement gives just the mean of $f$ times $2\pi$. Take $f_m(\phi)=\epsilon\cos m\phi$ with $0<\epsilon<1$ and $m=1,2,\ldots$.
+
+\fig{.935}{flux}{The dots give the upward flux per radian along the three marked rays, integrated\\ from the axis to the rim. The two positive lobes together exactly fill the trough.}
+
+All three holes have zero net flux. At the centre $B^{\hat z}=2\pi-9$. The field goes down in the middle and comes back up beyond $\varpi\simeq0.610$.
+
+\section{The cost of a fold}
+Squeeze the seven folds into half a turn. Use a second copy to finish the turn. Each section now occurs twice as often and occupies half its former angle. The volume stays the same.
+
+Put $u=m\phi$ and abbreviate $R(\theta,\epsilon\cos u)$ to $R$. Integrating $r(1+r\cos\theta)$ from $0$ to $R$ gives
+\[
+ V_m=\iint\left(\frac{R^2}2+\frac{R^3\cos\theta}3\right)\dd\theta\dd u .
+\]
+Both variables run from $0$ to $2\pi$. The $m$ periods cancel the $1/m$ in $\di\phi=\di u/m$. For area, a factor of $m$ survives in the slope $R_\phi=mR_u$. With $\varpi=1+R\cos\theta$ on the surface, the metric $\di r^2+r^2\dd\theta^2+\varpi^2\dd\phi^2$ gives
+\[
+ S_m=\iint\sqrt{\varpi^2(R^2+R_\theta^2)+m^2R^2R_u^2}\dd\theta\dd u .
+\]
+
+\fig{.935}{area}{In one fold the curve sweeps out the annulus $\mathcal A$ twice, once in each direction.\\ Its rims are the two extreme field lines $\Psi=+\epsilon$ and $\Psi=-\epsilon$.}
+
+Put $H=\varpi^2(R^2+R_\theta^2)$ and $L=R|R_u|$. For $\sin u\ne0$ both are positive, since $R_s<0$ in the level parameter. As a function of $m>0$ the integrand $\sqrt{H+m^2L^2}$ increases strictly and is strictly convex. Its second derivative is $HL^2/(H+m^2L^2)^{3/2}$.
+
+Subtract $mL$. The remainder tends to zero wherever $L>0$ and is bounded by $\sqrt H$. Dominated convergence gives
+\begin{equation}\label{area}
+ S_m=m\iint R|R_u|\dd\theta\dd u+o(1)=2m|\mathcal A|+o(1).
+\end{equation}
+Indeed $\tfrac12|\partial_u R^2|$ counts the swept area on each half-period. By strict convexity, each new fold adds more area than the last. The gains $S_{m+1}-S_m$ increase to $2|\mathcal A|$, about $0.12265$ in the drawings.
+
+Rotate and rescale the field to get any nonzero applied vector. A similarity fits the family inside any prescribed ball.
+
+\newpage
+\section{Turn the field sideways}
+We turn now to the two applied fields. Suppose two different bodies give the same maps in both experiments. Number them so that a little ball lies outside the first and inside the second. In the first exterior $\Omega$, let $W$ be the component of $\Omega\setminus\overline G$ containing that ball. It is open and bounded.
+
+Walk once round a hill and the net gain in height is zero. Integrating a magnetic field round a closed path can give a different answer. For a positive meridian $\mu$ of the first tube, Ampère's law gives
+\[
+        p_j=\oint_\mu \B_j^\flat=\oint_\mu\B_j\cdot\di\mathbf x=4\pi I_j,
+\]
+where $I_j$ is the current linked by the loop. A nonzero $p_j$ rules out a single-valued potential. There is only one independent period, even for a knotted tube. By Alexander duality, $H^1_{\rm dR}(\Omega)\cong\R$.
+
+We have two fields and just one circulation to cancel. Take
+\[
+           \B=p_2\B_1-p_1\B_2
+\]
+unless both periods vanish, in which case take $\B=\B_1$. This field has a single-valued potential $\B=\nabla u$ on $\Omega$. It cannot vanish at infinity since $\bvec_1,\bvec_2$ are independent.
+
+We need never measure the $p_j$. Use the \emph{same} coefficients for the second body. The two combinations agree on $G$, whatever circulation the second one has.
+
+\section{A roomful of dots}
+Fill $W$ with dots and move them according to $\dot x=\B(x)$. Each dot traces a field line.
+
+The dots stay in $W$. In each exterior the field is bounded and tangent to the boundary, so its flow is complete. Start a dot at the same point of $G$ in each exterior. The times at which the two dots coincide in $G$ form an open set by local uniqueness. They form a closed set too. At a limiting time the common position is still in both exteriors, and $G$ is relatively closed in their intersection. The dots therefore stay together in $G$ for all time.
+
+Running the flow backwards shows that $\Phi_t$ maps $G$ onto itself. It preserves the relative closure of $G$ in $\Omega$ and hence its complement there. A continuous path cannot switch components of that complement, so $\Phi_t(W)=W$.
+
+Every moving dot goes uphill, since
+\[
+        \frac{\di}{\di t}u(\Phi_t x)=|\B(\Phi_t x)|^2 .
+\]
+Yet the distribution of heights stays exactly the same. The dots fill the same region and the flow preserves volume since $\nabla\cdot\B=0$. To avoid any assumption on the size of $u$ near the boundary, measure height on the bounded scale $\arctan u$. One unit of time suffices.
+\begin{equation}\label{identity}
+ 0=\int_W\big[\arctan u(\Phi_1 x)-\arctan u(x)\big]\dd^3x .
+\end{equation}
+The integrand is continuous and nonnegative, so it vanishes everywhere. Each dot ends at its original height. Since it could only climb, its height was constant throughout the trip. The derivative at $t=0$ gives $\B=0$ on $W$, hence throughout $\Omega$ by continuation. This contradicts the nonzero field at infinity.\hfill$\square$
+
+We used a potential only in the exterior containing $W$. Thus one nonzero applied field suffices among candidates of zero circulation. The examples on page~1 show how much depends on the distinction between zero circulation and zero flux. For scalar cavities see Rondi \cite[Thms.~3.3, 3.6 and (4.1)]{R} and for a related low-frequency argument see \cite[Thm.~4.1]{D}.
+
+\section{Where a second body could hide}
+The same proof works with a potential defined just on $W$. No shared field with a nonzero limit at infinity can be a gradient there. Thus $q$ shared fields with independent limits give $q$ independent classes on $W$ by restriction from $\Omega$. Dualizing,
+\[
+ q\le\operatorname{rank}\big[H_1(W;\R)\longrightarrow H_1(\Omega;\R)\big]\le b_1(\Omega).
+\]
+For a solid torus the last number is one. Even a single shared field forces every such region $W$ to contain a loop linking the core.
+
+\newpage
+\section{Prescribing the interior field}\label{wind}
+In \emph{Against the Day} \cite[p.~104]{P}, Kit Traverse suggests working backwards from a magnetic field to the shape of the toroid that produces it. The \href{https://mathoverflow.net/q/514674}{MathOverflow problem} that prompted this note leaves us free to choose the windings. We now prescribe the field \emph{inside} the torus.
+
+With signature $(-+++)$ and $F_{\hat\imath\hat\jmath}=\epsilon_{\hat\imath\hat\jmath\hat k} B^{\hat k}$, the jump $[\B]=\B_{\rm out}-\B_{\rm in}$ obeys
+\[
+           \n\cdot[\B]=0,\qquad 4\pi\K=\n\times[\B] .
+\]
+Draw any smooth disk in $\varpi>0$. Revolve it about the $z$-axis and put
+\[
+ \B^\flat_{\rm in}=2I\dd\phi,\qquad B^{\hat\phi}_{\rm in}=\frac{2I}{\varpi},
+ \qquad \B_{\rm out}=0.
+\]
+The cross section has disappeared from the formula. The field is tangent to the boundary, curl-free and divergence-free inside \cite[Fig.~6]{CDG}. The sheet carries the current $\K=-I\,\n\times\e_{\hat\phi}/(2\pi\varpi)$.
+
+\fig{.886}{solenoid}{The current takes the short way round, the field the long way.\\ In $U$ an azimuthal probe reads $2I/\varpi$ for either cross section.}
+
+One more measurement suffices for a round disk with known centre $(R,0)$ and unknown radius $a<R$. This time cut \emph{through the tube} with normal $\e_{\hat\phi}$. For $I\ne0$,
+\[
+ \ell=\frac{\Phi_{\rm tube}}{4\pi I}
+ =\frac1{2\pi}\int_0^a\!\!\int_0^{2\pi}\frac{r\dd t\dd r}{R+r\cos t}
+ =R-\sqrt{R^2-a^2},\qquad a=\sqrt{2R\ell-\ell^2}.
+\]
+For a fixed smooth solid torus the interior data must extend to a curl-free, divergence-free $L^2$ field throughout the solid. Gerner proves that this is sufficient for divergence-free tangential $H^{-1/2}$ surface currents. Prescribing the average toroidal winding removes the one-dimensional kernel \cite[Thms.~2.2, 2.3 and B.3]{G}. For a shape optimisation problem in stellarator design see \cite{S}.
+
+\begin{thebibliography}{99}
+\bibitem{CDG} J.~Cantarella, D.~DeTurck and H.~Gluck,
+\href{https://www2.math.upenn.edu/~deturck/Hodge1.pdf}{Vector calculus and the topology of domains in 3-space}, \emph{Amer. Math. Monthly} \textbf{109} (2002), 409--442.
+\bibitem{D} Y.~Deng, H.~Liu and X.~Liu,
+\href{https://arxiv.org/abs/1801.02008}{Recovery of an embedded obstacle and the surrounding medium for Maxwell's system}, \emph{J. Differential Equations} \textbf{267} (2019), 2192--2209.
+\bibitem{DL} R.~L.~Dolecek and J.~de Launay, \href{https://doi.org/10.1103/PhysRev.78.58}{Conservation of flux by a superconducting torus}, \emph{Phys. Rev.} \textbf{78} (1950), 58.
+\bibitem{E} C.~L.~Epstein, Z.~Gimbutas, L.~Greengard, A.~Kl\"ockner and M.~O'Neil,
+\href{https://arxiv.org/abs/1203.3993}{A consistency condition for the vector potential in multiply-connected domains}, {\hypersetup{urlcolor=black}\href{https://doi.org/10.1109/TMAG.2012.2223480}{\emph{IEEE Trans. Magn.} \textbf{49}, no.~3 (2013)}}.
+\bibitem{G} W.~Gerner,
+\href{https://arxiv.org/abs/2504.04176}{Kernel and image of the Biot--Savart operator and their applications in stellarator designs}, \emph{J. Math. Phys.} \textbf{67} (2026), 023504.
+\bibitem{H} J.~D.~Hanson, \href{https://doi.org/10.1088/0741-3335/57/11/115006}{The virtual-casing principle and Helmholtz's theorem}, \emph{Plasma Phys. Control. Fusion} \textbf{57} (2015),~115006.
+\bibitem{M} J.~C.~Maxwell, \href{https://en.wikisource.org/wiki/A_Treatise_on_Electricity_and_Magnetism/Part_I/Chapter_V}{\emph{A Treatise on Electricity and Magnetism}}, vol.~I, art.~103, and \href{https://en.wikisource.org/wiki/A_Treatise_on_Electricity_and_Magnetism/Part_IV/Chapter_XIV}{vol.~II, arts.~702--705}.
+\bibitem{O} {\AA}.~A.~F.~Olsen et al., \href{https://doi.org/10.1103/PhysRevB.74.064506}{Flux dendrites of opposite polarity in superconducting $\mathrm{MgB}_2$ rings observed with magneto-optical imaging}, \emph{Phys. Rev. B} \textbf{74} (2006), 064506.
+\bibitem{S} Y.~Privat, R.~Robin and M.~Sigalotti,
+\href{https://arxiv.org/abs/2112.05049}{Optimal shape of stellarators for magnetic confinement fusion}, \emph{J. Math. Pures Appl.} \textbf{163} (2022), 231--264.
+\bibitem{P} T.~Pynchon, \textcolor{crimson}{\emph{Against the Day}}, Penguin Press, 2006.
+\bibitem{R} L.~Rondi, \href{https://www.numdam.org/item/ASNSP_2006_5_5_2_189_0.pdf}{Unique continuation from Cauchy data in unknown non-smooth domains}, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) \textbf{5} (2006), 189--218.
+\bibitem{W} A.~Wootton, \href{https://web2.ph.utexas.edu/~iheds/magneticfieldsinatokamak.pdf}{\emph{Magnetic Fields and Tokamak Plasmas}}, University of Texas at Austin, pp.~23--24.
+\end{thebibliography}
+
+\newpage
+\hypersetup{urlcolor=crimson}
+\fontsize{10.35}{12.4}\selectfont
+\setcounter{section}{0}
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\theHsection}{app.\arabic{section}}
+\newcommand{\ut}{\,\mu\mathrm T}
+\newcommand{\mt}{\,\mathrm{mT}}
+\newcommand{\bz}{B^{\hat z}}
+\section{Appendix. The measured reversal}
+\textsc{Appendix.}\enspace In 1950 Dolecek and de Launay \cite{DL} applied a field normal to a superconducting torus. Inside the hole the field followed the applied field near the axis and ran the other way near the wall. They measured zero net flux.
+
+Olsen et al.\ \cite{O} imaged a $500$\,nm film of $\mathrm{MgB}_2$ with radii $3$ and $5$\,mm. At $+3.6\mt$ on the rising ramp their \href{https://arxiv.org/pdf/cond-mat/0607532\#page=2}{averaged profile} runs from about $+1.9\mt$ at the centre to $-9.5\mt$ at the inner edge. The full trace crosses zero near $2.39$\,mm.
+\fig{.899}{reversal}{Left, thirteen values digitized from Olsen et al., Fig.~1. Right, the model in loop units.\\ I reversed the sign on the right so that both applied fields point up.}
+Flux penetrates the film. Before rounding, the central reading is about $0.52$ times the applied field. Our tori give $1-2\pi/9\simeq0.302$. Neither experiment tested shape recovery.
+
+\section{Two simulated probes}
+I simulated two static experiments on the tori of page~1, with $b=1\mt$ and the loop radius as unit of length. Put a probe above the ring and one below. Record half the difference,
+\[
+ P_\pm=(\sqrt2,0,\pm\tfrac12),\qquad D=\tfrac12\big[\bz(P_+)-\bz(P_-)\big].
+\]
+\fig{.899}{probes}{Both probes lie on the sphere of radius $3/2$. In the right panel they move together\\ along $x$. The dots mark the intended positions.}
+With downward drive and zero hole flux both probes read $-1040.24\ut$ for all three bodies. With drive along $x$, the values of $D$ for $m=2,7,24$ are $-23.56,-29.17,-30.75\ut$. Double the distance along the same rays and the last gap shrinks from $1.58$ to $0.060\ut$.
+
+Subtraction cancels a common offset and, for horizontal drive, any unknown circulation. Reflection $S(x,y,z)=(x,y,-z)$ preserves each body and reverses a meridian. Thus $S\B(Sx)$ has the same horizontal limit and opposite period. The average $\B_0(x)=\tfrac12[\B(x)+S\B(Sx)]$ has zero period and $B_0^{\hat z}(P_+)=D$.
+
+\section{Numerical checks}
+For downward drive I integrated the sheet current directly. On a $12\times48$ spherical grid the largest discrepancy in $\bz$ from the wire field fell from $1.06\times10^{-6}$ to $2.93\times10^{-12}$ in loop units as each fold went from $32^2$ to $64^2$ points.
+
+
+For horizontal drive I solved the exterior Neumann problem from the shape alone. Let $\B_0/b=\nabla u$, $q=u|_{\partial K}$. Subtracting a constant double layer in Green's formula gives
+\[
+ q(x)=x_1+\int_{\partial K}[q(y)-q(x)]\frac{\n_y\cdot(x-y)}{4\pi|x-y|^3}\dd S_y .
+\]
+I used periodic quadrature and GMRES, then differentiated the potential at the probes. Refining the surface grid once more changed $\bz$ by less than $0.0005\ut$ at all $576$ sites.
+
+\smallskip
+\noindent{\small Nine tables are attached to the PDF. The \href{https://github.com/SergiuBisceanu/miscellaneous-math/tree/main/checks/magnetic-torus}{code and data} include the grids and the error counts by shape.}
+
+\newpage
+\section{One turn around the ring}
+Shift both probes along $+x$ by $1.2\%$ of the loop radius. For twenty-four folds the reading rises to $-29.92\ut$, past the midpoint $-29.96\ut$ between the two nominal readings for seven and twenty-four folds. Now centre the scan on the axis at radius $\sqrt2$ and heights $\pm\tfrac12$. Record $D$ at $\phi_j=2\pi j/42$.
+\fig{.904}{scan}{One turn with the first harmonic removed for display. The curves use 336 angles.\\ The crimson dots mark the 42 sites. The bottom scale is in nanotesla.}
+The top trace has three crests for two folds. The applied field contributes a turn of its own. Combine the two horizontal responses into $F_j=D_x(\phi_j)+iD_y(\phi_j)$. Put $g=\gcd(m,42)$. A rotation through $2\pi/g$ preserves the body, so $F_{j+42/g}=e^{2\pi i/g}F_j$.
+
+Shifting the sum for its $k$th Fourier coefficient by $42/g$ multiplies it by $e^{2\pi i(1-k)/g}$ without changing the sum. Hence only $k\equiv1\bmod g$ survives. Taking the real part admits $-1$ as well. This gives the four zeros below.
+\[
+ A_k=\frac{2}{42}\left|\sum_{j=0}^{41}D(\phi_j)e^{-ik\phi_j}\right|,\qquad
+ \begin{array}{c|rr}
+ m&A_3\;(\mu\mathrm T)& A_8\;(\mu\mathrm T)\\ \hline
+ 2  &4.000&0\\
+ 7  &0&0.807\\
+ 24 &0&0
+ \end{array}
+\]
+The nonzero entries are numerical. These two harmonics distinguish the three ideal scans.
+
+\section{Position and noise}
+I fitted all $42$ half-differences by least squares, keeping the first harmonic. The applied field and orientation were known. I computed test signals on another surface grid, shifting the whole scan along $x$ by one of $41$ equally spaced offsets from $-2\%$ to $2\%$ of the loop radius.
+
+Without noise the stationary pair missed $17$ of the $123$ cases. The scan got all $123$ right. For a test scan $x$, its nominal template $a$ and a rival $b$, adding an error $e$ changes the squared error gap by $2e\cdot(a-b)$. Choosing the worst sign at each site gives the least $\|e\|_\infty$ that can force a tie,
+\[
+ \min_{x,b}\frac{\|x-b\|_2^2-\|x-a\|_2^2}{2\|a-b\|_1}\simeq0.42365\ut .
+\]
+This minimum over the stored scans occurs at $-2\%$ for twenty-four folds against seven.
+
+I ran $12{,}000$ trials per shape and setting with independent Gaussian noise of standard deviation $1\ut$ per probe reading. Shifts were uniform on the same grid. The last two methods each use $84$ readings and share the same noise differences.
+\par\medskip
+\begingroup\centering
+\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Errors in $36{,}000$ trials & One pair & 42 repeats & 42 angles\\
+\hline
+Exact positions & $3{,}184$ & $0$ & $12$\\
+Common shift along $x$ & $5{,}715$ & $4{,}933$ & $18$\\
+\hline
+\end{tabular}\par\endgroup\medskip
+\noindent
+Projecting the noise onto the line between each pair of templates predicts about $17$ scan errors in either row. With the probes misplaced, averaging gives a very precise reading at the wrong spot.
+\end{document}

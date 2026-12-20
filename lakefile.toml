@@ -1,6 +1,6 @@
 name = "miscellaneousMath"
 version = "0.1.0"
-defaultTargets = ["StableBall", "TwoIcosahedra", "FourteenCovers", "TriangularFiniteness", "Schedules", "MatrixConvolution", "Pseudo", "RotaPairs"]
+defaultTargets = ["StableBall", "TwoIcosahedra", "FourteenCovers", "TriangularFiniteness", "Schedules", "MatrixConvolution", "Pseudo", "RotaPairs", "MagneticTorus"]
 
 [[require]]
 name = "mathlib"
@@ -31,4 +31,8 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "RotaPairs"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "MagneticTorus"
 leanOptions = { warningAsError = true }

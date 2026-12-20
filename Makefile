@@ -1,14 +1,24 @@
 PYTHON ?= python3
+PDF_PYTHON ?= $(PYTHON)
+TECTONIC ?= tectonic
+TORUS = checks/magnetic-torus
 SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus
 all: papers proofs
 papers: $(PAPERS)
 
 papers/%/paper.pdf: papers/%/paper.tex papers/folio-style.tex
-	cd $(@D) && tectonic paper.tex
+	cd $(@D) && $(TECTONIC) paper.tex
+
+papers/magnetic-torus/paper.pdf: papers/magnetic-torus/paper.tex papers/folio-style.tex \
+	$(wildcard papers/magnetic-torus/figures/*.pdf) $(TORUS)/embed.py \
+	$(wildcard $(TORUS)/results/*.csv $(TORUS)/measurements/*.csv $(TORUS)/axial/*.csv)
+	mkdir -p .lake/torus-paper
+	cd $(@D) && $(TECTONIC) --outdir ../../.lake/torus-paper paper.tex
+	$(PDF_PYTHON) -B $(TORUS)/embed.py .lake/torus-paper/paper.pdf $@
 
 papers/continuous-schedules/paper.pdf: $(wildcard papers/continuous-schedules/figures/*.tex)
 papers/fourteen-covers/paper.pdf: $(wildcard papers/fourteen-covers/*.tex)
@@ -17,13 +27,22 @@ papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/
 $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf $(FIGS)/tangents.pdf
 
 check: checks
-checks: check-matrix check-schedules check-rota
+checks: check-matrix check-schedules check-rota check-torus
 	$(PYTHON) -B checks/faces.py
 	$(PYTHON) -B checks/face_product.py
 	$(PYTHON) -B checks/pencils.py
 	$(PYTHON) -B checks/chs_check.py
 	$(PYTHON) -B checks/verify.py
 	$(PYTHON) -B checks/triangular.py
+
+check-torus:
+	$(PYTHON) -B $(TORUS)/audit_data.py
+
+replay-torus: check-torus
+	lake build MagneticTorus
+	lake env lean -DwarningAsError=true $(TORUS)/Audit.lean
+	lake env lean -DwarningAsError=true --run $(TORUS)/Replay.lean
+	lake env $(PYTHON) -B $(TORUS)/check_grid.py
 
 check-rota:
 	$(PYTHON) -B checks/rota-pairs/check_prime.py
@@ -79,3 +98,4 @@ audit: proofs
 	lake env lean -DwarningAsError=true checks/WholeIdealCheck.lean
 	lake env lean -DwarningAsError=true checks/pseudogamma/Audit.lean
 	lake env lean -DwarningAsError=true checks/pseudogamma/Statements.lean
+	lake env lean -DwarningAsError=true $(TORUS)/Audit.lean

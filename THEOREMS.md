@@ -10,15 +10,36 @@ lake build
 lake env lean Audit.lean
 ```
 
-The first command downloads mathlib's compiled cache. The proofs use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, key structures of hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
+The first command downloads mathlib's compiled cache. The Lean libraries use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, key structures of hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
 
-Use `make audit` to repeat the build, audit and [degree 420 example](checks/WholeIdealCheck.lean). To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The PDFs and vector figures are included.
+Use `make audit` to repeat the build, audit and [degree 420 example](checks/WholeIdealCheck.lean). To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The torus PDF also needs pypdf 6.21.4 to attach its data tables. Set `PDF_PYTHON` to an interpreter with that package. The PDFs and vector figures are included.
 
-Run `make check` with Python 3 and SymPy 1.14. The stable-ball, schedule and matrix checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
+Run `make check` with Python 3 and SymPy 1.14. The stable-ball, schedule, matrix and torus checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
 
 For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit checks 878 named theorems for the first paper and 499 for the second. For the main statements see [the square test](FourteenCovers/SquareTest.lean), [Theorem A](TriangularFiniteness/TheoremA.lean) and [Theorem B](TriangularFiniteness/TheoremB.lean). The guide distinguishes the permutation and algebraic results from their interpretation as complex covers.
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
+
+<a id="magnetic-torus"></a>
+## Two magnetic fields determine a solid torus
+
+[Paper](papers/magnetic-torus/paper.pdf) · [TeX](papers/magnetic-torus/paper.tex) · [Lean](MagneticTorus.lean) · [Audit](checks/magnetic-torus/Audit.lean) · [Kernel replay](checks/magnetic-torus/Replay.lean) · [Experiment](checks/magnetic-torus/README.md)
+
+The main certificate is [`MagneticTorus.uniqueness_of_component`](MagneticTorus/Uniqueness.lean). It starts **after** the scalar readings have been continued from a patch to the outside of a sphere. On that region the two candidates give the same fixed component for each applied field, and the derivatives of the field differences are symmetric. With independent limits at infinity and [`ExteriorData`](MagneticTorus/Flow.lean) for each candidate, Lean proves equality of the two exteriors. Their periods may differ.
+
+`ExteriorData` requires a connected regular open set containing all sufficiently distant points, analytic fields with the prescribed limits, a potential for every combination whose periods cancel, and continuous reversible trajectories for every combination, defined for all time and preserving the measure at time one. The measure is positive on open sets and finite on compact sets. For the two-field theorem each field has a single real period.
+
+| Paper | Certified calculation |
+|---|---|
+| §§2, 8–10 | [Probe](MagneticTorus/Probe.lean) chooses an outward ray and proves constancy and decay along it. [Flow](MagneticTorus/Flow.lean) proves local agreement persists along trajectories, restricts the flow to a bounded open region, and integrates the bounded height there. A nonempty such region forces independent periods. In particular, `exterior_subset` works whenever the number of independent limits exceeds the dimension of the period space. |
+| §§5–7, 11 | [Folds](MagneticTorus/Folds.lean) proves the cosine integral is zero, integrates the radial Jacobian, cancels the fold count at each meridian angle and inverts the round tube formula on the physical branch. |
+| §7 | [Area](MagneticTorus/Area.lean) proves that $S_m-m\int L$ tends to zero for $H\ge 0$, $L>0$ almost everywhere and integrable $\sqrt H,L$. For a nonzero measure the areas increase without bound. If $H>0$ almost everywhere the increments increase strictly to $\int L$. Given the differentiability, sign and integrability hypotheses, `sweep_coefficient` computes this integral from the two extreme radii. |
+| A.4 | [Sampling](MagneticTorus/Sampling.lean) derives all four Fourier zeros on the 42 sites from rotational covariance of the complex response. The two nonzero amplitudes come from the numerical solution. |
+| A.5 | [Margin](MagneticTorus/Margin.lean) proves the necessary and sufficient condition for a strict least-squares win under bounded errors, including the worst choice of signs. [Grid](checks/magnetic-torus/Grid.lean) uses integer arithmetic on the stored decimal data. |
+
+The paper supplies the harmonic continuation and maximum principle at the sphere, the topological interpretation of periods by Alexander and de Rham duality, and the existence, completeness and volume preservation of the physical flows. The wire field, its level surfaces, the jump and Stokes formulas, the surface metric and the numerical field solve also remain outside the certificate.
+
+Run `make replay-torus` to build the library, audit all its declarations, replay them over mathlib and check the appendix. A [Python driver](checks/magnetic-torus/check_grid.py) translates the decimal vectors to exact scaled integers. Lean checks the resulting comparisons by `decide +kernel`. The translation and the identification of rows with physical probes are external to Lean. The check gives every single-pair winner and brackets the least scan tolerance between 0.4236488 and 0.4236489 µT. It applies to the 123 stored cases. For the independent data checks alone run `make check-torus` with standard Python.
 
 <a id="rota-pairs"></a>
 

@@ -6,6 +6,7 @@ import Schedules
 import MatrixConvolution
 import Pseudo
 import RotaPairs
+import MagneticTorus
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2067,3 +2068,43 @@ audit_theorem RotaPairs.sequential_regular
 audit_theorem RotaPairs.regular_of_pair_weights
 audit_theorem RotaPairs.determinant_identity
 audit_theorem RotaPairs.matching_identity
+
+-- Two magnetic fields determine a solid torus
+#print MagneticTorus.FieldFlow
+#print MagneticTorus.ExteriorData
+#print MagneticTorus.AreaData
+#check MagneticTorus.uniqueness_of_component
+#check MagneticTorus.exterior_subset
+#check MagneticTorus.robust_iff
+audit_theorem MagneticTorus.ray_zero
+audit_theorem MagneticTorus.one_component
+audit_theorem MagneticTorus.height_rigidity
+audit_theorem MagneticTorus.gradient_flow_zero
+audit_theorem MagneticTorus.zero_limit_of_exact
+audit_theorem MagneticTorus.independent_periods
+audit_theorem MagneticTorus.period_rank
+audit_theorem MagneticTorus.two_field_rigidity
+audit_theorem MagneticTorus.shared_orbits
+audit_theorem MagneticTorus.restrict_flow
+audit_theorem MagneticTorus.exterior_subset
+audit_theorem MagneticTorus.two_field_uniqueness
+audit_theorem MagneticTorus.uniqueness_of_component
+audit_theorem MagneticTorus.repeat_integral
+audit_theorem MagneticTorus.hole_flux
+audit_theorem MagneticTorus.radial_volume
+audit_theorem MagneticTorus.volume_invariant
+audit_theorem MagneticTorus.radius_iff
+audit_theorem MagneticTorus.AreaData.density_integrable
+audit_theorem MagneticTorus.AreaData.area_asymptotic
+audit_theorem MagneticTorus.AreaData.area_increment_limit
+audit_theorem MagneticTorus.AreaData.area_strictMono
+audit_theorem MagneticTorus.AreaData.area_unbounded
+audit_theorem MagneticTorus.AreaData.area_increment_strictMono
+audit_theorem MagneticTorus.AreaData.area_increment_lt
+audit_theorem MagneticTorus.meridian_sweep
+audit_theorem MagneticTorus.sweep_coefficient
+audit_theorem MagneticTorus.weight_zero
+audit_theorem MagneticTorus.selection
+audit_theorem MagneticTorus.table_zeros
+audit_theorem MagneticTorus.gap_change
+audit_theorem MagneticTorus.robust_iff
