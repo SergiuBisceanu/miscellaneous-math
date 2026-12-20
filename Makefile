@@ -3,7 +3,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma
 all: papers proofs
 papers: $(PAPERS)
 
@@ -39,6 +39,12 @@ check-schedules:
 	$(PYTHON) -B checks/continuous-schedules/check_prescribed.py
 	$(PYTHON) -B checks/continuous-schedules/check_extension.py
 
+replay-pseudogamma:
+	lake build Pseudo
+	lake env lean -DwarningAsError=true checks/pseudogamma/Audit.lean
+	lake env lean -DwarningAsError=true checks/pseudogamma/Statements.lean
+	lake env lean -DwarningAsError=true --run checks/pseudogamma/Replay.lean
+
 replay-schedules:
 	lake build Schedules
 	lake env lean -DwarningAsError=true checks/continuous-schedules/Dependencies.lean
@@ -63,3 +69,5 @@ proofs:
 audit: proofs
 	lake env lean Audit.lean
 	lake env lean -DwarningAsError=true checks/WholeIdealCheck.lean
+	lake env lean -DwarningAsError=true checks/pseudogamma/Audit.lean
+	lake env lean -DwarningAsError=true checks/pseudogamma/Statements.lean

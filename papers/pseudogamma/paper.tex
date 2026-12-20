@@ -1,0 +1,272 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\dd}{\,d}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Log-convexity of Ulgenes's pseudogamma function}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{abstract}
+We prove that Ulgenes's pseudogamma function is strictly log-convex
+on the positive half-line. The proof uses Newton interpolation at the squares.
+\end{abstract}
+\maketitle
+
+\section{The question in Figure 3}
+Let $P_n$ be the odd polynomial of degree at most $2n-1$ that takes the
+value $\log(k!)$ at $k=1,\ldots,n$. The first two nonzero interpolants are
+\[
+ P_2(x)=\frac{\log 2}{6}\,x(x^2-1),\qquad
+ P_3(x)=P_2(x)-\frac{1}{120}\log\left(\frac{8}{3}\right)x(x^2-1)(x^2-4).
+\]
+For $x>0$ we have $P_2''(x)=x\log 2>0$. Yet $P_3$ bends the other
+way at its last node, since
+\[
+ P_3''(3)=3\log 2-\frac{15}{4}\log\frac{8}{3}<0.
+\]
+Does convexity return in the limit?
+
+Ulgenes's pseudogamma function $\Lambda$ takes the value $k!$ at $k$
+and $\frac{1}{k!}$ at $-k$. In the caption to
+\href{https://mapletransactions.org/index.php/maple/article/download/16090/17474/58719\#page=8}{Figure~3}
+on page~8 of \cite{U}, Ulgenes suggests that $\log\Lambda$ is convex
+to the right of zero and concave to the left. We shall see that
+$P_n\to\log\Lambda$ and that both assertions hold strictly.
+
+\principalresult
+\begin{theorem}
+For $L=\log\Lambda$ one has
+\[
+  0<xL''(x)<2\quad(x\ne0),\qquad
+  \lim_{|x|\to\infty}xL''(x)=1.
+\]
+\end{theorem}
+
+\section{Why the product is a Newton interpolant}
+Ulgenes observed that the logarithm of his product is a Newton series
+\cite[footnote~5]{U}. Which nodes does it use? Write $P_n(x)=xQ_n(x^2)$.
+Then $Q_n$ has degree less than $n$ and
+\[
+ Q_n(k^2)=\frac{\log(k!)}{k}\qquad(1\le k\le n).
+\]
+Thus the nodes are $1,4,9,\ldots$. Multiplying the Newton expansion of $Q_n$ by $x$ gives
+\begin{equation}\label{newton}
+ P_n(x)=\sum_{m=0}^{n-1} c_m B_m(x),\qquad
+ B_m(x)=x\prod_{j=1}^m(x^2-j^2).
+\end{equation}
+In particular $P_{n+1}-P_n=c_nB_n$, since $B_n$ vanishes at $1,\ldots,n$.
+
+Why do the coefficients in Ulgenes's product involve $\log k$ when
+we started with $\log(k!)$? Take one forward difference. The consecutive
+factors in $B_m(x)=(x-m)\cdots(x+m)$ give
+\[
+ B_m(x+1)-B_m(x)=(2m+1)\prod_{j=0}^{m-1}\bigl(x(x+1)-j(j+1)\bigr).
+\]
+So $P_n(x+1)-P_n(x)$ is itself a Newton polynomial, now in $x(x+1)$.
+At $x=k$ it takes the value $\log(k+1)$ for $0\le k<n$.\footnote{Compare
+Carneiro and Vaaler's best $L^1$ approximation problem \cite[Thm.~1.2]{CV}.
+Taking $\dd\mu(\lambda)=e^{-\frac{\lambda}{2}}\frac{\dd\lambda}{\lambda}$
+in their (1.7) gives $f_\mu(k+\frac{1}{2})=\log\frac{3}{2}-\log(k+1)$ for $k\ge0$.}
+Put $y_k=k(k+1)$. Factoring $y_k-y_j=(k-j)(k+j+1)$ gives, for $0\le k\le m<n$,
+\[
+ \prod_{\substack{0\le j\le m\\j\ne k}}(y_k-y_j)
+ =(-1)^{m-k}\frac{(m-k)!(m+k+1)!}{2k+1}.
+\]
+The divided difference at $y_0,\ldots,y_m$ is therefore
+\[
+ (2m+1)c_m=\sum_{k=0}^m
+ \frac{(-1)^{m-k}(2k+1)\log(k+1)}{(m-k)!(m+k+1)!}.
+\]
+Dividing by $2m+1$ and shifting both indices up by one gives Ulgenes's
+coefficient \cite[Eq.~(22)]{U}. His quotient $\frac{\Gamma(x+m+1)}{\Gamma(x-m)}$
+extends to $B_m(x)$. Thus the first $n$ outer factors of his product
+\cite[Eq.~(18)]{U} multiply to $e^{P_n(x)}$.
+
+\newpage
+\section{Two differences}
+One difference gave us the coefficients. A second gives us a sequence
+of moments. Put $a_n=\log(n!)$ and $w(r)=\int_0^1r^u\dd u$. For $n\ge1$,
+\begin{equation}\label{moment}
+ a_{n+1}-2a_n+a_{n-1}=\log(n+1)-\log n
+ =\int_0^1 r^{n-1}w(r)\dd r.
+\end{equation}
+Indeed, integrating first in $r$ gives $\int_0^1\frac{\dd u}{n+u}$.
+Notice that $w$ increases from zero to one.
+
+How can we pass from a second difference to a second derivative?
+For a sine the two operations differ by a scalar. Writing
+$\delta^2 f(x)=f(x+1)-2f(x)+f(x-1)$ and $q(t)=4\sin^2\frac{t}{2}$,
+we have
+\[
+ \delta^2\sin(xt)=-q(t)\sin(xt),\qquad
+ \frac{\dd^2}{\dd x^2}\sin(xt)=-t^2\sin(xt).
+\]
+To turn \eqref{moment} into sine coefficients, sum a geometric series.
+For $0<t<\pi$ and $0<r<1$, put
+\[
+ K(r,t)=\sum_{n\ge1}r^{n-1}\sin(nt)
+       =\frac{\sin t}{1-2r\cos t+r^2},\qquad
+ S(t)=\int_0^1 w(r)K(r,t)\dd r .
+\]
+The positive kernel has mass
+\begin{equation}\label{mass}
+ M(t)=\int_0^1 K(r,t)\dd r
+ =\left[\arctan\frac{r-\cos t}{\sin t}\right]_{r=0}^{r=1}
+ =\frac{\pi-t}{2}.
+\end{equation}
+In particular $0<S(t)\le M(t)$. We may take the sine coefficient at
+fixed $r$ and then integrate in $r$, since \eqref{mass} gives absolute
+integrability. Orthogonality yields
+\[
+ \frac{2}{\pi}\int_0^\pi S(t)\sin(nt)\dd t=\log(n+1)-\log n .
+\]
+
+We can now undo the two differences. Divide $\sin(xt)$ by $-q(t)$
+and add a linear term to make the value at $1$ zero. This gives
+\begin{equation}\label{H}
+ H(x)=\frac{2}{\pi}\int_0^\pi
+       \frac{x\sin t-\sin(xt)}{q(t)}\,S(t)\dd t .
+\end{equation}
+The linear term does a second job. It cancels the term of order $t$
+in the numerator, leaving $O(t^3)$ as $t\downarrow0$.
+So $H(0)=H(1)=0$ and $\delta^2 H(n)=a_{n+1}-2a_n+a_{n-1}$ for $n\ge1$.
+Induction gives $H(n)=a_n$ for $n\ge0$.
+
+\section{Which interpolant?}
+Adding $\sin(\pi x)$ to $H$ changes none of these values. Why is $H$ the Newton limit?
+
+Here the polynomials $B_m$ reappear. For $0<t<\pi$, put $a=x$ and
+$z=\frac{t}{2}$ in the classical cosine identity \cite[Eq.~15.4.12]{D}.
+In powers of $q(t)$ it reads
+\[
+ \cos(xt)=1-\sum_{m=0}^\infty
+ \frac{(-1)^m x B_m(x)}{(2m+2)!}\,q(t)^{m+1}.
+\]
+Since $0<q(t)<4$, we can differentiate term by term. Using $q'(t)=2\sin t$ gives
+\begin{equation}\label{wave}
+ \frac{\sin(xt)}{\sin t}
+   =\sum_{m=0}^\infty \frac{(-1)^m B_m(x)}{(2m+1)!}\,q(t)^m .
+\end{equation}
+For $x=0$ the identity is immediate. Substitute \eqref{wave} into
+\eqref{H}. The term $m=0$ cancels $x\sin t$. Stop at $m=n-1$ and integrate.
+The result is odd of degree at most $2n-1$. At $x=1,\ldots,n$ every omitted
+term vanishes, so we still get $\log(x!)$. This identifies the polynomial as $P_n$.
+
+To pass to the limit, fix $x$ and observe that
+\[
+ (-1)^{m+1}B_{m+1}(x)=\bigl((m+1)^2-x^2\bigr)(-1)^m B_m(x).
+\]
+Once $m+1>|x|$ the sign no longer changes, and the other factors
+in the integrand have fixed sign on $(0,\pi)$. Each term left after
+cancellation is integrable. Monotone convergence applied to the tail,
+with its sign reversed if needed, gives $P_n(x)\to H(x)$.
+The product therefore converges to $e^{H(x)}$ for every real $x$, and $L=H$.
+
+\newpage
+\section{The sign of the second derivative}
+Twice differentiating \eqref{H} gives
+\begin{equation}\label{second}
+ L''(x)=\frac{2}{\pi}\int_0^\pi h(t)\sin(xt)\dd t,\qquad
+ h(t)=\frac{t^2}{q(t)}S(t).
+\end{equation}
+On compact $x$-intervals the numerator in \eqref{H} and its first two
+$x$-derivatives are $O(t^3)$ as $t\downarrow0$, so both differentiations
+are justified.
+
+We shall prove that $h$ decreases. The factor $\frac{t^2}{q(t)}$
+increases, so the question is how fast $S$ falls. To separate the
+effect of the weight $w$ from that of the kernel, write
+\[
+ h(t)=\frac{S(t)}{M(t)}\cdot\frac{t^2M(t)}{q(t)}.
+\]
+
+The first factor is an average of the increasing function $w$. As $t$ increases,
+this average gives less weight to large $r$. Indeed, if $0<s<t<\pi$, then
+\[
+ \frac{K(r,t)}{K(r,s)}=
+ \frac{\sin t}{\sin s}\,
+ \frac{1-2r\cos s+r^2}{1-2r\cos t+r^2}
+\]
+decreases in $r$. The derivative of the last fraction has numerator
+$-2(\cos s-\cos t)(1-r^2)$. Thus
+\[
+ (w(r)-w(u))\bigl(K(r,s)K(u,t)-K(r,t)K(u,s)\bigr)\ge0.
+\]
+Integrating over the unit square gives
+$2\bigl(S(s)M(t)-S(t)M(s)\bigr)\ge0$.
+
+By \eqref{mass} the second factor has logarithmic derivative
+$\frac{2}{t}-\cot\frac{t}{2}-\frac{1}{\pi-t}$. It is negative since
+\[
+ \frac{2}{t}-\cot\frac{t}{2}
+ <\csc\frac{t}{2}-\cot\frac{t}{2}
+ =\tan\frac{t}{4}\le\frac{t}{\pi}<\frac{1}{\pi-t}.
+\]
+The last two inequalities use convexity of the tangent on
+$\bigl[0,\frac{\pi}{4}\bigr]$ and $t(\pi-t)\le\frac{\pi^2}{4}<\pi$.
+Multiplying by the positive nonincreasing quotient $\frac{S(t)}{M(t)}$
+proves strict decrease of $h$.
+
+\section{The constant}
+At $\pi$ the bound $S\le M$ gives $h(\pi-)=0$. At the other end,
+the mass of $K$ concentrates near $r=1$. For $0<b<1$ the kernel is
+at most $\frac{\sin t}{(1-b)^2}$ on $0\le r\le b$. On the rest of the
+interval $w(b)\le w(r)\le1$. Letting $t\downarrow0$ and then
+$b\uparrow1$ gives $S(0+)=\frac{\pi}{2}$, hence $h(0+)=\frac{\pi}{2}$.
+
+On compact subintervals of $(0,\pi)$ the denominator of $K$ stays
+away from zero, so we can differentiate under the integral.
+Thus $p=-\frac{2}{\pi}h'$ is continuous and nonnegative there.
+Integrating and taking endpoint limits gives $\int_0^\pi p(t)\dd t=1$.
+Since $x\sin(xt)=\frac{\dd}{\dd t}(1-\cos(xt))$, integration by parts
+in \eqref{second} gives
+\[
+ \boxed{\displaystyle
+ xL''(x)=\int_0^\pi\bigl(1-\cos(xt)\bigr)p(t)\dd t .}
+\]
+For $x\ne0$ the function $1-\cos(xt)$ takes the extreme values
+$0$ and $2$ only at isolated points. The bounds are therefore strict.
+The Riemann--Lebesgue lemma gives the limit.\hfill$\square$
+
+\section{Other data}
+The argument from \eqref{moment} onward works for any data with $a_0=0$ and
+\[
+ a_{n+1}-2a_n+a_{n-1}=\int_0^1r^{n-1}w(r)\dd r\quad(n\ge1)
+\]
+where $w\colon(0,1)\to[0,1]$ is nondecreasing and $w(1-)=1$. The odd Newton
+interpolants now converge to $H(x)+a_1x$, which satisfies both conclusions of
+the theorem. For example, the gamma recurrence gives, for $\beta\ge1$,
+\[
+ a_n=\log\frac{\Gamma(n+\beta)}{\Gamma(\beta)},\qquad
+ w(r)=r^{\beta-1}\int_0^1r^u\dd u .
+\]
+
+\begin{thebibliography}{3}
+\bibitem{CV} E.~Carneiro and J.~D.~Vaaler,
+\href{https://arxiv.org/pdf/0809.4053\#page=3}{Some extremal functions in Fourier analysis, III},
+Constr.\ Approx.\ \textbf{31} (2010), 259--288.
+\bibitem{D} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/15.4.E12}{Eq.~15.4.12}.
+\bibitem{U} D.\ P.\ H.~Ulgenes,
+\href{https://doi.org/10.5206/mt.v5i1.16090}{Series and product representations of gamma, pseudogamma and inverse gamma functions},
+Maple Trans.\ \textbf{5} (2025), no.~1, Art.~16090, 10~pp.
+\end{thebibliography}
+\end{document}

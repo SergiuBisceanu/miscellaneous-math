@@ -4,6 +4,7 @@ import StableBall
 import TwoIcosahedra
 import Schedules
 import MatrixConvolution
+import Pseudo
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2002,3 +2003,48 @@ run_cmd do
       throwError "Unexpected axiom {ax}"
   logInfo m!"MatrixConvolution checked {roots.toList.length} declarations ({thms} theorems) in {modules} modules"
   logInfo m!"Axioms {state.axioms}"
+
+/- Log-convexity of Ulgenes's pseudogamma function -/
+#print Pseudo.originalFactor
+#print Pseudo.Lambda
+#print Pseudo.L
+#print Pseudo.Moments
+#print Pseudo.Conclusion
+#check Pseudo.ulgenes_product
+#check Pseudo.finite_product
+#check Pseudo.newton_convergence
+#check Pseudo.curvature_integral
+#check Pseudo.curvature
+#check Pseudo.curvature_limit
+#check Pseudo.figure_three
+#check Pseudo.moment_criterion_on
+#check Pseudo.shifted_gamma
+
+audit_theorem Pseudo.basis_difference
+audit_theorem Pseudo.gamma_ratio
+audit_theorem Pseudo.Lambda_pos
+audit_theorem Pseudo.Lambda_nat
+audit_theorem Pseudo.Lambda_neg_nat
+audit_theorem Pseudo.square_interpolation
+audit_theorem Pseudo.polynomial_nodes
+audit_theorem Pseudo.newton_convergence
+audit_theorem Pseudo.integral_coeff_eq
+audit_theorem Pseudo.series_eq
+audit_theorem Pseudo.ulgenes_product
+audit_theorem Pseudo.product_eq
+audit_theorem Pseudo.finite_product
+audit_theorem Pseudo.L_eq
+audit_theorem Pseudo.probability_density
+audit_theorem Pseudo.derivatives
+audit_theorem Pseudo.curvature_integral
+audit_theorem Pseudo.curvature
+audit_theorem Pseudo.curvature_limit
+audit_theorem Pseudo.figure_three
+audit_theorem Pseudo.moment_criterion
+audit_theorem Pseudo.moment_criterion_on
+audit_theorem Pseudo.shifted_gamma
+audit_theorem Pseudo.second_interpolant
+audit_theorem Pseudo.second_bends_up
+audit_theorem Pseudo.third_interpolant
+audit_theorem Pseudo.third_bends_down
+audit_theorem Pseudo.half_integer_data

@@ -20,6 +20,34 @@ For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` 
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
+<a id="pseudogamma"></a>
+
+## Log-convexity of Ulgenes’s pseudogamma function
+
+[Paper](papers/pseudogamma/paper.pdf) · [TeX](papers/pseudogamma/paper.tex) · [Results](Pseudo/Results.lean) · [Statement checks](checks/pseudogamma/Statements.lean) · [Audit](checks/pseudogamma/Audit.lean) · [Kernel replay](checks/pseudogamma/Replay.lean)
+
+In the caption to [Figure 3, p. 8](https://mapletransactions.org/index.php/maple/article/download/16090/17474/58719#page=8), Ulgenes suggests that the logarithm of his product is convex on the positive half-line and concave on the negative half-line. The theorem `Pseudo.figure_three` proves both assertions strictly. It takes no hypotheses. All the names below belong to `Pseudo`.
+
+**Which function?** In [Results](Pseudo/Results.lean), `originalFactor` uses Ulgenes’s indices from equation (18). The product at index zero is empty. The polynomial in his footnote 5 supplies the values at removable singularities, and `gamma_ratio` proves the quotient identity wherever the denominator is regular. The theorem `reindex_factor` shifts both indices by one. Then `ulgenes_product` proves that the original product converges to `Lambda x` for every real $x$. The identity `L_eq` identifies its logarithm with the integral in (4).
+
+| Paper | Proof |
+|---|---|
+| §1. The first two nonzero polynomials | [Examples](Pseudo/Examples.lean) proves their formulas, the positive second derivative of $P_2$ for $x>0$ and the negative second derivative of $P_3$ at $3$. |
+| §2. Newton interpolation | [Newton](Pseudo/Newton.lean) proves the degree bound and evaluation formula. In [Results](Pseudo/Results.lean), `square_interpolation` identifies $Q_n$ with the interpolant at the squares. The theorem `finite_product` gives the exponential of $xQ_n(x^2)$ and `polynomial_nodes` checks both signs. |
+| §2. Coefficients | In [Coeff](Pseudo/Coeff.lean), `basis_difference` gives the nodes $j(j+1)$. The proof of `coeff_eq` inverts the coefficient matrix by telescoping. This gives Ulgenes’s equation (22). [Comparison](Pseudo/Comparison.lean) checks the half-integer values in the footnote by evaluating the integral in Carneiro and Vaaler’s definition. |
+| §§3–4. Which limit? | [Fourier](Pseudo/Fourier.lean) proves the moment identities. [Wave](Pseudo/Wave.lean) proves the sine expansion after cancellation by estimating the error in the differential equation. [Interpolate](Pseudo/Interpolate.lean) controls the tail by its eventual sign. In [Results](Pseudo/Results.lean), `newton_convergence` gives pointwise convergence to $L$ on the whole real line. |
+| §§5–6. Curvature | [Derivatives](Pseudo/Derivatives.lean) justifies both differentiations. [WeightRatio](Pseudo/WeightRatio.lean), [WeightAnti](Pseudo/WeightAnti.lean) and [Weight](Pseudo/Weight.lean) prove monotonicity and the endpoint limits. [Curvature](Pseudo/Curvature.lean) proves the integration by parts formula and strict bounds. The normalized density and boxed identity are `probability_density` and `curvature_integral` in [Results](Pseudo/Results.lean). The filter `cocompact ℝ` in `curvature_limit` means that the absolute value tends to infinity. |
+| §7. Other data | In [Family](Pseudo/Family.lean), `Moments` starts with the second difference at $1$ and `Conclusion` gives convergence, the integer values, both strict bounds and the limit. The theorem `moment_criterion_on` needs only the conditions on the open unit interval stated in the paper. The proof constructs a measurable extension. The theorem `shifted_gamma` uses [Shift](Pseudo/Shift.lean) for all real $\beta \ge 1$. |
+
+After fetching the mathlib cache, run
+
+```sh
+make replay-pseudogamma
+make papers/pseudogamma/paper.pdf
+```
+
+The first command builds the library with warnings treated as errors, checks the axioms of every local declaration including private helpers, and follows the proof dependencies back to the product, coefficients and integral. [Statements](checks/pseudogamma/Statements.lean) applies the theorems to a separate transcription of the original product, the square nodes, the moment condition starting at $1$ and the shifted gamma data. The last step replays all local library declarations in a fresh Lean kernel environment with only mathlib imported.
+
 <a id="matrix-convolution-in-a-double-groupoid"></a>
 
 ## Matrix convolution in a double groupoid
