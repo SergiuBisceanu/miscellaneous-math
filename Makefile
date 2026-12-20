@@ -3,7 +3,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix
 all: papers proofs
 papers: $(PAPERS)
 
@@ -17,13 +17,21 @@ papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/
 $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf $(FIGS)/tangents.pdf
 
 check: checks
-checks: check-schedules
+checks: check-matrix check-schedules
 	$(PYTHON) -B checks/faces.py
 	$(PYTHON) -B checks/face_product.py
 	$(PYTHON) -B checks/pencils.py
 	$(PYTHON) -B checks/chs_check.py
 	$(PYTHON) -B checks/verify.py
 	$(PYTHON) -B checks/triangular.py
+
+check-matrix:
+	$(PYTHON) -B checks/matrix-convolution/check_matrices.py
+
+replay-matrix:
+	lake build MatrixConvolution
+	lake env lean -DwarningAsError=true checks/matrix-convolution/Dependencies.lean
+	lake env lean -DwarningAsError=true --run checks/matrix-convolution/Replay.lean
 
 check-schedules:
 	$(PYTHON) -B checks/continuous-schedules/check_figures.py

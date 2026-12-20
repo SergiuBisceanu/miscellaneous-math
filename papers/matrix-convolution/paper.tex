@@ -1,0 +1,144 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newcommand{\HH}{\mathbin{\circ_h}}
+\newcommand{\VV}{\mathbin{\circ_v}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\uno}{\mathbf{1}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Matrix convolution in a double groupoid}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\begin{abstract}
+Make one matrix for each row, multiply the matrices and sum the entries of the product. This computes Brown's convolution in a finite double groupoid. We also determine how much of a block one must keep to fit it into a larger rectangle.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\section{Two rows with the same product}
+Can one put the second of these rows under the first?
+\[
+       [\,I_a\quad I_{a^{-1}}\,]\qquad\qquad
+       [\,I_{1_p}\quad I_{1_p}\,]
+\]
+Here $a:p\to q$ is a nonidentity horizontal arrow and $I_a$ is the vertical identity square on $a$. Both rows have product $I_{1_p}$. Each fits under itself. Neither fits under the other, since the first column would have to match $a$ with $1_p$.
+
+Take point masses at the four squares. Convolve along the rows and then down the column. We get $\delta_{I_{1_p}}$. In the other order we get zero. The row product cannot tell the two paths apart.
+
+\section{The matrix of a row}
+Fix a finite double groupoid. We join squares $u,v$ along equal edges, writing $u\HH v$ for $u$ to the left of $v$, and $u\VV v$ for $u$ above $v$. If all neighbouring edges in an array match, interchange gives the same composite $[x_{ij}]$ whether we take rows or columns first.
+
+Brown \cite[p.~2]{B} asks how to relate the convolutions of $m$ by $n$ arrays of functions on the squares,
+\[
+ [f_{ij}](w)=\sum_{[x_{ij}]=w}\prod_{i,j}f_{ij}(x_{ij}).\tag{1}
+\]
+Only composable arrays occur. Rom\'an and Villatoro \cite[\S9]{RV} propose convolving on groupoids of such arrays. For (1) the same vertical groupoid works for every $m,n$.
+
+In its algebra $A$, write each complex function on the squares as $g=\sum_u g(u)\delta_u$, where $\delta_u$ is the point mass at $u$. Thus $\delta_u\delta_v=\delta_{u\VV v}$ if $u$ fits above $v$, and zero otherwise.
+
+Index matrices by paths of $n$ horizontal edges, counting identities. For each composable row $X=(x_1,\ldots,x_n)$ let $T(X),B(X)$ be its top and bottom paths. Put
+\[
+ M_i(T,B)=
+ \sum_{\substack{T(X)=T\\ B(X)=B}}
+ \left(\prod_{j=1}^n f_{ij}(x_j)\right)\delta_{[X]}\ \in A .
+\]
+
+\principalresult
+\begin{theorema}
+If $\uno$ is the column of ones, then for every $m,n\ge1$
+\[
+                 [f_{ij}]=\uno^*M_1M_2\cdots M_m\uno .\tag{2}
+\]
+\end{theorema}
+\begin{proof}
+In the ordinary multiplication rule
+\[
+  (M_1M_2)(T,B)=\sum_C M_1(T,{\color{crimson}C})M_2({\color{crimson}C},B)
+\]
+the repeated index is the entire common path. Two rows occur together precisely when they fit, and then they prescribe a unique $C$. Thus each composable array occurs once. Its row products compose to $[x_{ij}]$ by interchange. Summing over the two outside paths gives (1).
+\end{proof}
+
+Return to \S1. Take the two paths $(a,a^{-1})$ and $(1_p,1_p)$ as the first two indices and put $e=\delta_{I_{1_p}}$. Omitting zero rows and columns common to both matrices, we get
+\[
+     M_1=\begin{pmatrix} \color{crimson}e&0\\0&0\end{pmatrix},
+ \qquad M_2=\begin{pmatrix}0&0\\0&\color{crimson}e\end{pmatrix},
+ \qquad M_1M_2=0 .
+\]
+Each has entry sum $e$, and $e^2=e$. This is why we sum the entries last.
+
+One can use scalar matrices throughout. Replace $\delta_u$ by the zero-one matrix which sends the basis vector at $v$ to the one at $u\VV v$, or to zero if the squares fail to match. Associativity gives the multiplication rule in $A$. Transposing the matrix for $u$ gives that for its vertical inverse. Read the coefficient at $w$ in entry $(w,I_b)$, where $b$ is the bottom edge of $w$. Indeed $u\VV I_b=w$ precisely when $u=w$.
+
+The map $M\mapsto\uno^*M\uno$ is completely positive. Indeed $\uno^*Y^*Y\uno=(Y\uno)^*(Y\uno)$, and at level $k$ we simply replace $\uno$ by $I_k\otimes\uno$.
+
+\section{Cutting in both directions}
+If the next block goes on the right, we need the path down the right side. Let $c_P(w,T,B,L,R)$ denote (1) for the block $P$ with top, bottom, left and right paths prescribed. Arrange the same coefficients in two ways, using the vertical and horizontal groupoid algebras respectively,
+\[
+ M_P(L,R)_{T,B}=\sum_w c_P(w,T,B,L,R)\,\delta_w,\qquad
+ N_P(T,B)_{L,R}=\sum_w c_P(w,T,B,L,R)\,\delta_w.
+\]
+For the $i$th row $P$ we have $M_i=\sum_{L,R} M_P(L,R)$. Write $L_1L_2$ for the concatenation of two paths. Joining blocks of equal width vertically or of equal height horizontally gives
+\[
+\begin{aligned}
+ M_{P\VV Q}(L_1L_2,R_1R_2)&=M_P(L_1,R_1)\,M_Q(L_2,R_2),\\
+ N_{P\HH Q}(T_1T_2,B_1B_2)&=N_P(T_1,B_1)\,N_Q(T_2,B_2).
+\end{aligned} \tag{3}
+\]
+The repeated index matches the two paths along the join. Each matching pair gives one array, and cutting recovers the pair. For a grid subdivision the paths agree if and only if they agree on each piece. Hence interchange holds, with the same arrays and the same weights in either order.
+
+\section{How many coefficients are necessary?}
+Let $S_{m,n}$ be the set of tuples $(w,T,B,L,R)$ realised by composable $m$ by $n$ arrays. Regard $c_P$ as a vector in $\C^{S_{m,n}}$. Suppose we keep instead a vector $v(P)$ in a complex vector space $E$. Fix the functions around $P$ in any larger rectangle. We ask that a single linear map on $E$ give the convolution of the whole rectangle from $v(P)$ for every $P$.
+
+\begin{theoremb}
+One has $\dim E\ge |S_{m,n}|$, with equality precisely when $v(P)$ is obtained from $c_P$ by a fixed invertible linear change of coordinates.
+\end{theoremb}
+\begin{proof}
+Cut along the four sides of $P$ and reassemble by (3). Each product is bilinear and $P$ occurs only once, so $c_P$ suffices. Conversely, for $s=(w,T,B,L,R)\in S_{m,n}$ frame $P$ with point masses.
+\[
+  \left[\begin{array}{c|c|c}
+     \cdot&I(T)&\cdot\\ \hline
+     J(L)&{\color{crimson}P}&J(R)\\ \hline
+     \cdot&I(B)&\cdot
+  \end{array}\right]
+\]
+Here $I$ and $J$ are strips of vertical and horizontal identities, respectively, and the dots are double identities. The strips check the paths edge by edge. When they fit, the top strip multiplies to $I_{[T]}$, the identity on the product of the top edges. Likewise on the other three sides. The composite is unchanged, so the coefficient of $w$ is exactly $c_P(s)$.
+
+Putting the tests together gives a linear map $D:E\to\C^{S_{m,n}}$ with $Dv(P)=c_P$. Choose an array realising $s$ and replace its entries by point masses. For this block $P_s$ we get $Dv(P_s)=e_s$, the $s$th coordinate vector. Thus $D$ is onto, and at equality it is an isomorphism.
+\end{proof}
+
+\section{Interchange and the two units}
+Why does the Eckmann--Hilton argument in Rachel's comment \cite{MO} not apply? Suppose two products on one set have units $h,v$ and satisfy interchange everywhere. Read
+\[
+  \begin{pmatrix}h&v\\v&h\end{pmatrix}\qquad
+  \begin{pmatrix}x&e\\e&y\end{pmatrix}\qquad
+  \begin{pmatrix}e&x\\y&e\end{pmatrix}
+\]
+by rows and by columns, with $h$ the horizontal unit. The first gives $v=h$, say $e$. The second makes the products equal and the third makes them commutative \cite[\S1.1]{K}.
+
+For the two ordinary convolutions on squares, \S1 rules out interchange as soon as there is a nonidentity horizontal edge. Transpose for a vertical edge. If all edges are identities, the argument above applies at each vertex and products across vertices vanish (cf.~\cite[Prop.~5.9]{RV}).
+
+In (3) a horizontal join adds widths and a vertical join adds heights. Neither is a product on blocks of a fixed size. The matrices in (2) have just one multiplication.
+
+\begin{thebibliography}{MO}\raggedright
+\bibitem[B]{B} R. Brown, \href{https://groupoids.org.uk/pdffiles/convdbgpd.pdf\#page=2}{Compositions and convolutions in a double groupoid}, pp.~1--2.
+\bibitem[K]{K} J. Kock, \href{https://mat.uab.cat/~kock/cat/commutativity-jhrs.pdf\#page=2}{Note on commutativity in double semigroups and two-fold monoidal categories}, \S1.1, pp.~217--218.
+\bibitem[MO]{MO} R. Brown, \href{https://mathoverflow.net/questions/86617/convolution-algebras-for-double-groupoids}{Convolution algebras for double groupoids?}, MathOverflow 86617 (2012). See \href{https://mathoverflow.net/a/116617}{Rachel's comment of 17 December 2012}.
+\bibitem[RV]{RV} A. Rom\'an and J. Villatoro, \href{https://sigma-journal.com/2024/093/sigma24-093.pdf\#page=25}{Convolution algebras of double groupoids and strict 2-groups}, SIGMA \textbf{20} (2024), Paper No.~093, 26~pp.
+\end{thebibliography}
+\end{document}

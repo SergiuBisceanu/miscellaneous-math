@@ -4,6 +4,7 @@ Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBiscean
 
 | Paper | Result | Source and proof |
 |---|---|---|
+| [Matrix convolution in a double groupoid](papers/matrix-convolution/paper.pdf) | One matrix per row computes Brown’s convolution. For linear readout in every larger rectangle, the least dimension is the number of attainable tuples $(w,T,B,L,R)$ of a composite and four boundary paths. | [Question](https://mathoverflow.net/q/86617) · [TeX](papers/matrix-convolution/paper.tex) · [Lean](THEOREMS.md#matrix-convolution-in-a-double-groupoid) · [Calculations](checks/matrix-convolution) |
 | [Continuous schedules for cubes](papers/continuous-schedules/paper.pdf) | A continuous choice of labelled grids exists precisely for numerable covers. For a $2$-Lipschitz square and the two sets $[0,1)$, $(0,1]$, four cuts suffice for any one map. A continuous choice sometimes needs nine, and nine suffice. | [Question](https://mathoverflow.net/q/325716) · [TeX](papers/continuous-schedules/paper.tex) · [Lean](THEOREMS.md#continuous-schedules-for-cubes) · [Calculations](checks/continuous-schedules) |
 | [Fourteen covers from Klein’s icosahedron](papers/fourteen-covers/paper.pdf) | The seventh power gives a congruence sphere of degree $420$. The forty-ninth fails at every level. The paper classifies the spheres for $(2,3,c)$ when $c$ is prime to six and divisible by five and another prime. | [TeX](papers/fourteen-covers/paper.tex) · [Lean](THEOREMS.md#fourteen-covers) · [Calculations](checks/fourteen-covers) |
 | [Finiteness for two classes of triangular modular covers](papers/triangular-finiteness/paper.pdf) | The degree is bounded in fixed genus under primewise order retention or full local product containment. In the first class every map determines its ordered signature except for five maps, each occurring for infinitely many signatures. | [TeX](papers/triangular-finiteness/paper.tex) · [Lean](THEOREMS.md#triangular-finiteness) · [Calculations](checks/triangular-finiteness) |
@@ -13,3 +14,5 @@ Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBiscean
 The two triangular papers count maps over the ordered three-point line. The first uses order retention at the whole ideal for its counterexamples. The second explains how the conclusion changes under stronger hypotheses.
 
 The [theorem guide](THEOREMS.md) lists the hypotheses of each certificate and the commands for reproducing the proofs and calculations.
+
+The Lean certificates are produced by LLMs.

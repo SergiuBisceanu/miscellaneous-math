@@ -14,11 +14,39 @@ The first command downloads mathlib's compiled cache. The proofs use no Python, 
 
 Use `make audit` to repeat the build, audit and [degree 420 example](checks/WholeIdealCheck.lean). To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The PDFs and vector figures are included.
 
-Run `make check` with Python 3 and SymPy 1.14. The stable-ball and schedule checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
+Run `make check` with Python 3 and SymPy 1.14. The stable-ball, schedule and matrix checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
 
 For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit checks 878 named theorems for the first paper and 499 for the second. For the main statements see [the square test](FourteenCovers/SquareTest.lean), [Theorem A](TriangularFiniteness/TheoremA.lean) and [Theorem B](TriangularFiniteness/TheoremB.lean). The guide distinguishes the permutation and algebraic results from their interpretation as complex covers.
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
+
+<a id="matrix-convolution-in-a-double-groupoid"></a>
+
+## Matrix convolution in a double groupoid
+
+[Paper](papers/matrix-convolution/paper.pdf) · [TeX](papers/matrix-convolution/paper.tex) · [Lean imports](MatrixConvolution.lean) · [Calculations](checks/matrix-convolution)
+
+[Ronnie Brown](https://mathoverflow.net/q/86617) singles out the finite problem on [page 2 of his note](https://groupoids.org.uk/pdffiles/convdbgpd.pdf#page=2). Two rows with the same product can have different neighbours. In (2) the common matrix index is the path along which two rows meet. In (3) the same table of coefficients serves for both directions of multiplication.
+
+For the two main statements see [`Matrices.matrix_sandwich`](MatrixConvolution/Matrix.lean) and [`FrameTest.attainable`, `FrameTest.theorem_B`](MatrixConvolution/FrameTest.lean). Names below are relative to `MatrixConvolution.Plane` unless indicated otherwise. Lean's `Grid m n` has $m+1$ rows and $n+1$ columns, so the case $m=n=0$ is one square.
+
+| Paper | Lean declaration | What to check |
+|---|---|---|
+| §2, (1) | [`interchange_all`](MatrixConvolution/Coordinates.lean), [`brownSum`](MatrixConvolution/Finite.lean) | The two-by-two law gives interchange on a whole composable array. The sum over rows tests every internal edge. |
+| §2, Theorem A | [`Matrices.rowMatrix_entry`, `stack`, `matrix_sandwich`](MatrixConvolution/Matrix.lean) | The matrix of a row has the prescribed two path indices. Multiplication kills incompatible rows. Reading the coefficient at $w$ after multiplying by the column of ones gives (1). |
+| §2, scalar matrices | [`Matrices.delta_mul`, `delta_mul_zero`, `delta_transpose`, `faithful`](MatrixConvolution/Matrix.lean) | The regular matrices multiply as point masses do. Transposition gives vertical inversion, and the column at the bottom identity recovers each coefficient. |
+| §2, positivity | [`MatrixConvolution.Compression.total_nonneg`](MatrixConvolution/Compression.lean) | Entry summation over a unital $C^*$-algebra preserves positivity at every matrix level. The paper applies this general result to the regular representation. |
+| §3, (3) | [`cut_formula`](MatrixConvolution/Cut.lean), [`Matrices.block_product`, `horizontal_product`, `horizontal_entry`](MatrixConvolution/BlockProduct.lean) | Cutting is inverse to joining. Both matrix identities hold, and transposition interchanges the path indices of the same coefficient table. |
+| §4, upper bound | [`Profiles`](MatrixConvolution/Boundary.lean), [`table`](MatrixConvolution/Table.lean), [`Exterior.linear_test`](MatrixConvolution/Exterior.lean), [`FrameTest.attainable`](MatrixConvolution/FrameTest.lean) | The table sums weights over each attainable tuple. Any fixed exterior gives a single linear map from this table to the function on output squares. |
+| §4, frame | [`Strips.top_unit`, `bottom_unit`](MatrixConvolution/Strips.lean), [`FrameTest.surround_frame`, `frame_value`, `read_output`](MatrixConvolution/FrameTest.lean) | The four strips form a permitted exterior. The coefficient of $w$ in Brown’s sum for the framed rectangle is exactly $c_P(w,T,B,L,R)$. |
+| §4, Theorem B | [`Frames.onto`, `change_of_coordinates`](MatrixConvolution/Frames.lean), [`FrameTest.Works`, `theorem_B`](MatrixConvolution/FrameTest.lean) | Point masses give every coordinate vector. The resulting surjection gives the dimension bound. Equality is equivalent to a fixed linear change of coordinates. |
+| §5 | [`MatrixConvolution.two_units`](MatrixConvolution/Frames.lean) | Everywhere-defined unital products satisfying interchange coincide and commute. The note applies the three arrays to the two convolutions and uses §1 for the obstruction. |
+
+[Plane](MatrixConvolution/Coordinates.lean) records the boundary and interchange laws. Only products on matching pairs matter. [Vertical](MatrixConvolution/Rows.lean) supplies the groupoid laws used in the vertical calculation. Applying it to the [flipped plane](MatrixConvolution/Glue.lean) gives the horizontal laws. The algebraic proofs work over a field. In the paper the field is $\mathbb C$.
+
+In [`Exterior.Surround`](MatrixConvolution/Exterior.lean) a larger rectangle is built by adjoining fixed strips. To describe any rectangular exterior, add the top and bottom strips and then the two full-height sides, omitting empty strips. Only the readout for each fixed exterior must be linear. The encoding may be nonlinear and the space $E$ may be infinite-dimensional.
+
+Run `make replay-matrix` to check the [proof dependencies](checks/matrix-convolution/Dependencies.lean) and [replay](checks/matrix-convolution/Replay.lean) the declarations in a fresh kernel environment containing mathlib. Run `make check-matrix` with Python 3.9 or later for the [direct calculation](checks/matrix-convolution/check_matrices.py). It compares (1) with (2) and every two-block cut in (3) on seven examples. It also constructs the frame test matrix on one array for each attainable tuple and checks that it is the identity.
 
 <a id="continuous-schedules-for-cubes"></a>
 

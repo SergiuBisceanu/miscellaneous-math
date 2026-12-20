@@ -3,6 +3,7 @@ import TriangularFiniteness
 import StableBall
 import TwoIcosahedra
 import Schedules
+import MatrixConvolution
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -1917,4 +1918,87 @@ run_cmd do
     unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
       throwError "Unexpected axiom {ax}"
   logInfo m!"Schedules checked {roots.toList.length} declarations ({thms} theorems) in {modules} modules"
+  logInfo m!"Axioms {state.axioms}"
+
+/- Matrix convolution in a double groupoid. -/
+#check MatrixConvolution.Plane
+#check MatrixConvolution.Plane.Vertical
+#check MatrixConvolution.Plane.Units
+#check MatrixConvolution.Plane.framed
+#check MatrixConvolution.Plane.Matrices.matrix_sandwich
+#check MatrixConvolution.Plane.Matrices.block_product
+#check MatrixConvolution.Plane.Matrices.horizontal_product
+#check MatrixConvolution.Plane.Matrices.horizontal_entry
+#check MatrixConvolution.Plane.Frames.lower_bound
+#check MatrixConvolution.Plane.Frames.change_of_coordinates
+#check MatrixConvolution.Plane.Frames.theorem_B
+#check MatrixConvolution.Plane.Exterior.Surround
+#check MatrixConvolution.Plane.FrameTest.Works
+#check MatrixConvolution.Plane.Exterior.linear_test
+#check MatrixConvolution.Plane.FrameTest.frame_value
+#check MatrixConvolution.Plane.FrameTest.attainable
+#check MatrixConvolution.Plane.FrameTest.theorem_B
+#check MatrixConvolution.two_units
+#check MatrixConvolution.Compression.total_nonneg
+
+audit_theorem MatrixConvolution.Plane.interchange_all
+audit_theorem MatrixConvolution.Plane.transposed
+audit_theorem MatrixConvolution.Plane.read_stack
+audit_theorem MatrixConvolution.Plane.cut_formula
+audit_theorem MatrixConvolution.Plane.frame_iff
+audit_theorem MatrixConvolution.Plane.Matrices.delta_mul
+audit_theorem MatrixConvolution.Plane.Matrices.delta_transpose
+audit_theorem MatrixConvolution.Plane.Matrices.delta_mul_zero
+audit_theorem MatrixConvolution.Plane.Matrices.faithful
+audit_theorem MatrixConvolution.Plane.Matrices.rowMatrix_entry
+audit_theorem MatrixConvolution.Plane.Matrices.matrix_formula
+audit_theorem MatrixConvolution.Plane.Matrices.blockMatrix_entry
+audit_theorem MatrixConvolution.Plane.Frames.canonical
+audit_theorem MatrixConvolution.Plane.Frames.framedSum_eq
+audit_theorem MatrixConvolution.Plane.Frames.onto
+audit_theorem MatrixConvolution.Plane.Matrices.matrix_sandwich
+audit_theorem MatrixConvolution.Plane.Matrices.block_product
+audit_theorem MatrixConvolution.Plane.Matrices.horizontal_product
+audit_theorem MatrixConvolution.Plane.Matrices.horizontal_entry
+audit_theorem MatrixConvolution.Plane.Frames.lower_bound
+audit_theorem MatrixConvolution.Plane.Frames.change_of_coordinates
+audit_theorem MatrixConvolution.Plane.Frames.theorem_B
+audit_theorem MatrixConvolution.Plane.Exterior.linear_test
+audit_theorem MatrixConvolution.Plane.FrameTest.frame_value
+audit_theorem MatrixConvolution.Plane.FrameTest.attainable
+audit_theorem MatrixConvolution.Plane.FrameTest.theorem_B
+audit_theorem MatrixConvolution.two_units
+audit_theorem MatrixConvolution.Compression.total_nonneg
+
+run_cmd do
+  let env ← getEnv
+  let mut roots : NameSet := {}
+  let mut modules := 0
+  let mut thms := 0
+  for mod in env.header.moduleNames, md in env.header.moduleData do
+    if (`MatrixConvolution).isPrefixOf mod then
+      modules := modules + 1
+      for c in md.constants do
+        unless roots.contains c.name do
+          if let .thmInfo _ := c then thms := thms + 1
+          roots := roots.insert c.name
+  unless roots.contains `MatrixConvolution.Plane.Matrices.matrix_sandwich &&
+      roots.contains `MatrixConvolution.Plane.Matrices.block_product &&
+      roots.contains `MatrixConvolution.Plane.Matrices.horizontal_product &&
+      roots.contains `MatrixConvolution.Plane.Matrices.horizontal_entry &&
+      roots.contains `MatrixConvolution.Plane.Frames.lower_bound &&
+      roots.contains `MatrixConvolution.Plane.Frames.change_of_coordinates &&
+      roots.contains `MatrixConvolution.Plane.Frames.theorem_B &&
+      roots.contains `MatrixConvolution.Plane.Exterior.linear_test &&
+      roots.contains `MatrixConvolution.Plane.FrameTest.frame_value &&
+      roots.contains `MatrixConvolution.Plane.FrameTest.attainable &&
+      roots.contains `MatrixConvolution.Plane.FrameTest.theorem_B &&
+      roots.contains `MatrixConvolution.two_units &&
+      roots.contains `MatrixConvolution.Compression.total_nonneg do
+    throwError "Incomplete set of declarations"
+  let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
+  for ax in state.axioms do
+    unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+      throwError "Unexpected axiom {ax}"
+  logInfo m!"MatrixConvolution checked {roots.toList.length} declarations ({thms} theorems) in {modules} modules"
   logInfo m!"Axioms {state.axioms}"
