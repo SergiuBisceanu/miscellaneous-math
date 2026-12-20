@@ -5,6 +5,7 @@ import TwoIcosahedra
 import Schedules
 import MatrixConvolution
 import Pseudo
+import RotaPairs
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2048,3 +2049,21 @@ audit_theorem Pseudo.second_bends_up
 audit_theorem Pseudo.third_interpolant
 audit_theorem Pseudo.third_bends_down
 audit_theorem Pseudo.half_integer_data
+
+-- Rota in dimension p+1 and characteristic p
+#print RotaPairs.DriskoCongruence
+#print RotaPairs.Wins
+#check RotaPairs.two_rows
+#check RotaPairs.sequential_pairs
+audit_theorem RotaPairs.two_rows
+audit_theorem RotaPairs.weight_split
+audit_theorem RotaPairs.plucker_double
+audit_theorem RotaPairs.fix_first
+audit_theorem RotaPairs.signed_pair_images
+audit_theorem RotaPairs.placement_identity
+audit_theorem RotaPairs.sequential_pairs
+audit_theorem RotaPairs.sequential_rota
+audit_theorem RotaPairs.sequential_regular
+audit_theorem RotaPairs.regular_of_pair_weights
+audit_theorem RotaPairs.determinant_identity
+audit_theorem RotaPairs.matching_identity

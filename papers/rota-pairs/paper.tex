@@ -1,0 +1,299 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\DeclareMathOperator{\sgn}{sgn}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Rota's basis conjecture in dimension \texorpdfstring{\(p+1\)}{p+1}\\
+ and characteristic \texorpdfstring{\(p\)}{p}}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{abstract}
+Let \(p\) be an odd prime. Over a field of characteristic \(p\),
+Rota's basis conjecture holds in dimension \(p+1\), even if each
+basis must be placed before the next one is given. The proof uses
+a count of Latin squares with two prescribed rows, taken with signs.
+\end{abstract}
+\maketitle
+
+\section{Placing the bases}
+Suppose six bases of a six-dimensional space are handed to us, one
+at a time. We write each basis in a row of a square, in any order
+we like, but once written it must stay put. Can we arrange for the
+six columns to be bases too?
+
+If we knew all six bases at the outset, this would be the question
+Rota asked. The sequential version is due to Bollen and
+Draisma~\cite{BD}. The following theorem gives an affirmative
+answer in characteristic five.
+
+\principalresult
+\begin{theorem}
+Let \(p\) be an odd prime and \(n=p+1\). Over any field of
+characteristic \(p\), we can arrange \(n\) bases of an \(n\)-dimensional
+space in successive rows, each before seeing the next, so that every
+column is a basis. The first row may be prescribed.
+When the second basis arrives, we may be given two marked vectors
+in it and a partition of the columns into pairs. We can put the
+marked vectors together in one of these pairs and still finish with
+a basis in every column.
+\end{theorem}
+
+Why pairs? The determinant identity of Onn~\cite{O}, following
+Huang and Rota~\cite{HR}, has as its constant the difference
+between the numbers of even and odd Latin squares. In our case
+Drisko~\cite{D} showed that this integer is divisible by \(p^2\) but not by \(p^3\). Fixing the first row divides it by \(n!\), leaving
+one factor of \(p\). Of the \(\binom n2\) possible places for the
+marked pair we allow just \(\frac{n}{2}\), a fraction \(\frac{1}{p}\). The point
+is to see why the smaller sum still gives a determinant identity.
+
+Ercan~\cite[Theorem A]{E} also uses marked vectors in characteristic
+\(p\). In dimension \(p\) he takes the first \(p-1\) bases together,
+with one mark in each, and places them so as to accept every last basis.
+
+\section{Two prescribed Latin rows}
+For any even \(n=2m\), let \(A_n\) be the sum over Latin squares of
+order \(n\) of the product of all row and column signs. Write
+\(w(\pi)\) for the same sum with first row the identity and second
+row \(\pi\in S_n\), read from columns to symbols. Renaming symbols
+gives \(\sum_\pi w(\pi)=\frac{A_n}{n!}\). Renaming columns and symbols
+simultaneously shows that \(w\) is constant on conjugacy classes.
+
+\begin{lemma}
+If \(\pi\) has an odd cycle then \(w(\pi)=0\). Otherwise, writing
+\(c(\pi)\) for its number of cycles, we have
+\[
+                 w(\pi)=\frac{A_n}{(n!)^2}\,2^{c(\pi)}. \tag{1}
+\]
+\end{lemma}
+
+\begin{proof}
+Work over the rationals. Take an \((n-2)\times n\) matrix \(Z\)
+of indeterminates with rows indexed from \(3\) to \(n\).
+Let \(L\) extract the coefficient of \(\prod_{r,j}Z_{rj}\), and put
+\[
+  B_{ij}=\det\begin{pmatrix}e_i^{\top}\\ e_j^{\top}\\ Z\end{pmatrix}.
+\]
+Since \(\pi\) and \(\pi^{-1}\) are conjugate, we can count
+completions with second row \(\pi^{-1}\). Thus
+\[
+             w(\pi)=(-1)^m L\prod_{s=1}^n B_{s,\pi(s)}. \tag{2}
+\]
+Indeed, the determinant for symbol \(s\) chooses its column in
+each row. The first two choices are forced. The coefficient enforces
+one symbol in every other cell. The sign of a term is the product
+of the signs of the symbol permutations, taking rows to columns.
+By Janssen's sign identity~\cite{J} this differs from the Latin square sign
+by the factor \((-1)^m\). To see the identity, follow a cell with
+row \(r\), column \(j\) and symbol \(s\) through
+\[
+ (r,j)\longmapsto(r,s)\longmapsto(s,r)\longmapsto(s,j)
+       \longmapsto(j,s)\longmapsto(j,r)\longmapsto(r,j).
+\]
+The composite is the identity. The three coordinate swaps each have
+sign \((-1)^{\binom n2}\), and the other steps give the three
+products of signs.
+
+Write \(P(\pi)=\prod_s B_{s,\pi(s)}\).
+Reversing a cycle of length \(d\) gives a conjugate permutation
+and multiplies \(P\) by \((-1)^d\). This proves the vanishing
+assertion. For the corresponding switch in a Latin square,
+see Cavenagh and Wanless~\cite{CW}.
+
+The row span of \(Z\) lies in the radical of the alternating form
+\(B\). Over the rational function field the quotient by this span
+has dimension two.
+Thus \(B\) satisfies the Plücker relation
+\[
+              B_{jk}B_{li}=B_{jl}B_{ki}+B_{ji}B_{lk}.
+\]
+Suppose \(\pi(i)=j\ne i\), \(k=\pi(j)\ne i\), and let
+\(l=\pi^{-1}(i)\). Apply the relation to the two factors out
+of \(j,l\) in \(P(\pi)\). The second term is
+\(P((i\ k)\pi)\), in which \(i,j\) form a two-cycle.
+In the first term we have
+\(B_{ij}B_{jl}B_{ki}=-B_{ji}B_{lj}B_{ik}\).
+The three arrows on the right are just what we get by interchanging
+the names \(i,j\) in \(l\to i\to j\to k\). All other arrows stay put.
+Thus the first term contributes \(-w(\pi)\) after applying
+\((-1)^m L\), by conjugacy. This gives
+\[
+                    2w(\pi)=w((i\ k)\pi). \tag{3}
+\]
+For a permutation with only even cycles, splitting off two-cycles
+leads to \(m\) transpositions. Hence \(\frac{w(\pi)}{2^{c(\pi)}}\)
+is constant on such permutations.
+
+Finally the sum of \(2^{c(\pi)}\) over permutations with only even
+cycles equals \(n!\). Indeed, alternating two colours on each cycle
+amounts to choosing \(m\) red indices and a bijection in each
+direction between red and blue, in \(\binom nm(m!)^2\) ways.
+Summing over \(\pi\) now determines the constant.
+\end{proof}
+
+\section{Images of pairs}
+Suppose \(n\ge4\). For two-element subsets \(S,T\subseteq [n]\) set
+\[
+ W_d=\sum_{\pi(S)=T}w(\pi),\qquad d=|S\cap T|,\qquad \mu=\frac{A_n}{n!}.
+\]
+Conjugation makes this well defined. We claim
+\[
+ W_2=\frac{2\mu}{n(n-1)},\qquad
+ W_1=\frac{\mu}{n(n-1)},\qquad
+ W_0=\frac{2\mu}{n(n-3)}. \tag{4}
+\]
+Fix \(i\ne j\). The total weight sending \(i\) to \(j\) is
+\(\frac{\mu}{n-1}\) by symmetry and absence of fixed points among
+contributing permutations. The permutations interchanging \(i,j\) account for \(W_2\).
+Sum (3) over the rest. Every permutation interchanging \(i,j\)
+occurs \(n-2\) times on the right, once for each choice of
+\(k\notin\{i,j\}\). Thus
+\[
+ 2\left(\frac{\mu}{n-1}-W_2\right)=(n-2)W_2.
+\]
+Counting the elements of \(\pi(S)\cap S\), then counting
+all images, gives
+\[
+ \begin{aligned}
+ 2W_2+2(n-2)W_1&=\frac{2\mu}{n-1},\\
+ W_2+2(n-2)W_1+\tbinom{n-2}{2}W_0&=\mu .
+ \end{aligned}
+\]
+This proves (4) over the rationals, with integer values.
+
+Now let \(n=p+1\). By Drisko's congruence~\cite{D},
+with signs as in \cite[Theorem 1.2]{FM},
+\[
+                     A_n\equiv(-1)^m p^2\pmod{p^3}.
+\]
+Thus \(\mu\) is divisible by \(p\) exactly once. In particular
+\(W_0\equiv0\pmod p\), and Wilson's theorem gives
+\(W_1\equiv(-1)^{m+1}\pmod p\) since
+\(\frac{n!\,n(n-1)}{p^2}=n^2(p-1)!\equiv-1\pmod p\).
+Hence \(W_d\equiv dW_1\pmod p\). Let \(G\) be any simple graph on the columns.
+For a pair \(T=\{a,b\}\) we obtain
+\[
+ \sum_{S\in E(G)}\sum_{\pi(S)=T}w(\pi)
+ \equiv W_1\sum_{S\in E(G)}|S\cap T|
+ = W_1\bigl(\deg_G a+\deg_G b\bigr)\pmod p. \tag{5}
+\]
+For a perfect matching this is \(2W_1\), independent of \(T\)
+and nonzero. In our six-column example take the pairs \(12,34,56\).
+If \(T=12\), the three contributions modulo five are \(2,0,0\).
+If \(T=13\), they are \(1,1,0\). Either way we get two.
+
+\section{The restricted determinant identity}
+Write the input bases as matrices \(B_i=(b_{i1},\ldots,b_{in})\)
+with vectors as columns. Order the first basis as prescribed.
+Let \(\mathcal M\) be the prescribed matching and \(K\) the pair of marked labels in the second basis.
+With \(\sigma_1=1\), sum over \(\sigma_2,\ldots,\sigma_n\in S_n\)
+subject only to \(\sigma_2^{-1}(K)\in\mathcal M\). In characteristic
+\(p\) we claim
+\[
+ \sum_{\sigma}
+ \left(\prod_{i=2}^{n}\sgn\sigma_i\right)
+ \prod_{j=1}^n\det[b_{1j}, b_{2,\sigma_2(j)},\ldots,b_{n,\sigma_n(j)}]
+       =2(-1)^{m+1}\prod_{i=1}^n\det B_i. \tag{6}
+\]
+Use the first basis as coordinates, dividing both sides by
+\((\det B_1)^n\). Alternation and multilinearity in each of the
+last \(n-2\) bases let us take those bases to be the identity
+and restore their determinants at the end. Denote the second basis
+in these coordinates by \(A\).
+
+Expand each column of \(A\) in the coordinate basis. A nonzero term uses
+every symbol in each column. Each symbol occurs in every row other
+than the second exactly once, so it occurs once in the second row
+as well. If label \(k\) contributes symbol \(\rho(k)\) then \(\rho\)
+is a permutation. Writing \(\tau=\sigma_2\), the second row of
+symbols is \(\pi=\rho\tau\). Since \(\sgn\tau=\sgn\rho\,\sgn\pi\),
+the left side becomes
+\[
+  \sum_{\rho\in S_n}\sgn\rho\,
+       \left(\prod_{k=1}^n A_{\rho(k),k}\right)
+       \sum_{\tau^{-1}(K)\in\mathcal M}w(\rho\tau).
+\]
+For a fixed \(\rho\), the condition on \(\tau\) says precisely that
+\(\pi=\rho\tau\) maps some edge of \(\mathcal M\) to \(\rho(K)\).
+By (5) the inner sum is therefore \(2(-1)^{m+1}\). What remains
+is the expansion of \(\det A\), as required.
+
+\section{Placement on arrival}
+We can now play the game. When the second basis arrives,
+pretend that all the later bases will be the coordinate basis.
+The sum in (6) is nonzero. Group its terms according to the order
+of the second row, choose a group with nonzero sum and write down
+that row.
+
+What if the third basis differs from the one we used? The sum we
+kept is alternating and multilinear in the vectors of the third
+basis, since we still sum over all their orders with signs. Putting
+in the basis we actually receive just multiplies our sum by its
+nonzero determinant. Choose the third row as we chose the second.
+Continuing in this way, as in~\cite{BD}, we end with a single
+nonzero term. Each of its column determinants is nonzero.\hfill\(\square\)
+
+\section{Which restrictions give a scalar?}
+How few pairs could we have allowed? In place of the matching
+take any regular graph of degree \(1\le r<p\), and ask that the
+two marked vectors go to the ends of an edge. By (5) this simply
+multiplies the right side of (6) by \(r\). The proof goes through.
+
+Conversely, suppose the restricted sum is a fixed nonzero multiple
+of the product of determinants. Take \(A\) to be a permutation matrix.
+As its permutation \(\rho\) varies, \(\rho(K)\) runs through all pairs.
+Thus all sums of two distinct vertex degrees agree modulo \(p\).
+Comparing pairs with a common vertex, we find that the degrees
+themselves agree modulo \(p\). They lie between \(0\) and \(p\),
+and their common residue cannot be zero. So the graph is regular
+of degree at least one. A perfect matching uses the fewest edges
+possible for such an identity.
+
+\medskip
+\noindent\textit{Acknowledgment.} GPT 6.3 helped quite a lot with developing the arguments of this paper.
+
+\begin{thebibliography}{9}
+\bibitem{BD} G.~P. Bollen and J. Draisma,
+\href{https://arxiv.org/abs/1312.5953}{An online version of Rota's basis conjecture},
+arXiv:1312.5953.
+\bibitem{CW} N.~J. Cavenagh and I.~M. Wanless,
+\href{https://arxiv.org/abs/1610.06262}{There are asymptotically the same number of Latin squares of each parity},
+arXiv:1610.06262.
+\bibitem{D} A.~A. Drisko,
+\href{https://doi.org/10.1006/aima.1997.1623}{On the number of even and odd Latin squares of order \(p+1\)},
+Adv. Math. \textbf{128} (1997), 20--35.
+\bibitem{E} E. Ercan,
+\href{https://arxiv.org/abs/2612.11136}{Rota's basis conjecture in dimension and characteristic \(p\)},
+arXiv:2612.11136.
+\bibitem{FM} B. Friedman and S. McGuinness,
+\href{https://faculty.tru.ca/smcguinness/alon_tarsi_survey.pdf\#page=2}{Progress on the Alon--Tarsi conjecture},
+Theorem~1.2.
+\bibitem{HR} R. Huang and G.-C. Rota,
+\href{https://doi.org/10.1016/0012-365X(94)90114-7}{On the relations of various conjectures on Latin squares and straightening coefficients},
+Discrete Math. \textbf{128} (1994), 225--236.
+\bibitem{J} J. Janssen,
+\href{https://doi.org/10.1016/0097-3165(95)90115-9}{On even and odd Latin squares},
+J. Combin. Theory Ser. A \textbf{69} (1995), 173--181.
+\bibitem{O} S. Onn,
+\href{https://doi.org/10.1080/00029890.1997.11990616}{A colorful determinantal identity, a conjecture of Rota, and Latin squares},
+Amer. Math. Monthly \textbf{104} (1997), 156--159.
+\end{thebibliography}
+\end{document}

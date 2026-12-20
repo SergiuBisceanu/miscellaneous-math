@@ -20,6 +20,38 @@ For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` 
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
+<a id="rota-pairs"></a>
+
+## Rota’s basis conjecture in dimension p+1 and characteristic p
+
+[Paper](papers/rota-pairs/paper.pdf) · [TeX](papers/rota-pairs/paper.tex) · [Lean](RotaPairs.lean) · [Audit](checks/rota-pairs/Audit.lean) · [Kernel replay](checks/rota-pairs/Replay.lean)
+
+Suppose that each basis has to be written down before we see the next. Can we still make every column a basis? For dimension $p+1$ in characteristic $p$, with $p$ an odd prime, the answer is yes. The first row may be prescribed. In the second row two marked vectors can go together in one of the pairs of any given perfect matching of the columns.
+
+**What Lean proves.** [two_rows](RotaPairs/TwoRows.lean) proves (1) in every even order. It needs no assumption on the imbalance. With the denominator cleared the statement is
+
+$$
+(n!)^2 w(\pi)=A_n\,a(\pi).
+$$
+
+Here [alt](RotaPairs/Alternating.lean) counts two-colourings in which each arrow changes colour. Thus $a(\pi)$ vanishes if a cycle is odd, and otherwise each cycle supplies two choices. The proof of the factorial total is a bijection. The [uniqueness argument](RotaPairs/Uniqueness.lean) compares any two weights satisfying the same splitting rule.
+
+**The external input.** [DriskoCongruence](RotaPairs/Latin.lean) states [Drisko’s theorem](https://doi.org/10.1006/aima.1997.1623) in the form $A_{p+1}=(-1)^{\frac{p+1}{2}}p^2+p^3t$ for some integer $t$. Lean takes this established result as a hypothesis. The unrestricted integer sum is written as a product of row signs times column determinants, summed over all placements of coordinate bases. A repeated symbol in a column makes its determinant zero. Otherwise the determinant is the sign of that column. This identifies the sum with the signed Latin square count in Drisko’s congruence. Lean proves the passage to the count with the first row fixed.
+
+The paper derives (3) from the Plücker relation. [Plucker.lean](RotaPairs/Plucker.lean) checks that product calculation. The proof of [weight_split](RotaPairs/Shear.lean) works directly on the determinant sum. For a path $i\to j\to k$, replace the second-row copy of $i$ by $k$. There are now three copies of $k$ in the first two rows. Apply the shear $e_k\mapsto e_k+t e_i$. Its determinant is one, so the coefficient of $t$ vanishes. Two terms give the original completion sum and one gives the split permutation, whose sign is opposite. This proves (3) without assuming a coefficient extraction identity.
+
+| Lean result | Content |
+|---|---|
+| [signed_pair_images](RotaPairs/Sequential.lean) | The weight of a fibre in characteristic $p$ is the signed size of the intersection of the two pairs. |
+| [matching_identity](RotaPairs/Identity.lean) | Equation (6) for an arbitrary nonsingular first matrix. The other matrices may be singular. |
+| [sequential_pairs](RotaPairs/Sequential.lean) | The marked-pair theorem with the first basis in the given order. |
+| [sequential_rota](RotaPairs/Sequential.lean) | The same conclusion without giving a matching or marks as input. |
+| [sequential_regular](RotaPairs/Sequential.lean) | Any regular graph of degree $1$ through $p-1$ works. [regular_of_pair_weights](RotaPairs/Degrees.lean) proves the degree argument in the converse. |
+
+In [Wins](RotaPairs/Placement.lean) the quantifiers alternate. For every nonsingular input there is a placement from which the remaining game can be won. At the empty list the condition is that every column determinant be nonzero. The distinct row indices exhaust the same finite set that indexes the coordinates and the columns.
+
+Run `make replay-rota` to build this library, audit its declarations and replay them in a fresh kernel environment over mathlib. Run `make check-rota` separately to enumerate signed completions by cycle type at orders four and six and check the matching calculation also at order eight. The order-eight calculation uses (1) and the congruence. The [Python check](checks/rota-pairs/check_prime.py) uses only the standard library.
+
 <a id="pseudogamma"></a>
 
 ## Log-convexity of Ulgenes’s pseudogamma function
