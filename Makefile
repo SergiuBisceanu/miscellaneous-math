@@ -6,7 +6,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters
 all: papers proofs
 papers: $(PAPERS)
 
@@ -27,7 +27,7 @@ papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/
 $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf $(FIGS)/tangents.pdf
 
 check: checks
-checks: check-matrix check-schedules check-rota check-torus
+checks: check-clusters check-matrix check-schedules check-rota check-torus
 	$(PYTHON) -B checks/faces.py
 	$(PYTHON) -B checks/face_product.py
 	$(PYTHON) -B checks/pencils.py
@@ -43,6 +43,17 @@ replay-torus: check-torus
 	lake env lean -DwarningAsError=true $(TORUS)/Audit.lean
 	lake env lean -DwarningAsError=true --run $(TORUS)/Replay.lean
 	lake env $(PYTHON) -B $(TORUS)/check_grid.py
+
+check-clusters:
+	@set -e; temp=$$(mktemp -d); trap 'rm -f "$$temp/sieve"; rmdir "$$temp"' EXIT; \
+	$(CXX) -O3 -std=c++17 checks/clusters/sieve.cpp -o "$$temp/sieve"; \
+	$(PYTHON) -B checks/clusters/rank.py "$$temp/sieve"
+	$(PYTHON) -B checks/clusters/extend.py
+
+replay-clusters:
+	lake build Clusters
+	lake env lean -DwarningAsError=true checks/clusters/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/clusters/Replay.lean
 
 check-rota:
 	$(PYTHON) -B checks/rota-pairs/check_prime.py
@@ -99,3 +110,4 @@ audit: proofs
 	lake env lean -DwarningAsError=true checks/pseudogamma/Audit.lean
 	lake env lean -DwarningAsError=true checks/pseudogamma/Statements.lean
 	lake env lean -DwarningAsError=true $(TORUS)/Audit.lean
+	lake env lean -DwarningAsError=true checks/clusters/Audit.lean

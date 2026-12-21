@@ -14,11 +14,25 @@ The first command downloads mathlib's compiled cache. The Lean libraries use no 
 
 Use `make audit` to repeat the build, audit and [degree 420 example](checks/WholeIdealCheck.lean). To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The torus PDF also needs pypdf 6.21.4 to attach its data tables. Set `PDF_PYTHON` to an interpreter with that package. The PDFs and vector figures are included.
 
-Run `make check` with Python 3 and SymPy 1.14. The stable-ball, schedule, matrix and torus checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
+Run `make check` with Python 3.9 or later, SymPy 1.14 and a C++17 compiler. The stable-ball, schedule, matrix and torus checks use only the standard library. To redraw the [figures](papers/two-icosahedra/figures) run `make figures` with NumPy and ReportLab installed as well. Set `PYTHON` to select an interpreter and leave Python optimisation off so the assertions run.
 
 For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit checks 878 named theorems for the first paper and 499 for the second. For the main statements see [the square test](FourteenCovers/SquareTest.lean), [Theorem A](TriangularFiniteness/TheoremA.lean) and [Theorem B](TriangularFiniteness/TheoremB.lean). The guide distinguishes the permutation and algebraic results from their interpretation as complex covers.
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
+
+<a id="clusters"></a>
+## Five triangles for a seven-point cluster
+
+[Paper](papers/clusters/paper.pdf) · [Lean](Clusters.lean) · [Search and reproduction](checks/clusters) · [Original question, sections 9 and 12](https://arxiv.org/abs/1312.2318)
+
+Run `make replay-clusters` for Lean alone and `make check-clusters` for the independent computations. The latter needs Python 3.9 or later and a C++17 compiler. The question asks for a useful score with no prescribed optimum. The paper gives a finite lower bound on the number of recoverable classes, with no claim that any individual cluster is new.
+
+* [Construction](Clusters/Construction.lean) proves the 21 difference formulas and rationality of the distances from the nine input lengths. [Star](Clusters/Star.lean) gives positive scale factors for all five triples and proves the exchange under reciprocation. These statements do not presume general position. [Seeds](Clusters/Seeds.lean) proves the equal-area identities, rational lengths, median and area calculations, and a converse before imposing the height bound.
+* [Score](Clusters/Score.lean) checks the arithmetic in the 90 supplied pairs, including the two right triangles for each point, reflection, the rational sum length and all ten residue tests. `Clusters.scored` proves that ranking those rows produces precisely the [ordered list](Clusters/Data.lean). [Library](Clusters/Library.lean) checks positivity, ordering, the triangle inequality, coprimality and the Heron identity with a positive integer area.
+* [Witness](Clusters/Witness.lean) interprets all seven integer coordinate pairs in the Euclidean plane. `Valid` identifies actual distances with the integer table, proves distinctness, rules out real lines through triples and circles through quadruples, and verifies all five lookups with the central index first or tied. [Geometry](Clusters/Geometry.lean) proves the determinant implications. `separated_sound` excludes every relabeling and common positive scale, including reflected similarities.
+* [Results](Clusters/Results.lean) proves `Clusters.triangle_selection`. The two ordered lists have 407 and 252 distinct primitive Heronian shapes and support 36 and 14 pairwise nonsimilar witnesses. [Pairs](Clusters/Pairs.lean) proves `Clusters.paired` for the 18 central indices printed in the paper. These use one-based indexing. The lookup fields in the witness records start at zero.
+
+The proof of recoverability from the five lookups is the short argument in section 7 of the paper. Lean certifies the ordered attachments and the geometry. The external search regenerates the 90 rows and the intermediate enumeration counts. Lean does not prove exhaustiveness of the search over all right triangles or model the control flow of Algorithm 6.1. A separate [triangle-extension program](checks/clusters/extend.py) takes only the ordered sides and repeats the search without the generating pairs or the witness coordinates.
 
 <a id="magnetic-torus"></a>
 ## Two magnetic fields determine a solid torus

@@ -7,6 +7,7 @@ import MatrixConvolution
 import Pseudo
 import RotaPairs
 import MagneticTorus
+import Clusters
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2108,3 +2109,35 @@ audit_theorem MagneticTorus.selection
 audit_theorem MagneticTorus.table_zeros
 audit_theorem MagneticTorus.gap_change
 audit_theorem MagneticTorus.robust_iff
+
+audit_theorem Clusters.collision_identity
+audit_theorem Clusters.collision_square
+audit_theorem Clusters.seed_heron
+audit_theorem Clusters.collision_norm_rat
+audit_theorem Clusters.heron_collision
+audit_theorem Clusters.construction_sub
+audit_theorem Clusters.construction_rational_distances
+audit_theorem Clusters.star_sides
+audit_theorem Clusters.star_reciprocal
+audit_theorem Clusters.not_onLine
+audit_theorem Clusters.not_onCircle
+audit_theorem Clusters.checkLibrary_sound
+audit_theorem Clusters.check_sound
+audit_theorem Clusters.separated_sound
+audit_theorem Clusters.checkAll_sound
+audit_theorem Clusters.scored
+audit_theorem Clusters.primitive
+audit_theorem Clusters.full_list
+audit_theorem Clusters.bounded_list
+audit_theorem Clusters.triangle_selection
+audit_theorem Clusters.paired
+
+#check Clusters.construction_rational_distances
+#check Clusters.star_sides
+#check Clusters.star_reciprocal
+#check Clusters.Valid
+#check Clusters.Similar
+#check Clusters.Supports
+#check Clusters.scored
+#check Clusters.triangle_selection
+#check Clusters.paired
