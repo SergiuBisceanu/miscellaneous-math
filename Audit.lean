@@ -2141,3 +2141,30 @@ audit_theorem Clusters.paired
 #check Clusters.scored
 #check Clusters.triangle_selection
 #check Clusters.paired
+
+audit_theorem Clusters.Hull.two
+audit_theorem Clusters.Hull.edge_cycle
+audit_theorem Clusters.Hull.exists_height
+audit_theorem Clusters.Hull.sum_degrees
+audit_theorem Clusters.Hull.plane_iff_general
+audit_theorem Clusters.Hull.similar_degree
+audit_theorem Clusters.Hull.marked_eq
+audit_theorem Clusters.Hull.views
+audit_theorem Clusters.Hull.reciprocal_plane
+audit_theorem Clusters.Hull.nine
+audit_theorem Clusters.Hull.not_similar
+audit_theorem Clusters.Hull.outside_pole
+audit_theorem Clusters.Hull.finite_parameters
+audit_theorem Clusters.Hull.finite_cover
+
+#check Clusters.Hull.Plane
+#check Clusters.Hull.degree
+#check Clusters.Hull.SimilarViews
+#check Clusters.Hull.sum_degrees
+#check Clusters.Hull.views
+#check Clusters.Hull.reciprocal_plane
+#check Clusters.Hull.nine
+#check Clusters.Hull.not_similar
+#check Clusters.Hull.outside_pole
+#check Clusters.Hull.finite_parameters
+#check Clusters.Hull.finite_cover

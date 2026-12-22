@@ -49,6 +49,7 @@ check-clusters:
 	$(CXX) -O3 -std=c++17 checks/clusters/sieve.cpp -o "$$temp/sieve"; \
 	$(PYTHON) -B checks/clusters/rank.py "$$temp/sieve"
 	$(PYTHON) -B checks/clusters/extend.py
+	$(PYTHON) -B checks/clusters/figures.py
 
 replay-clusters:
 	lake build Clusters

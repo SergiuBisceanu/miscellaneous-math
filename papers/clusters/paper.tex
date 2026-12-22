@@ -18,8 +18,8 @@
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
 \newcommand{\shapeof}[1]{\left[#1\right]}
-\newcommand{\clusterpicture}[4]{%
-  \begin{tikzpicture}[x=6.1cm,y=6.1cm,line cap=round,line join=round,
+\newcommand{\clusterpicture}[5]{%
+  \begin{tikzpicture}[x=6.75cm,y=6.75cm,line cap=round,line join=round,
                      every node/.style={font=\small,inner sep=2pt}]
   \coordinate (O) at (0,0);
   \coordinate (U) at (1,0);
@@ -28,14 +28,28 @@
   \coordinate (W) at #2;
   \coordinate (Q) at #3;
   \coordinate (R) at #4;
-  \fill[crimson!7] (O)--(U)--(P)--cycle;
-  \draw[folioteal!62,line width=.56pt] (P)--(V)--(O)--(W)--(P)
+  \path[fill=black!55,fill opacity=.10] #5--cycle;
+  \draw[black!46,line width=.58pt] (P)--(V)--(O)--(W)--(P)
        (U)--(Q)--(O)--(R)--(U);
-  \draw[crimson,line width=1.05pt] (O)--(U)--(P)--cycle;
-  \foreach \p/\direction in {O/left,U/right,P/below right}
-    \fill[crimson] (\p) circle (1.75pt) node[\direction] {$\p$};
+  \draw[black!85,line width=.82pt] #5--cycle;
+  \draw[crimson,line width=1.1pt] (O)--(U)--(P)--cycle;
+  \foreach \p/\direction in {O/left,U/right}
+    \fill[crimson] (\p) circle (1.85pt) node[\direction] {$\p$};
+  \fill[crimson] (P) circle (1.85pt) node[below right,xshift=2.5pt] {$P$};
   \foreach \p in {V,W,Q,R}
-    \fill[folioteal] (\p) circle (1.7pt);}
+    \fill[black] (\p) circle (1.75pt);}
+\newcommand{\capdiagram}[1]{%
+  \begin{tikzpicture}[x=4.9cm,y=3.12cm,line cap=round,line join=round,
+                     every node/.style={font=\small,inner sep=2pt}]
+  \coordinate (O) at (0,1); \coordinate (U) at (1,1);
+  \coordinate (V) at (0,0); \coordinate (W) at (1,0);
+  \path[fill=black!45,fill opacity=.10] (O)--(U)--(W)--(V)--cycle;
+  \draw[black!85,line width=.82pt] (O)--(U)--(W)--(V)--cycle;
+  #1
+  \fill[crimson] (O) circle (1.85pt) node[left] {$O$};
+  \foreach \p/\direction in {U/right,V/left,W/right}
+    \fill[black] (\p) circle (1.75pt) node[\direction] {$\p$};
+  \end{tikzpicture}}
 \title{Five triangles for a seven-point cluster}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
@@ -43,116 +57,126 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Which Heronian triangles should one keep in a search for $7$-clusters?
-We give a score that uses no previously known clusters. The $407$ triangles it
-selects yield at least $36$ similarity classes by triangle extension.
+We construct $7$-clusters in pairs. The two clusters in a pair use
+the same five triangle shapes. Their convex hulls have nine vertices between
+them. A search based on the construction selects $407$ Heronian
+triangles from which one can recover at least $36$ nonsimilar $7$-clusters.
 \end{abstract}
 \maketitle
 
-\section{Choosing the triangles}
-How much of a seven-point configuration must one know to recover it?
-Of its $35$ triangles, five can suffice. Start with one triangle. For each
-of the four missing points, keep a triangle joining it to two of the
-starting vertices. Even the sizes can be forgotten. A common edge fixes
-the scale each time a triangle is put back.
+\section{Two pictures}
+Seven points in general position determine thirty-five triangles.
+Keep just five, and forget their sizes. How much can we put back?
 
-Kurz, Noll, Rathbun and Simmons use this observation to search for
-\emph{$7$-clusters}, sets of seven lattice points at integral distances
-with no three on a line and no four on a circle \cite[\S6]{KNRS}.
-A Heronian triangle has integer sides and integer area. We call it
-primitive if the sides have no common factor greater than one. Which
-primitive triangles should go on the search list? The authors ask for
-a way of scoring them
-\cite[\S\S9,12]{KNRS}. We score each triangle by the company it keeps.
+Start with the triangle in red, $OU=125$, $OP=78$, $UP=53$.
+Fit two triangles to $OP$ and two to $OU$. Each time, the common
+side fixes the scale. Here are two ways to do it.
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{13pt}}c@{}}
+\begin{minipage}[c][7.25cm][c]{7.7cm}\centering
+\clusterpicture{(.532,-.624)}{(.756018,-.688467)}{(.645486,-.528468)}{(.614535,-.855196)}{(O)--(U)--(W)--(R)}
+\node[left] at (V) {$V$}; \node[right] at (W) {$W$};
+\node[above,yshift=2.9pt,xshift=-1.7pt] at (Q) {$Q$}; \node[below right] at (R) {$R$};
+\end{tikzpicture}
+\end{minipage}&
+\begin{minipage}[c][7.25cm][c]{7.7cm}\centering
+\clusterpicture{(.6776,.3168)}{(.453582,.381267)}{(.621059,.439738)}{(.538462,.287179)}{(O)--(P)--(U)--(Q)--(W)}
+\node[right,xshift=1pt,yshift=-9pt] at (V) {$V$}; \node[left,xshift=-1pt,yshift=2pt] at (W) {$W$};
+\node[above] at (Q) {$Q$}; \node[above,yshift=1pt] at (R) {$R$};
+\end{tikzpicture}
+\end{minipage}\\
+\small Quadrilateral $OUWR$ & \small Pentagon $OPUQW$
+\end{tabular}
+\end{center}
+Follow the triangle $OPV$ on the left. Its sides are in the ratio
+$119:156:205$. On the right it has moved to $OU$, where it is called
+$OUQ$. The other triangle on $OP$ goes with it, and the two on $OU$
+move the other way. All five shapes have been used again.
+
+Could the two pictures be similar? Count the corners of the convex
+hulls. There are four on the left and five on the right.
+We shall see why the sum has to be nine.
+
+\section{Choosing the triangles}
+Scale the two pictures until the points have integer coordinates
+and all twenty-one distances are integers. This makes each picture a
+\emph{$7$-cluster}, a set of seven lattice points at integral distances
+with no three on a line and no four on a circle. Divide all distances
+by their greatest common divisor. The largest distance left is
+$662\,026\,750$ in the first picture and $47\,570\,250$ in the second.
+
+Every triangle in a cluster is \emph{Heronian}, that is, its sides and
+area are integers \cite[Lemma~2.7]{KNRS}. We call it primitive if its
+sides have greatest common divisor one.
+
+Kurz, Noll, Rathbun and Simmons \cite[\S\S6,9,12]{KNRS} search for
+clusters by fitting triangles together. Which primitive Heronian
+triangles should one try first? They ask for a score. We give one that
+starts from pairs of right triangles and uses no known clusters.
 
 \principalresult
 \begin{theorem}
-The score in \S\ref{sec:score} selects $407$ primitive Heronian triangles
-from which Algorithm~6.1 of \cite{KNRS} recovers at least $36$ pairwise
-nonsimilar $7$-clusters. Keeping only the $252$ triangles of longest side
-at most $6\cdot10^6$ still gives at least $14$ classes.
+Algorithm~6.1 of \cite{KNRS} recovers at least $36$ similarity classes
+of $7$-clusters from the $407$ triangles selected in \S\ref{sec:score}. Keeping only
+the $252$ triangles of longest side at most $6\cdot10^6$ still gives at
+least $14$ classes.
 \end{theorem}
 
-The authors found four classes by taking the $1\,000$ triangles of
-smallest diameter. They found $100$ from a different list of $1\,000$
-chosen among the triangles of known $7$-clusters \cite[\S9]{KNRS}. Our input consists
-of pairs of right triangles. The bound $6\cdot10^6$ is the limit of
-their exhaustive catalogue of Heronian triangles.
-
-\section{Two ways to put back four points}
-Start with a triangle $OUP$ of sides $53,78,125$. Draw two more
-triangles on $OP$, with new vertices $V,W$, and two on $OU$, with new
-vertices $Q,R$. Here are two ways to do it. Both diameters occur in the
-smallest-triangle search of \cite[\S9]{KNRS}.
-\begin{center}
-\begin{tabular}{@{}c@{\hspace{17pt}}c@{}}
-\begin{minipage}[c][6.4cm][c]{7.45cm}\centering
-\clusterpicture{(.532,-.624)}{(.756018,-.688467)}{(.645486,-.528468)}{(.614535,-.855196)}
-\node[left] at (V) {$V$}; \node[right] at (W) {$W$};
-\node[above left,inner sep=1pt] at (Q) {$Q$}; \node[below right] at (R) {$R$};
-\end{tikzpicture}
-\end{minipage}&
-\begin{minipage}[c][6.4cm][c]{7.45cm}\centering
-\clusterpicture{(.6776,.3168)}{(.453582,.381267)}{(.621059,.439738)}{(.538462,.287179)}
-\node[right] at (V) {$V$}; \node[left] at (W) {$W$};
-\node[above] at (Q) {$Q$}; \node[below,yshift=-3pt,fill=white,inner sep=1pt] at (R) {$R$};
-\end{tikzpicture}
-\end{minipage}\\
-\small $D=662\,026\,750$ & \small $D=47\,570\,250$
-\end{tabular}
-\end{center}
-Look at the two triangles on $OP$ in the first picture. Both reappear
-on $OU$ in the second, each at a new scale. The other two go the
-opposite way. Thus the same five shapes suffice in both pictures. Yet the diameters $D$,
-after dividing all distances by their common divisor, are different.
-How can one arrange this exchange in advance?
+For comparison, the authors found four classes from the $1\,000$
+triangles of smallest diameter. Two have the diameters just given.
+They found $100$ from $1\,000$ triangles chosen among those of
+known $7$-clusters \cite[\S9]{KNRS}. The cutoff $6\cdot10^6$ is the limit
+of their exhaustive catalogue of Heronian triangles. We claim no
+priority for the clusters themselves.
 
 \newpage
-\section{Three more points from a quadrilateral}
-Work in the complex plane. Suppose we have four points $O=0,U,V,W$
-at rational distances. A natural way to pair them off is to ask for a
-fractional linear map interchanging $O$ with $U$ and $V$ with $W$.
-Suppose the six segments have distinct midpoints. Then an affine
-map cannot make both exchanges, so we need a finite pole $P$. Exchanging $O$ and $U$ forces the form
+\section{Three more points from a quadrilateral}\label{sec:poles}
+How can we arrange the exchange on the first page? Begin with the
+four points $O=0,U,V,W$ in the complex plane. Pair them off, say
+$O$ with $U$ and $V$ with $W$. Look for a fractional linear map that
+interchanges the members of each pair. The first interchange forces
+a map with finite pole $P$ to have the form
 \[
-             z\longmapsto P\,\frac{z-U}{z-P}.
+           T_P(z)=P\,\frac{z-U}{z-P}.
 \]
-Putting $V$ in and asking for $W$ gives $P=\frac{VW}{V+W-U}$.
-The equation $P(V+W-U)=VW$ is symmetric in $V$ and $W$, so
-the map also takes $W$ to $V$. Thus the pairing supplies a
-fifth point, the pole $P$. There are
-two more pairings. When do all three poles work together?
+Setting $T_P(V)=W$ gives $P(V+W-U)=VW$. The equation is
+symmetric in $V,W$, so $T_P(W)=V$ as well. Keep the pole $P$.
+There are two more pairings. Their poles bring the count to seven.
 
-Write $U=a+b$, $V=a+c$, $W=b+c$. For instance,
-$c=\frac{V+W-U}{2}$ joins the midpoint of $OU$ to that of $VW$.
-The three joining segments are the \emph{bimedians} of the quadrilateral.
-We take $a,b,c\in\mathbb Q(i)$ nonzero and distinct up to sign. The poles are
+To put the three pairings on an equal footing, write
 \[
-       P=\frac{VW}{2c},\qquad Q=\frac{UW}{2b},\qquad R=\frac{UV}{2a}.
+          U=a+b,\qquad V=a+c,\qquad W=b+c.
 \]
-The six distances we started with are $|a\pm b|,|a\pm c|,|b\pm c|$.
-For the poles to be at rational distances from $O$, it is necessary
-that $|a|,|b|,|c|$ be rational. This is also sufficient for \emph{all}
-the distances. Indeed,
+Thus $c=\frac{V+W-U}{2}$ is the vector from the midpoint of $OU$
+to the midpoint of $VW$. The other two vectors have the same
+interpretation for the other pairings. We take $a,b,c$ nonzero and
+distinct up to sign. Our three poles are
+\[
+          P=\frac{VW}{2c},\qquad Q=\frac{UW}{2b},\qquad R=\frac{UV}{2a}.
+\]
+Suppose the six distances $|a\pm b|,|a\pm c|,|b\pm c|$ are rational.
+The formulas for the poles tell us that $OP,OQ,OR$ are rational
+precisely when $|a|,|b|,|c|$ are. These nine lengths settle the other
+twelve as well. Indeed,
 \[
 \begin{aligned}
- P-U&=\frac{(a-c)(b-c)}{2c},     & P-V&=\frac{V(b-c)}{2c},\\
- P-W&=\frac{W(a-c)}{2c},          & P-Q&=\frac{aW(b-c)}{2bc}.
+ P-U&=\frac{(a-c)(b-c)}{2c}, & P-V&=\frac{V(b-c)}{2c},\\
+ P-W&=\frac{W(a-c)}{2c},     & P-Q&=\frac{aW(b-c)}{2bc}.
 \end{aligned}
 \]
-Permuting $a,b,c$ supplies the remaining differences. Each displayed
-factor is nonzero and has rational length. All seven points are distinct.
-We can now clear the denominators of both coordinates and lengths.
-We must still check the lines and circles.
+Every factor has nonzero rational length. Permute $a,b,c$ to obtain
+the remaining differences. If $a,b,c\in\mathbb Q(i)$ we can clear
+the denominators of both coordinates and lengths. It remains to
+check the lines and circles.
 
-\section{The distance we can leave out}
-Write $[x,y,z]$ for a shape. Clear denominators in the three positive
-rational lengths, divide by their greatest common divisor and sort.
-Set $a_+=|a+c|$, $a_-=|a-c|$, and similarly for $b$. Reading off
-the lengths just computed gives the following list. The left column
-records which edge of the starting triangle carries the new vertex.
+\section{The missing distance}\label{sec:shapes}
+Write $[x,y,z]$ for the primitive shape obtained by clearing
+denominators, dividing out the common factor and sorting the sides.
+Put $a_\pm=|a\pm c|$ and $b_\pm=|b\pm c|$. Cancelling a common
+factor from each triangle, for instance $\frac{a_+}{2|c|}$ from
+$OPV$, gives
 \[
-\renewcommand{\arraystretch}{1.32}
+\renewcommand{\arraystretch}{1.35}
 \begin{array}{c@{\qquad}l@{\qquad}l}
   &\multicolumn{2}{l}{OUP\quad
    \displaystyle\shapeof{|a+b|,\frac{a_+b_+}{2|c|},\frac{a_-b_-}{2|c|}}}\\[4pt]
@@ -160,39 +184,136 @@ records which edge of the starting triangle carries the new vertex.
   OU & OUQ\quad [2|b|,b_+,b_-] & OUR\quad [2|a|,a_+,a_-].
 \end{array}
 \]
-For example, the sides of $OPV$ share the factor $\frac{a_+}{2|c|}$.
-One distance has disappeared from the list, namely $|a-b|$. So we may drop the assumption that $V$ and $W$ are at rational
-distance when choosing the triangles.
+One distance has disappeared. We can choose all five triangles
+before we know whether $VW$, of length $|a-b|$, is rational.
 
-Replace $a,b,c$ by their reciprocals. Since
+Now replace $a,b,c$ by their reciprocals. Since
 $\left|\frac{1}{a}\pm\frac{1}{c}\right|=\frac{|a\pm c|}{|a||c|}$,
-the top triple scales by $\frac{1}{|a||b|}$ and the other rows trade
-places, column by column. In fact, after dividing the first picture by
-$U$ and the second by its own $U$, the two red triangles coincide.
-The drawings on page~1 use
+the top triple scales by $\frac{1}{|a||b|}$ and the next two rows
+trade places, column by column. Even the complex ratio
+$\frac{P}{U}$ stays put. For the drawings on the first page we took
 \[
           a=\frac{15+112i}{195},\qquad
           b=\frac{2035+7392i}{8405},\qquad c=1.
 \]
-Here $\frac{P}{U}=\frac{378-96i}{625}$. The four outer shapes in the left picture are
+Here $\frac{P}{U}=\frac{378-96i}{625}$. In the order of the last two
+rows the four shapes on the left are
 \[
 \begin{array}{ll}
  OPV\quad [119,156,205] & OPW\quad [106,119,195]\\[3pt]
  OUQ\quad [119,156,187] & OUR\quad [106,113,119].
 \end{array}
 \]
-What do these four triangles have in common? Each has a rational
-median, and we know which one. For instance,
-$b_+,b_-$ are the distances from $b$ to $-c,c$, and the midpoint of
-that base is the origin. The median therefore has length $|b|$. Interchanging
-$b$ and $c$ accounts for the entry just below $OPV$.
+Each of these four triangles has a rational median. Indeed, $OPV$
+is similar to the triangle with vertices $-c,c,b$. The median to the
+side joining $-c$ and $c$ has length $|b|$ in that triangle. Interchange
+$b$ and $c$ to get the entry below it.
+
+What prevents the exchange from giving back the same seven points
+with the letters changed?
+
+\newpage
+\section{Nine corners}\label{sec:nine}
+Adjoin $\infty$ to the seven points. Call the eight points \emph{marks}.
+We may send any mark $p$ to infinity by a fractional linear map and
+draw the other seven. Call this the picture from $p$. It is determined up to
+similarity, since the map taking one such picture to another fixes
+infinity and so has the form $z\mapsto mz+t$. For $p=O$ we can use
+$z\mapsto\frac{1}{z}$, putting the old $\infty$ at the origin.
+
+By a circle through $\infty$ we mean a straight line together with
+$\infty$. General position now says simply that no four marks lie on
+a circle. Since fractional linear maps carry circles to circles in this
+sense, it suffices to check general position in one picture.
+
+\principalresult
+\begin{theorem}
+Suppose the seven points of \S\ref{sec:poles} are in general position.
+The eight pictures give exactly two similarity classes, represented by
+the original triple and its reciprocal. The two convex hulls have
+nine vertices between them.
+\end{theorem}
+
+\begin{proof}
+First take \emph{any} eight marks in general position. Let $h(p)$
+count the edges of the convex hull in the picture from $p$.
+Call a triple a face if the other five marks lie on one side of its
+circle. Viewed from $p$, the faces containing $p$ are precisely the
+supporting lines through two of the seven visible points. Thus $h(p)$
+counts the faces at $p$.
+
+Choose a center off the perpendicular bisectors of all pairs of finite
+marks. Order the marks by distance from it, putting $\infty$ last.
+Count each face at its \emph{middle} mark.
+
+Take any mark $p$ except the first and last. Draw the circle about our
+center through $p$. In the picture from $p$ this circle becomes
+a line, with all earlier marks on one side and all later ones on the other.
+It cuts exactly two hull edges. These give precisely the faces counted
+at $p$. We have $6\cdot2$ faces, each incident to three marks, so
+\[
+                         \sum_p h(p)=3\cdot12=36.
+\]
+Return to our eight marks. The map $T_P$ also interchanges
+$Q$ and $R$, since $P(Q-U)=R(Q-P)$. Its full action is
+\[
+                (O\ U)(V\ W)(\infty\ P)(Q\ R).
+\]
+The maps $T_P,T_Q,T_R$ take $O$ to $U,V,W$, respectively, and
+$\infty$ to $P,Q,R$. Thus the pictures from $O,U,V,W$ are all similar,
+as are the pictures from $\infty,P,Q,R$.
+The picture from $\infty$ is the original one. To recognize the
+picture from $O$, put primes on the points obtained by reciprocating
+$a,b,c$. The map
+\[
+               z\longmapsto\frac{UVW}{2abc\,z}
+\]
+sends $\infty,U,V,W,P,Q,R$ to $O',P',Q',R',U',V',W'$ respectively.
+So $4h(\infty)+4h(O)=36$. The two hulls have nine corners in all,
+so they cannot be similar, even after reflection.
+\end{proof}
+
+\begin{center}
+\capdiagram{
+  \coordinate (X) at (.68,.66); \coordinate (R) at (.32,.34);
+  \draw[black!60,line width=.6pt] (U)--(X)--(O)--(R)--(V) (X)--(W)--(R)--(X);
+  \fill[crimson] (X) circle (1.85pt) node[above,yshift=1pt] {$\infty$};
+  \fill[black] (R) circle (1.75pt) node[below,yshift=-1pt] {$R$};}
+\hspace{45pt}
+\capdiagram{
+  \coordinate (P) at (.32,.66); \coordinate (Q) at (.68,.34);
+  \draw[black!60,line width=.6pt] (O)--(P)--(U)--(Q)--(W) (P)--(V)--(Q)--(P);
+  \fill[black] (P) circle (1.75pt) node[above,yshift=1pt] {$P$};
+  \fill[black] (Q) circle (1.75pt) node[below,yshift=-1pt] {$Q$};}
+
+\smallskip
+\begin{minipage}{.9\linewidth}\small
+The twelve faces of the first example. Glue the two diagrams along
+$OUWV$. The four neighbors of $\infty$ are $O,U,W,R$. The five
+neighbors of $O$ are $U,V,R,\infty,P$.
+\end{minipage}
+\end{center}
+\smallskip
+
+In the inversion of \cite[\S8]{KNRS} one point is lost. We put
+back the image of the old $\infty$. Repeating this operation merely
+chooses another of the eight marks as pole.
+
+Start with a $7$-cluster $z_1,\dots,z_7$. Could we keep all eight
+marks by choosing a pole $t$ elsewhere? Their images are $0$ and
+$w_i=\frac{m}{z_i-t}$, with $m\ne0$, up to translation.
+If all the new distances are rational, so are the distances to $t$, since
+for $j\ne i$
+\[
+              |z_i-t|=|z_j-z_i|\,\frac{|w_j|}{|w_i-w_j|}.
+\]
+Conversely, if all $|z_i-t|$ are rational, take $m=1$ and read the identity backwards.
 
 \newpage
 \section{Finding the four companions}
-Take $c=1$. The search now starts with points $z\in\mathbb Q(i)$ at rational distances
-from $-1,0,1$. The triangle on $[-1,1]$ with apex $z$ has rational sides
-and a rational median. Such Heronian triangles have been studied since
-Schubert \cite{H}. Here is a way to make many of them at once.
+Return to the median in \S\ref{sec:shapes} and take $c=1$.
+We need points $z\in\mathbb Q(i)$ at rational distances from $-1,0,1$.
+Heronian triangles with a rational median go back to Schubert \cite{H}.
 
 For coprime integers $1\le q<p\le 6000$ of opposite parity, put
 $F(p,q)=pq(p^2-q^2)$, the area of the right triangle with legs
@@ -213,40 +334,38 @@ where $Y$ is a positive integer by our choice of group. Hence
  |z|=\frac{B}{A},\qquad |1+z|=\frac{u+v}{A},\qquad |1-z|=\frac{u-v}{A}.
 \]
 Keep the distinct points with $A>B$ and $v>0$. For instance,
-$(10,3),(13,8)$ with the second choice give the $a$ on page~2.
+$(10,3),(13,8)$ with the second choice give the $a$ of \S\ref{sec:shapes}.
 
 \section{The score}\label{sec:score}
 For each unordered pair of retained points take one as $a$ and the
 other as $b$, trying also the reflection of $b$ in the imaginary axis.
-Reflecting $a$ instead merely interchanges the last two entries
-of the central triple and leaves the outer shapes unchanged. Omit parallel vectors and pairs
-of equal length. Require $|a+b|$ to be rational. Write $|a-b|^2=\frac{n}{d}$
+Reflecting $a$ instead gives the same five shapes. Omit parallel
+vectors and pairs of equal length. Require $|a+b|$ to be rational. Write $|a-b|^2=\frac{n}{d}$
 in lowest terms. Keep the pair if $nd$ is a square, possibly zero,
-modulo each of the ten primes from $101$ through $149$. A rational
-$|a-b|$ would make $nd$ an integer square. The converse to this modular
-test can fail. Require all five triangles to be nondegenerate.
+modulo each of the ten primes from $101$ through $149$. This is necessary
+for $|a-b|$ to be rational. Require five nondegenerate triangles.
 
-Give a shape two points if it occurs as $OUP$, one if it occurs only
-in the lower rows, and zero otherwise. Break ties by increasing longest
-side, then middle side, then shortest. These are Heronian shapes even
-when the missing length is irrational. Each has rational coordinates and
-rational sides before normalization, and integer sides with rational
-area imply integer area \cite[Lemma~2.7]{KNRS}.
+Give two points to each shape occurring as $OUP$ and one to each
+remaining shape in the table. Put the higher score first. Break ties by increasing
+longest side, then middle side, then shortest. Each triangle has rational
+coordinates and sides, even if $|a-b|$ is irrational. Its primitive shape
+is Heronian by \cite[Lemma~2.7]{KNRS}.
 
-\section{Counting the extensions}
+\section{Counting the extensions}\label{sec:count}
 The $20\,704$ matches give $41\,408$ points. After the exclusions,
-$29\,155$ choices have $|a+b|$ rational. Of these, $90$ pass the sieve. They give $90$ central shapes and $317$ others.
-The \href{https://github.com/SergiuBisceanu/miscellaneous-math/blob/main/Clusters/Data.lean}{table of $90$ pairs}
-fixes the input to the score. Only now do we test $|a-b|$ exactly. It is rational in $38$ cases.
-We try both the original and the reciprocal triple.
+$29\,155$ pairs have $|a+b|$ rational. The
+\href{https://github.com/SergiuBisceanu/miscellaneous-math/blob/main/Clusters/Data.lean}{$90$ surviving pairs}
+give $90$ central shapes and $317$ others. Only now do we test
+$|a-b|$ exactly. It is rational in $38$ cases. We try each triple
+and its reciprocal.
 
-For each resulting set we check the $35$ signed areas and the $35$
-determinants with rows $(1,x,y,x^2+y^2)$ for nonvanishing. We also
-look up the five shapes in order. Whenever the central index is no
-larger than the other four, Algorithm~6.1 tries each required attachment.
-Every intermediate subset is itself in general position, so the four
-new points survive together. Number the shapes from one. The following central indices each
-give two witnesses with the same five shapes.
+Reject a set if any of the $35$ signed areas or $35$ determinants
+with rows $(1,x,y,x^2+y^2)$ vanishes. Number the shapes from one.
+Algorithm~6.1 attaches triangle $j$ to triangle $i$ in every possible
+way whenever $j\ge i$. Thus if the central index is least among the
+five, all four points are tried. They survive together since every
+subset is in general position and all distances are rational.
+Each of the following central indices gives two such clusters.
 \[
   1,2,3,4,9,11,13,\quad 18,19,20,26,29,37,40,41,48,52,85.
 \]
@@ -256,9 +375,15 @@ The ratios of longest to shortest distance are distinct across all $36$
 witnesses. The first seven pairs survive the restriction on the input
 diameter. This proves both lower bounds.
 
-We make no claim of priority for the clusters themselves. We still
-do not know how to produce infinitely many similarity classes or how
-to find a single $8$-cluster.
+For seven points the Erd\H{o}s--Noll conjecture asks for infinitely
+many similarity classes \cite[\S1]{KNRS}. It would suffice to find
+infinitely many pairs $a,b\in\mathbb Q(i)$ with $c=1$ giving the nine
+rational lengths of \S\ref{sec:poles} and seven points in general position.
+Indeed, once we name $O,U,V,W$, the ratios of the vectors joining
+opposite midpoints recover $a,b$ up to conjugation. There are only
+finitely many ways to name four points.
+
+For eight points, can we find even one cluster?
 
 \smallskip
 \begingroup\hyphenpenalty=10000\relax
@@ -269,7 +394,7 @@ to find a single $8$-cluster.
 \href{https://doi.org/10.1007/s00283-024-10337-2}{Heron triangles and the hunt for unicorns},
 Math.\ Intelligencer \textbf{46} (2024), 372--377.
 \bibitem{KNRS} S.~Kurz, L.~C. Noll, R.~Rathbun and C.~Simmons,
-\href{https://arxiv.org/abs/1312.2318}{Constructing $7$-clusters},
+\href{https://epub.uni-bayreuth.de/id/eprint/1786/1/7-cluster_sjc.pdf}{Constructing $7$-clusters},
 Serdica J. Comput.\ \textbf{8} (2014), no.~1, 47--70.
 \end{thebibliography}
 \end{document}

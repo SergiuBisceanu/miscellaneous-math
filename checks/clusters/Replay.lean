@@ -37,7 +37,21 @@ def main : IO Unit := do
       `Clusters.full_list,
       `Clusters.bounded_list,
       `Clusters.triangle_selection,
-      `Clusters.paired] do
+      `Clusters.paired,
+      `Clusters.Hull.two,
+      `Clusters.Hull.edge_cycle,
+      `Clusters.Hull.exists_height,
+      `Clusters.Hull.sum_degrees,
+      `Clusters.Hull.plane_iff_general,
+      `Clusters.Hull.similar_degree,
+      `Clusters.Hull.marked_eq,
+      `Clusters.Hull.views,
+      `Clusters.Hull.reciprocal_plane,
+      `Clusters.Hull.nine,
+      `Clusters.Hull.not_similar,
+      `Clusters.Hull.outside_pole,
+      `Clusters.Hull.finite_parameters,
+      `Clusters.Hull.finite_cover] do
     unless cs.contains root do throw <| IO.userError s!"Missing result {root}"
   let dst ← Lean.Environment.replay cs base
   for (name, _) in cs do

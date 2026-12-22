@@ -22,6 +22,20 @@ import Lean.Util.CollectAxioms
 #print axioms Clusters.bounded_list
 #print axioms Clusters.triangle_selection
 #print axioms Clusters.paired
+#print axioms Clusters.Hull.two
+#print axioms Clusters.Hull.edge_cycle
+#print axioms Clusters.Hull.exists_height
+#print axioms Clusters.Hull.sum_degrees
+#print axioms Clusters.Hull.plane_iff_general
+#print axioms Clusters.Hull.similar_degree
+#print axioms Clusters.Hull.marked_eq
+#print axioms Clusters.Hull.views
+#print axioms Clusters.Hull.reciprocal_plane
+#print axioms Clusters.Hull.nine
+#print axioms Clusters.Hull.not_similar
+#print axioms Clusters.Hull.outside_pole
+#print axioms Clusters.Hull.finite_parameters
+#print axioms Clusters.Hull.finite_cover
 
 open Lean Elab Command
 
@@ -61,7 +75,21 @@ run_cmd do
       `Clusters.full_list,
       `Clusters.bounded_list,
       `Clusters.triangle_selection,
-      `Clusters.paired] do
+      `Clusters.paired,
+      `Clusters.Hull.two,
+      `Clusters.Hull.edge_cycle,
+      `Clusters.Hull.exists_height,
+      `Clusters.Hull.sum_degrees,
+      `Clusters.Hull.plane_iff_general,
+      `Clusters.Hull.similar_degree,
+      `Clusters.Hull.marked_eq,
+      `Clusters.Hull.views,
+      `Clusters.Hull.reciprocal_plane,
+      `Clusters.Hull.nine,
+      `Clusters.Hull.not_similar,
+      `Clusters.Hull.outside_pole,
+      `Clusters.Hull.finite_parameters,
+      `Clusters.Hull.finite_cover] do
     unless roots.contains root do throwError "Missing result {root}"
   let (_, state) := ((roots.forM CollectAxioms.collect).run env).run {}
   for ax in state.axioms do
