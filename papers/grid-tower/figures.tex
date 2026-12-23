@@ -1,0 +1,127 @@
+% Entries of a binary matrix are read in row order.
+\newcommand{\tile}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[white] (-8.4,-8.4) rectangle (8.4,8.4);
+    \foreach \b [count=\n from 0] in {#4}{
+      \pgfmathsetmacro{\xx}{7.3*mod(\n,2)-3.65}
+      \pgfmathsetmacro{\yy}{3.65-7.3*floor(\n/2)}
+      \ifnum\b=1
+        \fill[#3] (\xx-3.13,\yy-3.13) rectangle (\xx+3.13,\yy+3.13);
+      \else
+        \fill[black,opacity=.105] (\xx-3.13,\yy-3.13) rectangle (\xx+3.13,\yy+3.13);
+      \fi}
+  \end{scope}}
+\newcommand{\nine}[1]{%
+  \begin{scope}[shift={(#1,0)}]
+  \foreach \i in {-1,0,1}{
+    \draw[black!32,line width=.48pt] (-34,34*\i)--(34,34*\i) (34*\i,-34)--(34*\i,34);}
+  \tile{-34}{34}{black}{1,0,0,0}\tile{0}{34}{black}{0,1,0,0}\tile{34}{34}{black}{1,1,0,0}
+  \tile{-34}{0}{black}{0,0,1,0}\tile{0}{0}{black}{0,0,0,1}\tile{34}{0}{black}{0,0,1,1}
+  \tile{-34}{-34}{black}{1,0,1,0}\tile{0}{-34}{black}{0,1,0,1}\tile{34}{-34}{black}{1,1,1,1}
+  \end{scope}}
+\newcommand{\gridpicture}{%
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,>=stealth,font=\small]
+  \foreach \xx in {0,139,278}{\nine{\xx}}
+  \foreach \x in {-34,0,34}{
+    \draw[crimson,<->,line width=.95pt] (\x+9,34) to[bend left=27] (\x+9,0);}
+  \foreach \y in {-34,0,34}{
+    \draw[crimson,<->,line width=.95pt] (105,\y+9) to[bend left=21] (139,\y+9);}
+  \begin{scope}[shift={(278,0)}]
+    \draw[black!45,densely dotted] (-48,48)--(48,-48);
+    \foreach \x/\y/\a/\b in {0/34/-34/0,34/0/0/-34,34/34/-34/-34}{
+      \draw[crimson,<->,line width=.95pt,shorten <=11pt,shorten >=11pt]
+        (\x,\y)--(\a,\b);}
+    \tile{-34}{34}{black}{1,0,0,0}
+    \tile{0}{0}{black}{0,0,0,1}
+    \tile{34}{-34}{black}{1,1,1,1}
+  \end{scope}
+  \foreach \x/\labeltext in {0/{Rows},139/{Columns},278/{Transpose}}
+    \node at (\x,-58) {\labeltext};
+\end{tikzpicture}}
+
+\newcommand{\planes}{%
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,font=\small]
+  \foreach \x/\ink in {0/crimson,233/black}{
+    \begin{scope}[shift={(\x,0)}]
+    \fill[\ink,opacity=.055] (-47,-21)--(47,-21)--(0,27)--cycle;
+    \draw[\ink,line width=.7pt] (-47,-21)--(47,-21)--(0,27)--cycle;
+    \end{scope}}
+  \tile{-47}{-21}{crimson}{1,0,0,1}\tile{0}{27}{crimson}{0,1,1,1}\tile{47}{-21}{crimson}{1,1,1,0}
+  \tile{186}{-21}{black}{0,1,1,0}\tile{233}{27}{black}{1,1,0,1}\tile{280}{-21}{black}{1,0,1,1}
+  \node[below=8pt] at (-47,-21) {$I$};
+  \node[above=8pt] at (0,27) {$R$};
+  \node[below=8pt] at (47,-21) {$R^2$};
+  \node[below=8pt] at (186,-21) {$S$};
+  \node[above=8pt] at (233,27) {$SR$};
+  \node[below=8pt] at (280,-21) {$SR^2$};
+  \draw[<->,>=stealth,black!55,line width=.65pt] (73,0)--(160,0)
+    node[midway,above=2pt,text=black] {$X\mapsto SX$};
+\end{tikzpicture}}
+
+\newcommand{\carries}{%
+\begin{tikzpicture}[x=1pt,y=1pt,>=stealth,line cap=round,font=\small]
+  \foreach \x/\i in {0/0,99/1,198/2,297/3}{
+    \begin{scope}[shift={(\x,0)}]
+      \foreach \j in {0,1,2,3}{
+        \node[font=\footnotesize] at (19*\j,-13) {$T_{\j}$};
+        \draw[black!25,line width=.5pt] (19*\j-6,0)--(19*\j+6,0);
+        \ifnum\j<3 \ifnum\j<\i\else
+          \fill[black,opacity=.73] (19*\j,7) circle (4.1);
+        \fi\fi}
+      \ifnum\i<3
+        \fill[crimson] (19*\i,19) circle (4.1);
+        \draw[crimson,rounded corners=5.5pt,line width=.55pt]
+          (19*\i-6,1) rectangle (19*\i+6,25);
+        \draw[->,black!60,line width=.7pt] (68,9)--(87,9);
+      \else
+        \fill[crimson] (57,7) circle (4.1);
+      \fi
+    \end{scope}}
+\end{tikzpicture}}
+
+
+% A matrix of characters, with the two coordinate functions kept apart.
+\newcommand{\chartable}{%
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,line cap=round]
+  \foreach \x/\name in {0/\epsilon,40/\delta}{
+    \node at (\x,36) {$\name$};
+    \draw[black!28] (\x,25)--(\x,-19);}
+  \fill[crimson,opacity=.085] (-16,2) rectangle (56,22);
+  \fill[black,opacity=.06] (-16,-22) rectangle (56,-2);
+  \foreach \x/\y/\n in {0/12/1,40/12/1,0/-12/0,40/-12/1}{
+    \node[fill=white,inner sep=2pt] at (\x,\y) {$\n$};}
+  \foreach \y/\c/\expr in {12/crimson/{\epsilon+\delta},-12/black/{\delta}}{
+    \node[anchor=east,text=\c] at (-56,\y) {$\expr$};
+    \draw[->,>=stealth,\c] (-49,\y)--(-22,\y);
+    \draw[->,>=stealth,\c] (61,\y)--(88,\y);}
+  \node[anchor=west,text=crimson] at (92,12) {$\chi_1(k)=\epsilon(k)+\delta(k)$};
+  \node[anchor=west] at (92,-12) {$\chi_2(k)=\delta(k)$};
+\end{tikzpicture}}
+
+% The two sums witness adjacency and nonadjacency in the rank-one grid.
+\newcommand{\twosums}{%
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+  \foreach \x in {0,211}{
+    \begin{scope}[shift={(\x,0)}]
+      \tile{0}{0}{black}{1,0,0,0}
+      \node at (26,0) {$+$}; \node at (78,0) {$=$};
+    \end{scope}}
+  \tile{52}{0}{black}{0,1,0,0}\tile{104}{0}{crimson}{1,1,0,0}
+  \tile{263}{0}{black}{0,0,0,1}\tile{315}{0}{crimson}{1,0,0,1}
+  \node at (52,-22) {One row in common};
+  \node at (263,-22) {Different rows and columns};
+\end{tikzpicture}}
+
+% One line of each kind in the binary 2 by 3 rank-one geometry.
+\newcommand{\rectanglepic}{%
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+  \fill[black,opacity=.09,rounded corners=5pt] (111,-27) rectangle (129,27);
+  \fill[crimson,opacity=.11,rounded corners=5pt] (-10,-8) rectangle (250,8);
+  \foreach \j/\name in {0/100,1/010,2/001,3/110,4/101,5/011,6/111}{
+    \node at (40*\j,35) {$\name$};
+    \foreach \i in {-1,1} \fill (40*\j,18*\i) circle (1.95);
+    \fill[crimson] (40*\j,0) circle (2.35);}
+  \foreach \y/\name in {18/10,0/01,-18/11}
+    \node at (-28,\y) {$\name$};
+  \draw[crimson,line width=.7pt] (120,0) circle (5);
+\end{tikzpicture}}

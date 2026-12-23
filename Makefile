@@ -1,12 +1,13 @@
 PYTHON ?= python3
 PDF_PYTHON ?= $(PYTHON)
 TECTONIC ?= tectonic
+GAP ?= gap
 TORUS = checks/magnetic-torus
 SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower
 all: papers proofs
 papers: $(PAPERS)
 
@@ -20,6 +21,7 @@ papers/magnetic-torus/paper.pdf: papers/magnetic-torus/paper.tex papers/folio-st
 	cd $(@D) && $(TECTONIC) --outdir ../../.lake/torus-paper paper.tex
 	$(PDF_PYTHON) -B $(TORUS)/embed.py .lake/torus-paper/paper.pdf $@
 
+papers/grid-tower/paper.pdf: papers/grid-tower/figures.tex
 papers/markov-traces/paper.pdf: papers/markov-traces/figures.tex
 papers/continuous-schedules/paper.pdf: $(wildcard papers/continuous-schedules/figures/*.tex)
 papers/fourteen-covers/paper.pdf: $(wildcard papers/fourteen-covers/*.tex)
@@ -52,6 +54,14 @@ replay-torus: check-torus
 	lake env lean -DwarningAsError=true $(TORUS)/Audit.lean
 	lake env lean -DwarningAsError=true --run $(TORUS)/Replay.lean
 	lake env $(PYTHON) -B $(TORUS)/check_grid.py
+
+check-grid-tower:
+	$(GAP) -q -r -A --quitonbreak --nointeract checks/grid-tower/square.g
+
+replay-grid-tower:
+	lake build GridTower
+	lake env lean -DwarningAsError=true checks/grid-tower/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/grid-tower/Replay.lean
 
 check-clusters:
 	@set -e; temp=$$(mktemp -d); trap 'rm -f "$$temp/sieve"; rmdir "$$temp"' EXIT; \

@@ -1,0 +1,406 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,booktabs,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.50in,paperheight=9.59in,top=.72in,bottom=.79in,footskip=24pt,left=.83in,right=.75in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.0}{10.6}\selectfont}
+\newtheorem*{first}{Theorem 1}
+\newtheorem*{second}{Theorem 2}
+\newcommand{\F}{\mathbf F_2}
+\newcommand{\E}{C_2^2}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\Wr}{\mathbin{\mathrm{wr}}}
+\newcommand{\arr}{\longrightarrow}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\input{figures.tex}
+\title{A nine-point grid in eight automorphism towers}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{abstract}
+We prove two conjectures of Jianing Song on eight cyclic groups.
+Their automorphism towers stabilize after seven or eight steps.
+For a finite complete group $K$ we determine the height of the tower
+of $K\times \E$ from the direct factors of $K$.
+\end{abstract}
+\maketitle
+
+\section{Eight cyclic groups}
+In the automorphism tower of the cyclic group of order $344$, the last
+new symmetry is transposition of a $2\times2$ matrix. It comes rather
+late. At step five we can permute the rows of a certain three-by-three
+grid. At step six we can permute the columns as well. Only at step seven
+can we exchange rows with columns.
+
+Put $G_0=G$, $G_{i+1}=\Aut G_i$. Write $h(G)$ for the least $i$ with
+$G_i\simeq G_{i+1}$, or $\infty$ if there is none. For $G=C_n$ this is
+the index $\alpha(n)$ introduced by Palcoux \cite{P,OE}. In two entries
+of the OEIS, Song proposes two chains for eight values of $n$
+\cite{OE,S}. He also records a useful precedent. The same three groups
+of orders $96$, $576$, and $1152$ already occur as factors in the tower
+starting at $C_{324}$. We shall see why they recur, and why the last one
+suffices in all eight cases.
+
+Write $W=S_4\Wr C_2$, with the involution interchanging the two copies of
+$S_4$. A group is \emph{complete} if it has trivial center and all its
+automorphisms are inner.
+
+\principalresult
+\begin{first}
+The first fixed group in each of these towers is complete.
+\[
+\begin{array}{@{}lcl r@{}}
+\toprule
+ n& h(C_n)& G_{h(C_n)}&\text{Order}\\
+\midrule
+344,392,516,588 &7& \PGL_2(7)\times S_3\times W &2\,322\,432\\
+1032,1176 &7& S_8\times S_3\times W &278\,691\,840\\
+1033,2066 &8& S_8\times S_3\times W &278\,691\,840\\
+\bottomrule
+\end{array}
+\]
+\end{first}
+
+\noindent
+The nine points are the rank-one binary matrices of size $2\times2$.
+A dark square denotes a one. Each drawing shows a symmetry that has
+just become available.
+\begin{center}
+\gridpicture
+\end{center}
+\noindent
+The two threes have different origins. One counts the nonidentity
+elements of a central four-group. The other counts the nonzero
+homomorphisms from a centerless group to $C_2$. A homomorphism to $C_2$
+is called a \emph{binary character}.
+By step six in the example of $C_{344}$, the group law still
+distinguishes the lines of the grid, but it no longer tells us which
+lines were rows.
+
+\newpage
+\section{How the matrices arise}
+Since $1033$ is prime, $C_{1033}$ and $C_{2066}$ both go to $C_{1032}$.
+The six starts left to consider are $C_{ab}$ with $a=8,12,24$ and $b=43,49$.
+The units modulo $b$ form a cyclic group of order $42$. Those modulo $a$
+form elementary abelian groups of orders $4,4,8$, respectively. Put
+$q=3$ for $a=8,12$ and $q=4$ for $a=24$. With $L=\GL_q(2)$ and
+$K=\Aut L\times S_3$, the first three steps are
+\[
+  C_{ab}\ \arr\ C_2^q\times C_3\times C_7\
+  \arr\ L\times C_2\times C_6\
+  \arr\ K\times C_2 .
+\]
+The second arrow separates the primary factors. At the third, $L$ and
+$C_2\times C_6$ are characteristic as the derived group and the center.
+The latter contributes $\Aut(\E\times C_3)=S_3\times C_2$.
+
+Over $\F$ the only nonzero scalar is one, so $\GL_q(2)=\mathrm{PSL}_q(2)$.
+We use two familiar entries of the \emph{Atlas} \cite{A}.
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l@{\qquad}r}
+q& L & \Aut L & |K|\\
+\midrule
+3& \mathrm{PSL}_2(7)&\PGL_2(7)&2\,016\\
+4& A_8 & S_8 &241\,920
+\end{array}
+\]
+In each case $L$ is simple of index two in $\Aut L$. Thus $\Aut L$ is
+complete by Burnside's theorem \cite[Theorem 1.2.8]{T} and has just one
+nonzero binary character.
+So does the complete group $S_3$. Their product $K$ is complete, since its factors
+are centerless, directly indecomposable and nonisomorphic
+\cite[Theorem 1.3.3]{T}. Write $\epsilon$ for the quotient map $\Aut L\to C_2$
+and $\delta$ for the sign of a permutation in $S_3$, in additive notation.
+These form a basis for the binary characters of $K$.
+
+\section{Using the characters}
+For a complete group $K$ and an abelian group $D$ we have
+\begin{equation}\label{shears}
+ \Aut(K\times D)\simeq K\times\bigl(\Hom(K,D)\rtimes\Aut D\bigr).
+\end{equation}
+This is the central case of Ochoa's formula \cite[Lemma 3.3]{O}.
+An automorphism preserves the center $D$. Remove its actions on $D$
+and on the quotient $K$. What remains is exactly a shear
+$(k,x)\mapsto(k,x+\chi(k))$. Inner automorphisms of $K$ fix every $\chi$.
+
+With $D=C_2$ we obtain $G_4=K\times\E$. Now take $D=\E$.
+The two coordinates of $\chi$ are binary characters. Write each as a
+row in the basis $\epsilon,\delta$. Of the sixteen matrices we get in
+this way, six are invertible. Here is one of the six.
+\begin{center}
+\chartable
+\end{center}
+\noindent
+Postcomposition by $\Aut D$ operates on the two rows, so
+\[
+    G_5=K\times(V\rtimes A),\qquad
+    V=M_2(\F),\qquad A=\GL_2(2)\quad\text{acting on the left}.
+\]
+\noindent
+A change of basis in the character space acts on the right. It commutes
+with $A$, so it will be available at the next step. To prove that this
+accounts for all the new automorphisms, we first recover $V$ from the
+group law.
+
+\newpage
+\section{Finding the translations}
+Let $B$ act by $X\mapsto gXh^{\top}$ with $g,h\in\GL_2(2)$ and put
+$C=\langle B,\tau\rangle$, where $\tau X=X^{\top}$. For $H=A,B,C$
+write $F_H=V\rtimes H$. Then
+\begin{equation}\label{affine}
+  \Aut F_H\simeq V\rtimes N_{\GL(V)}(H).
+\end{equation}
+Here is a fixed-point proof. In $A$ take its subgroup of order three,
+and in $B,C$ take the product of the two such subgroups. In every case
+this gives a normal odd-order subgroup $Q$ of $H$, with $V^Q=0$.
+Its centralizer in $H$ is $Q$ itself. Indeed a transposition inverts a
+three-cycle, and $\tau$ interchanges the two factors. Any normal $2$-subgroup of $H$ centralizes $Q$, since their commutators
+lie in their intersection. It is therefore trivial. Hence $V$ is the largest
+normal $2$-subgroup of $F_H$ and is characteristic.
+
+An automorphism now takes $H$ to a complement $H'$ to $V$. Projection identifies $H'$ with $H$. Let $Q'$ correspond to $Q$ under
+this identification. There is a particularly simple point of $V$ fixed by $Q'$. Take
+\[
+                  p=\sum_{g\in Q'}g(0).
+\]
+Each element of $Q'$ permutes the summands. Being affine, it preserves
+a sum of an odd number of points over $\F$. The fixed point is unique
+since the difference of two would lie in $V^Q$. Normality forces $H'$
+to fix the same point. Conjugate by a translation to bring that point to
+zero. We have restored $H$.
+
+The action on $V$ is now some $s\in\GL(V)$. Compatibility forces the
+action on $H$ to be $h\mapsto shs^{-1}$, and every such normalizer element
+works. This proves \eqref{affine}, including uniqueness. The center of
+$F_H$ is trivial since $H$ acts faithfully and has no common nonzero
+fixed vector.
+
+\section{Reading off the normalizers}
+All three groups have a unique orbit of size six, the invertible matrices.
+For $A$ the other nonzero orbits have size three, one for each possible
+kernel. For $B$ and $C$ the other nine matrices form a single orbit.
+Consequently every normalizer preserves the nine points of the picture.
+
+Write the nine points as $uv^{\top}$ with $u,v\ne0$. There is no
+scalar ambiguity. Two distinct points have a sum of rank one precisely
+when they agree in one coordinate. Indeed, if both pairs of vectors
+are independent, the sum is a product of two invertible matrices.
+\begin{center}
+\twosums
+\end{center}
+\noindent
+Join two points when their sum has rank one. The maximal cliques are
+precisely the rows and columns. For instance, a point joined to two
+members of a row must itself lie in that row. The two cliques disjoint
+from a given one are the other two in its family.
+
+Every linear symmetry of the nine points therefore belongs to $C$.
+Indeed, all permutations of the three nonzero binary vectors are linear, and
+the nine matrices span $V$. The group $B$ normalizes $A$, whereas
+transpose takes $A$ to the right factor. Hence
+\[
+     N(A)=B,\qquad N(B)=C,\qquad N(C)=C.
+\]
+
+\newpage
+\section{The two planes}
+The six invertible matrices tell us what group we have reached. Split
+$\GL_2(2)=S_3$ into even and odd permutations. In the picture $R$ has
+order three and $S$ exchanges the two coordinates.
+\begin{center}
+\planes
+\end{center}
+\noindent
+Each triple sums to zero, since $I+R+R^2=0$. Adjoining zero to each gives
+two complementary planes. Projectively this is the binary Segre grid
+and its two exterior lines \cite[Example 1]{H}. Left and right
+multiplication preserve the two parity classes or interchange them.
+Transpose preserves parity, since it preserves element orders.
+Thus $C$ preserves the unordered pair of planes, and its order $72=2\cdot6^2$ accounts for the whole stabilizer. Including
+translations gives
+\[
+    F_C\simeq \mathrm{AGL}_2(2)\Wr C_2\simeq S_4\Wr C_2=W .
+\]
+
+All three affine groups are directly indecomposable. For $F_A$, in a
+direct splitting one factor must project trivially to $S_3$, so lies in
+$V$ and is central. For $F_B,F_C$, the orbit sizes $6,9$ leave no room
+for a proper nonzero invariant subspace. Thus $V$ is minimal normal,
+and a disjoint normal subgroup would centralize $V$, whose centralizer
+is $V$. The only solvable indecomposable factor of $K$ is $S_3$, too small to be any of the three. Uniqueness of
+the direct decomposition therefore gives
+\[
+\begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+i&5&6&7\\
+G_i&K\times F_A&K\times F_B&K\times F_C\\
+|G_i|/|K|&96&576&1152
+\end{array}
+\]
+The corresponding Small Groups library labels are $(96,227)$, $(576,8654)$,
+$(1152,157849)$, as in Song's chains \cite{S}. They can be checked by
+letting the displayed affine maps permute the sixteen matrices \cite{G}.
+Now $G_7$ is complete by \eqref{affine} and $N(C)=C$. The last two
+orders differ, so no earlier group could have been fixed. This proves
+Theorem~1.
+
+\section{Adjoining a Klein four-group}
+Suppose instead that $K$ is \emph{any} finite complete group. Put
+$d=\dim_{\F}\Hom(K,C_2)$. There is a reason for keeping track of
+the number of characters. It gives the width of the matrix in
+\eqref{shears}, and also limits the number of times a new direct factor
+can duplicate an old one.
+
+\principalresult
+\begin{second}
+For fixed $d$, the possible heights $h(K\times\E)$ are exactly
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ d& h&d& h\\ \hline
+ 0&1&2&3,4\\
+ 1&1,2& d\ge3& 2+r\quad(r\ge0,\ \tbinom{r+1}{2}\le d).
+\end{array}
+\]
+\end{second}
+
+\newpage
+\section{The first complete factor}
+Start with the $2\times d$ matrices in \eqref{shears}. Write $b$ for
+the first step at which the additional factor is complete on its own,
+and $T_0$ for that factor. With $V_d=M_{2,d}(\F)$ we obtain
+\[
+\begin{array}{cclc}
+\toprule
+d&b&T_0& \dim\Hom(T_0,C_2)\\
+\midrule
+0&1&S_3&1\\
+1&1&S_4&1\\
+2&3&W&2\\
+d\ge3&2&V_d\rtimes(\GL_2(2)\times\GL_d(2))&1\\
+\bottomrule
+\end{array}
+\]
+The first two groups are $\GL_2(2)$ and $\mathrm{AGL}_2(2)$.
+The third is the group of the two planes. In the
+last row the same fixed-point argument works for the left group and
+the product. Use the normal group of order three on the left in both.
+Neither linear group has a nontrivial normal $2$-subgroup. Indeed a
+$2$-group acting on the odd number of nonzero vectors fixes one, and
+normality makes its fixed space invariant under the whole general
+linear group. Apply this to both projections.
+
+The normalizer of the left group is the product. Every automorphism of
+the left $S_3$ is inner, and every block of a commuting map between
+two columns is scalar. The product has two nonzero orbits, of sizes
+$3(2^d-1)$ and $(2^d-1)(2^d-2)$, distinguished by rank.
+A normalizer therefore preserves the rank-one grid. This time its two
+kinds of maximal cliques have different sizes, $3$ and $2^d-1$.
+It must preserve both families.
+\begin{center}
+\rectanglepic
+\end{center}
+\noindent
+For $d=3$ the marked point is the outer product of $01$ and $110$.
+It lies in a row of seven and a column of three. No symmetry can
+interchange the two.
+
+The two induced permutations are linear,
+as is seen by restricting to a single row and a single column with zero
+adjoined. Thus the product is self-normalizing.
+This and the square argument are elementary instances of the linear
+preserver theorem for decomposable tensors \cite[Theorem 3.5]{R}.
+
+The left affine group is indecomposable as before. For the product,
+any nonzero invariant subspace contains a rank-one matrix. Take a nonzero
+row, add it to the other, and subtract the original matrix. The result
+has just one nonzero row. Its orbit spans $V_d$. This proves
+indecomposability as in the two-plane case.
+
+Each factor of $K$ is complete. Its automorphisms extend by the
+identity, hence are inner. So none can match an incomplete affine
+factor. We reach $K\times T_0$ in exactly $b$ steps. The first kills
+the center and the other $b-1$ increase the order.
+
+Every binary character kills the translations, since a left rotation
+of order three differs from the identity by an invertible map. For $d\ge3$ the group
+$\GL_d(2)$ is perfect, since each elementary row addition is a commutator
+of two others. For $W$ the two signs on the base must agree, and the
+interchange supplies a second sign.
+
+\newpage
+\section{The first missing factor}
+Let $T_{i+1}=T_i\Wr C_2$. For $d>0$ take the least $r\ge0$ for which
+$T_r$ is missing from the indecomposable factors of $K$. Then
+\[
+                         h(K\times \E)=b+r .
+\]
+We use Thomas's repeated-factor construction \cite[Theorem 1.3.5]{T}.
+By Neumann's theorem \cite[\S10]{N}, as stated in \cite[Lemma 1.3.4]{T},
+the $T_i$ are complete and directly indecomposable. The exception $S_3$
+arises only for $d=0$. Then $S_3$ cannot occur in $K$ since it has a
+sign character, and the height is one.
+
+A complete group has no repeated factors, since an interchange is outer.
+When $T_0$ arrives there can be at most one equal pair. Taking automorphisms
+replaces that pair by $T_1$ and leaves the other factors alone. Each
+replacement doubles the order. At the first missing factor the product is complete.
+\begin{center}
+\carries
+\end{center}
+\noindent
+Here $K$ contains $T_0,T_1,T_2$ but lacks $T_3$. The new factor is red.
+
+Put $c=\dim\Hom(T_0,C_2)$. Each wreath product adds one dimension.
+A character must agree on the two copies and is free on the interchange.
+Thus
+\[
+                    d\ \ge\ c+(c+1)+\cdots+(c+r-1)
+                      =rc+\binom r2 .
+\]
+Conversely take $T_0\times\cdots\times T_{r-1}$ and supply any missing
+dimensions with distinct $S_m$ of orders exceeding $|T_r|$, $m\ge7$.
+Each is complete and directly indecomposable and contributes one
+character. The product is complete and lacks $T_r$, proving Theorem~2.
+
+For a prescribed height $h\ge5$ this even gives the unique smallest
+$K$, up to isomorphism. Put $r=h-2$ and $d=\binom{r+1}{2}$. The first
+$r$ factors are compulsory, each grows strictly in order with $d$, and
+at this least admissible $d$ their product alone suffices.
+
+\medskip
+\noindent\textit{Acknowledgment.} GPT 6.3 was of some use in developing some non-trivial amounts of this paper.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\bibitem{A} R.~A. Wilson et al., \emph{Atlas of Finite Group Representations},
+\href{https://brauer.maths.qmul.ac.uk/Atlas/lin/L32/}{$L_3(2)$} and
+\href{https://brauer.maths.qmul.ac.uk/Atlas/alt/A8/}{$L_4(2)$}.
+\bibitem{G} The GAP Group, \href{https://www.gap-system.org/}{GAP}, version 4.16.1,
+Small Groups library.
+\bibitem{H} H. Havlicek, B. Odehnal and M. Saniga,
+\href{https://arxiv.org/abs/1006.4492}{On invariant notions of Segre varieties in binary projective spaces}, Des. Codes Cryptogr. \textbf{62} (2012), 343--356.
+\bibitem{N} P. Neumann, On the structure of standard wreath products of groups,
+Math. Z. \textbf{84} (1964), 343--373.
+\bibitem{O} I. Ochoa, \href{https://arxiv.org/abs/2602.07728v2}{Stable extensions of complete groups}, 2026, Lemma 3.3.
+\bibitem{P} S. Palcoux, \href{https://mathoverflow.net/q/351593}{On the iterated automorphism groups of the cyclic groups}, MathOverflow, 2020.
+\bibitem{OE} S. Palcoux, \href{https://oeis.org/A331921}{OEIS A331921}, with comments by J. Song, 2023--2025.
+\bibitem{S} J. Song, \href{https://oeis.org/A364917}{OEIS A364917}, 2023.
+\bibitem{T} S. Thomas, \href{https://sites.math.rutgers.edu/~sthomas/tower.pdf}{The automorphism tower problem}, manuscript, \S\S1.2--1.3.
+\bibitem{R} R. Westwick, \href{https://msp.org/pjm/1967/23-3/pjm-v23-n3-p21-p.pdf}{Transformations on tensor spaces}, Pacific J. Math. \textbf{23} (1967), 613--620.
+\end{thebibliography}
+\end{document}

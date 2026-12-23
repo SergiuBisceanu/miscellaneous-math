@@ -20,6 +20,31 @@ For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` 
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
+<a id="grid-tower"></a>
+## A nine-point grid in eight automorphism towers
+
+[Paper](papers/grid-tower/paper.pdf) · [Figures](papers/grid-tower/figures.tex) · [Lean](GridTower.lean) · [OEIS A331921](https://oeis.org/A331921) · [OEIS A364917](https://oeis.org/A364917)
+
+Jianing Song conjectured the two chains and their last terms. Count the cyclic group itself as step zero. For $W=S_4\wr C_2$, put $T_q=\operatorname{Aut}(\mathrm{GL}_q(2))\times S_3\times W$. The involution in the wreath product interchanges the copies of $S_4$.
+
+| Starting order | First fixed step | Group | Order |
+|---|---:|---|---:|
+| 344, 392, 516, 588 | 7 | $T_3$ | 2,322,432 |
+| 1032, 1176 | 7 | $T_4$ | 278,691,840 |
+| 1033, 2066 | 8 | $T_4$ | 278,691,840 |
+
+**Theorem 1.** [`GridTower.eight`](GridTower.lean) proves [`Eight`](GridTower/Cyclic.lean) without hypotheses. [`StopsAt G i m T`](GridTower/Iteration.lean) iterates the full group `MulAut`. It rules out an isomorphism with the next group at every step before $i$. At step $i$ it proves that conjugation is bijective, the order is $m$ and the group is isomorphic to $T$. [`C n`](GridTower/Units.lean) is the additive group of integers modulo $n$ in multiplicative notation.
+
+* [Units](GridTower/Units.lean) and [Primary](GridTower/Primary.lean) compute the first two steps for the six direct starts. Both longer towers go through $C_{1032}$.
+* [Simplicity](GridTower/Simplicity.lean), [Transvections](GridTower/Transvections.lean), [Duality](GridTower/Duality.lean) and [Outer](GridTower/Outer.lean) give simplicity and the automorphism order of $\mathrm{GL}_q(2)$ for every $q\ge 3$. [Simple](GridTower/Simple.lean), [Three](GridTower/Three.lean) and [Product](GridTower/Product.lean) give the complete factor and its two independent binary characters.
+* [Shears](GridTower/Shears.lean) and [Bridge](GridTower/Bridge.lean) put the characters into a binary matrix. [Affine](GridTower/Affine.lean) recovers a point fixed by a complement. [Grid](GridTower/Grid.lean) and [Square](GridTower/Square.lean) compute the three normalizers. [Planes](GridTower/Planes.lean) identifies the final affine group with $W$. [Factors](GridTower/Factors.lean) and [Tail](GridTower/Tail.lean) keep the other factors separate.
+
+The paper uses the classical names $\mathrm{PGL}_2(7)$ and $S_8$ for the two groups $\operatorname{Aut}(\mathrm{GL}_q(2))$. These exceptional isomorphisms are cited in the paper. Lean uses the general linear groups directly. The Small Groups catalogue numbers are checked separately in [GAP](checks/grid-tower/square.g).
+
+**Theorem 2.** [Carries](GridTower/Carries.lean) verifies the combinatorial part. Given the indices of the factors present, `firstStop_iff` finds the first missing index, `sharp_budget` gives the necessary and sufficient character count, and `small_spectrum` and `triangle_spectrum` give the table of heights in this model. The reduction for arbitrary finite complete $K$, the group constructions realizing the bounds and the minimum-order assertion are proved in the paper.
+
+Run `make replay-grid-tower` to build the proof, [audit](checks/grid-tower/Audit.lean) all its declarations and [replay](checks/grid-tower/Replay.lean) them in a fresh kernel environment. Run `make check-grid-tower` with GAP and the Small Groups library for the catalogue and linear group checks. The Lean proof reads no GAP output. Run `make -B papers/grid-tower/paper.pdf` to typeset the paper and its six vector figures.
+
 <a id="markov-traces"></a>
 ## Common extensions of Markov traces
 

@@ -9,6 +9,7 @@ import RotaPairs
 import MagneticTorus
 import Clusters
 import MarkovTraces
+import GridTower
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2215,3 +2216,29 @@ audit_theorem MarkovTraces.finite_test
 audit_theorem MarkovTraces.uniqueness_test
 audit_theorem MarkovTraces.completion_component_bound
 audit_theorem MarkovTraces.Gaps.completion_sharp
+
+-- GridTower
+audit_theorem GridTower.eight
+audit_theorem GridTower.Planes.finalEquiv
+audit_theorem GridTower.binary_facts
+audit_theorem GridTower.binary_order
+audit_theorem GridTower.four_steps
+audit_theorem GridTower.Square.complete_F₃
+audit_theorem GridTower.Square.aut_F₁
+audit_theorem GridTower.Square.aut_F₂
+audit_theorem GridTower.Grid.normalizer_chain
+audit_theorem GridTower.Affine.normalizerEquivOfOdd
+audit_theorem GridTower.Shears.split
+audit_theorem GridTower.Geometry.outer_classification
+audit_theorem GridTower.Geometry.stable
+audit_theorem GridTower.Simplicity.simple
+audit_theorem GridTower.Bridge.stepTwo
+audit_theorem GridTower.Units.second
+audit_theorem GridTower.Carries.firstStop_iff
+audit_theorem GridTower.Carries.sharp_budget
+audit_theorem GridTower.Carries.triangle_spectrum
+audit_theorem GridTower.Carries.small_spectrum
+
+#print GridTower.Eight
+#check GridTower.eight
+#check GridTower.Carries.triangle_spectrum
