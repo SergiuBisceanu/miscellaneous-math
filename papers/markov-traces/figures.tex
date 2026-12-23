@@ -1,0 +1,97 @@
+% Each dot is at the original time of the visit. The printed clocks differ.
+\newcommand{\records}{%
+\begin{tikzpicture}[x=29pt,y=21pt,line cap=round,line join=round,
+ every node/.style={inner sep=1pt,font=\small}]
+ \foreach \x in {0,4,6,9,12}{
+   \fill[black,opacity=.055,rounded corners=3pt] (\x-.27,-.55) rectangle (\x+.27,3.55);}
+ \foreach \y/\name in {3/{\text{chain}},2/{\text{first record}},1/{\text{second record}},0/{\text{both}}}{
+  \node[anchor=east] at (-.58,\y) {$\name$};
+  \draw[black!32,line width=.47pt] (0,\y)--(12,\y);}
+ \foreach \x/\state in {0/1,4/2,6/1,9/2,12/2}{
+  \foreach \y in {0,1,2,3}{
+   \node[circle,fill=black,text=white,minimum size=12pt,font=\footnotesize] at (\x,\y) {$\state$};}}
+ \foreach \x in {1,2,8,11}{
+  \foreach \y in {2,3}{
+   \node[circle,fill=white,draw=crimson,text=crimson,line width=.9pt,minimum size=12pt] at (\x,\y) {$x$};}}
+ \foreach \x in {3,5,7,10}{
+  \foreach \y in {1,3}{
+   \node[circle,fill=white,draw=black,line width=.7pt,minimum size=12pt] at (\x,\y) {$y$};}}
+\end{tikzpicture}}
+% The inequalities 32r+8s >= 11+21rs and its transpose give the two curves.
+% Display only [1/5,1/2]^2. All points allowed by the inequalities lie here.
+\newcommand{\thresholdplot}[5]{%
+\begin{tikzpicture}[x=348pt,y=326pt,line cap=round,line join=round,
+  every node/.style={font=\footnotesize,inner sep=1.5pt}]
+ \def\wedgepath{(.5,.5) -- plot[domain=.5:.333333,samples=42,variable=\t]
+   (\t,{(11-8*\t)/(32-21*\t)}) --
+   plot[domain=.333333:.5,samples=42,variable=\t] ({(11-8*\t)/(32-21*\t)},\t) --cycle}
+ \path[fill=black,fill opacity=.105] \wedgepath;
+ \ifnum#4=2\relax
+  \begin{scope}
+   \clip \wedgepath;
+   \path[fill=crimson,fill opacity=.85] (.2,.2) -- (.2,.5) --
+     plot[domain=#2:#3,samples=120,variable=\t] (\t,{#1/\t})--(.5,.2)--cycle;
+  \end{scope}
+ \fi
+ \draw[black!50,line width=.52pt] (.2,.2) rectangle (.5,.5);
+ \draw[black,line width=.82pt] \wedgepath;
+ \draw[crimson,line width=1.12pt] plot[domain=#2:#3,samples=120,variable=\t] (\t,{#1/\t});
+ \ifnum#4=1\relax \fill[crimson] (.333333,.333333) circle (2.1pt); \fi
+ \foreach \z/\lab in {.2/{\frac{1}{5}},.333333/{\frac{1}{3}},.5/{\frac{1}{2}}}{
+   \draw[black!65] (\z,.2) -- ++(0,-2pt) node[below=1.5pt,text=black] {$\lab$};
+   \draw[black!65] (.2,\z) -- ++(-2pt,0) node[left=1.4pt,text=black] {$\lab$};}
+ \node[right] at (.51,.2) {$r$};
+ \node[above] at (.2,.508) {$s$};
+ \node[below,font=\small] at (.35,.136) {$h=#5$};
+\end{tikzpicture}}
+% Crossing laws before a return to the shared set.
+\newcommand{\excursion}{%
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,>=stealth,
+ every node/.style={inner sep=2pt,font=\small}]
+ \foreach \x/\t in {0/O,125/X,253/Y,378/O}{
+  \fill[black,opacity=.055] (\x,0) circle (13pt);
+  \draw[black!78,line width=.7pt] (\x,0) circle (13pt);
+  \node at (\x,0) {$\t$};}
+ \draw[->,semithick] (14,0) -- node[above] {$p$} (111,0);
+ \draw[->,semithick] (267,0) -- node[above] {$v-Su$} (364,0);
+ \draw[->,crimson,line width=1pt] (138,4) to[bend left=12] node[above] {$R$} (240,4);
+ \draw[->,crimson,line width=1pt] (240,-4) to[bend left=12] node[below] {$S$} (138,-4);
+ \draw[->,black!75,semithick] (9,10) .. controls (50,49) and (188,49) .. (247,13)
+   node[pos=.49,above,text=black] {$q$};
+ \draw[->,black!75,semithick] (132,-12) .. controls (197,-49) and (325,-49) .. (369,-10)
+   node[pos=.5,below,text=black] {$u-Rv$};
+\end{tikzpicture}}
+
+% Conductances 5,1,3, and two holding weights 2. A loop counts once.
+\newcommand{\conductance}{%
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,
+ every node/.style={inner sep=1.3pt,fill=white,font=\small}]
+ \coordinate (a) at (-64,0); \coordinate (b) at (64,0);
+ \coordinate (x) at (0,42);  \coordinate (y) at (0,-42);
+ \draw[black!62,line width=.65pt] (a)--node {$1$}(y) (b)--node {$1$}(x);
+ \draw[black,line width=1.95pt] (a)--node {$5$}(x) (b)--node {$5$}(y);
+ \draw[crimson,line width=1.3pt] (x)--node[text=crimson] {$3$} (y);
+ \draw[black!84,line width=1pt] (a).. controls (-96,26) and (-96,-26)..(a)
+     node[pos=.5,left=2pt,text=black] {$2$};
+ \draw[black!84,line width=1pt] (b).. controls (96,26) and (96,-26)..(b)
+     node[pos=.5,right=2pt,text=black] {$2$};
+ \foreach \p/\v in {a/1,b/2} \node[circle,fill=black,text=white,minimum size=16pt] at (\p) {$\v$};
+ \foreach \p in {x,y} \node[circle,draw=crimson,line width=.95pt,minimum size=16pt] at (\p) {$\p$};
+\end{tikzpicture}}
+% The actual four gaps for w = 11/10, k = 2 and epsilon = 1/2500.
+% A coordinate unit in r is 790pt. Round only in the final graphic.
+\newcommand{\gaps}{%
+\begin{tikzpicture}[x=790pt,y=1pt,every node/.style={inner sep=1.5pt,font=\footnotesize}]
+ \def\lo{.404457625} \def\hi{.904977376}
+ \draw[black,line width=2pt] (\lo,0)--(\hi,0);
+ \foreach \z/\n in {.5/00,.55/01,.605/10,.6655/11}{
+   \pgfmathsetmacro{\leftend}{\z+.0002-.02*sqrt(\z+.0001)}
+   \pgfmathsetmacro{\rightend}{\z+.0002+.02*sqrt(\z+.0001)}
+   \fill[black,opacity=.085] (\leftend,-6) rectangle (\rightend,6);
+   \draw[white,line width=2.3pt] (\leftend,0)--(\rightend,0);
+   \draw[crimson,line width=.8pt] (\leftend,0) ..controls + (0pt,13pt) and +(0pt,13pt).. (\rightend,0);
+   \foreach \r in {\leftend,\rightend} \fill (\r,0) circle (1.7pt);
+   \node[text=crimson] at (\z,19) {$z_{\n}$};}
+ \fill (\lo,0) circle (1.7pt) node[below=4pt] {$\frac{m}{S}$};
+ \fill (\hi,0) circle (1.7pt) node[below=4pt] {$R$};
+\end{tikzpicture}}

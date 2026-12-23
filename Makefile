@@ -6,7 +6,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces
 all: papers proofs
 papers: $(PAPERS)
 
@@ -20,6 +20,7 @@ papers/magnetic-torus/paper.pdf: papers/magnetic-torus/paper.tex papers/folio-st
 	cd $(@D) && $(TECTONIC) --outdir ../../.lake/torus-paper paper.tex
 	$(PDF_PYTHON) -B $(TORUS)/embed.py .lake/torus-paper/paper.pdf $@
 
+papers/markov-traces/paper.pdf: papers/markov-traces/figures.tex
 papers/continuous-schedules/paper.pdf: $(wildcard papers/continuous-schedules/figures/*.tex)
 papers/fourteen-covers/paper.pdf: $(wildcard papers/fourteen-covers/*.tex)
 papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/*.tex)
@@ -27,13 +28,21 @@ papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/
 $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf $(FIGS)/tangents.pdf
 
 check: checks
-checks: check-clusters check-matrix check-schedules check-rota check-torus
+checks: check-traces check-clusters check-matrix check-schedules check-rota check-torus
 	$(PYTHON) -B checks/faces.py
 	$(PYTHON) -B checks/face_product.py
 	$(PYTHON) -B checks/pencils.py
 	$(PYTHON) -B checks/chs_check.py
 	$(PYTHON) -B checks/verify.py
 	$(PYTHON) -B checks/triangular.py
+
+check-traces:
+	$(PYTHON) -B checks/markov-traces/figures.py
+
+replay-traces:
+	lake build MarkovTraces
+	lake env lean -DwarningAsError=true checks/markov-traces/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/markov-traces/Replay.lean
 
 check-torus:
 	$(PYTHON) -B $(TORUS)/audit_data.py

@@ -8,6 +8,7 @@ import Pseudo
 import RotaPairs
 import MagneticTorus
 import Clusters
+import MarkovTraces
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2168,3 +2169,30 @@ audit_theorem Clusters.Hull.finite_cover
 #check Clusters.Hull.outside_pole
 #check Clusters.Hull.finite_parameters
 #check Clusters.Hull.finite_cover
+
+-- Common extensions of Markov traces
+audit_theorem MarkovTraces.family_regular
+audit_theorem MarkovTraces.family_overlap
+audit_theorem MarkovTraces.returns_iff
+audit_theorem MarkovTraces.completion_iff
+audit_theorem MarkovTraces.existence_iff
+audit_theorem MarkovTraces.unique_at_threshold
+audit_theorem MarkovTraces.uniqueness_iff
+audit_theorem MarkovTraces.positive_square
+audit_theorem MarkovTraces.separated_not_unique
+audit_theorem MarkovTraces.FirstReturn.trace_trace
+audit_theorem MarkovTraces.FirstReturn.Kernel.compress
+audit_theorem MarkovTraces.FirstReturn.Kernel.Completion.stochastic
+audit_theorem MarkovTraces.FirstReturn.Kernel.join_in_class_iff_unique_completion
+audit_theorem MarkovTraces.Single.exists_singleton_completion
+audit_theorem MarkovTraces.Blocks.hasTraces_iff_eq_assemble
+audit_theorem MarkovTraces.Blocks.stochastic_extension_iff
+audit_theorem MarkovTraces.Blocks.reconstruction_with_returns
+audit_theorem MarkovTraces.Blocks.finite_return_test
+audit_theorem MarkovTraces.Blocks.path_traces_iff_assemble
+audit_theorem MarkovTraces.Blocks.path_extension_iff
+audit_theorem MarkovTraces.Exit.exit_series
+audit_theorem MarkovTraces.finite_test
+audit_theorem MarkovTraces.uniqueness_test
+audit_theorem MarkovTraces.completion_component_bound
+audit_theorem MarkovTraces.Gaps.completion_sharp

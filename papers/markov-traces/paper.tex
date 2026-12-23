@@ -1,0 +1,517 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textit{#1.}\enspace\ignorespaces}
+\input{figures.tex}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{When do two Markov traces have a common extension?}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\begin{abstract}
+Two strictly positive reversible chains can have the same trace on their common states and
+still have no common extension. We give a sharp four-state example and
+parametrize all extensions. With one nonabsorbing private state on each side and $k$
+common states, the space of extensions has at most $k^2+1$ components.
+The bound is sharp.
+\end{abstract}
+\maketitle
+
+\section{Two records}
+Read the top line twice. The first time, skip every $y$. The second time,
+skip every $x$. Either way, if we now keep only the $1$'s and $2$'s we get
+the same string, including the two $2$'s at the end.
+\begin{center}\records\end{center}
+For finite strings this is the only test. Between consecutive common
+letters put back the missing $x$'s and $y$'s in any order.
+Do the same at the ends. What if we are given the transition probabilities
+of two Markov chains instead of two strings?
+
+Let $P$ be a transition matrix. Start in $A$ and take at least one step.
+The distribution of the next visit to $A$ gives a row of the \emph{trace}
+$\Tr_A P$. For instance, a step from $1$ to $2$ in the first record
+may stand for $1,y,y,2$ in the original chain. Hoffman, Prakash and
+Chattopadhyay \cite[Remark 4.10]{HPC} ask whether, for chains $K,L$ on
+finite labelled sets $A,B$, agreement on $O=A\cap B$,
+\[
+                 \Tr_O K=\Tr_O L,
+\]
+suffices for a chain $M$ on $A\cup B$ with $\Tr_A M=K$ and $\Tr_B M=L$.
+They also ask whether such an $M$, which we call a \emph{completion}, is unique.
+
+Both answers are no. We can even keep the common trace fixed while the
+number of completions changes from zero to one to infinity. Although
+both inputs below are reversible, we put no such restriction on the
+completion.
+
+\principalresult
+\begin{theorem}\label{threshold}
+In the orders $(1,2,x)$ and $(1,2,y)$, let
+\[
+ \renewcommand{\arraystretch}{1.48}
+ K_h=\begin{pmatrix}
+ \frac{19}{72}&\frac{5}{72}&\frac{2}{3}\\
+ \frac{5}{72}&\frac{43}{72}&\frac{1}{3}\\
+ \frac{2(1-h)}{3}&\frac{1-h}{3}&h
+ \end{pmatrix},\qquad
+ L_h=\begin{pmatrix}
+ \frac{43}{72}&\frac{5}{72}&\frac{1}{3}\\
+ \frac{5}{72}&\frac{19}{72}&\frac{2}{3}\\
+ \frac{1-h}{3}&\frac{2(1-h)}{3}&h
+ \end{pmatrix}.
+\]
+For $0<h<1$ the chains are strictly positive and reversible, with equal
+traces on $\{1,2\}$. There is no completion for $h<\frac{1}{9}$, exactly one for
+$h=\frac{1}{9}$, and a two-parameter family of strictly positive completions for $h>\frac{1}{9}$.
+\end{theorem}
+
+The weights $(1,1,\frac{1}{1-h})$ give detailed balance for either chain.
+When the first chain leaves $x$, the odds of $1$ against $2$
+are two to one. Thus the chance of seeing $2$ next from $1$ after erasing $x$ is
+$\frac{5}{72}+\frac{2}{3}\cdot \frac{1}{3}=\frac{7}{24}$. From $2$ to $1$ we get the same answer.
+The second matrix exchanges the labels $1,2$, so both give
+\[
+                     T=\frac{1}{24}\begin{pmatrix}17&7\\7&17\end{pmatrix}.
+\]
+Where can $h$ enter the answer if it has disappeared from $T$?
+
+\medskip
+{\small\noindent
+We use (A54) of \cite{HPC}, with states labelled and no initial law
+prescribed. Thus in (A57) the blocks $C,B$ of the eliminated state set
+should read $C',B'$ as in (A53). For chains that return almost surely,
+the authors treat the case in which every passage between the private
+sets goes through $O$. In a later discussion \cite{HP}, Hoffman credits
+Prakash with special cases and mentions the possibility of a family of
+minimal upper bounds.\par}
+\newpage
+\section{The cost of a round trip}
+Look at a visit to $x$ in a proposed completion. Wait until the chain
+leaves $x$. Write $r$ for the probability that it goes to $y$, and $s$ for
+the analogous probability from $y$ to $x$. Thus
+\[
+          r=\frac{M_{xy}}{1-M_{xx}},\qquad s=\frac{M_{yx}}{1-M_{yy}}.
+\]
+Neither state can be absorbing, since $h<1$. Erase $y$. A trip from $x$
+to $y$ and back, however long the stay at $y$, now looks like a loop at
+$x$. Counting both ways to see a loop gives
+\[
+         h=M_{xx}+(1-M_{xx})rs,\qquad rs\le h.
+\]
+We shall see that the two records force $rs\ge\frac{1}{9}$. It is just as easy to find all
+the completions.
+
+Allow any nonempty $O$, still with one private state on each side.
+Write $c,f$ for the columns of probabilities of entering $x,y$ from $O$
+in the respective records, $u,v$ for the row distributions on leaving
+$x,y$, and $a,b<1$ for their loop probabilities. Then
+\[
+ K=\begin{pmatrix}T-cu&c\\(1-a)u&a\end{pmatrix},\qquad
+ L=\begin{pmatrix}T-fv&f\\(1-b)v&b\end{pmatrix}.
+\]
+\begin{lemma}
+For $r,s\in[0,1]$ with $rs<1$ put
+\[
+ p=\frac{c-sf}{1-rs},\quad q=\frac{f-rc}{1-rs},\quad
+ \lambda=\frac{1-a}{1-rs},\quad \mu=\frac{1-b}{1-rs}.
+\]
+The completions correspond one-to-one to the pairs satisfying
+\begin{equation}\label{tests}
+ rs\le\min(a,b),\quad u\ge rv,\quad v\ge su,\quad p,q\ge0,\quad
+ D:=T-pu-qv\ge0 .
+\end{equation}
+All inequalities are entrywise. In the order
+$(O,x,y)$ the corresponding matrix is
+\begin{equation}\label{joint}
+ M=\begin{pmatrix}
+ D&p&q\\
+ \lambda(u-rv)&1-\lambda&\lambda r\\
+ \mu(v-su)&\mu s&1-\mu
+ \end{pmatrix}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Counting loops gives $\lambda=1-M_{xx}$ and $\mu=1-M_{yy}$. From $x$ the eventual entrance law
+on $O$ is $u$. Its contribution via $y$ is $rv$, leaving $u-rv$ for a direct
+exit after loops. Likewise for $v-su$. For the columns $p,q$ of direct
+entrances from $O$ we have $c=p+sq$ and $f=q+rp$. Solving gives the
+displayed fractions. The next visit to $O$ has law $D+pu+qv=T$.
+
+Conversely, \eqref{tests} makes \eqref{joint} nonnegative with row sums one.
+Erasing $y$ adds $\binom{q}{\lambda r}\bigl(v-su,\ s\bigr)$ to the block
+on $(O,x)$, giving $K$. Erasing $x$ gives $L$ by symmetry.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+Here $u=c^\top=(\frac{2}{3},\frac{1}{3})$ and $v=f^\top=(\frac{1}{3},\frac{2}{3})$. Thus $r,s\le\frac{1}{2}$.
+Multiplying $D$ by $72(1-rs)$ gives equal diagonal entries $11+16(r+s)-51rs$, positive since
+$r+s\ge4rs$. The two off-diagonal entries require
+\[
+ 32r+8s\ge 11+21rs,\qquad 8r+32s\ge 11+21rs.
+\]
+By symmetry take $r\le s$. The first inequality is the stronger one.
+It says
+\[
+        s\ \ge\ r\ \ge\ \frac{11-8s}{32-21s}.
+\]
+Thus $(3s-1)(7s-11)\le0$, whence $s\ge\frac{1}{3}$. Multiply the bound on $r$ by $s$ to get
+\[
+ rs-\frac{1}{9}\ \ge\
+ \frac{s(11-8s)}{32-21s}-\frac{1}{9}
+ =\frac{8(3s-1)(4-3s)}{9(32-21s)}\ \ge\ 0.
+\]
+Equality forces $r=s=\frac{1}{3}$. There $p=\frac{1}{8}(5,1)^\top$, $q=\frac{1}{8}(1,5)^\top$
+and $D=\frac{1}{4}I$, so the bound is attained. If $h>\frac{1}{9}$, take $r=s$ just
+above $\frac{1}{3}$. Then $rs<h$ and $40r-11-21r^2>0$. All the tests
+in \eqref{tests} are strict, so a whole neighborhood works.
+\end{proof}
+
+\newpage
+\section{Minimal upper bounds and the join}
+\begin{center}
+\thresholdplot{.0625}{.2}{.3125}{0}{\frac{1}{16}}\hspace{9pt}%
+\thresholdplot{.1111111111}{.222222}{.5}{1}{\frac{1}{9}}\hspace{9pt}%
+\thresholdplot{.15}{.3}{.5}{2}{\frac{3}{20}}
+\end{center}
+\noindent
+The black outline encloses all pairs allowed by the two records before
+we account for loops. The red curve is $rs=h$. We may keep everything
+inside the outline on or below the curve. At first contact the only
+possibility, in the order $(1,2,x,y)$, is
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}c@{}}
+$\displaystyle\renewcommand{\arraystretch}{1.48} M_*=\begin{pmatrix}
+ \frac{1}{4}&0&\frac{5}{8}&\frac{1}{8}\\
+ 0&\frac{1}{4}&\frac{1}{8}&\frac{5}{8}\\
+ \frac{5}{9}&\frac{1}{9}&0&\frac{1}{3}\\
+ \frac{1}{9}&\frac{5}{9}&\frac{1}{3}&0
+ \end{pmatrix}$ &
+\raisebox{-.45\height}{\conductance}
+\end{tabular}
+\end{center}
+Choose an incident edge by weight, counting a loop once. The totals are
+eight at $1,2$ and nine at $x,y$. Neither $x$ nor $y$ has a loop, yet
+each observer sees one with probability $\bigl(\frac{3}{9}\bigr)^2=\frac{1}{9}$.
+
+\par\medskip\noindent\emph{Could extra states help?}\enspace
+Suppose $K,L$ are both traces of a chain $N$ on a larger set. From a state of $A$ a return to $A$ is certain, since $K$ is stochastic, and likewise for $B$. Thus $\Tr_{A\cup B} N$ is stochastic. Erasing in stages is the same as erasing at once \cite[Theorem 2.4]{HPC}, so it is a completion.
+
+Order kernels by $P\le Q$ if $P$ is a trace of $Q$. On the same labelled
+set, comparable kernels are equal. Hence the completions are precisely
+the minimal upper bounds. In particular
+\[
+ \textit{The join exists exactly when there is one completion.}
+\]
+Indeed the unique completion lies below every upper bound by the
+preceding paragraph. Two distinct completions preclude a least one.
+For the pair in Theorem~\ref{threshold} the common trace $T$ is always
+the meet, since every common lower bound is a trace of $T$.
+
+The restriction in \cite[(A59)--(A60)]{HPC} amounts here to $r=s=0$.
+Uniqueness under that restriction does not imply a join. Take two shared
+states, both rows of $T$ equal to
+$u=v=(\frac{1}{2},\frac{1}{2})$, $c=f=(\frac{1}{4},\frac{1}{4})^\top$ and $a=b=\frac{1}{2}$.
+Both $(0,0)$ and $(\frac{1}{2},\frac{1}{2})$ pass \eqref{tests}.
+
+\par\medskip\noindent\emph{Why four states?}\enspace
+Suppose the chains share just one state $o$ and both return to it
+almost surely from every private state. Let $p\ge q$ be their respective
+probabilities of leaving $o$. Start with the first chain.
+Whenever an excursion away from $o$ would end, append, with probability
+$\frac{q}{p}$, an excursion of the second chain before returning to $o$.
+Start it with the second chain's conditional law
+on leaving $o$. If $q=0$, append nothing.
+
+This only redirects steps back to $o$ from private states. Erase the second
+excursion and we recover the first chain. Erase the first and the second
+occurs with probability $p\cdot\frac{q}{p}=q$ for $p>0$.
+
+In fact no smaller example is possible, even for reducible inputs.
+Nested sets are immediate, disjoint ones admit the direct sum, and on
+three states only $\{o,x\},\{o,y\}$ remain. If both private states return
+to $o$, the construction applies. If only $x$ absorbs, agreement
+forces $K_{ox}=0$. Adjoin $x$ to $L$ as an isolated state.
+If both absorb then $p=q$.
+From $o$ go to $x$ with probability $p$ and otherwise stay. After leaving
+$o$, alternate $x,y$ forever. Both records see absorption.
+
+\newpage
+\section{Reconstruction in arbitrary size}
+We now let $X=A\setminus O$ and $Y=B\setminus O$ have arbitrary size.
+Assume first that each input hits $O$ almost surely from every private
+state, as for finite irreducible chains with $O\ne\varnothing$. Write
+\[
+ K=\begin{pmatrix}D_K&C\\ E&A_0\end{pmatrix},\qquad
+ L=\begin{pmatrix}D_L&F\\ G&B_0\end{pmatrix}
+\]
+in the orders $(O,X)$ and $(O,Y)$. The rows of $u,v$ below give the first
+state seen in $O$ from each starting state in $X,Y$. The common trace is
+\[
+ u=(I-A_0)^{-1}E,\qquad v=(I-B_0)^{-1}G,\qquad
+ T=D_K+Cu=D_L+Fv.
+\]
+
+From $x$, the probability of taking $n$ steps within $X$ and then entering
+$O$ at $j$ is $(A_0^n E)_{xj}$. Summing gives $u$.
+This is the usual stochastic complement calculation \cite{M}.
+
+What is missing from the two records? On leaving $X$ for the first time,
+the chain can go straight to $O$ or enter $Y$. Let $R_{xy}$ be the
+probability that this first exit from $X$, starting at $x$, lands at $y$.
+Define $S_{yx}$ in reverse. Each arrow out of a private set in the
+picture includes the entire stay there.
+\begin{center}\excursion\end{center}
+\noindent
+The two copies of $O$ show the start and end of an excursion. We omit steps within $O$. The contribution via $Y$ to $u$ is $Rv$,
+leaving $u-Rv$ for the lower arrow.
+
+\principalresult
+\begin{theorem}\label{general}
+Choose nonnegative $R,S$ of sizes $|X|\times|Y|$ and $|Y|\times|X|$
+with $I-RS$ invertible. Define
+\[
+\begin{aligned}
+ P&=(I-A_0)(I-RS)^{-1},& Q&=(I-B_0)(I-SR)^{-1},\\
+ p&=(C-FS)(I-RS)^{-1},& q&=(F-CR)(I-SR)^{-1}.
+\end{aligned}
+\]
+Keep the following matrix if all its entries are nonnegative.
+\begin{equation}\label{formula}
+ M=\begin{pmatrix}
+ T-pu-qv &p&q\\
+ P(u-Rv)&I-P&PR\\
+ Q(v-Su)&QS&I-Q
+ \end{pmatrix}.
+\end{equation}
+This gives every completion exactly once.
+\end{theorem}
+
+\begin{proof}
+In a completion write $P=I-M_{XX}$ and $Q=I-M_{YY}$. Both are
+invertible, since the paths hit $O$ almost surely, as one sees in either
+record. The exit laws give the last two rows of blocks in \eqref{formula}.
+In the record that omits $Y$, a step within $X$ is either an
+actual step within $X$ or an excursion through $Y$.
+Thus $A_0=I-P+PRS$. Applying the same argument to entrances
+from $O$ and exchanging the two records gives
+\begin{equation}\label{factor}
+ I-A_0=P(I-RS),\quad I-B_0=Q(I-SR),\quad C=p+qS,\quad F=q+pR .
+\end{equation}
+These equations force the four formulas above. The first block follows
+by tracing on $O$.
+
+Conversely, $I-SR$ has inverse $I+S(I-RS)^{-1}R$. Since
+$S(I-RS)=(I-SR)S$, we have
+\[
+ p+qS=\bigl(C-FS+(F-CR)S\bigr)(I-RS)^{-1}=C,
+\]
+and similarly $q+pR=F$. Hence \eqref{factor} holds. The rows
+of \eqref{formula} sum to one since $T,u,v$ have row sums one.
+If $M\ge0$, invertibility of $P,Q$ makes the two private exit laws
+exactly those in the picture. Erasing $Y$ adds
+$\binom{q}{PR}\bigl(v-Su,\ S\bigr)$ to the block on $(O,X)$.
+Its lower left block becomes
+$P(u-Rv)+PR(v-Su)=(I-A_0)u=E$.
+The remaining blocks follow from \eqref{factor}, giving $K$, and symmetrically we get $L$.
+Finally $R=P^{-1}M_{XY}$ and $S=Q^{-1}M_{YX}$ recover the parameters.
+\end{proof}
+
+
+\newpage
+\section{Closed classes and a finite test}
+\emph{What if the chain never comes back?}\enspace
+A chain going from $1$ to an absorbing $2$ has trace $[0]$ on
+$\{1\}$. A missing return contributes zero mass. Thus the assertion of
+equality in \cite[(A36)]{HPC} needs a return hypothesis.
+
+Here is the extension of Theorem~\ref{general} to \emph{all} finite
+stochastic inputs. Take $u,v$ to be the actual hitting laws on $O$,
+possibly of mass less than one. As before we must have
+$D_K+Cu=D_L+Fv=T$. Choose substochastic $R,S$. Solve the
+\emph{linear} equations \eqref{factor} for $P,Q,p,q$, retaining all
+solutions. In \eqref{formula} keep only stochastic matrices and impose
+one further condition.
+
+\smallskip
+\begin{quote}\itshape
+On every closed subset of $M$ contained in $X$, the corresponding
+rows of $(u-Rv,\ R)$ must vanish. In $Y$ impose the same condition
+on $(v-Su,\ S)$.
+\end{quote}
+
+\noindent
+To see why this suffices, write $a=I-P$.
+The proposed law $Z=(u-Rv,\ R)$ of the first exit from $X$ satisfies
+\[
+                  Z=(M_{XO},M_{XY})+aZ.
+\]
+This is just a first-step decomposition, with $M_{XO}=P(u-Rv)$
+and $M_{XY}=PR$. The true exit law satisfies the same equation
+and vanishes on the same closed sets. Their difference in any column
+satisfies $z=az$. At a positive maximum, every successor must attain
+the same value and the whole row must stay in $X$. The maximizers
+would themselves be a closed set, where $z$ is zero. Applying this also to $-z$ proves equality.
+The argument on $Y$ is identical. Erasing either private set now gives
+the required trace as before. Conversely, the actual exits always obey this condition and
+\eqref{factor}, since the derivation used only the decomposition of a
+path at its first exit.
+
+The same test works for substochastic inputs and completions. Require
+row sums at most one, and call a set closed only if each of its rows
+assigns it mass one. For stochastic inputs every completion on the union
+is automatically stochastic, since a return is no likelier than a first step.
+
+For a finite test we may leave all four exit blocks unknown.
+Impose their first-step equations, the closed-set condition and the two
+trace equations obtained by erasure. For each of finitely many subsets,
+closedness just says that certain row sums are one. All these conditions
+are polynomial. For rational inputs Tarski's method \cite{T} therefore
+decides both existence and the existence of two distinct completions.
+
+To compare with inverse $M$-matrix completion \cite{JS}, suppose $M$
+irreducible. Delete a shared state from $I-M$ and invert. The principal submatrices on the two remaining records
+are the analogous inverses for $K,L$, by the Schur complement identity.
+Here we must also bound the diagonal of the inverse by one and
+restore the deleted row and column. The loop bound
+$rs\le\min(a,b)$ is one place where discrete time matters.
+
+\section{One private state on each side}
+Return to stochastic inputs with one private state apiece and $a,b<1$. We need at most $|O|^2$ quadratics.
+Put $m=\min(a,b)$. The four linear inequalities
+\[
+        rv\le u,\quad rc\le f,\qquad su\le v,\quad sf\le c
+\]
+cut out a rectangle $[0,R]\times[0,S]$ in the unit square. Within it,
+subject to $rs\le m$, increasing either coordinate only helps the test
+$D\ge0$. Indeed,
+\[
+ \frac{\partial D}{\partial r}=
+ \frac{(c-sf)(v-su)}{(1-rs)^2},\qquad
+ \frac{\partial D}{\partial s}=
+ \frac{(f-rc)(u-rv)}{(1-rs)^2}.
+\]
+If $RS\le m$, test the corner $(R,S)$. If $m=0<RS$, test the two
+ends $(R,0),(0,S)$. In the remaining case we need only test $rs=m$.
+
+For $0<m<RS$ put $s=\frac{m}{r}$. Multiplying $D_{ij}$ by $(1-m)r$
+gives the test
+\begin{equation}\label{quad}
+ c_i v_j r^2+
+ \bigl((1-m)T_{ij}-c_i u_j-f_i v_j\bigr)r+m f_i u_j\ge0,
+ \qquad \frac{m}{S}\le r\le R .
+\end{equation}
+Each inequality removes at most one interval. For existence it is enough
+to check the left endpoint and the roots of the nonzero polynomials,
+since the least surviving point must be one of these.
+
+For uniqueness exactly one maximal point must survive. At that point, for
+each positive coordinate, some zero entry of $D$ must have positive
+derivative in that coordinate. Otherwise we may decrease the coordinate
+a little, since the numerator of its derivative is constant along that
+line. Conversely any smaller feasible point would allow just such a
+decrease, by monotonicity.
+
+
+\newpage
+\section{How many pieces?}
+Can we pass continuously from one completion to another while keeping
+both records fixed? Already with a single private state on each side, arbitrarily
+many separate pieces can occur.
+
+\principalresult
+\begin{theorem}\label{pieces}
+With $k\ge1$ shared states, one private state on each side and $a,b<1$, the space of completions has at most $k^2+1$ connected
+components. Strictly positive rational inputs attain the bound.
+\end{theorem}
+\begin{proof}
+In the usual topology on the entries, \eqref{joint} and its inverse
+$M\mapsto(r,s)$ are continuous. In the corner case
+the feasible set contracts to the corner if nonempty. For $m=0<RS$
+it consists of at most two intervals on the axes. Otherwise move each
+feasible pair in a straight line to
+\[
+    \left(t,\frac{m}{t}\right),\qquad t=\max\left(r,\frac{m}{S}\right).
+\]
+Both coordinates only increase and their product stays at most $m$.
+By monotonicity of $D$ we stay in the feasible set. This motion is
+continuous and fixes the surviving part of the hyperbola. Each point can
+therefore be joined to that part, and a path or a connected set joining
+two of its pieces would project to one on the hyperbola. Hence the number
+of components is exactly the number of surviving intervals, allowing
+singletons. By \eqref{quad} it is at most $k^2+1$.
+
+To attain the bound, give each quadratic a double root,
+then split all the double roots at once. Set $a=b=m=\frac{1}{4}$.
+Index rows and columns from $0$ to $k-1$. Choose a rational $w>1$
+close to $1$, and put
+\[
+ d=\frac{1}{k}\sum_j w^{2j},\quad x_i=d\,w^{2ki},\quad y_j=\frac{w^{2j}}{d},
+ \qquad z_{ij}=\sqrt{m x_i y_j}=\frac{1}{2} w^{ki+j}.
+\]
+Take $v_j=\frac{1}{k}$, $u_j=y_jv_j$, $f_i=x_i c_i$ and set
+\[
+ T_{ij}=\frac{c_i v_j}{1-m}
+   \bigl(x_i+y_j-2z_{ij}-\varepsilon\bigr),
+\]
+choosing $c_i$ to give each row sum one. At $w=1,\ \varepsilon=0$
+we have $c_i=f_i=\frac{3}{4}$ and $T_{ij}=\frac{1}{k}$, so both prescribed
+matrices are strictly positive. This persists nearby. Also $R,S$ tend
+to $1$, so all the distinct $z_{ij}$ lie in the interior of $[\frac{m}{S},R]$.
+
+Divide \eqref{quad} by $c_i v_j$. What remains is simply
+\[
+                    (r-z_{ij})^2\ge\varepsilon r .
+\]
+For fixed $w$ as above take a sufficiently small positive rational
+$\varepsilon$. The $k^2$ forbidden intervals are disjoint, with their
+closures inside the test interval. Thus there are exactly $k^2+1$ components.
+\end{proof}
+
+\begin{center}
+\gaps
+\end{center}
+\noindent
+Here $k=2$, $w=\frac{11}{10}$ and $\varepsilon=\frac{1}{2500}$. The arcs span the four open gaps.
+The five black intervals give five different components. Successive
+centers are at least $\frac{1}{20}$ apart. Since $r<1$, each forbidden
+point is less than $\frac{1}{50}$ from its center.
+
+\medskip
+{\small\noindent\textit{AI acknowledgment.}\enspace GPT 6.3 was of some use in developing some non-trivial amounts of this paper.\par}
+\begin{thebibliography}{HPC}
+\bibitem{HPC} D. Hoffman, C. Prakash and S. Chattopadhyay,
+\href{https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf\#page=44}{\emph{Traces of Consciousness}},
+5 September 2025, Appendix A.4, pp.~43--45.
+\bibitem{HP} D. Hoffman and C. Prakash,
+\href{https://www.youtube.com/watch?v=YnfaT5APPB0\&t=3416s}{\emph{A multiscale logic of collective intelligence}},
+discussion at 56:56.
+\bibitem{JS} C. R. Johnson and R. L. Smith,
+\href{https://doi.org/10.1016/0024-3795(95)00429-7}{\emph{The completion problem for $M$-matrices and inverse $M$-matrices}},
+Linear Algebra Appl. \textbf{241--243} (1996), 655--667.
+\bibitem{M} C. D. Meyer,
+\href{https://doi.org/10.1137/1031050}{\emph{Stochastic complementation, uncoupling Markov chains, and the theory of nearly reducible systems}},
+SIAM Rev. \textbf{31} (1989), 240--272.
+\bibitem{T} A. Tarski,
+\href{https://www.jstor.org/stable/jj.8501420}{\emph{A Decision Method for Elementary Algebra and Geometry}},
+2nd ed., University of California Press, 1951.
+\end{thebibliography}
+\end{document}
