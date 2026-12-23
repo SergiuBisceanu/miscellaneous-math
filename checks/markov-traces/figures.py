@@ -68,6 +68,39 @@ def threshold():
     print("Record, weighted graph and three threshold panels verified.")
 
 
+def inverse2(A):
+    (a, b), (c, d) = A
+    det = a*d - b*c
+    assert det
+    return [[d/det, -b/det], [-c/det, a/det]]
+
+
+def three_records():
+    """Equations (26)–(29), the weighted circulation and the grounded inverse."""
+    w = [F(1), F(2), F(1)]
+    for t in (F(i, 20) for i in range(-10, 11)):
+        d = 4 + 2*t*t
+        M = [[entry/d for entry in row] for row in [
+            [1+2*t*t, 2*(1+t), 1-2*t],
+            [1-t, 2+2*t*t, 1+t],
+            [1+2*t, 2*(1-t), 1+2*t*t]]]
+        stochastic(M, strict=abs(t) < F(1, 2))
+        if not t:
+            assert M == [[F(1, 4), F(1, 2), F(1, 4)]]*3
+        for i in range(3):
+            assert sum(w[j]*M[j][i] for j in range(3)) == w[i]
+            j = (i+1) % 3
+            assert w[i]*M[i][j] - w[j]*M[j][i] == 4*t/d
+            assert erase(M, i) == [[w[k]/(4-w[i]) for k in range(3) if k != i]]*2
+            a, b = [w[i]/(w[i]+w[k]) for k in range(3) if k != i]
+            assert a*b/(a+b-a*b) == w[i]/4
+        H = [[w[i]*((i == j)-M[i][j]) for j in range(3)] for i in range(3)]
+        G = inverse2([row[:2] for row in H[:2]])
+        assert G == [[2, 1+t], [1-t, F(3, 2)]]
+        assert G[0][0]+G[1][1]-G[0][1]-G[1][0] == F(3, 2)
+    print("Three pair traces, overlap mass, circulation and inverse verified.")
+
+
 def gaps():
     k, w, eps = 2, F(11,10), F(1,2500)
     m = F(1,4)
@@ -105,4 +138,5 @@ def gaps():
 
 if __name__ == "__main__":
     threshold()
+    three_records()
     gaps()

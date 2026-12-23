@@ -95,3 +95,17 @@
  \fill (\lo,0) circle (1.7pt) node[below=4pt] {$\frac{m}{S}$};
  \fill (\hi,0) circle (1.7pt) node[below=4pt] {$R$};
 \end{tikzpicture}}
+
+% Antisymmetric stationary flow for the family with three prescribed traces.
+\newcommand{\circulation}{%
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,>=stealth,
+ every node/.style={inner sep=1pt,font=\small}]
+ \coordinate (a) at (-53,-23); \coordinate (b) at (0,30);
+ \coordinate (c) at (53,-23);
+ \fill[black,opacity=.055] (a)--(b)--(c)--cycle;
+ \foreach \p/\q in {a/b,b/c,c/a}{
+   \draw[->,crimson,shorten >=10pt,shorten <=10pt,line width=1.1pt] (\p)--(\q);}
+ \foreach \p/\l in {a/1,b/2,c/3}
+   \node[circle,fill=black,text=white,minimum size=16pt] at (\p) {$\l$};
+ \node[text=crimson] at (0,-5) {$\displaystyle\frac{4t}{d}$};
+\end{tikzpicture}}

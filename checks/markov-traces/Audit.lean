@@ -15,6 +15,25 @@ import Lean.Util.CollectAxioms
 #print axioms MarkovTraces.FirstReturn.Kernel.Completion.stochastic
 #print axioms MarkovTraces.FirstReturn.Kernel.join_in_class_iff_unique_completion
 #print axioms MarkovTraces.Single.exists_singleton_completion
+#print axioms MarkovTraces.Blocks.HasTraces.stationary_restrict
+#print axioms MarkovTraces.Blocks.HasTraces.stationary_iff
+#print axioms MarkovTraces.Blocks.HasTraces.stationary_glue
+#print axioms MarkovTraces.Blocks.overlap_mass
+#print axioms MarkovTraces.Three.stochastic
+#print axioms MarkovTraces.Three.positive
+#print axioms MarkovTraces.Three.stationary
+#print axioms MarkovTraces.Three.pair_trace
+#print axioms MarkovTraces.Three.injective
+#print axioms MarkovTraces.Green.pairs_iff_skew
+#print axioms MarkovTraces.Green.reconstruct
+#print axioms MarkovTraces.Green.schur_projection
+#print axioms MarkovTraces.Green.grounded_inverse
+#print axioms MarkovTraces.Green.invert_two
+#print axioms MarkovTraces.Green.two_family
+#print axioms MarkovTraces.Green.admissible
+#print axioms MarkovTraces.Skew.count
+#print axioms MarkovTraces.Skew.invisible
+#print axioms MarkovTraces.Skew.invisible_triples
 #print axioms MarkovTraces.Blocks.hasTraces_iff_eq_assemble
 #print axioms MarkovTraces.Blocks.stochastic_extension_iff
 #print axioms MarkovTraces.Blocks.reconstruction_with_returns
@@ -59,6 +78,25 @@ run_cmd do
       `MarkovTraces.FirstReturn.Kernel.Completion.stochastic,
       `MarkovTraces.FirstReturn.Kernel.join_in_class_iff_unique_completion,
       `MarkovTraces.Single.exists_singleton_completion,
+      `MarkovTraces.Blocks.HasTraces.stationary_restrict,
+      `MarkovTraces.Blocks.HasTraces.stationary_iff,
+      `MarkovTraces.Blocks.HasTraces.stationary_glue,
+      `MarkovTraces.Blocks.overlap_mass,
+      `MarkovTraces.Three.stochastic,
+      `MarkovTraces.Three.positive,
+      `MarkovTraces.Three.stationary,
+      `MarkovTraces.Three.pair_trace,
+      `MarkovTraces.Three.injective,
+      `MarkovTraces.Green.pairs_iff_skew,
+      `MarkovTraces.Green.reconstruct,
+      `MarkovTraces.Green.schur_projection,
+      `MarkovTraces.Green.grounded_inverse,
+      `MarkovTraces.Green.invert_two,
+      `MarkovTraces.Green.two_family,
+      `MarkovTraces.Green.admissible,
+      `MarkovTraces.Skew.count,
+      `MarkovTraces.Skew.invisible,
+      `MarkovTraces.Skew.invisible_triples,
       `MarkovTraces.Blocks.hasTraces_iff_eq_assemble,
       `MarkovTraces.Blocks.stochastic_extension_iff,
       `MarkovTraces.Blocks.reconstruction_with_returns,

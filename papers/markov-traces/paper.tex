@@ -22,7 +22,7 @@
 \input{figures.tex}
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
-\title{When do two Markov traces have a common extension?}
+\title{Common extensions of Markov traces}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
 \begin{document}
@@ -33,7 +33,8 @@ Two strictly positive reversible chains can have the same trace on their common 
 still have no common extension. We give a sharp four-state example and
 parametrize all extensions. With one nonabsorbing private state on each side and $k$
 common states, the space of extensions has at most $k^2+1$ components.
-The bound is sharp.
+The bound is sharp. The three pairwise traces in the example of Hoffman,
+Prakash and Chattopadhyay leave exactly one free parameter.
 \end{abstract}
 \maketitle
 
@@ -44,25 +45,24 @@ the same string, including the two $2$'s at the end.
 \begin{center}\records\end{center}
 For finite strings this is the only test. Between consecutive common
 letters put back the missing $x$'s and $y$'s in any order.
-Do the same at the ends. What if we are given the transition probabilities
-of two Markov chains instead of two strings?
+Do the same at the ends. For Markov chains there is an obstruction.
+An excursion that we erase in one record may already cost more than
+the other record allows.
 
 Let $P$ be a transition matrix. Start in $A$ and take at least one step.
 The distribution of the next visit to $A$ gives a row of the \emph{trace}
 $\Tr_A P$. For instance, a step from $1$ to $2$ in the first record
-may stand for $1,y,y,2$ in the original chain. Hoffman, Prakash and
-Chattopadhyay \cite[Remark 4.10]{HPC} ask whether, for chains $K,L$ on
-finite labelled sets $A,B$, agreement on $O=A\cap B$,
+may stand for $1,y,y,2$ in the original chain. For chains $K,L$ on finite labelled sets $A,B$, a \emph{completion}
+is a chain $M$ on $A\cup B$ with $\Tr_A M=K$ and $\Tr_B M=L$.
+Erasing in stages gives the necessary condition
 \[
-                 \Tr_O K=\Tr_O L,
+           \Tr_O K=\Tr_O L,\qquad O=A\cap B.
 \]
-suffices for a chain $M$ on $A\cup B$ with $\Tr_A M=K$ and $\Tr_B M=L$.
-They also ask whether such an $M$, which we call a \emph{completion}, is unique.
-
-Both answers are no. We can even keep the common trace fixed while the
-number of completions changes from zero to one to infinity. Although
-both inputs below are reversible, we put no such restriction on the
-completion.
+Hoffman, Prakash and Chattopadhyay \cite[Remark 4.10]{HPC} raise the
+problems of existence and uniqueness under this condition. Neither is
+guaranteed. With the common trace held fixed, the number of completions
+can go from zero to one to infinity. We allow arbitrary completions
+even though both inputs below are reversible.
 
 \principalresult
 \begin{theorem}\label{threshold}
@@ -88,12 +88,12 @@ $h=\frac{1}{9}$, and a two-parameter family of strictly positive completions for
 The weights $(1,1,\frac{1}{1-h})$ give detailed balance for either chain.
 When the first chain leaves $x$, the odds of $1$ against $2$
 are two to one. Thus the chance of seeing $2$ next from $1$ after erasing $x$ is
-$\frac{5}{72}+\frac{2}{3}\cdot \frac{1}{3}=\frac{7}{24}$. From $2$ to $1$ we get the same answer.
+$\frac{5}{72}+\frac{2}{3}\cdot \frac{1}{3}=\frac{7}{24}$. The reverse probability is the same.
 The second matrix exchanges the labels $1,2$, so both give
 \[
                      T=\frac{1}{24}\begin{pmatrix}17&7\\7&17\end{pmatrix}.
 \]
-Where can $h$ enter the answer if it has disappeared from $T$?
+The trace has forgotten $h$. The cost of a round trip will bring it back.
 
 \medskip
 {\small\noindent
@@ -210,9 +210,9 @@ $\displaystyle\renewcommand{\arraystretch}{1.48} M_*=\begin{pmatrix}
 \end{center}
 Choose an incident edge by weight, counting a loop once. The totals are
 eight at $1,2$ and nine at $x,y$. Neither $x$ nor $y$ has a loop, yet
-each observer sees one with probability $\bigl(\frac{3}{9}\bigr)^2=\frac{1}{9}$.
+each record shows one with probability $\bigl(\frac{3}{9}\bigr)^2=\frac{1}{9}$.
 
-\par\medskip\noindent\emph{Could extra states help?}\enspace
+\par\medskip\noindent\emph{Extra states.}\enspace
 Suppose $K,L$ are both traces of a chain $N$ on a larger set. From a state of $A$ a return to $A$ is certain, since $K$ is stochastic, and likewise for $B$. Thus $\Tr_{A\cup B} N$ is stochastic. Erasing in stages is the same as erasing at once \cite[Theorem 2.4]{HPC}, so it is a completion.
 
 Order kernels by $P\le Q$ if $P$ is a trace of $Q$. On the same labelled
@@ -232,7 +232,7 @@ states, both rows of $T$ equal to
 $u=v=(\frac{1}{2},\frac{1}{2})$, $c=f=(\frac{1}{4},\frac{1}{4})^\top$ and $a=b=\frac{1}{2}$.
 Both $(0,0)$ and $(\frac{1}{2},\frac{1}{2})$ pass \eqref{tests}.
 
-\par\medskip\noindent\emph{Why four states?}\enspace
+\par\medskip\noindent\emph{Minimality.}\enspace
 Suppose the chains share just one state $o$ and both return to it
 almost surely from every private state. Let $p\ge q$ be their respective
 probabilities of leaving $o$. Start with the first chain.
@@ -255,6 +255,92 @@ From $o$ go to $x$ with probability $p$ and otherwise stay. After leaving
 $o$, alternate $x,y$ forever. Both records see absorption.
 
 \newpage
+\section{Stationary mass and the three records of Hoffman, Prakash and Chattopadhyay}
+The stationary mass of the overlap, proposed in \cite[p.~32]{HPC}, can
+be read off before finding any completion. Suppose $K,L$ are irreducible, $O\ne\varnothing$ and a completion
+exists. Write $\pi_K,\pi_L$ for the stationary probabilities and put
+$\alpha=\pi_K(O)$ and $\beta=\pi_L(O)$. All completions have the
+\emph{same} stationary law $\pi$, with
+\[
+             \pi(O)=\frac{\alpha\beta}{\alpha+\beta-\alpha\beta}.
+\]
+Indeed, every path in either record lifts to a path in the completion.
+The records share a state, so the completion is irreducible.
+Stationary weights restrict under tracing \cite[Theorem 3.9]{HPC}.
+Give $O$ mass one. The weights on $A,B$ are now fixed, namely
+$\frac{1}{\alpha}\pi_K$ and $\frac{1}{\beta}\pi_L$.
+Their total mass on the union is $\frac{1}{\alpha}+\frac{1}{\beta}-1$.
+Normalizing proves the formula. Thus the proposed mass of the meet
+makes sense even among incomparable minimal upper bounds.
+
+\lead{Three records}
+In \cite[(26)--(29)]{HPC} the chain on $1,2,3$ has every row equal to
+$\frac{1}{4}(1,2,1)$. Its three two-state traces have constant rows
+$\bigl(\frac{1}{3},\frac{2}{3}\bigr)$,
+$\bigl(\frac{1}{2},\frac{1}{2}\bigr)$,
+$\bigl(\frac{2}{3},\frac{1}{3}\bigr)$, respectively, in the orders
+$12,13,23$. Even \emph{all three} leave the following freedom.
+For $|t|\le\frac{1}{2}$ put $d=4+2t^2$ and take
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}c@{}}
+$\displaystyle M_t=\frac{1}{d}
+\begin{pmatrix}
+ 1+2t^2&2(1+t)&1-2t\\
+ 1-t&2+2t^2&1+t\\
+ 1+2t&2(1-t)&1+2t^2
+\end{pmatrix}$ &
+\raisebox{-.45\height}{\circulation}
+\end{tabular}
+\end{center}
+\noindent
+The arrows give the signed net flow for the stationary weights $(1,2,1)$.
+Only the original chain $M_0$ is reversible. Erasing $3$, for instance,
+gives the transition from $1$ to $2$ with probability
+\[
+ \frac{2(1+t)}{d}+\frac{1-2t}{d}\cdot\frac{2(1-t)}{3}
+ =\frac{2}{3}.
+\]
+All three records are unchanged. Within the traces of $M_0$, any two
+have join $M_0$ by \cite[Theorem 4.12]{HPC}. In the full order no two
+have a join.
+
+\lead{The missing parameter}
+Fix stationary weights $w$ for an irreducible chain $M$.
+In $H=\operatorname{diag}(w)(I-M)$ delete row and column $o$.
+Call the inverse $G$ and write $e_o=0$ in the remaining coordinates.
+Let $\rho_{ij}$ be the chance, from $i$, of visiting $j$ before returning
+to $i$. For $i\ne j$,
+\[
+ (e_i-e_j)^\top G(e_i-e_j)=\frac{1}{w_i \rho_{ij}} .
+\]
+Indeed, solve $Hf=\delta_i-\delta_j$ with $f_o=0$. The left side is
+$f_i-f_j$. Eliminating the other states by first return leaves
+$w_i\rho_{ij}(f_i-f_j)=1$. This is the potential calculation of
+Doyle and Steiner \cite{DS}. Pair traces give $w$ up to scale by $w_i\rho_{ij}=w_j\rho_{ji}$. They then give precisely the
+symmetric part of $G$, first its diagonal by taking $j=o$, then the
+sums $G_{ij}+G_{ji}$.
+
+In the example $o=3$ and $w=(1,2,1)$ give
+$G_{11}=2$, $G_{22}=\frac{3}{2}$ and $G_{12}+G_{21}=2$.
+Set $G_{12}=1+t$. Invert and restore the missing row and column
+using the zero row and column sums of $H$. This gives exactly $M_t$, with nonnegativity
+equivalent to $|t|\le\frac{1}{2}$.
+
+For $n\ge3$ states the $\binom{n-1}{2}$ triples containing $o$ recover
+$M$ completely. The same inverse on $o,i,j$, using the common weights,
+is the principal block of $G$ on $i,j$, by the Schur complement identity.
+Together these blocks give every entry.
+
+The count is sharp, even given every pair. For strictly positive $M$,
+any small skew-symmetric perturbation of $G$ still gives a positive
+chain after inversion and restoration of the zero sums.
+There are $\binom{n-1}{2}$ free entries. A triple $a,b,c$ sees only
+one linear combination of them. Indeed, grounding at $c$ gives
+$V^\top G V$ with columns of $V$ equal to $e_a-e_c,e_b-e_c$,
+by the same calculation with sources $\delta_a-\delta_c,\delta_b-\delta_c$. Its skew part
+has just one free entry. Fewer triples therefore leave a nonzero
+perturbation invisible.
+\newpage
 \section{Reconstruction in arbitrary size}
 We now let $X=A\setminus O$ and $Y=B\setminus O$ have arbitrary size.
 Assume first that each input hits $O$ almost surely from every private
@@ -263,8 +349,9 @@ state, as for finite irreducible chains with $O\ne\varnothing$. Write
  K=\begin{pmatrix}D_K&C\\ E&A_0\end{pmatrix},\qquad
  L=\begin{pmatrix}D_L&F\\ G&B_0\end{pmatrix}
 \]
-in the orders $(O,X)$ and $(O,Y)$. The rows of $u,v$ below give the first
-state seen in $O$ from each starting state in $X,Y$. The common trace is
+in the orders $(O,X)$ and $(O,Y)$. In the notation of \cite[(A50)]{HPC},
+$(A_0,E,C,B_0)=(A,B,C,H)$. The rows of $u,v$ give the entrance laws on
+$O$ from $X,Y$. The common trace is
 \[
  u=(I-A_0)^{-1}E,\qquad v=(I-B_0)^{-1}G,\qquad
  T=D_K+Cu=D_L+Fv.
@@ -274,7 +361,7 @@ From $x$, the probability of taking $n$ steps within $X$ and then entering
 $O$ at $j$ is $(A_0^n E)_{xj}$. Summing gives $u$.
 This is the usual stochastic complement calculation \cite{M}.
 
-What is missing from the two records? On leaving $X$ for the first time,
+On leaving $X$ for the first time,
 the chain can go straight to $O$ or enter $Y$. Let $R_{xy}$ be the
 probability that this first exit from $X$, starting at $x$, lands at $y$.
 Define $S_{yx}$ in reverse. Each arrow out of a private set in the
@@ -302,7 +389,7 @@ Keep the following matrix if all its entries are nonnegative.
  Q(v-Su)&QS&I-Q
  \end{pmatrix}.
 \end{equation}
-This gives every completion exactly once.
+This gives every completion once. The $R,S$ of \cite[(A53)]{HPC} are our $PR,QS$.
 \end{theorem}
 
 \begin{proof}
@@ -338,7 +425,7 @@ Finally $R=P^{-1}M_{XY}$ and $S=Q^{-1}M_{YX}$ recover the parameters.
 
 \newpage
 \section{Closed classes and a finite test}
-\emph{What if the chain never comes back?}\enspace
+\emph{Missing returns.}\enspace
 A chain going from $1$ to an absorbing $2$ has trace $[0]$ on
 $\{1\}$. A missing return contributes zero mass. Thus the assertion of
 equality in \cite[(A36)]{HPC} needs a return hypothesis.
@@ -432,10 +519,9 @@ decrease, by monotonicity.
 
 
 \newpage
-\section{How many pieces?}
-Can we pass continuously from one completion to another while keeping
-both records fixed? Already with a single private state on each side, arbitrarily
-many separate pieces can occur.
+\section{The sharp component bound}
+Even with only one private state on each side, the space of completions
+can break into arbitrarily many connected components.
 
 \principalresult
 \begin{theorem}\label{pieces}
@@ -498,6 +584,9 @@ point is less than $\frac{1}{50}$ from its center.
 \medskip
 {\small\noindent\textit{AI acknowledgment.}\enspace GPT 6.3 was of some use in developing some non-trivial amounts of this paper.\par}
 \begin{thebibliography}{HPC}
+\bibitem{DS} P. G. Doyle and J. Steiner,
+\href{https://arxiv.org/abs/1107.2612}{\emph{Commuting time geometry of ergodic Markov chains}},
+arXiv:1107.2612, \S\S8--9.
 \bibitem{HPC} D. Hoffman, C. Prakash and S. Chattopadhyay,
 \href{https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf\#page=44}{\emph{Traces of Consciousness}},
 5 September 2025, Appendix A.4, pp.~43--45.
