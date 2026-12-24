@@ -6,7 +6,8 @@ from itertools import product
 def erase(P, i):
     """Sum the geometric series for each possible passage through state i."""
     keep = [k for k in range(len(P)) if k != i]
-    assert P[i][i] < 1
+    if P[i][i] == 1:  # Paths entering an absorbing state never return.
+        return [[P[a][b] for b in keep] for a in keep]
     return [[P[a][b] + P[a][i] * P[i][b] / (1 - P[i][i])
              for b in keep] for a in keep]
 
@@ -34,12 +35,16 @@ def complete(T, c, f, u, v, h, r, s):
 
 
 def threshold():
-    path = "1xxy2y1yx2yx2"
-    assert path.replace("y", "") == "1xx21x2x2"
-    assert path.replace("x", "") == "1y2y1y2y2"
-    assert path.replace("x", "").replace("y", "") == "12122"
+    for path in ("1xxy2y1yx2yx2", "1xyx2y1yx2yx2"):
+        assert path.replace("y", "") == "1xx21x2x2"
+        assert path.replace("x", "") == "1y2y1y2y2"
+        assert path.replace("x", "").replace("y", "") == "12122"
     W = [[2, 0, 5, 1], [0, 2, 1, 5], [5, 1, 0, 3], [1, 5, 3, 0]]
     star = [[F(w, sum(row)) for w in row] for row in W]
+    for i, j in ((2, 3), (3, 2)):
+        trace = erase(star, j)
+        assert trace[0][1] == star[0][j]*star[j][1] == F(5, 72)
+        assert trace[2][2] == star[i][j]*star[j][i] == F(1, 9)
     T = [[F(17, 24), F(7, 24)], [F(7, 24), F(17, 24)]]
     u = [F(2, 3), F(1, 3)]
     v = u[::-1]
@@ -55,9 +60,12 @@ def threshold():
         count = 0
         for r, s in product((F(i, 60) for i in range(31)), repeat=2):
             M = complete(T, u, v, u, v, h, r, s)
-            outline = 32*min(r,s) + 8*max(r,s) >= 11 + 21*r*s
-            assert (min(map(min, M)) >= 0) == (outline and r*s <= h)
-            if outline and r*s <= h:
+            z = r*s
+            outline = 32*min(r,s) + 8*max(r,s) >= 11 + 21*z
+            assert (min(map(min, M[:2])) >= 0) == outline
+            assert M[2][2] == M[3][3] == (h-z)/(1-z)
+            assert (min(map(min, M)) >= 0) == (outline and z <= h)
+            if outline and z <= h:
                 stochastic(M)
                 assert erase(M, 3) == K and erase(M, 2) == L
                 if h == F(1, 9):
@@ -65,7 +73,32 @@ def threshold():
                 count += 1
         counts.append(count)
     assert counts[:2] == [0, 1] and counts[2] > 1
-    print("Record, weighted graph and three threshold panels verified.")
+    # On z = 3/20 the two boundary arcs meet the cut at swapped pairs.
+    # On the half r <= s, multiplying the boundary slack by r gives
+    # a quadratic strictly increasing from r = 2h up to r = sqrt(h).
+    h, tol = F(3, 20), F(1, 10**17)
+    r, s = F(".32778229806895864"), F(".4576208077241654")
+    lo, hi = max(r-tol, h/(s+tol)), min(r+tol, h/(s-tol))
+    assert 2*h < lo < hi and hi**2 < h and 64*(2*h) > 11 + 21*h
+    assert 32*lo**2-(11+21*h)*lo+8*h < 0 < 32*hi**2-(11+21*h)*hi+8*h
+    print("Both paths, weighted graph, loop surface and threshold cuts verified.")
+
+
+def closed_class():
+    # Both chains have o -> x. The proposed exits solve the linear equations
+    # in both, but R = 1 is spurious when x and y are absorbing.
+    to_x, to_y = [F(0), F(1), F(0)], [F(0), F(0), F(1)]
+    target = [[0, 1], [0, 1]]
+    for M, S in (([to_x, to_x, to_y], 0), ([to_x, to_y, to_x], 1)):
+        stochastic(M)
+        P, Q = 1-M[1][1], 1-M[2][2]
+        p, q, R = M[0][1], M[0][2], 1
+        assert P*R == M[1][2] and Q*S == M[2][1]
+        assert P*(1-R*S) == Q*(1-S*R) == 0
+        assert p+q*S == q+p*R == 1
+        assert erase(M, 2) == target
+        assert erase(M, 1) == (target if S else [[0, 0], [0, 1]])
+    print("Spurious and actual exit laws distinguished by erasure.")
 
 
 def inverse2(A):
@@ -119,6 +152,11 @@ def gaps():
         stochastic(P, strict=True)
         assert erase(P, 2) == T
     R, S = min(x+y), 1/max(x+y)
+    for i, j in product(range(k), repeat=2):
+        for t, P in ((x[i], K), (y[j], L)):
+            value = (t-z[k*i+j])**2-eps*t
+            assert t >= R and value > 0
+            assert (1-m)*P[i][j]*t == c[i]*v[j]*value
     assert abs(m/S-F(".404457625")) < F(1,10**9)
     assert abs(R-F(".904977376")) < F(1,10**9)
     delta = F(1,50)
@@ -138,5 +176,6 @@ def gaps():
 
 if __name__ == "__main__":
     threshold()
+    closed_class()
     three_records()
     gaps()

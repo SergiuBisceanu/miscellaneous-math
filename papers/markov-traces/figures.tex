@@ -4,16 +4,16 @@
  every node/.style={inner sep=1pt,font=\small}]
  \foreach \x in {0,4,6,9,12}{
    \fill[black,opacity=.055,rounded corners=3pt] (\x-.27,-.55) rectangle (\x+.27,3.55);}
- \foreach \y/\name in {3/{\text{chain}},2/{\text{first record}},1/{\text{second record}},0/{\text{both}}}{
+ \foreach \y/\name in {3/{\text{chain}},2/{\text{my record}},1/{\text{your record}},0/{\text{common}}}{
   \node[anchor=east] at (-.58,\y) {$\name$};
   \draw[black!32,line width=.47pt] (0,\y)--(12,\y);}
  \foreach \x/\state in {0/1,4/2,6/1,9/2,12/2}{
   \foreach \y in {0,1,2,3}{
    \node[circle,fill=black,text=white,minimum size=12pt,font=\footnotesize] at (\x,\y) {$\state$};}}
- \foreach \x in {1,2,8,11}{
+ \foreach \x in {1,3,8,11}{
   \foreach \y in {2,3}{
    \node[circle,fill=white,draw=crimson,text=crimson,line width=.9pt,minimum size=12pt] at (\x,\y) {$x$};}}
- \foreach \x in {3,5,7,10}{
+ \foreach \x in {2,5,7,10}{
   \foreach \y in {1,3}{
    \node[circle,fill=white,draw=black,line width=.7pt,minimum size=12pt] at (\x,\y) {$y$};}}
 \end{tikzpicture}}
@@ -25,11 +25,11 @@
  \def\wedgepath{(.5,.5) -- plot[domain=.5:.333333,samples=42,variable=\t]
    (\t,{(11-8*\t)/(32-21*\t)}) --
    plot[domain=.333333:.5,samples=42,variable=\t] ({(11-8*\t)/(32-21*\t)},\t) --cycle}
- \path[fill=black,fill opacity=.105] \wedgepath;
+ \path[fill=folioteal!16] \wedgepath;
  \ifnum#4=2\relax
   \begin{scope}
    \clip \wedgepath;
-   \path[fill=crimson,fill opacity=.85] (.2,.2) -- (.2,.5) --
+   \path[fill=crimson,fill opacity=.80] (.2,.2) -- (.2,.5) --
      plot[domain=#2:#3,samples=120,variable=\t] (\t,{#1/\t})--(.5,.2)--cycle;
   \end{scope}
  \fi
@@ -109,3 +109,79 @@
    \node[circle,fill=black,text=white,minimum size=16pt] at (\p) {$\l$};
  \node[text=crimson] at (0,-5) {$\displaystyle\frac{4t}{d}$};
 \end{tikzpicture}}
+
+% Axonometric views of the graph z = rs. Along a ruled line r = t or
+% s = t the graph is a straight segment. Both curved edges use the
+% same boundary g(t) = (11-8t)/(32-21t) as the plan views below.
+\newcommand{\liftplot}[2]{%
+\begin{tikzpicture}[x={(233pt,87pt)},y={(-197pt,107pt)},z={(0pt,323pt)},
+ line join=round,line cap=round,>=stealth,
+ every node/.style={inner sep=1pt,font=\footnotesize},
+ declare function={g(\t)=(11-8*\t)/(32-21*\t);}]
+ \def\sheet{(.5,.5,.25) -- plot[domain=.5:.333333,samples=27,variable=\t]
+     (\t,{g(\t)},{\t*g(\t)}) --
+     plot[domain=.333333:.5,samples=27,variable=\t] ({g(\t)},\t,{\t*g(\t)}) --cycle}
+ \def\basepatch{(.5,.5,0) -- plot[domain=.5:.333333,samples=27,variable=\t]
+     (\t,{g(\t)},0) --
+     plot[domain=.333333:.5,samples=27,variable=\t] ({g(\t)},\t,0) --cycle}
+ % The projected domain and the four verticals give common depth cues.
+ \path[fill=black!3,draw=black!38,line width=.42pt]
+   (.2,.2,0)--(.5,.2,0)--(.5,.5,0)--(.2,.5,0)--cycle;
+ \foreach \t in {.3,.4}{
+   \draw[black!14,line width=.35pt] (\t,.2,0)--(\t,.5,0) (.2,\t,0)--(.5,\t,0);}
+ \path[fill=folioteal!14,draw=folioteal!52!black,line width=.52pt] \basepatch;
+ \draw[black!45,densely dotted] (.5,.5,0)--(.5,.5,.25)
+   (.5,{14/43},0)--(.5,{14/43},{7/43})
+   ({14/43},.5,0)--({14/43},.5,{7/43});
+ \foreach \r/\s in {.2/.2,.2/.5,.5/.2}{
+  \draw[black!29,line width=.38pt] (\r,\s,0)--(\r,\s,#1);}
+ \draw[black!70,->,line width=.55pt] (.2,.2,0)--(.508,.2,0) node[below=4pt,text=black] {$r$};
+ \draw[black!70,->,line width=.55pt] (.2,.2,0)--(.2,.508,0) node[below=4pt,text=black] {$s$};
+ % Draw the rear of the moving plane first.
+ \fill[crimson!11,opacity=.83] (.2,.2,#1)--(.5,.2,#1)--(.5,.5,#1)--(.2,.5,#1)--cycle;
+ \draw[crimson!65,line width=.54pt] (.5,.2,#1)--(.5,.5,#1)--(.2,.5,#1);
+ \draw[black!60,densely dashed,line width=.5pt] (.333333,.333333,0)--(.333333,.333333,.111111);
+ \shade[bottom color=folioteal!17,top color=folioteal!65] \sheet;
+ \ifnum#2=2\relax
+   % Here h = .15. The larger coordinate of the intersection is the
+   % smaller root of 8t^2 - (11+21h)t + 32h = 0.
+   \def\cut{.457620808}
+   \path[fill=crimson!67]
+      plot[domain=.333333:\cut,samples=24,variable=\t] (\t,{g(\t)},{\t*g(\t)}) --
+      plot[domain=\cut:.327782298,samples=34,variable=\t] (\t,{#1/\t},#1) --
+      plot[domain=\cut:.333333,samples=24,variable=\t] ({g(\t)},\t,{\t*g(\t)}) --cycle;
+ \fi
+ \foreach \t in {.34,.36,.38,.40,.42,.44,.46,.48}{
+   \draw[white,opacity=.93,line width=.41pt]
+     (\t,{g(\t)},{\t*g(\t)})--(\t,.5,{.5*\t})
+     ({g(\t)},\t,{\t*g(\t)})--(.5,\t,{.5*\t});}
+ \draw[folioteal!68!black,line width=.82pt] \sheet;
+ \draw[crimson!80,line width=.75pt] (.2,.5,#1)--(.2,.2,#1)--(.5,.2,#1);
+ % Vertical scale shared by the three cuts. The only labelled tick is
+ % the loop probability forced by the first contact.
+ \draw[->,black!65,line width=.54pt] (.2,.5,0)--(.2,.5,.206) node[above=1pt,text=black] {$z$};
+ \draw[black!65,line width=.55pt] (.2,.5,.111111) -- ++(-2.2pt,0pt)
+    node[left=1pt,text=black] {$\frac19$};
+ \fill[crimson] (.2,.5,#1) circle (1.45pt);
+ \node[above right=2.2pt,yshift=1pt,text=crimson] at (.2,.5,#1) {$h$};
+ \draw[folioteal!62!black,line width=.48pt] (.49,.46,{.49*.46}) -- ++(13pt,7pt)
+    -- ++(6pt,0pt) node[right=1pt] {$z=rs$};
+ \ifnum#2=1\relax
+   \filldraw[fill=crimson,draw=white,line width=.9pt] (.333333,.333333,.111111) circle (2.65pt);
+ \fi
+ \ifnum#2=2\relax
+   \draw[crimson!90!black,line width=1.15pt]
+     plot[domain=\cut:.327782298,samples=34,variable=\t] (\t,{#1/\t},#1);
+ \fi
+\end{tikzpicture}}
+
+\newcommand{\thresholdcolumn}[6]{%
+ \begin{minipage}[t]{.32\linewidth}\centering
+  \liftplot{#1}{#4}\par\vspace{7pt}
+  \thresholdplot{#1}{#2}{#3}{#4}{#5}\par
+  {\small\itshape #6\par}%
+ \end{minipage}}
+\newcommand{\triptych}{%
+ \thresholdcolumn{.0625}{.2}{.3125}{0}{\frac1{16}}{No completion}\hfill
+ \thresholdcolumn{.1111111111}{.222222}{.5}{1}{\frac19}{One completion}\hfill
+ \thresholdcolumn{.15}{.3}{.5}{2}{\frac3{20}}{A two-parameter family}}
