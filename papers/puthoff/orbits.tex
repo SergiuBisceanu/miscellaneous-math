@@ -1,0 +1,21 @@
+\begin{center}
+\begin{tikzpicture}[x=1.46cm,y=1.46cm,line cap=round,font=\small]
+\draw[diagramgray,dashed] (0,0) circle (1.19);
+\foreach \e/\rot/\inc/\clr in {.36/35/51/diagramgray,.54/140/33/diagramgray,.83/181/37/crimson,.72/-46/67/black}{
+\begin{scope}[rotate=\rot]
+\draw[\clr,semithick] ({-.595*\e},0) ellipse[x radius=.595,y radius={.595*sqrt(1-\e*\e)*cos(\inc)}];
+\end{scope}}
+\fill (0,0) circle (1.4pt);
+\draw[->,thin] (0,0)--(0,1.19) node[above] {$2$};
+\begin{scope}[shift={(2.2,-.77)},x=1.03cm,y=3cm]
+\fill[crimson!16] (2,0)--plot[domain=2:5.7,samples=60] (\x,{4*\x*\x*exp(-2*\x)})--(5.7,0)--cycle;
+\draw[->] (0,0)--(5.95,0) node[below] {$r$};
+\draw[->] (0,0)--(0,.705);
+\draw[thick] plot[domain=0:5.65,samples=71] (\x,{4*\x*\x*exp(-2*\x)});
+\draw[crimson] (2,0)--(2,{16*exp(-4)});
+\node[below] at (2,0) {$2$};
+\node[right] at (1.7,.53) {$4r^2e^{-2r}$};
+\draw[crimson,thin] (2.32,.08)--(3.2,.29) node[right] {$13e^{-4}$};
+\end{scope}
+\end{tikzpicture}\par\small\itshape Ellipses with $A=1$ seen in projection. The shaded probability lies outside every such orbit.
+\end{center}

@@ -1,0 +1,38 @@
+\newpage
+\section{More than two terminals}
+Suppose a connected region has several boundary components. One need no longer expect the field to trace a single plane section. Nevertheless the two-terminal test buys more than pairwise solutions.
+
+\begin{lemma}
+Prescribe constant data $(y_i,\phi_i)$ on each of finitely many smooth disjoint boundary components of a bounded connected region, with $y_i>0$. If every pair passes the test of Theorem~2, there is a unique regular electrostatic solution in the region.
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[x=1.00cm,y=.73cm,font=\small,line cap=round]
+\fill[crimson!9] (3.3,-.48) rectangle (4.72,2.55);
+\foreach \x/\y/\a/\b in {0/2/0/4.72,1/1/1.5/7.6,2/0/3.3/8.28}{
+ \draw[thin,diagramgray] (-.45,\y)--(8.7,\y);
+ \draw[thick] (\a,\y)--(\b,\y);
+ \draw[fill=white] (\a,\y) circle [radius=2pt] (\b,\y) circle [radius=2pt];
+ \fill ({(\a+\b)*.5},\y) circle [radius=1.5pt];
+ \node[left] at (-.5,\y) {$I_\x$};
+}
+\draw[crimson] (3.92,-.6)--(3.92,2.65) node[above] {$w$};
+\end{tikzpicture}\par
+\small\itshape The centres are voltages. The half-widths are reciprocal square roots of the indices.
+\end{center}
+
+\begin{proof}
+Put $I_i=(\phi_i-y_i,\phi_i+y_i)$. The largest left endpoint is smaller than the smallest right endpoint. Choose any $w$ between them. Then $S=y^2-(\phi-w)^2$ is strictly positive on the boundary. It remains so for any regular solution by the weighted minimum principle.
+
+Use $\psi=\phi-w$ in \S5, with $\gamma=1$. The boundary values
+\[
+  x_i=\arcsin((\phi_i-w)/y_i),\qquad
+  t_i=-\tfrac12\log\big(y_i^2-(\phi_i-w)^2\big)
+\]
+lie in a strip $|x_i|\le\theta<\pi/2$. Every solution stays in the strip. On $\{x>0\}$ the angle is subharmonic, and on $\{x<0\}$ it is superharmonic.
+
+Minimize \eqref{saddle} on the region with $\rho=0$, both traces prescribed and $|x|\le\theta$. The supremum over $t$ is bounded below uniformly by testing any fixed extension of the $t_i$. The direct method and the change $v=\sin x$ in \S9 apply verbatim, using the even extension of the clipped coefficient. The estimates in \S10 apply in the interior. At the boundary, subtract the constant trace and use boundary H\"older and cutoff estimates for the scale equation before the same bootstrap. Thus the extremizing pair yields a regular solution.
+
+For uniqueness, any regular solution maximizes in $t$ at fixed $x$. At fixed $t$ it minimizes in $v$, since the functional is convex in $v$ and its first variation vanishes. It must therefore minimize the supremum. Strictness in the differential and fixed trace determine $v$ uniquely, and the linear equation determines $t$.
+\end{proof}
+The pairwise test here is sufficient. The necessity proof with two electrodes used affine interpolation between just two boundary values.

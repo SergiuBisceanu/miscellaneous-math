@@ -1,0 +1,566 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=8.27in,paperheight=10.55in,top=.69in,bottom=.78in,footskip=28pt,left=.89in,right=.85in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{capacity}{Theorem 1}
+\newtheorem*{cell}{Theorem 2}
+\newtheorem*{orbit}{Theorem 3}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\di}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fig}[3]{\par\medskip\centerline{\includegraphics[width=#1\linewidth]{figures/#2.pdf}}%
+\smallskip{\centering\small\itshape #3\par}\medskip}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Three questions about charge and the vacuum}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\begin{abstract}
+We determine the infimum of the capacity of a connected conductor of given mass and charge in Puthoff's scalar theory. Above the transition $\alpha\tan\alpha=1$, the diameter diverges along every minimizing sequence at fixed mass and charge. An interval test decides the two-electrode problem and gives a sufficient criterion for any number of electrodes. In a separate question about hydrogen, the spatial ground state forces a deficit in the fourth momentum moment of any stationary Kepler ensemble.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+\section{Can one do better than a sphere?}
+Give each of these conductors the same mass and the same charge. Which one can be made smallest?
+\fig{.99}{bodies}{A sphere, a solid torus and two lobes joined by a wire. The curves mark sections.\\
+The wire is drawn thick enough to see. The three scales are independent.}
+
+I shall measure size by Newtonian capacity $C$, normalized to equal the radius of a ball. There is a range in which \emph{every} shape can tie the sphere. Above a critical ratio the third family beats every ball. Put the material source in the little lobe, let the lobe recede, and make the wire very thin.
+
+The question comes from the charged exterior in Puthoff and Little \cite[Appendix B]{PL}. Their proposed reduction of the optical index below one depends on where the body ends. We ask which exteriors can actually be filled in. Write mass and nonzero charge as lengths
+\[
+ a=GM/c^2,\qquad b=\frac{|Q|}{c^2}\sqrt{\frac{G}{4\pi\epsilon_0}},
+ \qquad q=a/b.
+\]
+Use the regular isolated electrostatic model of \S2, allowing nonnegative interior scalar density and an ideal surface charge. The conductor and its exterior are connected.
+
+\principalresult
+\begin{capacity}
+For $0<q<1$ put $\alpha=\arcsin q$. The exact infimum at fixed $a,b$ is
+\begin{equation}\label{min}
+  \inf \frac Cb=\min_{0<\theta\le\alpha} F_q(\theta),
+  \qquad F_q(\theta)=\frac{1+\sin^2\theta-2q\sin\theta}{\theta\cos\theta}.
+\end{equation}
+If $\alpha\tan\alpha\le1$, the minimum is $\cos\alpha/\alpha$ and every smooth shape can attain it after scaling. Otherwise the minimum is strictly smaller, occurs at a unique interior angle and is unattained. At fixed $a,b$ the diameter of every minimizing sequence then tends to infinity. For $q\ge1$ the infimum is zero.
+\end{capacity}
+
+For example, at $q=0.95$ a ball with spherical exterior requires $C/b\ge0.24915\ldots$ whereas connected bodies can approach $0.19967\ldots$.
+
+The critical ratio $q_*=0.758060\ldots$ belongs to this field equation and this class of sources. The model puts no upper bound on the material density and supplies no mechanical support for an ideal charged sheet.
+
+\newpage
+\section{Which part of the exterior can one reach?}
+In the preferred splitting of Puthoff \cite[(55)--(59), (69)]{P}, let $h$ denote the Euclidean metric on the oriented rest space $V$. Put $p=\log\sqrt K$. The optical spacetime metric and the flight time along a static optical path $\Gamma$ are
+\[
+  g=e^{-2p}c^2\di t\otimes\di t-e^{2p}h,\qquad
+  c\,\Delta t=\int_\Gamma e^{2p}\dd\ell_h .
+\]
+Thus $c/K$ is a coordinate speed. The local light speed measured with $g$ is $c$. The scalar theory has fewer degrees of freedom than Einstein gravity \cite{I}.
+
+We write $\di p(v)$ for the number the covector $\di p$ assigns to a vector $v$. The metric raises the empty slot, $\nabla p=(\di p)^\sharp$. The Hodge star $*$ turns a covector into an oriented flux through two slots,
+\[
+   (*\di p)(v,w)=\vol_h(\nabla p,v,w),\qquad
+   \di *\di p=(\Delta p)\,\vol_h .
+\]
+All stars, norms and contractions below use $h$ unless specified otherwise.
+
+In the action there is a useful cancellation. For $u=\log K$, the derivative terms of the scalar Lagrangian density are $\lambda(K_t^2/c^2-|\di u|^2)$, where $\lambda=c^4/(32\pi G)$ and $\di$ is spatial. Let $e$ be the derivative of the remaining density with respect to $u$ at fixed fields. Variation gives
+\[
+ -\Delta u+KK_{tt}/c^2=e/(2\lambda).
+\]
+In electrostatics $e=e_{\rm m}+\epsilon_0 K|\di\Phi|^2/2$. Choose the positive sign of charge, $\phi=\sqrt{4\pi G\epsilon_0}\,\Phi/c^2$, $y=e^{-p}$ and $\rho=e_{\rm m}/(4\lambda)$. Our equations are
+\begin{equation}\label{pde}
+ -\Delta p=y^{-2}|\di\phi|^2+\rho\quad\text{on }V,\qquad
+ \di(y^{-2}*\di\phi)=0\quad\text{off }D .
+\end{equation}
+The smooth bounded conductor $D$ includes its boundary. We impose $\phi=\beta$ throughout $D$. We take $\rho\ge0$ bounded, supported in $D$, the fields continuous and piecewise $C^2$, $p$ globally $C^1$, $y>0$. Normal electric displacement may jump. With $r$ the distance to a fixed origin, $(p,\phi)=(a,b)/r+o(r^{-1})$ at infinity, differentiably to first order. This defines the mass parameter.
+
+By the minimum principle $p\ge0$, strictly for $b>0$. Hence $K<1$ is inaccessible. For the spherical exterior in \cite[(B6)]{PL} one can say just where the obstruction begins. When $q<1$, put $l=b\cos\alpha$. Continuing inwards from infinity,
+\[
+ \sqrt K=\frac{\cos(\alpha-l/r)}{\cos\alpha},\qquad
+ -r^2p'(r)=l\tan(\alpha-l/r).
+\]
+The latter is the integral of the right side of \eqref{pde} over the ball divided by $4\pi$. It cannot be negative. Thus $R\ge l/\alpha$, twice the radius $l/(2\alpha)$ where the formal continuation first returns to $K=1$. At that crossing the ball would have to contribute $-a$, the negative of the integral over all space in the same units.
+
+\newpage
+\section{A pair of lines}
+We need one more flux besides electric charge. Here is a way to find it before choosing a surface on which to integrate it.
+
+Take an abstract real plane. Two distinct ordered lines in it determine an endomorphism $X$ uniquely. Let it act by $+1$ on the first and $-1$ on the second. Its square is the identity. In an affine chart of the projective line write the two points as $\psi+y,\psi-y$. In the corresponding basis,
+\[
+ X=X(y,\psi)=\frac1y\begin{pmatrix}
+ \psi & y^2-\psi^2\\ 1&-\psi
+ \end{pmatrix},\qquad
+ \av{A,B}=\tfrac12\tr(AB).
+\]
+Indeed the eigenvectors are $(\psi\pm y,1)$. The form on traceless endomorphisms has signature $(2,1)$. We have $\av{X,X}=1$ and
+\[
+      -\av{\di X,\di X}=(\di y^2-\di\psi^2)/y^2.
+\]
+\noindent\begin{minipage}[c]{.355\linewidth}
+\centering\includegraphics[width=.97\linewidth]{figures/incidence.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.60\linewidth}
+Fix one eigenline and move the other. The resulting matrices lie on a straight line on the quadric. For example, with the $+1$ line fixed, in an adapted basis they are $\left(\begin{smallmatrix}1&z\\0&-1\end{smallmatrix}\right)$. The other family fixes the $-1$ line. The red curve is a section by a plane through the centre. Such a section gives the field between two electrodes.
+\end{minipage}
+
+\medskip
+This incidence calculation needs no spacetime. The field equation enters when we let the two lines vary over $V$. Put $\psi=\beta-\phi$. In the exterior, \eqref{pde} is stationarity of the integral of $y^{-2}(|\di y|^2-|\di\psi|^2)$. The normal to the quadric at $X$ is $X$ itself. Thus $\Delta X$ is parallel to $X$, and
+\[
+ \di * (X\di X)=0 .
+\]
+Indeed the divergence is $\sum_i(\di X(e_i))^2+X\Delta X$ in an orthonormal frame. It is scalar by Cayley--Hamilton and traceless since $\tr(X\di X)=0$. This is the matrix current of the harmonic map. It makes the two fluxes appear side by side,
+\[
+ (X\di X)_{21}=-y^{-2}\di\phi,\qquad
+ -(X\di X)_{12}=2\psi\di p-(1+\psi^2 y^{-2})\di\phi .
+\]
+The lower slot measures charge. The upper one will bound size. The projective description organizes the equations. It does not choose the response $K$ or the spatial Hodge star.
+
+\section{The potential on the conductor}
+Integrate \eqref{pde} and use Gauss's law on the electric term. With $m=(4\pi)^{-1}\int_D\rho\dd V$,
+\begin{equation}\label{balance}
+    a=\beta b+m,\qquad
+    4\pi b\beta=\int_{V\setminus D}y^{-2}|\di\phi|^2\dd V>0 .
+\end{equation}
+Hence $0<\beta\le q$. For $q<1$ we may write $\beta=\sin\theta$ and $\gamma=\cos\theta>0$ with $0<\theta\le\alpha$. Only the value of $\phi$ on $D$ has been fixed. The value of $K$ may vary across its surface.
+
+\newpage
+\section{The flux that measures size}
+Write $S=y^2-\psi^2$. The diagonal entry of the current gives
+\[
+  \dv(y^{-2}\nabla S)=2\rho\quad\text{on }V .
+\]
+In fact $y^{-2}\di S=-2\di p+2\psi y^{-2}\di\phi$. The electric terms cancel on taking the divergence, and the factor $\psi$ kills the surface charge. Hence $S\le\gamma^2$, its limit at infinity. On $D$ it equals $y^2>0$, so the exterior minimum principle gives $S>0$ throughout. Introduce $x,t$ by
+\[
+   \sin x=\psi/y,\qquad e^{-t}=\sqrt S/\gamma,\qquad
+   y=\gamma e^{-t}\sec x,\quad\psi=\gamma e^{-t}\tan x.
+\]
+Here $t$ is a scalar on the space of fields. Physical time plays no role in this static calculation. Since $0\le\phi\le\beta$, we have $0\le x<\pi/2$ and $t\ge0$. At infinity $(x,t)\to(\theta,0)$ and $x=0$ on $D$.
+
+The target metric becomes $\cos^2x\,\di t^2-\di x^2$. The field equations and the upper entry of the current read
+\begin{align}
+  -\dv(\cos^2 x\,\nabla t)&=\rho\quad\text{on }V,\qquad
+   \Delta x=\sin x\cos x\,|\di t|^2\quad\text{off }D,\label{angle}\\
+  J=-(X\di X)_{12}&=\gamma e^{-t}(\di x+\sin x\cos x\,\di t).\label{current}
+\end{align}
+Let $H$ be harmonic off $D$, one on $D$ and zero at infinity. Then $H=C/r+O(r^{-2})$. The subharmonic function $x$ satisfies
+\[
+  0\le x\le\theta(1-H).
+\]
+Both sides vanish on the surface. Feed the unit normal $\nu$ pointing from metal into vacuum into the empty slot of $J$. Taking one-sided derivatives gives
+\[
+       0\le J(\nu)=\gamma e^{-t}\di x(\nu)
+          \le-\gamma\theta\,\di H(\nu) .
+\]
+The right side integrates to $4\pi\gamma\theta C$. The left flux can equally well be read at infinity, using the original matrix entry. Thus
+\begin{equation}\label{flux}
+ \mathcal J=\frac1{4\pi}\int_{\partial D}*J
+       =(1+\beta^2)b-2\beta a\ \le\ \gamma\theta C .
+\end{equation}
+This is $C/b\ge F_q(\theta)$. If $m>0$ then $t>0$ by the strong minimum principle. Since $\mathcal J>0$, the inequality is strict.
+
+\section{When the two fluxes agree}
+For $m=0$ the scale $t$ vanishes and the angle is harmonic. Necessarily $\theta=\alpha$, and extending $H$ by one through $D$ gives
+\begin{equation}\label{eqfield}
+ x=\alpha(1-H),\qquad \sqrt K=\frac{\cos x}{\cos\alpha},\qquad
+ \phi=\sin\alpha-\cos\alpha\tan x .
+\end{equation}
+Conversely these fields solve \eqref{pde}. We have $y^{-2}\di\phi=-\sec\alpha\,\di x$ and $\di p=-\tan x\,\di x$ vanishes at the surface. At infinity $b=\alpha C\sec\alpha$ and $a=b\sin\alpha$. Dilating any given shape to $C=b\cos\alpha/\alpha$ produces that same pair of coefficients.
+
+\newpage
+\section{The sphere loses the minimum}
+The flux calculation gives an inequality for each possible surface potential. First minimize it on paper. Then we shall build a conductor that approaches the answer.
+
+Write $s=\sin\theta$, $c_0=\cos\theta$, $N=1+s^2-2qs=(s-q)^2+1-q^2$ and $D_0=\theta c_0$. To differentiate the quotient it pays to leave the numerator of its derivative alone,
+\[
+ W=N'D_0-ND_0',\qquad
+ W'=N''D_0-ND_0''=3\theta c_0^3+2sN>0.
+\]
+At the two ends,
+\[
+ W(0)=-1,\qquad
+ W(\alpha)=\cos^2\alpha\,(\alpha\sin\alpha-\cos\alpha).
+\]
+Thus $F_q$ decreases all the way to $\alpha$ precisely when $\alpha\tan\alpha\le1$. Otherwise there is one interior minimum. The equation for the transition has a unique root, since $\alpha\tan\alpha$ increases from zero to infinity.
+\input{angles.tex}
+
+For $q=0.95$ the interior angle is $1.04969\ldots$ radians and the surface potential is $0.86727\ldots$. By \eqref{balance} the missing $0.08273\ldots$ of $a/b$ must be supplied by matter. The inequality is then strict for every regular body, however small the gap.
+
+\section{How far can the two sizes separate?}
+As $q\uparrow1$ the improvement is unbounded as a factor. Put $\delta=1-q$. The minimizing angle tends to $\pi/2$, since the endpoint value tends to zero and the quotient stays bounded below away from that end. In the minimizing region
+\[
+  F_q(\theta)=\frac{(1-s)^2+2\delta s}{\theta c_0}
+      \ \sim\ \frac{2}{\pi}\left(\frac{c_0^3}{4}+\frac{2\delta}{c_0}\right).
+\]
+The right side is least at $c_0^4=8\delta/3$. Evaluate there for an upper bound and at the true minimizer for a lower bound. This gives
+\[
+ \min F_q\sim\frac2\pi\left(\frac{8\delta}{3}\right)^{3/4},
+ \qquad F_q(\alpha)\sim\frac2\pi(2\delta)^{1/2}.
+\]
+The ratio goes to zero. The remaining question is whether one can vary the surface potential while holding both $a$ and $b$ fixed. The thin wire in the first drawing is for this purpose.
+
+\newpage
+\section{Prescribing the matter}
+A second ball carrying matter will be useful only if we can solve the nonlinear equations after attaching it. We record the construction. Write $\mathcal D=\dot H^1(\R^3)$ for the completion of compactly supported smooth functions in the gradient norm, represented in $L^6$.
+\begin{lemma}
+Fix $D$, $0<\theta<\pi/2$ and a smooth $\rho\ge0$ compactly supported inside $D$. There exists a solution of \eqref{pde} with surface potential $\sin\theta$. For $\rho=m\rho_0$ with $\rho_0$ fixed, its flux $\mathcal J$ depends continuously on $m\ge0$.
+\end{lemma}
+
+For $x=0$ on $D$, $\theta-x\in\mathcal D$, $0\le x\le\theta$, minimize
+\begin{equation}\label{saddle}
+ \int_V|\di x|^2\dd V+
+ \sup_{t\in\mathcal D}
+   \left(2\int_V\rho t\dd V-\int_V\cos^2x\,|\di t|^2\dd V\right).
+\end{equation}
+The test $x=\theta(1-H)$ costs at most $4\pi\theta^2 C+\gamma^{-2}\|\rho\|_{\mathcal D^*}^2$. The supremum is nonnegative. A minimizing sequence therefore has a weakly convergent subsequence in the translated energy space, converging almost everywhere by local compactness. For each fixed $t$ the parenthesis passes to the limit by domination. Taking the supremum gives lower semicontinuity. For the minimizing $x$ the supremum has a unique maximizer by uniform ellipticity. Its equation is the first of \eqref{angle}, and testing with the negative part gives $t\ge0$.
+
+There is a useful reason for the sine in these coordinates. Put $v=\sin x$. The first integrand admits the representation
+\[
+  \frac{|\di v|^2}{1-v^2}
+   =\sup_{w\in V}\{2\di v(w)-(1-v^2)|w|^2\}.
+\]
+It is convex jointly in value and differential. Equality in the midpoint inequality requires equal differentials. Indeed the common maximizing vector must be zero or the two values must agree, and $\nabla v=(1-v^2)w$. The second term of \eqref{saddle} is a supremum of convex quadratics in $v$. The admissible set in $v$ is convex, since sine and its inverse are Lipschitz on the ranges used. Hence the minimizing $v$ is unique.
+
+We can vary $x$ freely off $D$. Extend $\cos^2x$ to be one for $x<0$ and to be a positive, nonincreasing $C^1$ function bounded away from zero beyond $\theta$. Clipping $x$ to $[0,\theta]$ cannot raise either term. For a variation $x+\epsilon\eta$ with $\eta$ smooth of compact support the new maximizing $t_\epsilon$ converges in gradient norm to $t$, by subtracting the two uniformly elliptic equations. Bounding the variation of the supremum from both sides with $t$ and $t_\epsilon$ gives its derivative
+\[
+             2\int_V\eta\sin x\cos x\,|\di t|^2\dd V .
+\]
+This gives precisely the second of \eqref{angle}. Reversing the change of variables yields \eqref{pde} off the boundary. Inside $D$, $p=t-\log\gamma$ and $\phi=\beta$.
+
+\newpage
+\section{Regularity and the coefficient at infinity}
+Here are details justifying the uses of normal derivatives and of the flux at infinity. We use the local boundedness and H\"older estimates for scalar divergence equations, harmonic boundary estimates and Schauder estimates as in \cite{GT}. The constants in this paragraph may depend on the fixed conductor.
+
+The scale equation is uniformly elliptic on the whole space. Thus $t$ is locally H\"older of some order $0<\sigma<1/2$. Testing that equation against a cutoff squared times $t-t(P)$ on $B_{2r}(P)$ gives, locally uniformly for $r<1$,
+\[
+       \int_{B_r(P)}|\di t|^2\dd V\ \lesssim\ r^{1+2\sigma}.
+\]
+Indeed the cutoff term is bounded by $O(r^{-2})$ times the squared oscillation times the volume. The bounded source contributes $O(r^{3+\sigma})$. Consequently $g_0=\sin x\cos x\,|\di t|^2$ has a locally $2\sigma$-H\"older Newtonian potential $U$ with $-\Delta U=g_0$, extending $g_0$ by zero in $D$. For two points distance $d$ apart, dyadic shells of radius $r\le 2d$ about either point contribute $O(r^{2\sigma})$ each. Farther shells contribute $O(d\,r^{2\sigma-1})$ up to unit radius, and the remaining integral is $O(d)$ since $g_0\in L^1$.
+
+Now $\theta-x-U$ is harmonic off $D$ with H\"older boundary data. Thus $x$, extended by zero, is locally H\"older. Divergence form Schauder estimates give $t\in C^{1,\eta}_{\rm loc}$ for some $\eta>0$. The Poisson equation gives $x\in C^{2,\eta}$ locally up to the exterior boundary, reducing $\eta$ as necessary. Since $\di(\cos^2x)$ vanishes there, the coefficient is $C^{1,\eta}$ across the boundary, and $t$ is locally $C^{2,\eta}$. In particular $\di p=\di t-\tan x\,\di x$ joins continuously.
+
+For decay, test the scale equation with $\min(t,T)$. Sobolev's inequality gives $|\{t>T\}|\lesssim T^{-3}$, hence $\int_{B_R}t^2\lesssim R$ by integration of level sets. Local boundedness on balls of radius $R/4$ at distance $R$ gives $t=O(R^{-1})$. The same oscillation estimate on rescaled balls gives
+\[
+  \int_{B_r(P)}|\di t|^2\dd V\lesssim R^{-2-2\sigma}r^{1+2\sigma},
+  \qquad |P|=R,\quad r<R/8 .
+\]
+Thus $U=O(R^{-1})$ by splitting at $R/8$ and summing near shells. The harmonic function $\theta-x-U$ is in $L^6$ near infinity, hence tends to zero by the mean value property. Harmonic comparison gives $0\le\theta-x\le\theta H+U$. The same potential and Schauder estimates on rescaled annuli now give $|\di x|+|\di t|=O(R^{-2})$.
+
+It follows that $\Delta p,\Delta\phi=O(R^{-4})$. Cut off both functions inside a large ball and represent them by their Newtonian potentials. Each has a monopole term with remainder $O(R^{-2}\log R)$ and gradient remainder $O(R^{-3}\log R)$. Indeed the first absolute moment out to $R/2$ grows at most logarithmically, while the outer integral is bounded by scaling the kernel and its first derivative. This gives the expansions used in \S2, including their differentiated forms.
+
+\newpage
+\section{Moving matter to the other end of the wire}
+For the continuity assertion of the lemma, let $m_j\to m$ with shape and $\rho_0$ fixed. The compactness argument of \S9 gives a limit of the minimizers along a subsequence. For fixed $x$ the supremum in \eqref{saddle} scales as $m^2$. Lower semicontinuity and comparison with each fixed competitor show that the limit minimizes the limiting functional. Uniqueness identifies it. The coefficients $\cos^2x_j$ converge almost everywhere along the subsequence. Subtract the equations for $t_j,t$ and use dominated convergence on $(\cos^2x_j-\cos^2x)\di t$ to obtain strong gradient convergence. Hence the currents converge weakly on compact sets by \eqref{current}. A smooth cutoff equal to one around $D$ reads their total flux by integration by parts. This proves continuity and finishes the lemma.
+
+Fix $0<\theta<\alpha$ and first fix a small $\epsilon>0$. Centre a unit ball at the origin and a ball of radius $\epsilon$ at $L e$ for a unit vector $e$. Join them by the segment between their centres. Take a smooth connected body $D_L$ containing the union and contained in its $\delta_L$-neighbourhood, where $\delta_L=e^{-L^2}$. Rounding the junctions within that neighbourhood suffices.
+
+\input{wire.tex}
+
+Let $C_L$ be its capacity. Then
+\[
+  1\le C_L\le1+\epsilon+o(1).
+\]
+Indeed the tube about the segment fits in a prolate spheroid with semiaxes $L,2\delta_L,2\delta_L$ centred at the midpoint. For semiaxes $A,B,B$ and focal length $\ell=\sqrt{A^2-B^2}$ the capacity is
+\[
+      \ell\bigg/\left(\tfrac12\log\frac{A+\ell}{A-\ell}\right).
+\]
+Integrating the Newtonian kernel along the focal segment gives this formula, since the potential is constant on the spheroid and has leading term $2\ell/r$. The tube costs $O(L/\log(L/\delta_L))=o(1)$. Use subadditivity with the two enlarged balls (take the maximum of the trial potentials in the Dirichlet principle).
+
+In the small ball put a translate of a smooth nonnegative bump of integral $4\pi$, multiplied by $m_L\in[0,M]$. We claim that for any such choice
+\begin{equation}\label{squeeze}
+ \gamma\theta\le\liminf_{L\to\infty}\mathcal J_L
+ \le\limsup_{L\to\infty}\mathcal J_L\le\gamma\theta(1+\epsilon).
+\end{equation}
+Only the first inequality needs proof. No estimates uniform in the curvature of the shrinking wire will be needed.
+
+\newpage
+\section{What the near observer measures}
+The trial bound in \eqref{saddle} gives uniform gradient norms for $\theta-x_L,t_L$, since translation preserves the dual norm of the fixed bump. Extract weak limits in $\mathcal D$ and almost everywhere limits on compact sets. In the scale equation the source leaves every compact set, and the bounded coefficients converge almost everywhere. The limit solves
+\[
+          \dv(\cos^2x\,\nabla t)=0\quad\text{on all of }V .
+\]
+Testing with $t$ gives $t=0$. Local strong $L^2$ convergence and the cutoff energy estimate then give $\di t_L\to0$ strongly in local $L^2$. The limiting angle is harmonic outside the unit ball and the ray in direction $e$.
+
+The ray is removable for this finite energy equation. On any compact set its relevant segment has capacity zero by the same spheroid calculation. Multiply a smooth test function by one minus a cutoff equal to one near that segment, with gradient norm tending to zero. Sobolev's inequality controls the other product term. Thus $x$ is harmonic off the unit ball, vanishes on the ball, and $\theta-x\in\mathcal D$. Necessarily
+\[
+                x=\theta(1-1/r)\quad (r>1).
+\]
+Extend $J_L$ by zero in the conductor. The weak local limit is $\gamma\,\di x$. The distribution $\di *J_L$ is a nonnegative surface measure, by the normal inequality in \S5. For a fixed smooth compactly supported $0\le\chi\le1$ equal to one near the unit ball,
+\[
+ 4\pi\mathcal J_L\ge -\int_V\di\chi\wedge *J_L
+   \ \longrightarrow\ -\gamma\int_V\di\chi\wedge *\di x
+   =4\pi\gamma\theta.
+\]
+Every subsequence gives the same local limit. This proves \eqref{squeeze}.
+
+\section{Keeping both readings fixed}
+Recall $\beta=\sin\theta<q$ and $N=1+\beta^2-2q\beta>0$. By \eqref{balance} and \eqref{flux},
+\[
+     \mathcal J=\gamma^2 b-2\beta m,\qquad
+     a=qb\ \Longleftrightarrow\ Nm=(q-\beta)\mathcal J .
+\]
+At $m=0$ the left member of the last equality is smaller. Choose $M$ so large that $NM>(q-\beta)\gamma\theta C_L$ for every sufficiently large $L$. By continuity there is an exact match for each such $L$. At the match $b=\mathcal J/N$. Take $L$ large for each fixed $\epsilon$, then let $\epsilon\downarrow0$ along a diagonal. By \eqref{squeeze} we get
+\[
+     C_L/b\longrightarrow N/(\gamma\theta)=F_q(\theta).
+\]
+Dilation by $d$ multiplies $a,b,C$ by $d$ and replaces the source by $d^{-2}\rho(\,\cdot\,/d)$. Thus we can prescribe $b$ as well. This proves sharpness for every interior angle. The endpoint was realized in \eqref{eqfield}.
+
+
+\medskip
+\noindent\emph{Must the two ends separate?} Yes. Suppose $D\subset B_R$ and $q<1$. Uniformly in the shape,
+\[
+   \inf_D t\ge c_q\,m/R,\qquad
+   \mathcal J\le\gamma\theta C\exp(-c_qm/R),\quad c_q>0 .
+\]
+To see this, test the scale equation with a cutoff one on $B_{2R}$ and zero outside $B_{3R}$. Cauchy--Schwarz bounds $4\pi m$ by a constant times $\sqrt R\,\|\di t\|_{L^2(2R<r<3R)}$. The cutoff energy estimate on $3R/2<r<4R$ bounds this product by a constant times $R\sup t$ on that larger annulus. Harnack's inequality there, using a chain of balls off $B_R$, bounds the supremum by a constant times $\min_{r=2R} t$. Now apply the minimum principle inside $B_{2R}$ and use \eqref{current}. Ellipticity depends only on $q$ since $\cos^2x\ge1-q^2$.
+
+Above the transition, \eqref{min} and uniqueness force $\theta$ to tend to the interior minimizer. Thus $m/b=q-\sin\theta$ stays away from zero while $\mathcal J/(\gamma\theta C)\to1$. Necessarily $R/b\to\infty$. We can take $R$ equal to the diameter, so this rules out even asymmetric densities in balls of bounded size.
+
+\newpage
+\section{Arbitrarily small balls}
+It remains to consider $a\ge b>0$. For a ball of any radius $R$, put $z=1/r$, $k=\sqrt{a^2-b^2}$ and use Puthoff's other branch \cite[(65)]{P},
+\[
+    e^p=f(z)=\cosh(kz)+a\,\sinh(kz)/k,\qquad
+    \frac{\di\phi}{\di z}=\frac b{f(z)^2},\qquad \phi(0)=0.
+\]
+At $k=0$ read $f=1+az$. Then $f'^2-ff''=b^2$, which verifies \eqref{pde}. At the surface $-R^2p_r(R)=f'(1/R)/f(1/R)>0$. Choose a smooth radial bump inside with this integral after division by $4\pi$. Its Newtonian potential plus a constant matches both $p$ and its normal derivative. Extend $\phi$ constantly. This works as $R$ tends to zero and finishes the proof of Theorem~1.
+
+No singularity of the fields occurs at $q_*$. For instance the fields \eqref{eqfield} are smooth functions of $\alpha$ through the critical angle. What changes there is the answer to an optimization problem. The competitors use a receding source of increasing density. A bound on density, a bound on diameter or an equation for the material stress would change the class of competitors.
+
+\section{Two ways of moving the source}
+Can motion recover the portion of the spherical solution that was lost? Return to physical time and write $u=\log K$, $f=e/(2\lambda)\ge0$. Allow smooth, positive, time-dependent fields tending uniformly to one at spatial infinity on the interval used.
+
+First let the entire index profile translate at constant velocity $v\ne0$. Let $v\otimes v$ eat the covector $\di u$ in one slot, leaving $\di u(v)v$ in the other. In translating variables the identity $KK_{tt}=(K^2)_{tt}/2-K_t^2$ gives
+\[
+ -\dv\left[(h^{-1}-K^2 v\otimes v/c^2)\di u\right]
+                 = f+K_t^2/c^2 .
+\]
+This need not be elliptic everywhere. It is elliptic just where we need it. Test with $(l-u)_+$ for $l<\log\min(1,c/|v|)$. Its support is compact. The left integral is the negative of a positive definite Dirichlet integral on $u<l$. Hence the test function vanishes. We have proved
+\[
+         K\ge\min(1,c/|v|).
+\]
+In particular $K\ge1$ throughout every rigidly translating profile at or below light speed.
+
+Next keep the observer fixed and let the profile vary freely. Put $w=1-K^{-1}$. Division of the equation by $K$ gives
+\[
+         -\Delta w+K_{tt}/c^2=(f+|\di u|^2)/K.
+\]
+If $K_t$ agrees at the two ends of the interval at every point, the time average of $w$ is superharmonic. Thus $\av{c/K}\le c$ at each fixed position, in particular over a period. A ray crossing a pulse samples different positions. Its travel time does not follow from this average.
+
+\newpage
+\section{How far apart may two voltages be?}
+Puthoff, Maccone and Davis \cite[\S6]{PMD} prescribe end values of $K$ on a finite slab. Replace the plates by the two boundary components of a smooth bounded connected region. Impose constant pairs $(y_i,\phi_i)$ on them, $y_i>0$, $i=0,1$. Use \eqref{pde} with $\rho=0$ in between. This is a boundary value problem in its own right. The end data need not be the traces of a globally isolated field.
+
+\principalresult
+\begin{cell}
+A regular solution exists exactly when the two open intervals
+\[
+             (\phi_0-y_0,\phi_0+y_0),\qquad(\phi_1-y_1,\phi_1+y_1)
+\]
+meet. It is then unique. The electric flux is a constant multiple of the ordinary harmonic flux between the same terminals.
+\end{cell}
+The four endpoints are precisely the four eigenlines of \S3, using $\psi=\phi$ in the affine chart fixed by the model. The same test can be written
+\[
+   \zeta=\tfrac12\tr(X_0 X_1)
+     =\frac{y_0^2+y_1^2-(\phi_1-\phi_0)^2}{2y_0y_1}>-1 .
+\]
+Thus the obstruction can be read from two endomorphisms before drawing the electrodes.
+
+\begin{proof}
+Put $d=\phi_1-\phi_0$. For $d=0$ the potential is constant and $p$ is harmonic. Otherwise $z=(\phi-\phi_0)/d$ takes every value in $[0,1]$ and no others. Both $\phi$ and $y^2-\phi^2$ are harmonic for $\dv(y^{-2}\nabla\,\cdot\,)$. Uniqueness for that linear equation forces $y^2-\phi^2$ to interpolate affinely in $z$. Hence
+\begin{align*}
+ y^2=P(z)&=(1-z)y_0^2+zy_1^2-d^2z(1-z)\\
+          &=\big((1-z)y_0-zy_1\big)^2+
+             \big((y_0+y_1)^2-d^2\big)z(1-z).
+\end{align*}
+Read the last line at $z=y_0/(y_0+y_1)$. Positivity throughout is equivalent to $|d|<y_0+y_1$.
+
+Conversely, let $H$ now be the ordinary harmonic coordinate from zero to one. Define
+\[
+     L(z)=\int_0^z\frac{\dd v}{P(v)},\qquad
+     L(z)=L(1)H,\quad \phi=\phi_0+dz,\quad y=\sqrt{P(z)} .
+\]
+The strictly increasing $L$ determines $z$. Then $y^{-2}\di\phi=(\phi_1-\phi_0)L(1)\,\di H$. The affine identity recovers the scalar equation. Conversely any solution makes $L(z)$ harmonic, proving uniqueness.
+\end{proof}
+The substitution $r=zy_1/((1-z)y_0)$ writes the response as
+\[
+      y_0y_1 L(1)=\int_0^\infty\frac{\dd r}{r^2+2\zeta r+1}.
+\]
+The planes in the drawing of \S3 now have a concrete meaning. In the chart $\psi=\phi$, the affine relation just proved lifts directly to
+\[
+ yX(y,\phi)=(1-z)y_0X_0+zy_1X_1.
+\]
+Thus the whole solution lies in the span of the two terminal matrices. For $\phi_0=-\phi_1$ and $y_0=y_1=1$ the red section uses $|\phi_1|=0.72$.
+
+The linearization is classical in the stationary thermistor problem \cite{Cim}. In that notation the temperature is $p$ and the conductivity $e^{2p}$. Here it gives the precise admissible voltages and their expression in terms of two pairs of lines.
+
+\input{terminals.tex}
+\newpage
+\section{Which field is uniform?}
+Consider now the planar calculation itself, with $p=0$ at $z=\pm l$ and fields depending only on signed distance $z$. In the static source-free gap let $n$ be the unit normal. Identify spatial vectors and covectors by $h$. Maxwell's equations keep $D_n,B_n$ and the tangential parts $E_\parallel,H_\parallel$ constant. Here $D=\epsilon_0 K E$ and $B=\mu_0 K H$.
+
+A nonzero uniform \emph{normal} $E$ as in \cite[(9)--(15)]{PMD} therefore requires a volume charge where $K$ varies. Holding instead the normal flux fixed gives exactly the same equation as for a normal magnetic field. In full,
+\[
+ -p''=F(p)=A e^{-2p}+B_0 e^{2p},
+\quad
+ \begin{aligned}
+ A&=\frac{4\pi G}{c^4}(D_n^2/\epsilon_0+B_n^2/\mu_0),\\
+ B_0&=\frac{4\pi G}{c^4}(\epsilon_0|E_\parallel|^2+\mu_0|H_\parallel|^2).
+ \end{aligned}
+\]
+Suppose first $A>0$, $B_0=0$. There is one solution,
+\[
+ e^p=\frac{\cos(\xi z/l)}{\cos\xi},\qquad
+      \xi\sec\xi=l\sqrt A,\qquad 0<\xi<\pi/2.
+\]
+For a purely normal electric field half the normalized potential difference is $\sin\xi$, up to sign. This is the symmetric one-dimensional case of Theorem~2. For $A=0$, $B_0>0$ the profile is instead
+\[
+ e^p=\frac{\cosh\xi}{\cosh(\xi z/l)},\qquad \xi\sech\xi=l\sqrt{B_0}.
+\]
+It is the tangential field which gives the hyperbolic secant in a charge-free gap. Its two branches meet at $\xi\tanh\xi=1$. The correction for a normal electric field does not change the first weak-field delay. On the small branch the mean of $K$ is $1+\tfrac23(A+B_0)l^2+O((A+B_0)^2l^4)$.
+
+\section{Tilting the field}
+For any $B_0>0$ there is exactly one fold. This is a case of Laetsch's convex nonlinearity result \cite{La}. A short proof is worth giving here. Concavity and uniqueness of the initial value problem centre the maximum $m$ at zero. Time to the first zero is
+\[
+ T(m)=\int_0^m\left(2\int_s^m F(v)\dd v\right)^{-1/2}\dd s .
+\]
+Comparison with the pure $B_0$ case gives $T\to0$ at both ends $m\downarrow0$, $m\to\infty$.
+
+At any critical point let $u=\partial_m p$, $v=\partial_m^2p$. Since $p'(T)<0$, $T$ depends smoothly on $m$ and $u(T)=0$. The Wronskian $u'p'-up''=F(m)>0$ makes $u/p'$ strictly increasing to zero. Hence $u>0$ before $T$ and $u'(T)<0$. Differentiate the equation once more,
+\[
+     -v(T)u'(T)=-\int_0^T F''(p)u^3\dd z<0 .
+\]
+Thus $v(T)<0$ and $T''=-v(T)/p'(T)<0$. Every critical point is a strict maximum. There is exactly one. A half-width below it admits two profiles, the critical width one, and a larger width none.
+
+\newpage
+\section{Can one choose the orbits of hydrogen?}
+There is a different completion question in Puthoff's paper on the ground state of hydrogen \cite[note 17]{Hyd}. He asks how to pass from the Bohr circle to the spherically symmetric Schr\"odinger state in stochastic electrodynamics. Suppose we give ourselves every freedom in mixing Kepler orbits, including their orientations and eccentricities. We can obtain the correct radial distribution even with circles alone, by sampling their radii. Can the momentum law be made right at the same time?
+
+This question concerns classical dynamics, independently of \eqref{pde}. Classical phase space models go back at least to Cohen \cite{Coh}. Nieuwenhuizen \cite[\S5]{N} obtains a momentum discrepancy for a particular density. The following deficit is independent of the choice of weights.
+
+\principalresult
+\begin{orbit}
+In atomic units let a stationary ensemble of collision-free Kepler motions have the hydrogen $1s$ radial law $4r^2e^{-2r}\dd r$. If its momentum has finite fourth moment, then
+\[
+           5-\E |P|^4\ge 3e^{-4}.
+\]
+The quantum fourth moment is $5$. Averaging momenta in time with any probability kernel independent of the orbit cannot repair the discrepancy.
+\end{orbit}
+
+\begin{proof}
+On the cotangent bundle put $r=|X|$, $U=1/r$, $Z=|P|^2$, $A=2U-Z$ and $D=P(X)$, the momentum evaluated on the dilation vector. Hamilton's equations give $\dot A=0$ and $\dot D=Z-U=U-A$. On an ellipse $A$ is the reciprocal semimajor axis. Stationarity applied to $D$ and $AD$ yields
+\[
+        \E A=\E U=1,\qquad \E A^2=\E(AU),\qquad \E U^2=2.
+\]
+Only the last equality and the value of $\E U$ use the radial density. Square $Z=2U-A$ to get the useful identity
+\begin{equation}\label{moment}
+       5-\E Z^2=3\E(A-1)^2 .
+\end{equation}
+Zero deficit would force every orbit, up to null sets, to have $A=1$ and hence $r\le2$. On the actual tail $r>2$, $A\le 2/r<1$. Therefore
+\[
+  5-\E Z^2\ \ge\ 3\int_2^\infty(1-2/r)^2\,4r^2 e^{-2r}\dd r=3e^{-4}.
+\]
+For the quantum state take the squared norm of $\widehat P^{\,2}\Psi=(2/r-1)\Psi$, which gives $4\E U^2-4\E U+1=5$. The assertion on time averaging follows by Jensen's inequality for $|P|^4$ and stationarity.
+\end{proof}
+\input{orbits.tex}
+
+
+\newpage
+\section{A necessary force correlation}
+One can ask for more than the failure of unforced orbits. Write
+\[
+  \dot X=P^\sharp,\qquad
+  \dot P=-X^\flat/r^3+f .
+\]
+Here $f$ is a covector, possibly random. Assume stationary $C^1$ paths avoiding the origin, the same radial law and finite fourth momentum moment. For any $\lambda>0$ form the single contraction
+\[
+ C_\lambda=f\left((A-\tfrac32\lambda)X-2D P^\sharp\right).
+\]
+Assume it integrable. Then
+\begin{equation}\label{forcing}
+  5-\E|P|^4+4\E C_\lambda
+       \ \ge\ 3\left(\lambda^2e^{-4/\lambda}-(\lambda-1)^2\right).
+\end{equation}
+In particular matching both quantum marginals requires $\E C_1\ge 3e^{-4}/4$.
+
+To see where the combination comes from, differentiate $W=4(A-3\lambda/2)D$. The identities $\dot A=-2f(P^\sharp)$ and $\dot D=U-A+f(X)$ give
+\[
+ \dot W=4U^2-Z^2-6\lambda U+3\lambda^2-3(A-\lambda)^2+4C_\lambda .
+\]
+The mean derivative vanishes. On $r>2/\lambda$ the square is at least $(\lambda-2/r)^2$. Integrating that tail gives $\lambda^2 e^{-4/\lambda}$ and proves \eqref{forcing}.
+
+Whenever a stationary observable $Y$ has continuously differentiable paths and integrable stationary derivative, apply the fundamental theorem of calculus to $\sin(\epsilon Y)$ on a unit interval. Take expectations, use Fubini, divide by $\epsilon$ and let $\epsilon$ decrease to zero. Dominated convergence gives $\E\dot Y=0$ without a moment assumption on $Y$. This justifies all three virial calculations.
+
+There is also a statement about weak limits. Suppose a sequence of probabilities on phase space has both marginals tending weakly to the two $1s$ laws. It cannot satisfy
+\[
+ \int \mathcal L g\dd\mu_j\longrightarrow0,\qquad
+ \mathcal L g=\di g(P^\sharp,-X^\flat/r^3)
+\]
+for every smooth compactly supported $g$ off $r=0$. Indeed the marginals give tightness. A subsequential limit has exactly the two laws and is weakly stationary there. Test first with $D$ and $AD$ cut off to a radial annulus and bounded momentum. Remove the momentum cutoff first. On a fixed annulus its derivative costs $O(1/R)$ for $R<|P|<2R$, and the fourth moment suffices. Use radial cutoffs with $|r\chi'(r)|$ uniformly bounded. The extra terms are dominated by a constant times $Z+Z^2+U^2$ and tend pointwise to zero. Thus both virial balances hold, contradicting \eqref{moment} and the tail estimate.
+
+This excludes even weak recovery by perturbations disappearing in the indicated tests. A singular noise model can change the generator. Neither the sign of its energy drift nor the existence of a stationary stochastic atom is decided here. For the distinct question of energy gain along eccentric orbits see \cite{N2}.
+
+\newpage
+\section{Can one avoid stationarity?}
+Give $X$ and $P$ the two exact quantum marginals but couple them in \emph{any} way. Does the resulting ensemble have to contain particles of positive classical energy?
+
+In fact its entire leading high-energy tail is forced. Put $T=|P|^2/2$. Fourier transformation of $\Psi(X)=e^{-|X|}/\sqrt\pi$ gives the momentum magnitude density $32s^2/(\pi(1+s^2)^4)$. Hence
+\[
+ \Pr(T>E)\sim\frac{32}{5\pi(2E)^{5/2}},\qquad \Pr(U>E)=O(E^{-3}).
+\]
+For every fixed $\epsilon>0$ the elementary inclusions give
+\[
+ \Pr(T>(1+\epsilon)E)-\Pr(U>\epsilon E)
+       \le\Pr(T-U>E)\le\Pr(T>E).
+\]
+Divide by $\Pr(T>E)$, let $E$ tend to infinity and then $\epsilon$ to zero. Thus $\Pr(T-U>E)\sim\Pr(T>E)$. Even an arbitrary instantaneous coupling needs unbounded positive energies. The stationary obstruction above permits those energies and still excludes the two marginals.
+
+\section{What the data determine}
+The four terminal lines decide whether a voltage is possible. To compute the charge one still needs one harmonic flux.
+
+For the isolated conductor it is the additional flux \eqref{flux} which makes the difference. At fixed $q$ we are free to vary the surface potential. Insisting on the spherical value of the size bound would suppress precisely this freedom. A small lobe far away can carry an appreciable part of the scalar source while adding arbitrarily little capacity. This is how the wire beats the sphere.
+
+\medskip
+\noindent\textit{Acknowledgment.} GPT 6.3 helped with illustrations and I discussed with it about the physical phenomena involved, to make sure I got a wider and more panoramic view of the actual phenomenological realities of the problems Puthoff discussed.
+
+\smallskip
+\noindent AI assistance also extended to the mathematical arguments, drafting, checks and Lean proofs.
+
+\begin{thebibliography}{99}
+\bibitem{P} H.~E. Puthoff, \href{https://arxiv.org/abs/gr-qc/9909037}{Polarizable-vacuum (PV) representation of general relativity}, Found. Phys. \textbf{32} (2002), 927--943. Equation numbers refer to the arXiv text.
+\bibitem{PL} H.~E. Puthoff and S.~R. Little, \href{https://arxiv.org/abs/1012.5264}{Engineering the zero-point field and polarizable vacuum for interstellar flight}, arXiv:1012.5264 (2010), \S4 and Appendix B.
+\bibitem{PMD} H.~E. Puthoff, C. Maccone and E.~W. Davis, \href{https://arxiv.org/abs/physics/0403064}{Levi-Civita effect in the polarizable vacuum (PV) representation of general relativity}, arXiv:physics/0403064 (2004), \S\S5--6.
+\bibitem{I} M. Ibison, \href{https://arxiv.org/abs/astro-ph/0302273}{Investigation of the polarizable vacuum cosmology}, arXiv:astro-ph/0302273 (2003).
+\bibitem{GT} D. Gilbarg and N.~S. Trudinger, \href{https://doi.org/10.1007/978-3-642-61798-0}{Elliptic partial differential equations of second order}, Classics in Mathematics, Springer, 2001, Chapters 6 and 8.
+\bibitem{Cim} G. Cimatti, \href{https://doi.org/10.4418/2011.66.2.5}{Remark on the number of solutions in the thermistor problem}, Le Matematiche \textbf{66} (2011), II, 49--60, especially (2.10)--(2.12).
+\bibitem{La} T. Laetsch, The number of solutions of a nonlinear two point boundary value problem, Indiana Univ. Math. J. \textbf{20} (1970), 1--13. See also P. Korman and J. Shi, \href{https://ejde.math.txstate.edu/conf-proc/05/k3/korman.pdf}{Instability and exact multiplicity of solutions of semilinear equations}, Electron. J. Differential Equations, Conf. \textbf{5} (2000), 311--322.
+\bibitem{Hyd} H.~E. Puthoff, \href{https://doi.org/10.1103/PhysRevD.35.3266}{Ground state of hydrogen as a zero-point-fluctuation-determined state}, Phys. Rev. D \textbf{35} (1987), 3266--3269.
+\bibitem{Coh} J.~S. Cohen, \href{https://doi.org/10.1088/0022-3700/18/9/011}{Classical phase-space distributions for atomic hydrogen collisions}, J. Phys. B \textbf{18} (1985), 1759.
+\bibitem{N} Th.~M. Nieuwenhuizen, \href{https://arxiv.org/abs/quant-ph/0511144}{Classical phase space density for the relativistic hydrogen atom}, arXiv:quant-ph/0511144 (2005).
+\bibitem{N2} Th.~M. Nieuwenhuizen, \href{https://doi.org/10.3390/e18040135}{On the stability of classical orbits of the hydrogen ground state in stochastic electrodynamics}, Entropy \textbf{18} (2016), 135.
+\end{thebibliography}
+\end{document}

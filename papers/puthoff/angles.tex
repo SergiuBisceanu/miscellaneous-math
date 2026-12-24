@@ -1,0 +1,24 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round]
+\foreach \xoff/\q/\mx/\my in {0/0.70/1/1,7.1/0.95/0.83758665/0.80139938}{
+\begin{scope}[xshift=\xoff cm]
+\pgfmathsetmacro{\al}{asin(\q)}
+\draw[->] (.1,0)--(5.58,0) node[below right] {$\theta/\alpha$};
+\draw[->] (.1,0)--(.1,2.77);
+\draw[thin,densely dashed,diagramgray] (.1,1.05)--(5.1,1.05);
+\node[left] at (.1,1.05) {$1$};
+\node[left] at (.1,2.25) {$1.4$};
+\draw (.03,2.25)--(.17,2.25);
+\foreach \i/\l in {.1/{1/2},2.6/{3/4},5.1/{1}}{
+\draw (\i,0)--(\i,-.065) node[below] {$\l$};}
+\node[anchor=east] at (5.15,2.42) {$q=\q$};
+\begin{scope}
+\clip (.095,-.1) rectangle (5.22,2.74);
+\draw[thick,domain=.50:1,samples=91,variable=\v] plot ({10*\v-4.9},{1.05+3*((1+sin(\al*\v)^2-2*\q*sin(\al*\v))/(\v*cos(\al*\v)*cos(\al))-1)});
+\end{scope}
+\draw[crimson,dotted] ({10*\mx-4.9},0)--({10*\mx-4.9},{1.05+3*(\my-1)});
+\fill[crimson] ({10*\mx-4.9},{1.05+3*(\my-1)}) circle (2.05pt);
+\end{scope}}
+\end{tikzpicture}\par
+\small\itshape The bound divided by its spherical value. The red point is the minimum.
+\end{center}

@@ -7,7 +7,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower check-puthoff replay-puthoff
 all: papers proofs
 papers: $(PAPERS)
 
@@ -30,13 +30,23 @@ papers/triangular-finiteness/paper.pdf: $(wildcard papers/triangular-finiteness/
 $(SPIN)/paper.pdf: $(SPIN)/references.tex $(FIGS)/rectangles.pdf $(FIGS)/sections.pdf $(FIGS)/tangents.pdf
 
 check: checks
-checks: check-traces check-clusters check-matrix check-schedules check-rota check-torus
+checks: check-puthoff check-traces check-clusters check-matrix check-schedules check-rota check-torus
 	$(PYTHON) -B checks/faces.py
 	$(PYTHON) -B checks/face_product.py
 	$(PYTHON) -B checks/pencils.py
 	$(PYTHON) -B checks/chs_check.py
 	$(PYTHON) -B checks/verify.py
 	$(PYTHON) -B checks/triangular.py
+
+papers/puthoff/paper.pdf: $(wildcard papers/puthoff/*.tex papers/puthoff/figures/*.pdf)
+
+check-puthoff:
+	$(PYTHON) -B checks/puthoff/check.py
+
+replay-puthoff:
+	lake build Puthoff
+	lake env lean -DwarningAsError=true checks/puthoff/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/puthoff/Replay.lean
 
 check-traces:
 	$(PYTHON) -B checks/markov-traces/figures.py

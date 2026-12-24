@@ -10,6 +10,7 @@ import MagneticTorus
 import Clusters
 import MarkovTraces
 import GridTower
+import Puthoff
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2242,3 +2243,44 @@ audit_theorem GridTower.Carries.small_spectrum
 #print GridTower.Eight
 #check GridTower.eight
 #check GridTower.Carries.triangle_spectrum
+
+-- Puthoff
+audit_theorem Puthoff.logarithmic_equation
+audit_theorem Puthoff.reciprocal_equation
+audit_theorem Puthoff.source_conservation
+audit_theorem Puthoff.source_limit
+audit_theorem Puthoff.angle_conservation
+audit_theorem Puthoff.material_conservation
+audit_theorem Puthoff.currents_in_polar_form
+audit_theorem Puthoff.polar_field_equations
+audit_theorem Puthoff.normal_derivatives
+audit_theorem Puthoff.capacity_comparison
+audit_theorem Puthoff.Envelope.normalized
+audit_theorem Puthoff.Envelope.sphere_iff
+audit_theorem Puthoff.Envelope.interior_minimum
+audit_theorem Puthoff.Envelope.transition
+audit_theorem Puthoff.Envelope.sharp_alternative
+audit_theorem Puthoff.Envelope.match_ratio
+audit_theorem Puthoff.Envelope.sharp_limit
+audit_theorem Puthoff.Terminals.positive_iff
+audit_theorem Puthoff.Terminals.voltage_bound
+audit_theorem Puthoff.Terminals.pairing_iff
+audit_theorem Puthoff.Terminals.voltage_of_dirichlet_uniqueness
+audit_theorem Puthoff.Terminals.unique_preimage
+audit_theorem Puthoff.Terminals.flux
+audit_theorem Puthoff.Terminals.secant_response
+audit_theorem Puthoff.Terminals.kernel_substitution
+audit_theorem Puthoff.Kepler.oneSMomentum_fourth
+audit_theorem Puthoff.Kepler.Balances.averaged
+audit_theorem Puthoff.Kepler.Balances.gap
+audit_theorem Puthoff.Kepler.Stationary.mean_derivative
+audit_theorem Puthoff.Kepler.KeplerMotion.balances
+audit_theorem Puthoff.Kepler.KeplerMotion.incompatible
+audit_theorem Puthoff.Kepler.DrivenMotion.gap
+audit_theorem Puthoff.Kepler.DrivenMotion.required_forcing
+audit_theorem Puthoff.Incidence.involution
+audit_theorem Puthoff.Incidence.eigenlines
+audit_theorem Puthoff.Incidence.admissible
+audit_theorem Puthoff.Incidence.contraction
+audit_theorem Puthoff.Incidence.section_plane
+audit_theorem Puthoff.Envelope.diameter_gap
