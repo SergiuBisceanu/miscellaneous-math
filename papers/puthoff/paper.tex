@@ -17,6 +17,7 @@
 \newtheorem*{capacity}{Theorem 1}
 \newtheorem*{cell}{Theorem 2}
 \newtheorem*{orbit}{Theorem 3}
+\newtheorem*{extremal}{Theorem 4}
 \newtheorem*{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}
 \newcommand{\dd}{\,\mathrm d}
@@ -41,7 +42,7 @@
 \setlength{\abovedisplayshortskip}{4pt plus 2pt}
 \setlength{\belowdisplayshortskip}{5pt plus 2pt}
 \begin{abstract}
-How small can a conductor of given mass and charge be? In Puthoff's scalar theory every shape can tie the sphere up to a critical ratio. For an intermediate range of mass-to-charge ratios, every minimizing sequence has diameter tending to infinity. We also give an interval test for two electrodes and, independently, a fourth-moment obstruction to a classical model of the hydrogen ground state.
+How small can a conductor of given mass and charge be? In Puthoff's scalar theory every shape can tie the sphere up to a critical ratio. For an intermediate range of mass-to-charge ratios, every minimizing sequence has diameter tending to infinity. We give an interval test for two electrodes. Finally, among stationary Kepler ensembles with the hydrogen $1s$ cloud, we find the exact largest fourth momentum moment.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{Can one do better than a sphere?}
@@ -484,11 +485,11 @@ Puthoff \cite[note 17]{Hyd} asks about the passage from a Bohr circle to the Sch
 
 \principalresult
 \begin{orbit}
-In atomic units let a stationary ensemble of collision-free Kepler motions have the hydrogen $1s$ radial law $4r^2e^{-2r}\dd r$. If its momentum has finite fourth moment, then
+In atomic units let a stationary ensemble of collision-free Kepler motions have the hydrogen $1s$ radial law $4r^2e^{-2r}\dd r$. Then
 \[
            5-\E |P|^4\ge 3e^{-4}.
 \]
-The quantum fourth moment is $5$. Averaging momenta in time with any probability kernel independent of the orbit cannot repair the discrepancy.
+The quantum fourth moment is $5$. Theorem~4 gives the sharp deficit. Averaging momenta in time with any probability kernel independent of the orbit cannot repair the discrepancy.
 \end{orbit}
 
 \begin{proof}
@@ -496,7 +497,7 @@ Put $r=|X|$, $U=1/r$ and $Z=|P|^2$. There are two natural scalars on the cotange
 \[
    \dot X=P^\sharp,\qquad \dot P=-X^\flat/r^3
 \]
-we get $\dot A=0$ and $\dot D=Z-U=U-A$. On an ellipse $A$ is the reciprocal semimajor axis. Stationarity applied to $D$ and $AD$ yields
+we get $\dot A=0$ and $\dot D=Z-U=U-A$. Almost every orbit is an ellipse (\S22). Thus $A>0$ is its reciprocal semimajor axis and $Z^2\le4U^2$ is integrable. Stationarity applied to $D$ and $AD$ yields
 \[
         \E A=\E U=1,\qquad \E A^2=\E(AU),\qquad \E U^2=2.
 \]
@@ -556,6 +557,7 @@ for every smooth compactly supported $g$ off $r=0$. Indeed the marginals give ti
 
 This excludes even weak recovery by perturbations disappearing in the indicated tests. A singular noise model can change the generator. Neither the sign of its energy drift nor the existence of a stationary stochastic atom is decided here. For the distinct question of energy gain along eccentric orbits see \cite{N2}.
 
+\input{sharp.tex}
 \newpage
 \section{The tail without stationarity}
 Give $X$ and $P$ the two exact quantum marginals but couple them in \emph{any} way. Does the resulting ensemble have to contain particles of positive classical energy?
@@ -572,7 +574,7 @@ For every fixed $\epsilon>0$ the elementary inclusions give
 Divide by $\Pr(T>E)$, let $E$ tend to infinity and then $\epsilon$ to zero. Thus $\Pr(T-U>E)\sim\Pr(T>E)$. Even an arbitrary instantaneous coupling needs unbounded positive energies. The fourth-moment argument never had to assume that the orbits were bound.
 
 \section{What the data determine}
-For hydrogen the position law alone admits a mixture of circles. Yet a single contraction $P(X)$ relates two moments so tightly that no choice of eccentricities can supply the missing fourth moment.
+For hydrogen, circles give the least fourth moment. At the opposite extreme a whole family of ellipses is forced on us. Even this family falls short of five.
 
 For two electrodes, four points of a projective line decide whether a voltage is possible. Only when we ask for the charge do we need to know the shape of the cell.
 

@@ -1,0 +1,28 @@
+% Here (p,l,h,q) = (0,2.6,5.8,10) up to translation, t = .7.
+% Parametrize by height to give the vertical tangents at l,h correctly.
+\begin{center}
+\begin{tikzpicture}[x=35pt,y=41pt,font=\small,line cap=round,line join=round,
+ declare function={
+   halfsum(\t)=(4.2+5*\t*\t)/(1+\t*\t);
+   spread(\t)=sqrt(halfsum(\t)^2-15.08/(1+\t*\t));
+   lo(\t)=halfsum(\t)-spread(\t);
+   hi(\t)=halfsum(\t)+spread(\t);}]
+ \draw[diagramguide,densely dashed] (0,-1.34)--(0,0) (10,0)--(10,1.34);
+ \draw[diagramgray,thin] (-.15,0)--(10.15,0);
+ \draw[diagramguide,densely dashed] (1.33286,0)--(1.33286,-.7)--(10,-.7)
+   (7.59332,0)--(7.59332,.7)--(0,.7);
+ \draw[diagramink,line width=.91pt] plot[domain=1.34:0,samples=60,variable=\t]
+      ({lo(\t)},{-\t})--(5.8,0) --plot[domain=0:1.34,samples=60,variable=\t]
+      ({hi(\t)},{\t});
+ \draw[folioteal,line width=2.3pt] (0,-.7)--(1.33286,-.7);
+ \draw[crimson,line width=2.3pt] (7.59332,.7)--(10,.7);
+ \node[left,folioteal] at (0,-.7) {$-t$};
+ \node[right,crimson] at (10,.7) {$t$};
+ \node[above,folioteal] at (1.33286,0) {$u$};
+ \node[below,crimson] at (7.59332,0) {$v$};
+ \foreach \x/\lab/\pos in {0/p/above,2.6/l/above,5.8/h/below,10/q/below}{
+   \fill[diagramink] (\x,0) circle (1.22pt) node[\pos] {$\lab$};}
+ \node at (4.2,1.12) {$\displaystyle\frac{S_I(x)}{\sqrt{(x-p)(q-x)}}$};
+\end{tikzpicture}\par\smallskip
+\small\itshape Subtract the teal length from the red. Only the sum of the two roots enters.
+\end{center}

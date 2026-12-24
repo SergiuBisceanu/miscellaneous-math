@@ -35,6 +35,26 @@ import Lean.Util.CollectAxioms
 #print axioms Puthoff.Kepler.DrivenMotion.gap
 #print axioms Puthoff.Kepler.DrivenMotion.required_forcing
 
+#print axioms Puthoff.Hinge.mass
+#print axioms Puthoff.Hinge.bound
+#print axioms Puthoff.Hinge.inner
+#print axioms Puthoff.Hinge.outer
+#print axioms Puthoff.Hinge.resolvent
+#print axioms Puthoff.Sweep.Data.speed_bounds
+#print axioms Puthoff.Sweep.Data.nested
+#print axioms Puthoff.Sweep.Data.normalized
+#print axioms Puthoff.Sweep.Data.recovery
+#print axioms Puthoff.Stieltjes.unique
+#print axioms Puthoff.Sweep.Data.reconstruct
+#print axioms Puthoff.Sweep.Data.admissible
+#print axioms Puthoff.Sweep.Data.attain_integral
+#print axioms Puthoff.Compare.clock
+#print axioms Puthoff.Compare.dominates
+#print axioms Puthoff.Compare.optimal
+#print axioms Puthoff.Compare.maximum
+#print axioms Puthoff.Compare.premium_eq
+#print axioms Puthoff.Compare.rigidity
+
 #print axioms Puthoff.Incidence.involution
 #print axioms Puthoff.Incidence.eigenlines
 #print axioms Puthoff.Incidence.admissible
@@ -60,7 +80,26 @@ run_cmd do
         unless roots.contains c.name do
           if let .thmInfo _ := c then thms := thms + 1
           roots := roots.insert c.name
-  for root in [`Puthoff.Incidence.involution,
+  for root in [`Puthoff.Hinge.mass,
+      `Puthoff.Hinge.bound,
+      `Puthoff.Hinge.inner,
+      `Puthoff.Hinge.outer,
+      `Puthoff.Hinge.resolvent,
+      `Puthoff.Sweep.Data.speed_bounds,
+      `Puthoff.Sweep.Data.nested,
+      `Puthoff.Sweep.Data.normalized,
+      `Puthoff.Sweep.Data.recovery,
+      `Puthoff.Stieltjes.unique,
+      `Puthoff.Sweep.Data.reconstruct,
+      `Puthoff.Sweep.Data.admissible,
+      `Puthoff.Sweep.Data.attain_integral,
+      `Puthoff.Compare.clock,
+      `Puthoff.Compare.dominates,
+      `Puthoff.Compare.optimal,
+      `Puthoff.Compare.maximum,
+      `Puthoff.Compare.premium_eq,
+      `Puthoff.Compare.rigidity,
+      `Puthoff.Incidence.involution,
       `Puthoff.Incidence.eigenlines,
       `Puthoff.Incidence.admissible,
       `Puthoff.Incidence.contraction,

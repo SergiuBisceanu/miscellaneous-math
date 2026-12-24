@@ -91,7 +91,7 @@ def main():
     check(.4501836/cos(.4501836), .5, 1e-7)
     for t in (.5893878, 2.1267999):
         check(t/cosh(t), .5, 1e-7)
-    # Optimize the unforced bound. Integrate the clipped radial mean and
+    # Optimize the one-parameter tail bound. Integrate the clipped radial mean and
     # square directly as a separate check on the two closed forms.
     lam = root(lambda t: t-(t+2)*exp(-4/t)-1, 1., 2.)
     check(lam, 1.07423454497449)
@@ -104,7 +104,7 @@ def main():
     deficit = 3*(tail-(lam-1)**2)
     check(deficit, .0670642818251474)
     assert deficit > 3*exp(-4)
-    print("Coulomb bound optimized at %.10f, deficit %.10f" % (lam, deficit))
+    print("Coulomb tail bound optimized at %.10f, deficit %.10f" % (lam, deficit))
     folder=Path(__file__).resolve().parents[2]/'papers/puthoff'
     for name in ['figures/bodies.pdf','figures/incidence.pdf','paper.pdf']:
         assert (folder/name).read_bytes().startswith(b'%PDF')
