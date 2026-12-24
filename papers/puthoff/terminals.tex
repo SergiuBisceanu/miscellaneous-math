@@ -1,7 +1,6 @@
 \newpage
 \section{More than two terminals}
-Suppose a connected region has several boundary components. One need no longer expect the field to trace a single plane section. Nevertheless the two-terminal test buys more than pairwise solutions.
-
+What becomes of the plane section when we add a third electrode? The intervals still give a useful test.
 \begin{lemma}
 Prescribe constant data $(y_i,\phi_i)$ on each of finitely many smooth disjoint boundary components of a bounded connected region, with $y_i>0$. If every pair passes the test of Theorem~2, there is a unique regular electrostatic solution in the region.
 \end{lemma}
@@ -35,4 +34,18 @@ Minimize \eqref{saddle} on the region with $\rho=0$, both traces prescribed and 
 
 For uniqueness, any regular solution maximizes in $t$ at fixed $x$. At fixed $t$ it minimizes in $v$, since the functional is convex in $v$ and its first variation vanishes. It must therefore minimize the supremum. Strictness in the differential and fixed trace determine $v$ uniquely, and the linear equation determines $t$.
 \end{proof}
-The pairwise test here is sufficient. The necessity proof with two electrodes used affine interpolation between just two boundary values.
+
+To see the difference from two electrodes, suppose we have a solution. Let $\omega_i$ be the harmonic measure of terminal $i$ for the operator $\dv(y^{-2}\nabla\,\cdot\,)$. Thus $\omega_i$ is one on that terminal and zero on the others, and $\sum_i\omega_i=1$. The three functions $1,\phi,y^2-\phi^2$ are harmonic for this same operator. Entry by entry,
+\[
+ yX=\sum_i\omega_i y_i X_i,\qquad
+ y^2=\sum_i\omega_i y_i^2-
+       \sum_{i<j}\omega_i\omega_j(\phi_i-\phi_j)^2 .
+\]
+The formula also gives a quantitative version of the interval test. Translate the voltage origin to the common point $w$ in the picture. Since $\sum_i\omega_i=1$,
+\[
+   y^2=(\phi-w)^2+\sum_i\omega_i\bigl(y_i^2-(\phi_i-w)^2\bigr)
+   \ \ge\ \min_i\bigl(y_i^2-(\phi_i-w)^2\bigr)>0 .
+\]
+Thus a margin at the terminals keeps the index $K=y^{-2}$ bounded throughout the cell.
+
+With two terminals the weights traverse the entire segment. With three, connectedness alone does not force the weights to visit every point of the triangle. That is why the same argument gives only a sufficient test here.

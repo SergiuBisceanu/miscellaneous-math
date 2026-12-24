@@ -1,0 +1,33 @@
+% A source-free slab. At right, dimensionless normal and tangential loads.
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,line join=round,line cap=round,>=stealth,font=\footnotesize]
+\begin{scope}[shift={(5,4)}]
+ \foreach \u in {0,104}{
+  \begin{scope}[shift={(\u,0)}]
+  \shade[bottom color=black!23,top color=black!3,draw=diagramink,line width=.55pt]
+     (-13,0)--(13,15)--(13,68)--(-13,53)--cycle;
+  \draw[black!48,line width=.4pt] (-13,0)--(-16,1.3)--(-16,54.3)--(10,69.3)--(13,68)
+       (-16,54.3)--(-13,53);
+  \end{scope}}
+ \foreach \y in {16,34,52}
+   \draw[crimson,->,line width=1pt] (0,\y)--(104,\y);
+ \node[crimson,above=1pt] at (52,52) {$D_n$};
+ \draw[->,line width=1pt] (-7,10)--(-7,49) node[midway,left=8pt] {$E_\parallel$};
+ \draw[<->,diagramgray] (0,-5)--(104,-5) node[midway,fill=white,text=black] {$2\ell$};
+\end{scope}
+\begin{scope}[shift={(191,0)},x=45pt,y=66pt]
+ \draw[->] (0,0)--(4.5,0) node[right] {$\xi$};
+ \draw[->] (0,0)--(0,1.15);
+ \draw[thin,densely dashed,black!55] (0,.5)--(3.47,.5);
+ \draw[crimson,line width=1.05pt] plot[domain=0:.767,samples=60] (\x,{\x/cos(\x r)});
+ \node[right,crimson] at (.76,1.02) {$\xi\sec\xi$};
+ \draw[line width=.9pt] plot[domain=0:4.15,samples=80] (\x,{2*\x/(exp(\x)+exp(-\x))});
+ \node[right] at (2.24,.68) {$\xi\,\mathrm{sech}\,\xi$};
+ \foreach \x/\c in {.4501836/crimson,.5893878/black,2.1267999/black}
+  \fill[\c] (\x,.5) circle [radius=1.8pt];
+ \node[left] at (0,.5) {$\tfrac12$};
+\end{scope}
+\end{tikzpicture}\par
+\small\itshape
+For $\ell\sqrt A=1/2$ the pure normal field gives one profile. For $\ell\sqrt{B_0}=1/2$ the tangential field gives two.
+\end{center}

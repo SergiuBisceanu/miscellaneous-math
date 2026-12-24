@@ -87,6 +87,24 @@ def main():
     check(simpson(lambda r:4*r*r*exp(-2*r),2,30,16384),13*exp(-4))
     check(simpson(lambda r:4*(r-2)**2*exp(-2*r),2,30,16384),exp(-4))
     check(simpson(lambda x:32/pi*sin(x)**6,0,pi/2),5)
+    # Load 1/2 in the slab plate, with one normal and two tangential roots.
+    check(.4501836/cos(.4501836), .5, 1e-7)
+    for t in (.5893878, 2.1267999):
+        check(t/cosh(t), .5, 1e-7)
+    # Optimize the unforced bound. Integrate the clipped radial mean and
+    # square directly as a separate check on the two closed forms.
+    lam = root(lambda t: t-(t+2)*exp(-4/t)-1, 1., 2.)
+    check(lam, 1.07423454497449)
+    cut = 2/lam
+    mean = (simpson(lambda r: 4*lam*r*r*exp(-2*r), 0, cut)
+            + simpson(lambda r: 8*r*exp(-2*r), cut, 35, 32768))
+    tail = simpson(lambda r: 4*(lam*r-2)**2*exp(-2*r), cut, 35, 32768)
+    check(mean, 1.)
+    check(tail, lam**2*exp(-4/lam))
+    deficit = 3*(tail-(lam-1)**2)
+    check(deficit, .0670642818251474)
+    assert deficit > 3*exp(-4)
+    print("Coulomb bound optimized at %.10f, deficit %.10f" % (lam, deficit))
     folder=Path(__file__).resolve().parents[2]/'papers/puthoff'
     for name in ['figures/bodies.pdf','figures/incidence.pdf','paper.pdf']:
         assert (folder/name).read_bytes().startswith(b'%PDF')

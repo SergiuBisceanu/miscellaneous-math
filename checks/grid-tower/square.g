@@ -21,6 +21,30 @@ CheckSquare := function()
 end;;
 CheckSquare();
 
+# Check the correspondence between the ruled saddle and the tetrahedra.
+CheckPlates := function()
+    local one, R, S, P, Q, mixed, V, rows, columns, pairings;
+    one := IdentityMat(2,GF(2));
+    R := [[0,1],[1,1]]*One(GF(2));
+    S := [[0,1],[1,0]]*One(GF(2));
+    P := [one,R,R^2];
+    Q := List(P,x -> S*x);
+    if not (List(P,TransposedMat)=P and List(Q,TransposedMat)=Q{[1,3,2]}
+            and List(Q,x -> S*x)=P) then Error("vertex actions"); fi;
+    mixed := Set(Cartesian(P,Q),pq -> pq[1]+pq[2]);
+    V := Filtered(Elements(GF(2)^2),v -> not IsZero(v));
+    rows := List(V,u -> Set(V,v -> TransposedMat([u])*[v]));
+    columns := List(rows,row -> Set(row,TransposedMat));
+    pairings := Set(Elements(SymmetricGroup(3)),
+                    g -> Set([1..3],i -> P[i]+Q[i^g]));
+    if Length(mixed)<>9 or mixed<>Union(rows)
+       or Length(pairings)<>6 or pairings<>Union(rows,columns) then
+        Error("grid incidence");
+    fi;
+    Print("Tetrahedra and saddle agree on nine points, six lines and both actions.\n");
+end;;
+CheckPlates();
+
 # Independent checks of the two classical inputs. The action on nonzero
 # vectors is faithful. No large automorphism group from the tower is needed.
 CheckBinary := function(r)

@@ -39,23 +39,76 @@
     \node at (\x,-58) {\labeltext};
 \end{tikzpicture}}
 
+% Oblique projection of (s,t,st) in a circular patch. The two sets of lines
+% represent the factors of a decomposable tensor.
+\newcommand{\saddlegrid}{%
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,font=\footnotesize]
+  \def\pt##1##2{({74*((##1)-(##2))},{29*((##1)+(##2))-22*(##1)*(##2)})}
+  \def\rim{plot[domain=0:360,samples=161,smooth,variable=\a]
+      ({74*1.65*(cos(\a)-sin(\a))},{29*1.65*(cos(\a)+sin(\a))-22*1.65*1.65*sin(\a)*cos(\a)})--cycle}
+  \shade[top color=black!45,bottom color=black!13,middle color=white,shading angle=18] \rim;
+  \begin{scope}
+   \clip \rim;
+   \shade[left color=white,right color=black!34,middle color=white,opacity=.5] (-180,-110) rectangle (180,63);
+   % Parallel sections cut by planes s-t=constant and s+t=constant.
+   \foreach \k in {-8,...,8}{
+    \pgfmathsetmacro{\ext}{sqrt(2*1.65*1.65-\k*\k/16)}
+    \draw[black!45,line width=.24pt] plot[domain=-\ext:\ext,samples=32,variable=\t]
+         ({74*\t},{29*\k/4-5.5*((\k/4)^2-\t*\t)});
+    \draw[black!27,line width=.24pt]
+     ({74*\k/4},{-29*\ext-5.5*(\ext*\ext-\k*\k/16)})--
+     ({74*\k/4},{29*\ext-5.5*(\ext*\ext-\k*\k/16)});}
+
+   \foreach \k in {-1,0,1}{
+    \pgfmathsetmacro{\ext}{sqrt(1.65*1.65-\k*\k)}
+    \draw[white,line width=2.7pt] \pt{\k}{-\ext}--\pt{\k}{\ext}
+                      \pt{-\ext}{\k}--\pt{\ext}{\k};}
+   \foreach \k in {-1,0,1}{
+    \pgfmathsetmacro{\ext}{sqrt(1.65*1.65-\k*\k)}
+    \draw[crimson,line width=1.35pt] \pt{\k}{-\ext}--\pt{\k}{\ext};
+    \draw[diagramink,line width=1.12pt] \pt{-\ext}{\k}--\pt{\ext}{\k};}
+  \end{scope}
+  \draw[black!75,line width=.55pt] \rim;
+  \draw[black!60,densely dashed,line width=.6pt] (0,-100)--(0,43);
+  \foreach \s in {-1,0,1}{\foreach \t in {-1,0,1}{
+    \fill[white] \pt{\s}{\t} circle (4.6);
+    \shade[ball color=black!62,draw=black,line width=.4pt] \pt{\s}{\t} circle (3.25);}}
+  \foreach \k/\lab in {-1/10,0/01,1/11}{
+   \pgfmathsetmacro{\ext}{sqrt(1.65*1.65-\k*\k)}
+   \node[below right,inner sep=2pt,text=crimson] at \pt{\k}{-\ext} {$\lab$};
+   \node[below left,inner sep=2pt] at \pt{-\ext}{\k} {$\lab$};}
+\end{tikzpicture}}
+
+% The four affine points of each summand, as vertices of regular tetrahedra.
+% Orthographic view at elevation 21 degrees, with the back edge dashed.
 \newcommand{\planes}{%
-\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,font=\small]
-  \foreach \x/\ink in {0/crimson,233/black}{
-    \begin{scope}[shift={(\x,0)}]
-    \fill[\ink,opacity=.055] (-47,-21)--(47,-21)--(0,27)--cycle;
-    \draw[\ink,line width=.7pt] (-47,-21)--(47,-21)--(0,27)--cycle;
-    \end{scope}}
-  \tile{-47}{-21}{crimson}{1,0,0,1}\tile{0}{27}{crimson}{0,1,1,1}\tile{47}{-21}{crimson}{1,1,1,0}
-  \tile{186}{-21}{black}{0,1,1,0}\tile{233}{27}{black}{1,1,0,1}\tile{280}{-21}{black}{1,0,1,1}
-  \node[below=8pt] at (-47,-21) {$I$};
-  \node[above=8pt] at (0,27) {$R$};
-  \node[below=8pt] at (47,-21) {$R^2$};
-  \node[below=8pt] at (186,-21) {$S$};
-  \node[above=8pt] at (233,27) {$SR$};
-  \node[below=8pt] at (280,-21) {$SR^2$};
-  \draw[<->,>=stealth,black!55,line width=.65pt] (73,0)--(160,0)
-    node[midway,above=2pt,text=black] {$X\mapsto SX$};
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,>=stealth,font=\small]
+  \foreach \x/\i in {0/0,219/1}{
+   \begin{scope}[shift={(\x,0)}]
+    \coordinate (O) at (0,74.70);
+    \coordinate (U) at (-49,10.14);
+    \coordinate (V) at (49,10.14);
+    \coordinate (W) at (0,-20.28);
+    \shade[left color=black!17,right color=black!2,shading angle=-14] (U)--(W)--(O)--cycle;
+    \shade[left color=black!48,right color=black!15,shading angle=-23] (V)--(W)--(O)--cycle;
+    \draw[black!60,dashed,line width=.65pt] (U)--(V);
+    \draw[diagramink,line width=.85pt] (O)--(U)--(W)--(V)--cycle (O)--(W);
+    \foreach \v in {O,U,V,W}{\fill[white] (\v) circle (4.1);
+      \shade[ball color=black!60,draw=black,line width=.4pt] (\v) circle (3);}
+    \node[above=3pt] at (O) {$0$};
+    \ifnum\i=0
+     \node[left=4pt] at (U) {$R$}; \node[right=4pt] at (V) {$R^2$};
+     \node[below=4pt] at (W) {$I$};
+    \else
+     \foreach \v in {U,V}{\shade[ball color=crimson,draw=crimson] (\v) circle (3.25);}
+     \node[left=4pt,crimson] at (U) {$SR$}; \node[right=4pt,crimson] at (V) {$SR^2$};
+     \node[below=4pt] at (W) {$S$};
+     \draw[<->,crimson,preaction={draw=white,line width=3pt},line width=1pt]
+       (-47,16) .. controls (-24,55) and (24,55) .. (47,16);
+     \node[fill=white,inner sep=1.8pt,text=crimson] at (0,56) {$\tau$};
+    \fi
+   \end{scope}}
+  \draw[<->,black!66,line width=.8pt] (66,37)--(153,37) node[midway,above=2pt,text=black] {$X\mapsto SX$};
 \end{tikzpicture}}
 
 \newcommand{\carries}{%

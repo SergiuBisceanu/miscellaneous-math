@@ -34,28 +34,26 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
 \begin{abstract}
-We prove two conjectures of Jianing Song on eight cyclic groups.
-Their automorphism towers stabilize after seven or eight steps.
-For a finite complete group $K$ we determine the height of the tower
-of $K\times \E$ from the direct factors of $K$.
+Eight cyclic groups in two conjectures of Jianing Song have the
+same last three steps, up to a direct factor. A grid of nine matrices
+explains why the towers stop at seven steps or eight. For every finite
+complete $K$ we also determine the height of $K\times\E$.
 \end{abstract}
 \maketitle
 
 \section{Eight cyclic groups}
-In the automorphism tower of the cyclic group of order $344$, the last
-new symmetry is transposition of a $2\times2$ matrix. It comes rather
-late. At step five we can permute the rows of a certain three-by-three
-grid. At step six we can permute the columns as well. Only at step seven
-can we exchange rows with columns.
+Why should it take seven steps to transpose a matrix? Start with the
+cyclic group of order $344$ and take automorphism groups repeatedly.
+At step five we can permute the rows of a three-by-three grid. At step
+six we can permute the columns too. Only at step seven can we transpose the grid. Each point of the grid is itself a matrix.
 
-Put $G_0=G$, $G_{i+1}=\Aut G_i$. Write $h(G)$ for the least $i$ with
-$G_i\simeq G_{i+1}$, or $\infty$ if there is none. For $G=C_n$ this is
-the index $\alpha(n)$ introduced by Palcoux \cite{P,OE}. In two entries
-of the OEIS, Song proposes two chains for eight values of $n$
-\cite{OE,S}. He also records a useful precedent. The same three groups
-of orders $96$, $576$, and $1152$ already occur as factors in the tower
-starting at $C_{324}$. We shall see why they recur, and why the last one
-suffices in all eight cases.
+Put $G_0=G$, $G_{i+1}=\Aut G_i$. The \emph{height} $h(G)$ is the least
+$i$ with $G_i\simeq G_{i+1}$, or $\infty$ if there is none. For the
+cyclic groups here it agrees with Palcoux's index $\alpha(n)$
+\cite{P,OE}, which allows repetition at any positive lag. Song proposed
+two chains for eight orders $n$ \cite{OE,S}. He had already seen the
+same three factors of orders $96$, $576$, and $1152$ in the tower of
+$C_{324}$. We shall see why they recur.
 
 Write $W=S_4\Wr C_2$, with the involution interchanging the two copies of
 $S_4$. A group is \emph{complete} if it has trivial center and all its
@@ -78,25 +76,23 @@ The first fixed group in each of these towers is complete.
 \end{first}
 
 \noindent
-The nine points are the rank-one binary matrices of size $2\times2$.
-A dark square denotes a one. Each drawing shows a symmetry that has
-just become available.
+The points are the nine rank-one $2\times2$ matrices over $\F$.
+A dark square denotes a one. Read the drawings from left to right.
+At each step we show one of the new symmetries.
 \begin{center}
 \gridpicture
 \end{center}
 \noindent
-The two threes have different origins. One counts the nonidentity
-elements of a central four-group. The other counts the nonzero
-homomorphisms from a centerless group to $C_2$. A homomorphism to $C_2$
-is called a \emph{binary character}.
-By step six in the example of $C_{344}$, the group law still
-distinguishes the lines of the grid, but it no longer tells us which
-lines were rows.
+Where do the two threes come from? There are three nonidentity elements
+in a central four-group, and three nonzero homomorphisms from another
+group to $C_2$. A homomorphism to $C_2$ is a \emph{binary character}.
+The two sets play different roles. We shall see how the group law forgets the difference. Transposition exchanges
+the two labels on each point while fixing the three diagonal points.
 
 \newpage
 \section{How the matrices arise}
 Since $1033$ is prime, $C_{1033}$ and $C_{2066}$ both go to $C_{1032}$.
-The six starts left to consider are $C_{ab}$ with $a=8,12,24$ and $b=43,49$.
+From now on count steps from $C_{ab}$ with $a=8,12,24$ and $b=43,49$.
 The units modulo $b$ form a cyclic group of order $42$. Those modulo $a$
 form elementary abelian groups of orders $4,4,8$, respectively. Put
 $q=3$ for $a=8,12$ and $q=4$ for $a=24$. With $L=\GL_q(2)$ and
@@ -106,7 +102,7 @@ $K=\Aut L\times S_3$, the first three steps are
   \arr\ L\times C_2\times C_6\
   \arr\ K\times C_2 .
 \]
-The second arrow separates the primary factors. At the third, $L$ and
+Thus $344=8\cdot43$ gives $q=3$, whereas $1032=24\cdot43$ gives $q=4$. The second arrow separates the primary factors. At the third, $L$ and
 $C_2\times C_6$ are characteristic as the derived group and the center.
 The latter contributes $\Aut(\E\times C_3)=S_3\times C_2$.
 
@@ -139,8 +135,8 @@ An automorphism preserves the center $D$. Remove its actions on $D$
 and on the quotient $K$. What remains is exactly a shear
 $(k,x)\mapsto(k,x+\chi(k))$. Inner automorphisms of $K$ fix every $\chi$.
 
-With $D=C_2$ we obtain $G_4=K\times\E$. Now take $D=\E$.
-The two coordinates of $\chi$ are binary characters. Write each as a
+With $D=C_2$ the two characters give $G_4=K\times\E$. Take $D=\E$ instead.
+Then $\chi$ is a pair of binary characters. Write each as a
 row in the basis $\epsilon,\delta$. Of the sixteen matrices we get in
 this way, six are invertible. Here is one of the six.
 \begin{center}
@@ -160,22 +156,27 @@ group law.
 
 \newpage
 \section{Finding the translations}
-Let $B$ act by $X\mapsto gXh^{\top}$ with $g,h\in\GL_2(2)$ and put
+Let $B$ consist of the maps $X\mapsto gXh^{\top}$ with $g,h\in\GL_2(2)$ and put
 $C=\langle B,\tau\rangle$, where $\tau X=X^{\top}$. For $H=A,B,C$
 write $F_H=V\rtimes H$. Then
 \begin{equation}\label{affine}
   \Aut F_H\simeq V\rtimes N_{\GL(V)}(H).
 \end{equation}
-Here is a fixed-point proof. In $A$ take its subgroup of order three,
+Think of $F_H$ as the maps $X\mapsto v+hX$ on our sixteen points.
+We must recognize the translations without naming the origin. Then we
+have to find an origin for each proposed new linear group.
+
+In $A$ take its subgroup of order three,
 and in $B,C$ take the product of the two such subgroups. In every case
-this gives a normal odd-order subgroup $Q$ of $H$, with $V^Q=0$.
+this gives a normal odd-order subgroup $Q$ of $H$, with $V^Q=0$. Indeed,
+a rotation of order three on the left fixes no nonzero column.
 Its centralizer in $H$ is $Q$ itself. Indeed a transposition inverts a
 three-cycle, and $\tau$ interchanges the two factors. Any normal $2$-subgroup of $H$ centralizes $Q$, since their commutators
 lie in their intersection. It is therefore trivial. Hence $V$ is the largest
 normal $2$-subgroup of $F_H$ and is characteristic.
 
 An automorphism now takes $H$ to a complement $H'$ to $V$. Projection identifies $H'$ with $H$. Let $Q'$ correspond to $Q$ under
-this identification. There is a particularly simple point of $V$ fixed by $Q'$. Take
+this identification. The fixed point of $Q'$ can be written down at once,
 \[
                   p=\sum_{g\in Q'}g(0).
 \]
@@ -192,7 +193,8 @@ $F_H$ is trivial since $H$ acts faithfully and has no common nonzero
 fixed vector.
 
 \section{Reading off the normalizers}
-All three groups have a unique orbit of size six, the invertible matrices.
+Which part of the multiplication table remembers the grid?
+Each of $A,B,C$ has a unique orbit of size six, the invertible matrices.
 For $A$ the other nonzero orbits have size three, one for each possible
 kernel. For $B$ and $C$ the other nine matrices form a single orbit.
 Consequently every normalizer preserves the nine points of the picture.
@@ -200,48 +202,83 @@ Consequently every normalizer preserves the nine points of the picture.
 Write the nine points as $uv^{\top}$ with $u,v\ne0$. There is no
 scalar ambiguity. Two distinct points have a sum of rank one precisely
 when they agree in one coordinate. Indeed, if both pairs of vectors
-are independent, the sum is a product of two invertible matrices.
+are independent, both factors below are invertible,
+\[
+  uv^{\top}+u'v'^{\top}
+       =\begin{pmatrix}u&u'\end{pmatrix}
+          \begin{pmatrix}v&v'\end{pmatrix}^{\top}.
+\]
 \begin{center}
 \twosums
 \end{center}
 \noindent
-Join two points when their sum has rank one. The maximal cliques are
-precisely the rows and columns. For instance, a point joined to two
-members of a row must itself lie in that row. The two cliques disjoint
-from a given one are the other two in its family.
+Join two points when their sum has rank one. The maximal cliques
+are the rows and columns. A point joined to two members of a row must
+itself lie in that row. The two cliques disjoint from a line are precisely its two parallels.
 
-Every linear symmetry of the nine points therefore belongs to $C$.
-Indeed, all permutations of the three nonzero binary vectors are linear, and
-the nine matrices span $V$. The group $B$ normalizes $A$, whereas
-transpose takes $A$ to the right factor. Hence
+\newpage
+\noindent
+Here is the grid again. Place $uv^{\top}$ at $(s,t,st)$, using $-1,0,1$
+for the labels $10,01,11$ in each coordinate. Fixing either coordinate
+draws a straight line on the saddle. The picture records incidence.
+Addition still takes place over $\F$.
+\begin{center}
+\scalebox{.945}{\saddlegrid}\par
+\small\itshape
+The three red rulings fix $u$, the three black ones fix $v$.
+Reflection in $s=t$ exchanges the families.
+\end{center}
+Every linear symmetry of the nine points belongs to $C$. Indeed, every permutation of the three nonzero binary vectors extends linearly, and the nine matrices span $V$. The left and right factors together normalize $A$.
+Transpose exchanges the factors, so it normalizes $B$ and moves $A$.
+This gives all three normalizers at once,
 \[
      N(A)=B,\qquad N(B)=C,\qquad N(C)=C.
 \]
 
-\newpage
 \section{The two planes}
-The six invertible matrices tell us what group we have reached. Split
-$\GL_2(2)=S_3$ into even and odd permutations. In the picture $R$ has
-order three and $S$ exchanges the two coordinates.
+Where is the wreath product? Look at the six points we left out.
+Write $\GL_2(2)=S_3$ using the symmetric generators
+\[
+ R=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Since $I+R+R^2=0$, adjoining zero to the even triple and to the odd
+triple gives two planes $P,Q$ meeting only at zero. Thus $V=P\oplus Q$.
+The relation $RS=SR^2$ tells us exactly what transpose does.
 \begin{center}
-\planes
+\planes\par
+\small\itshape
+Left multiplication by $S$ already exchanges the two planes at step five.\\
+Transpose fixes the left tetrahedron pointwise. On the right it swaps just the red vertices.
 \end{center}
+\newpage
 \noindent
-Each triple sums to zero, since $I+R+R^2=0$. Adjoining zero to each gives
-two complementary planes. Projectively this is the binary Segre grid
-and its two exterior lines \cite[Example 1]{H}. Left and right
+Each tetrahedron has the four points of an affine plane over $\F$ as
+vertices. Every permutation is affine, since the affine group acts
+faithfully and has order $4\cdot6=24$.
+
+One can even read the saddle off the two tetrahedra. Choose a nonzero
+vertex $p$ on the left and $q$ on the right. The nine sums $p+q$ are
+distinct and none lies in either plane. These are exactly our nine
+rank-one matrices. Change just one vertex and the difference is
+invertible. Change both and the difference has rank one. Thus a line
+of the grid uses each nonzero vertex on each side exactly once. Its six
+lines are the six bijections between the two triples.
+
+Projectively the nine points form the binary Segre grid, with the two
+triples as exterior lines \cite[Example 1]{H}. Left and right
 multiplication preserve the two parity classes or interchange them.
-Transpose preserves parity, since it preserves element orders.
-Thus $C$ preserves the unordered pair of planes, and its order $72=2\cdot6^2$ accounts for the whole stabilizer. Including
-translations gives
+Transpose preserves each. The order $|C|=2\cdot6^2$ accounts for the
+whole stabilizer of the unordered pair of planes. Including translations gives
 \[
     F_C\simeq \mathrm{AGL}_2(2)\Wr C_2\simeq S_4\Wr C_2=W .
 \]
 
 All three affine groups are directly indecomposable. For $F_A$, in a
-direct splitting one factor must project trivially to $S_3$, so lies in
-$V$ and is central. For $F_B,F_C$, the orbit sizes $6,9$ leave no room
-for a proper nonzero invariant subspace. Thus $V$ is minimal normal,
+direct splitting the two images in $S_3$ commute and generate it. As
+$S_3$ is centerless and indecomposable, one image is trivial. That
+factor lies in $V$ and is central. For $F_B,F_C$, the orbit sizes $6,9$ leave no room
+for $1,3$ or $7$ nonzero vectors in an invariant subspace. Thus $V$ is minimal normal,
 and a disjoint normal subgroup would centralize $V$, whose centralizer
 is $V$. The only solvable indecomposable factor of $K$ is $S_3$, too small to be any of the three. Uniqueness of
 the direct decomposition therefore gives
@@ -255,16 +292,15 @@ G_i&K\times F_A&K\times F_B&K\times F_C\\
 The corresponding Small Groups library labels are $(96,227)$, $(576,8654)$,
 $(1152,157849)$, as in Song's chains \cite{S}. They can be checked by
 letting the displayed affine maps permute the sixteen matrices \cite{G}.
-Now $G_7$ is complete by \eqref{affine} and $N(C)=C$. The last two
-orders differ, so no earlier group could have been fixed. This proves
-Theorem~1.
+Now $G_7$ is complete by \eqref{affine} and $N(C)=C$. An earlier fixed point would force the last two orders to agree. Thus
+each $C_{ab}$ stops for the first time at step seven. Both $C_{1033}$ and $C_{2066}$ pass through $C_{1032}$ first.
+This adds one step and proves Theorem~1.
 
 \section{Adjoining a Klein four-group}
-Suppose instead that $K$ is \emph{any} finite complete group. Put
-$d=\dim_{\F}\Hom(K,C_2)$. There is a reason for keeping track of
-the number of characters. It gives the width of the matrix in
-\eqref{shears}, and also limits the number of times a new direct factor
-can duplicate an old one.
+Why did $K$ stay out of the way? Suppose $K$ is any finite complete
+group and write $d=\dim_{\F}\Hom(K,C_2)$. The number $d$ determines
+the width of the matrix in \eqref{shears}. It also bounds how often
+a new factor can duplicate a factor already present in $K$.
 
 \principalresult
 \begin{second}
@@ -277,6 +313,9 @@ For fixed $d$, the possible heights $h(K\times\E)$ are exactly
 \end{array}
 \]
 \end{second}
+The extra steps have a simple cause. Two isomorphic factors can be
+interchanged. Taking automorphisms replaces the pair by a wreath
+product, which may itself have a twin. The triangular numbers count the characters contributed by successive twins.
 
 \newpage
 \section{The first complete factor}
@@ -336,8 +375,8 @@ identity, hence are inner. So none can match an incomplete affine
 factor. We reach $K\times T_0$ in exactly $b$ steps. The first kills
 the center and the other $b-1$ increase the order.
 
-Every binary character kills the translations, since a left rotation
-of order three differs from the identity by an invertible map. For $d\ge3$ the group
+Every binary character kills the translations. For a left rotation
+$R$ of order three the commutators $[R,v]=(R-I)v$ exhaust $V_d$. For $d\ge3$ the group
 $\GL_d(2)$ is perfect, since each elementary row addition is a commutator
 of two others. For $W$ the two signs on the base must agree, and the
 interchange supplies a second sign.
@@ -363,11 +402,12 @@ replacement doubles the order. At the first missing factor the product is comple
 \carries
 \end{center}
 \noindent
-Here $K$ contains $T_0,T_1,T_2$ but lacks $T_3$. The new factor is red.
+Here $d=6$ and $K=T_0\times T_1\times T_2$. The red factor finds a twin
+three times. Then $T_3$ stands alone, so $h=2+3=5$.
 
 Put $c=\dim\Hom(T_0,C_2)$. Each wreath product adds one dimension.
 A character must agree on the two copies and is free on the interchange.
-Thus
+In the example these dimensions are $1,2,3$. In general,
 \[
                     d\ \ge\ c+(c+1)+\cdots+(c+r-1)
                       =rc+\binom r2 .
@@ -383,7 +423,7 @@ $r$ factors are compulsory, each grows strictly in order with $d$, and
 at this least admissible $d$ their product alone suffices.
 
 \medskip
-\noindent\textit{Acknowledgment.} GPT 6.3 was of some use in developing some non-trivial amounts of this paper.
+\noindent\textit{Acknowledgment.} GPT 6.3 helped me develop the arguments and draw the figures.
 
 \begin{thebibliography}{10}
 \setlength{\itemsep}{1pt}

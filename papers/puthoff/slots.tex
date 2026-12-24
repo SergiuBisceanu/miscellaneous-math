@@ -1,0 +1,35 @@
+% A one-form at a point and its Hodge dual in the same oriented rest space.
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,>=stealth,font=\small]
+  \begin{scope}[shift={(-14,0)}]
+  \foreach \x in {120,90,60,30,0}{
+   \begin{scope}[shift={(\x,0)}]
+     \shade[draw=diagramgray,line width=.42pt,left color=black!20,right color=black!3]
+        (-10,-35)--(10,-22)--(10,35)--(-10,22)--cycle;
+     \draw[black!56,line width=.36pt] (-10,-6.5)--(10,6.5);
+   \end{scope}}
+  \draw[densely dashed,black!55] (-17,0)--(153,0);
+  \draw[->,crimson,line width=1.1pt] (0,0)--(120,18.46) node[above right=4pt] {$v$};
+  \foreach \k in {1,2,3}
+     \fill[crimson] (30*\k,4.615*\k) circle (1.35);
+  \fill (0,0) circle (1.7);
+  \node[below] at (60,-34) {$\di p(v)$};
+  \end{scope}
+  \begin{scope}[shift={(226,-12)}]
+  \coordinate (O) at (0,0); \coordinate (V) at (105,-13);
+  \coordinate (W) at (41,25); \coordinate (U) at (146,12);
+  \shade[left color=black!23,right color=black!4,draw=diagramgray] (O)--(V)--(U)--(W)--cycle;
+  \foreach \u in {.25,.5,.75}
+    \draw[black!35,thin] ({105*\u},{-13*\u})--++(41,25) ({41*\u},{25*\u})--++(105,-13);
+  \draw[->,line width=.93pt] (O)--(V) node[below right] {$v$};
+  \draw[->,line width=.93pt] (O)--(W) node[above left] {$w$};
+  \draw[crimson,dashed] (O)--(0,51);
+  \draw[->,crimson,line width=1.1pt] (O)--(32,51) node[right] {$\nabla p$};
+  \draw[dotted,crimson] (32,51)--(0,51);
+  \draw[->,diagramgray] (73,6)--(73,40) node[above] {$\nu$};
+  \fill (O) circle (1.7);
+  \node[below] at (73,-22) {$(*\di p)(v,w)$};
+  \end{scope}
+\end{tikzpicture}\par
+\small\itshape A covector counts signed crossings. Its Hodge dual measures flux through a parallelogram.
+\end{center}
