@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\geometry{paperwidth=8.27in,paperheight=11.7in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
@@ -26,7 +26,7 @@
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
 We prove that Ulgenes's pseudogamma function is strictly log-convex
-on the positive half-line. The proof uses Newton interpolation at the squares.
+on the positive half-line. If $L$ is its logarithm, then $xL''(x)$ tends to one at infinity.
 \end{abstract}
 \maketitle
 
@@ -48,8 +48,8 @@ Ulgenes's pseudogamma function $\Lambda$ takes the value $k!$ at $k$
 and $\frac{1}{k!}$ at $-k$. In the caption to
 \href{https://mapletransactions.org/index.php/maple/article/download/16090/17474/58719\#page=8}{Figure~3}
 on page~8 of \cite{U}, Ulgenes suggests that $\log\Lambda$ is convex
-to the right of zero and concave to the left. We shall see that
-$P_n\to\log\Lambda$ and that both assertions hold strictly.
+to the right of zero and concave to the left. Both inequalities are strict.
+The key is to express $x(\log\Lambda)''(x)$ as an average of $1-\cos(xt)$.
 
 \principalresult
 \begin{theorem}
@@ -61,9 +61,8 @@ For $L=\log\Lambda$ one has
 \end{theorem}
 
 \section{Why the product is a Newton interpolant}
-Ulgenes observed that the logarithm of his product is a Newton series
-\cite[footnote~5]{U}. Which nodes does it use? Write $P_n(x)=xQ_n(x^2)$.
-Then $Q_n$ has degree less than $n$ and
+The nodes in Ulgenes's Newton series \cite[footnote~5]{U} come from
+oddness. Write $P_n(x)=xQ_n(x^2)$. Then $\deg Q_n<n$ and
 \[
  Q_n(k^2)=\frac{\log(k!)}{k}\qquad(1\le k\le n).
 \]
@@ -74,9 +73,8 @@ Thus the nodes are $1,4,9,\ldots$. Multiplying the Newton expansion of $Q_n$ by 
 \end{equation}
 In particular $P_{n+1}-P_n=c_nB_n$, since $B_n$ vanishes at $1,\ldots,n$.
 
-Why do the coefficients in Ulgenes's product involve $\log k$ when
-we started with $\log(k!)$? Take one forward difference. The consecutive
-factors in $B_m(x)=(x-m)\cdots(x+m)$ give
+A forward difference explains why the coefficients involve $\log k$
+although the data are $\log(k!)$. The consecutive factors in $B_m(x)=(x-m)\cdots(x+m)$ give
 \[
  B_m(x+1)-B_m(x)=(2m+1)\prod_{j=0}^{m-1}\bigl(x(x+1)-j(j+1)\bigr).
 \]
@@ -100,7 +98,6 @@ coefficient \cite[Eq.~(22)]{U}. His quotient $\frac{\Gamma(x+m+1)}{\Gamma(x-m)}$
 extends to $B_m(x)$. Thus the first $n$ outer factors of his product
 \cite[Eq.~(18)]{U} multiply to $e^{P_n(x)}$.
 
-\newpage
 \section{Two differences}
 One difference gave us the coefficients. A second gives us a sequence
 of moments. Put $a_n=\log(n!)$ and $w(r)=\int_0^1r^u\dd u$. For $n\ge1$,
@@ -111,8 +108,8 @@ of moments. Put $a_n=\log(n!)$ and $w(r)=\int_0^1r^u\dd u$. For $n\ge1$,
 Indeed, integrating first in $r$ gives $\int_0^1\frac{\dd u}{n+u}$.
 Notice that $w$ increases from zero to one.
 
-How can we pass from a second difference to a second derivative?
-For a sine the two operations differ by a scalar. Writing
+Sines are eigenfunctions of both the second difference and the second derivative.
+Writing
 $\delta^2 f(x)=f(x+1)-2f(x)+f(x-1)$ and $q(t)=4\sin^2\frac{t}{2}$,
 we have
 \[
@@ -145,13 +142,14 @@ and add a linear term to make the value at $1$ zero. This gives
  H(x)=\frac{2}{\pi}\int_0^\pi
        \frac{x\sin t-\sin(xt)}{q(t)}\,S(t)\dd t .
 \end{equation}
-The linear term does a second job. It cancels the term of order $t$
-in the numerator, leaving $O(t^3)$ as $t\downarrow0$.
+The same correction makes the integral converge. It cancels the linear
+term in $t$, leaving a numerator of order $t^3$ at zero.
 So $H(0)=H(1)=0$ and $\delta^2 H(n)=a_{n+1}-2a_n+a_{n-1}$ for $n\ge1$.
 Induction gives $H(n)=a_n$ for $n\ge0$.
 
 \section{Which interpolant?}
-Adding $\sin(\pi x)$ to $H$ changes none of these values. Why is $H$ the Newton limit?
+The integer values alone would allow us to add $\sin(\pi x)$ to $H$.
+To identify the limit we need to recover the polynomials themselves.
 
 Here the polynomials $B_m$ reappear. For $0<t<\pi$, put $a=x$ and
 $z=\frac{t}{2}$ in the classical cosine identity \cite[Eq.~15.4.12]{D}.
@@ -180,7 +178,6 @@ cancellation is integrable. Monotone convergence applied to the tail,
 with its sign reversed if needed, gives $P_n(x)\to H(x)$.
 The product therefore converges to $e^{H(x)}$ for every real $x$, and $L=H$.
 
-\newpage
 \section{The sign of the second derivative}
 Twice differentiating \eqref{H} gives
 \begin{equation}\label{second}
@@ -198,19 +195,16 @@ effect of the weight $w$ from that of the kernel, write
  h(t)=\frac{S(t)}{M(t)}\cdot\frac{t^2M(t)}{q(t)}.
 \]
 
-The first factor is an average of the increasing function $w$. As $t$ increases,
-this average gives less weight to large $r$. Indeed, if $0<s<t<\pi$, then
+The first factor is the mean of $w$ under the density $\frac{K(r,t)}{M(t)}$.
+As $t$ increases, mass shifts towards smaller $r$. To see this, fix
+$0<s<t<\pi$ and put $D_t(r)=1-2r\cos t+r^2$. The cancellation
 \[
- \frac{K(r,t)}{K(r,s)}=
- \frac{\sin t}{\sin s}\,
- \frac{1-2r\cos s+r^2}{1-2r\cos t+r^2}
+ D_t(r)D_s(u)-D_s(r)D_t(u)
+    =2(r-u)(1-ru)(\cos s-\cos t)
 \]
-decreases in $r$. The derivative of the last fraction has numerator
-$-2(\cos s-\cos t)(1-r^2)$. Thus
-\[
- (w(r)-w(u))\bigl(K(r,s)K(u,t)-K(r,t)K(u,s)\bigr)\ge0.
-\]
-Integrating over the unit square gives
+shows that $K(r,s)K(u,t)-K(r,t)K(u,s)$ has the sign of $r-u$.
+Since $w$ is increasing, the product of this difference with
+$w(r)-w(u)$ is nonnegative. Integrating over the unit square gives
 $2\bigl(S(s)M(t)-S(t)M(s)\bigr)\ge0$.
 
 By \eqref{mass} the second factor has logarithmic derivative
@@ -242,9 +236,9 @@ in \eqref{second} gives
  \boxed{\displaystyle
  xL''(x)=\int_0^\pi\bigl(1-\cos(xt)\bigr)p(t)\dd t .}
 \]
-For $x\ne0$ the function $1-\cos(xt)$ takes the extreme values
-$0$ and $2$ only at isolated points. The bounds are therefore strict.
-The Riemann--Lebesgue lemma gives the limit.\hfill$\square$
+The density $p$ gives zero mass to the isolated points where
+$1-\cos(xt)$ equals $0$ or $2$ for a fixed $x\ne0$. This gives both strict
+inequalities. The cosine integral tends to zero by the Riemann--Lebesgue lemma.\hfill$\square$
 
 \section{Other data}
 The argument from \eqref{moment} onward works for any data with $a_0=0$ and

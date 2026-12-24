@@ -1,7 +1,6 @@
-\newpage
 \section{Two clocks on an ellipse}
 How much did we lose by using just the tail? Equality in the estimate of
-\S21 would leave the electron at rest whenever $r>2/\lambda$. Even for
+\S21 would leave the electron at rest whenever $r>\frac{2}{\lambda}$. Even for
 a very eccentric orbit this is too much to ask. To find the best ensemble
 we need to keep track of the time spent at \emph{every} radius.
 
@@ -14,7 +13,7 @@ Now average any bounded continuous observable in time. On each remaining
 orbit the average tends to its period average. Integration and stationarity
 give the assertion.
 
-Change the clock. Write $\mathbb P$ for the physical probability and set
+Kepler motion spends longer near apocentre. To remove this bias, weight each observation by the reciprocal radius. Write $\mathbb P$ for physical probability and set
 \[
   \di\nu=U\dd\mathbb P,\qquad x=2r,\qquad
   \di\mu(x)=x e^{-x}\dd x\quad(x>0).
@@ -25,7 +24,7 @@ half-width of the range of $x$ on an orbit. In eccentric anomaly $\phi$,
 measured from apocentre,
 \[
    x=a+b\cos\phi,\qquad
-   A=2/a,\qquad 0\le b<a,\qquad
+   A=\frac{2}{a},\qquad 0\le b<a,\qquad
    \frac{\dd t}{\text{period}}=\frac{x}{a}\frac{\dd\phi}{2\pi}.
 \]
 Indeed the parametrization $2X=(b+a\cos\phi,\sqrt{a^2-b^2}\sin\phi)$
@@ -33,19 +32,19 @@ in the orbital plane gives $2|X|=x$. The area swept out from the focus
 in an increment $\dd\phi$ is proportional to $x\dd\phi$. Kepler's
 second law gives the clock formula.
 
-Thus $\nu$ makes $\phi$ uniform. The contribution of one ellipse is the
+The factor $U$ cancels the $x$ in the clock formula. Thus conditional on the ellipse, $\nu$ makes $\phi$ uniform. The contribution of one ellipse is the
 arcsine law on $J=[p,q]=[a-b,a+b]$,
 \[
   K_J(\dd x)=\frac{\dd x}{\pi\sqrt{(x-p)(q-x)}}\quad(p<x<q),
   \qquad K_{[a,a]}=\delta_a .
 \]
 Conversely, given any probability mixture of these laws equal to $\mu$,
-multiply its orbit weights by $a/2$ and use physical time on each ellipse.
+multiply its orbit weights by $\frac{a}{2}$ and use physical time on each ellipse.
 The new weights sum to one since $\E_\nu a=\int x\dd\mu=2$. This gives
 the required radial law. Uniform rotations give the entire $1s$ cloud.
-By \eqref{moment}, $\E A^2=\E_\nu A$ gives
+Since $\E A^2=\E(AU)=\E_\nu A$, \eqref{moment} becomes
 \begin{equation}\label{objective}
-          \E |P|^4=8-6\E_\nu(1/a).
+          \E |P|^4=8-6\E_\nu\!\left(\frac{1}{a}\right).
 \end{equation}
 
 \principalresult
@@ -63,20 +62,18 @@ time the same is true of the orbital energy.
 \end{extremal}
 
 The left endpoint is easy. Since $a$ is the conditional mean of $x$,
-Jensen gives $\E_\nu(1/a)\le\int x^{-1}\dd\mu=1$, with equality only
-for circles. Mixing ensembles fills the interval. The difficulty at
-the other end is to make the centres as close together as possible.
+Jensen gives $\E_\nu(\frac{1}{a})\le\int x^{-1}\dd\mu=1$, with equality only
+for circles. Mixing ensembles fills the interval. At the other end we must concentrate the centres while keeping the mixture exactly equal to $\mu$.
 
 To see why the assertion about energy follows, take any convex $\Phi$.
-The energy is $-1/a$, so
+The energy is $-\frac{1}{a}$, so
 \[
-        \E\Phi(-1/a)=\E_\nu\!\left[\tfrac a2\Phi(-1/a)\right].
+        \E\Phi\!\left(-\frac{1}{a}\right)=\E_\nu\!\left[{\textstyle\frac{a}{2}}\Phi\!\left(-\frac{1}{a}\right)\right].
 \]
 The function inside the brackets is convex in $a$. Write $\Phi$ as a
 supremum of affine functions and observe that each becomes affine again.
 We compare expectations whenever finite.
 
-\newpage
 \section{How to recognize the best family}
 Imagine growing an interval continuously from one point $a_0>0$.
 Its left end moves left, its right end moves right, and its centre moves
@@ -116,19 +113,17 @@ by Vi\`ete's formula, with equality if $p\le l$. Integrate in $t$
 and divide by $\pi$. This proves all three assertions, including
 coincident endpoints by continuity.
 
-For every $s\ge a_0$ choose $I$ with centre $s$. Our family gives equality
-in \eqref{hinge} orbit by orbit. For any competitor the mean of the left
+For each $s\ge a_0$ choose $I$ with centre $s$. Now the direction of motion of the centre matters. Smaller intervals have $a\le s$ and larger ones have $a\ge s$. So our family gives equality in \eqref{hinge} orbit by orbit. For any competitor the mean of the left
 side is the same number $\int S_I\dd\mu$. Thus our family minimizes
 $\E_\nu(a-s)_+$, hence also $\E_\nu(s-a)_+$ since $\E_\nu a=2$.
 Below $a_0$ the latter minimum is zero. These inequalities are precisely
 convex order, by piecewise linear approximation from below. In particular
 \[
-                 \frac1a=\int_0^\infty(s-a)_+\,\frac{2\dd s}{s^3}.
+                 \frac{1}{a}=\int_0^\infty(s-a)_+\,\frac{2\dd s}{s^3}.
 \]
 The weight is strictly positive. Equality for the reciprocal forces
 equality at every threshold by continuity.
 
-\newpage
 \section{Where the endpoints must go}
 Which interval should we choose at a given half-width $b$? If the
 proposed mixture exists, every smaller interval lies inside it. Every
@@ -160,7 +155,7 @@ where $g=0$ on the negative axis. Choose $a=a(b)>b$ by
 \end{equation}
 At $a=b$ only the right integral contributes, so $F<0$. For fixed $b$
 and large $a$ a fixed piece of the left integral contributes at least
-a constant times $1/a$, while the right integral is exponentially small.
+a constant times $\frac{1}{a}$, while the right integral is exponentially small.
 At any zero $F_a=W-F=W>0$. Indeed, dividing the two equal masses by
 $x$ favours the left. This proves existence, uniqueness and smoothness
 for $b>0$.
@@ -170,46 +165,45 @@ At $b=0$ read the bracket in principal value. For $a>0$ the limit is
      F(a,0)=ae^{-a}\operatorname{Ei}(a)-1,\qquad
      \operatorname{Ei}(a)=\operatorname{pv}\!\int_{-\infty}^a e^t\,\frac{\dd t}{t}.
 \]
-It goes from $-1$ to positive values (it is asymptotic to $1/a$ at
-infinity by integration by parts), and has derivative $1/a$ at any zero.
+It goes from $-1$ to positive values (it is asymptotic to $\frac{1}{a}$ at
+infinity by integration by parts), and has derivative $\frac{1}{a}$ at any zero.
 Call the unique zero $a_0\simeq1.34715525$. To see smooth even dependence
 on $b$ near zero, put $v=\sqrt{z^2+b^2}$ in the bracket, so its integrand
-is $(g(a-v)-g(a+v))/v$ against $\dd z$. Near $z=0$ the quotient is
+is $\frac{g(a-v)-g(a+v)}{v}$ against $\dd z$. Near $z=0$ the quotient is
 analytic in $v^2$. Away from zero split at $z=k$ and differentiate the
 smooth pieces, the infinite tail decaying exponentially. Thus $a(0)=a_0$,
-$a'(0)=0$ and $W(a_0,0)=1/a_0$.
+$a'(0)=0$ and $W(a_0,0)=\frac{1}{a_0}$.
 
 There is a useful short calculation behind the nesting. Differentiating
 the hyperbolic integral gives
 \[
-   W_a=1/k-W,\quad bW_b=aW-a/k-F,\quad bF_b=k^2W-k-aF.
+   W_a=\frac{1}{k}-W,\quad bW_b=aW-\frac{a}{k}-F,\quad bF_b=k^2W-k-aF.
 \]
-The terms in $1/k$ come from the upper limit $\operatorname{arcosh}(a/b)$
+The terms in $\frac{1}{k}$ come from differentiating the upper limit $\operatorname{arcosh}(\frac{a}{b})$
 on the left. For the last formula use $bF_b=[(x-a)(1-x)e^{-x}]$ and
 integrate $(Se^{-x})'$ on the two exterior intervals. Since $S(0)=-k$,
 \[
     \int_{\rm out} S e^{-x}\dd x=aW-F-k,\qquad
     C:=\int_{\rm out}\frac{x-a}{S}\dd\mu=(a+k^2)W-(a+1)F-k.
 \]
-For clarity, $S'=(x-a)/S$ in the $x$ variable, and
+For clarity, $S'=\frac{x-a}{S}$ in the $x$ variable, and
 $x(x-a)=S^2+b^2+a(x-a)$. Hence the first integral comes from the
 boundary term at zero, and division of the last polynomial by $S$
 gives the second. On our curve $C$ will be exactly the probability of
 an orbit with half-width greater than $b$.
 
-\newpage
 \section{Recovering the cloud}
 Follow the curve $F=0$, abbreviate $W=W(a(b),b)$ and put $u=a'(b)$.
 The preceding identities give
 \[
- bWu=k-k^2W,\quad W'=(u-a/b)(1/k-W),\quad kk'=au-b .
+ bWu=k-k^2W,\quad W'=\left(u-\frac{a}{b}\right)\left(\frac{1}{k}-W\right),\quad kk'=au-b .
 \]
-Differentiate the first identity and eliminate $W$ by $k/W=k^2+bu$,
+Differentiate the first identity and eliminate $W$ by $\frac{k}{W}=k^2+bu$,
 \[
        bu'=b(1-u^2)-u+\frac{bu}{k^2}(2au-b-bu^2).
 \]
 For $-1<u\le0$ the right side is positive, and at $u=1$ it is negative
-since $2b/(a+b)<1$. Starting from zero, $u$ can neither decrease into
+since $\frac{2b}{a+b}<1$. Starting from zero, $u$ can neither decrease into
 the negative strip nor reach one. Hence $0<u<1$ for $b>0$. In particular
 $p$ decreases, $q$ increases, and $a$ tends to infinity since $a>b$.
 
@@ -219,30 +213,30 @@ Differentiate $C=(a+k^2)W-k$ along the same curve. The result is
 \end{equation}
 We have $C(0)=1$ and $C(\infty)=0$. For the latter replace $x-a$ by
 $x-p$ in $C$ using \eqref{choose}. On the left the absolute ratio is
-at most $\sqrt{p/q}$. On the right put $x=q+y$ and bound it by
-$1+\sqrt{2b/y}$ against $(q+y)e^{-q-y}\dd y$. Thus $w$ is a probability
+at most $\sqrt{\frac{p}{q}}$. On the right put $x=q+y$ and bound it by
+$1+\sqrt{\frac{2b}{y}}$ against $(q+y)e^{-q-y}\dd y$. Thus $w$ is a probability
 density.
 
-To check the whole cloud at once, fix $s>0$ and write
+It remains to show that mixing with these weights really gives $\mu$. We compare the means of $(s+x)^{-1}$ for every $s>0$. Write
 \[
   D=\sqrt{(s+a)^2-b^2},\qquad
   H=\int_{\rm out}\frac{S}{s+x}\dd\mu,\qquad
   J=\int_{\rm out}\frac{\dd\mu}{(s+x)S}.
 \]
-Divide $S^2$ by $s+x$ and use $\int_{\rm out}\dd\mu/S=0$. Then
+Divide $S^2$ by $s+x$ and use $\int_{\rm out}\frac{\dd\mu}{S}=0$. Then
 \[
       H=C+D^2J,\qquad H'=((s+a)u-b)J=DD'J,\qquad
       \left(\frac{C-H}{D}\right)'=-\frac{w}{D}.
 \]
 Indeed $S$ vanishes at both moving ends and its derivative has only
 integrable inverse square root singularities. At zero $S=x-a_0$, so
-$(C-H)/D=\int\dd\mu/(s+x)$ by continuity. At infinity
-$|DJ|\le DC/(sb)\to0$. Integrating gives
+$\frac{C-H}{D}=\int\frac{\dd\mu}{s+x}$ by continuity. At infinity
+$|DJ|\le \frac{DC}{sb}\to0$. Integrating gives
 \[
  \int\frac{\dd\mu(x)}{s+x}=\int_0^\infty\frac{w(b)}{D}\dd b,\qquad
- \frac1D=\frac1\pi\int_0^\pi\frac{\dd\phi}{s+a+b\cos\phi}.
+ \frac{1}{D}=\frac{1}{\pi}\int_0^\pi\frac{\dd\phi}{s+a+b\cos\phi}.
 \]
-The last equality follows by putting $t=\tan(\phi/2)$. These transforms
+The last equality follows by putting $t=\tan(\frac{\phi}{2})$. These transforms
 determine the law, since differentiation at $s=1$ gives all moments of
 $(1+x)^{-1}$ on $[0,1]$. Thus the proposed mixture works.
 
@@ -255,12 +249,12 @@ right side. If wider, test at a slightly larger $d$ to get a negative
 mean against zero. This proves uniqueness and Theorem~4. \hfill$\square$
 
 The same choice also minimizes the mean square angular momentum.
-Indeed let $L=|X\wedge P^\sharp|$. Then $L^2=(a^2-b^2)/(2a)$
-by the latus rectum formula, and $\E_\nu(a^2+b^2/2)=\int x^2\dd\mu=6$.
+Indeed let $L=|X\wedge P^\sharp|$. Then $L^2=\frac{a^2-b^2}{2a}$
+by the latus rectum formula, and $\E_\nu(a^2+\frac{b^2}{2})=\int x^2\dd\mu=6$.
 Consequently
 \[
-           \E L^2=\tfrac14\E_\nu(a^2-b^2)
-                  =\tfrac34\E_\nu a^2-3.
+           \E L^2={\textstyle\frac{1}{4}}\E_\nu(a^2-b^2)
+                  ={\textstyle\frac{3}{4}}\E_\nu a^2-3.
 \]
 Since $a^2=2\int_0^\infty(a-s)_+\dd s$, the same equality argument
 applies. The fourth power of the speed and the square of the area swept

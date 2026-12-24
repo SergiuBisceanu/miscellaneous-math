@@ -18,6 +18,7 @@ def main : IO Unit := do
         if base.contains ci.name then throw <| IO.userError s!"Already imported {ci.name}"
         cs := cs.insert ci.name ci
   for root in [`RotaPairs.two_rows,
+      `RotaPairs.fixed_pair_weight,
       `RotaPairs.weight_split,
       `RotaPairs.plucker_double,
       `RotaPairs.fix_first,

@@ -2,6 +2,7 @@ import RotaPairs
 import Lean.Util.CollectAxioms
 
 #print axioms RotaPairs.two_rows
+#print axioms RotaPairs.fixed_pair_weight
 #print axioms RotaPairs.weight_split
 #print axioms RotaPairs.plucker_double
 #print axioms RotaPairs.fix_first
@@ -33,6 +34,7 @@ run_cmd do
           if let .thmInfo _ := c then thms := thms + 1
           roots := roots.insert c.name
   for root in [`RotaPairs.two_rows,
+      `RotaPairs.fixed_pair_weight,
       `RotaPairs.weight_split,
       `RotaPairs.plucker_double,
       `RotaPairs.fix_first,

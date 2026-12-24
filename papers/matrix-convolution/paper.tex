@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\geometry{paperwidth=8.27in,paperheight=11.75in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
@@ -29,18 +29,18 @@
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 \begin{abstract}
-Make one matrix for each row, multiply the matrices and sum the entries of the product. This computes Brown's convolution in a finite double groupoid. We also determine how much of a block one must keep to fit it into a larger rectangle.
+We compute Brown's convolution in a finite double groupoid by multiplying matrices indexed by paths. For a rectangular block we determine the least number of coefficients from which every surrounding rectangle can be evaluated linearly.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{Two rows with the same product}
-Can one put the second of these rows under the first?
+Both rows below have the same product. Can we stack them?
 \[
        [\,I_a\quad I_{a^{-1}}\,]\qquad\qquad
        [\,I_{1_p}\quad I_{1_p}\,]
 \]
-Here $a:p\to q$ is a nonidentity horizontal arrow and $I_a$ is the vertical identity square on $a$. Both rows have product $I_{1_p}$. Each fits under itself. Neither fits under the other, since the first column would have to match $a$ with $1_p$.
+Here $a:p\to q$ is a nonidentity horizontal arrow and $I_a$ is the vertical identity square on $a$. The product in either row is $I_{1_p}$. Each row fits under itself, but stacking one on the other would force $a=1_p$ in the first column.
 
-Take point masses at the four squares. Convolve along the rows and then down the column. We get $\delta_{I_{1_p}}$. In the other order we get zero. The row product cannot tell the two paths apart.
+Take point masses at the four squares. Convolve along the rows and then down the column. We get $\delta_{I_{1_p}}$. In the other order we get zero. Multiplying a row has erased the very edge we needed to check.
 
 \section{The matrix of a row}
 Fix a finite double groupoid. We join squares $u,v$ along equal edges, writing $u\HH v$ for $u$ to the left of $v$, and $u\VV v$ for $u$ above $v$. If all neighbouring edges in an array match, interchange gives the same composite $[x_{ij}]$ whether we take rows or columns first.
@@ -49,7 +49,7 @@ Brown \cite[p.~2]{B} asks how to relate the convolutions of $m$ by $n$ arrays of
 \[
  [f_{ij}](w)=\sum_{[x_{ij}]=w}\prod_{i,j}f_{ij}(x_{ij}).\tag{1}
 \]
-Only composable arrays occur. Rom\'an and Villatoro \cite[\S9]{RV} propose convolving on groupoids of such arrays. For (1) the same vertical groupoid works for every $m,n$.
+The sum runs over composable arrays. Rom\'an and Villatoro \cite[\S9]{RV} propose convolving on groupoids of such arrays. We keep the vertical groupoid of squares fixed and let the matrix indices record the paths.
 
 In its algebra $A$, write each complex function on the squares as $g=\sum_u g(u)\delta_u$, where $\delta_u$ is the point mass at $u$. Thus $\delta_u\delta_v=\delta_{u\VV v}$ if $u$ fits above $v$, and zero otherwise.
 
@@ -72,7 +72,7 @@ In the ordinary multiplication rule
 \[
   (M_1M_2)(T,B)=\sum_C M_1(T,{\color{crimson}C})M_2({\color{crimson}C},B)
 \]
-the repeated index is the entire common path. Two rows occur together precisely when they fit, and then they prescribe a unique $C$. Thus each composable array occurs once. Its row products compose to $[x_{ij}]$ by interchange. Summing over the two outside paths gives (1).
+the index $C$ runs over entire paths. Expand the product of all $m$ matrices. Every term gives a stack of matching rows. Conversely, cutting an array along its $m-1$ internal seams recovers the rows and all the intermediate indices uniquely. Interchange gives the point mass at $[x_{ij}]$. Summing over the two outside paths gives (1).
 \end{proof}
 
 Return to \S1. Take the two paths $(a,a^{-1})$ and $(1_p,1_p)$ as the first two indices and put $e=\delta_{I_{1_p}}$. Omitting zero rows and columns common to both matrices, we get
@@ -88,7 +88,7 @@ One can use scalar matrices throughout. Replace $\delta_u$ by the zero-one matri
 The map $M\mapsto\uno^*M\uno$ is completely positive. Indeed $\uno^*Y^*Y\uno=(Y\uno)^*(Y\uno)$, and at level $k$ we simply replace $\uno$ by $I_k\otimes\uno$.
 
 \section{Cutting in both directions}
-If the next block goes on the right, we need the path down the right side. Let $c_P(w,T,B,L,R)$ denote (1) for the block $P$ with top, bottom, left and right paths prescribed. Arrange the same coefficients in two ways, using the vertical and horizontal groupoid algebras respectively,
+To attach a block on the right we need the path down the right side. This suggests keeping all four boundary paths. Let $c_P(w,T,B,L,R)$ denote (1) for the block $P$ with top, bottom, left and right paths prescribed. Arrange the same coefficients in two ways, using the vertical and horizontal groupoid algebras respectively,
 \[
  M_P(L,R)_{T,B}=\sum_w c_P(w,T,B,L,R)\,\delta_w,\qquad
  N_P(T,B)_{L,R}=\sum_w c_P(w,T,B,L,R)\,\delta_w.
@@ -103,13 +103,13 @@ For the $i$th row $P$ we have $M_i=\sum_{L,R} M_P(L,R)$. Write $L_1L_2$ for the 
 The repeated index matches the two paths along the join. Each matching pair gives one array, and cutting recovers the pair. For a grid subdivision the paths agree if and only if they agree on each piece. Hence interchange holds, with the same arrays and the same weights in either order.
 
 \section{How many coefficients are necessary?}
-Let $S_{m,n}$ be the set of tuples $(w,T,B,L,R)$ realised by composable $m$ by $n$ arrays. Regard $c_P$ as a vector in $\C^{S_{m,n}}$. Suppose we keep instead a vector $v(P)$ in a complex vector space $E$. Fix the functions around $P$ in any larger rectangle. We ask that a single linear map on $E$ give the convolution of the whole rectangle from $v(P)$ for every $P$.
+Let $S_{m,n}$ be the set of tuples $(w,T,B,L,R)$ realised by composable $m$ by $n$ arrays. Regard $c_P$ as a vector in $\C^{S_{m,n}}$. How much smaller can we make this table? Allow any encoding $P\mapsto v(P)\in E$ in a complex vector space, even a nonlinear one. For each fixed exterior we require a linear map on $E$ that recovers the convolution of the whole rectangle from $v(P)$ for every $P$.
 
 \begin{theoremb}
 One has $\dim E\ge |S_{m,n}|$, with equality precisely when $v(P)$ is obtained from $c_P$ by a fixed invertible linear change of coordinates.
 \end{theoremb}
 \begin{proof}
-Cut along the four sides of $P$ and reassemble by (3). Each product is bilinear and $P$ occurs only once, so $c_P$ suffices. Conversely, for $s=(w,T,B,L,R)\in S_{m,n}$ frame $P$ with point masses.
+Attach the top and bottom strips, then the two full sides. Each multiplication in (3) has one fixed factor, so $c_P$ suffices. To read a single coordinate $s=(w,T,B,L,R)$, frame $P$ with point masses.
 \[
   \left[\begin{array}{c|c|c}
      \cdot&I(T)&\cdot\\ \hline
@@ -117,9 +117,9 @@ Cut along the four sides of $P$ and reassemble by (3). Each product is bilinear 
      \cdot&I(B)&\cdot
   \end{array}\right]
 \]
-Here $I$ and $J$ are strips of vertical and horizontal identities, respectively, and the dots are double identities. The strips check the paths edge by edge. When they fit, the top strip multiplies to $I_{[T]}$, the identity on the product of the top edges. Likewise on the other three sides. The composite is unchanged, so the coefficient of $w$ is exactly $c_P(s)$.
+Here $I$ and $J$ are strips of vertical and horizontal identities, respectively, and the dots are double identities. The strips check the paths edge by edge. If the paths match, the strips multiply to identities on the four composite edges. The coefficient of $w$ is therefore $c_P(s)$.
 
-Putting the tests together gives a linear map $D:E\to\C^{S_{m,n}}$ with $Dv(P)=c_P$. Choose an array realising $s$ and replace its entries by point masses. For this block $P_s$ we get $Dv(P_s)=e_s$, the $s$th coordinate vector. Thus $D$ is onto, and at equality it is an isomorphism.
+Together the tests give a linear map $D:E\to\C^{S_{m,n}}$ with $Dv(P)=c_P$. For each $s$ put point masses on an array realising it. The resulting block $P_s$ has $Dv(P_s)=e_s$. Thus $D$ is onto, so $\dim E\ge |S_{m,n}|$. At equality $D$ is invertible and $v(P)=D^{-1}c_P$.
 \end{proof}
 
 \section{Interchange and the two units}

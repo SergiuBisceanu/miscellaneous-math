@@ -375,8 +375,8 @@ def hole():
     dot(a,X,Y,black,15)
     tag(a,51,47.5,r'$\Sigma_7$',ink,12.4)
     tag(a,135,64.2,r'$0$',crimson,10.6)
-    tag(a,139.5,98,r'$\pi/7$',black,10.6)
-    tag(a,118.6,121.3,r'$2\pi/7$',crimson,10.6)
+    tag(a,139.5,98,r'$\frac{\pi}{7}$',black,10.6)
+    tag(a,118.6,119.7,r'$\frac{2\pi}{7}$',crimson,10.6)
     # Use the same signed mapping in both panels.
     x0,x1,y0,H=190,409,63.8,40.5
     v=np.linspace(0,1,601)
@@ -398,8 +398,8 @@ def hole():
     tag(a,432,y0+10,r'$\phi$',size=11.3)
     tag(a,181.6,y0-10,r'$0$',crimson,10.4)
     line(a,[mid,mid],[y0-2.6,y0+2.6],ink,.6,6)
-    tag(a,mid,y0+11,r'$\pi/7$',black,10.7)
-    tag(a,x1,y0-12,r'$2\pi/7$',crimson,10.7)
+    tag(a,mid,y0+11,r'$\frac{\pi}{7}$',black,10.7)
+    tag(a,x1,y0-12,r'$\frac{2\pi}{7}$',crimson,10.7)
     for j in (x0+19,x1-19):tag(a,j,y0+16,r'$+$',crimson,12.7)
     tag(a,mid,y0-19,r'$-$',black,12.8)
     save(f,'flux')
@@ -521,7 +521,7 @@ def probes():
         line(a,[X(0)-2.5,X(0)],[y]*2,graphite,.65)
         crimson_dot(a,xp,y)
         tag(a,xp+10.2,y,'$P_+$' if side>0 else '$P_-$',crimson,11.65,'left')
-        tag(a,X(0)-6.4,y,r'$\frac12$' if side>0 else r'$-\frac12$',size=10.6,ha='right')
+        tag(a,X(0)-6.4,y,r'$\frac{1}{2}$' if side>0 else r'$-\frac{1}{2}$',size=10.6,ha='right')
     arrow(a,(X(0),Z(-.81)),(X(0),Z(.828)),ink,8.5,.71)
     arrow(a,(X(0),Z(0)),(X(2.015),Z(0)),ink,8.5,.71)
     tag(a,16,115.9,'$z$',size=11.2)
@@ -594,8 +594,8 @@ def waves():
         sample=slice(0,-1,8)
         assert len(Y[sample])==42
         dot(a,x0+turns[sample]*(x1-x0),y+H*Y[sample],crimson,12.9,weight=.53)
-    for x,lab in zip(tickpos,['0',r'\pi/2',r'\pi',r'3\pi/2',r'2\pi']):
-        tag(a,x,9.6,'$'+lab+'$',black,10.3)
+    for x,lab in zip(tickpos,['0',r'\frac{\pi}{2}',r'\pi',r'\frac{3\pi}{2}',r'2\pi']):
+        tag(a,x,10.1,'$'+lab+'$',black,10.3)
     save(f,'scan')
 
 def return_flux():

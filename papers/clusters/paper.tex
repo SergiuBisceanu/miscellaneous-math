@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\geometry{paperwidth=8.27in,paperheight=11.55in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
@@ -20,7 +20,7 @@
 \newcommand{\shapeof}[1]{\left[#1\right]}
 \newcommand{\clusterpicture}[5]{%
   \begin{tikzpicture}[x=6.75cm,y=6.75cm,line cap=round,line join=round,
-                     every node/.style={font=\small,inner sep=2pt}]
+                     every node/.style={font=\small,inner sep=3.35pt}]
   \coordinate (O) at (0,0);
   \coordinate (U) at (1,0);
   \coordinate (P) at (.6048,-.1536);
@@ -40,7 +40,7 @@
     \fill[black] (\p) circle (1.75pt);}
 \newcommand{\capdiagram}[1]{%
   \begin{tikzpicture}[x=4.9cm,y=3.12cm,line cap=round,line join=round,
-                     every node/.style={font=\small,inner sep=2pt}]
+                     every node/.style={font=\small,inner sep=3.35pt}]
   \coordinate (O) at (0,1); \coordinate (U) at (1,1);
   \coordinate (V) at (0,0); \coordinate (W) at (1,0);
   \path[fill=black!45,fill opacity=.10] (O)--(U)--(W)--(V)--cycle;
@@ -57,10 +57,10 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-We construct $7$-clusters in pairs. The two clusters in a pair use
-the same five triangle shapes. Their convex hulls have nine vertices between
-them. A search based on the construction selects $407$ Heronian
-triangles from which one can recover at least $36$ nonsimilar $7$-clusters.
+We construct two $7$-clusters from the same five triangle shapes.
+Their convex hulls always have nine vertices between them. The construction
+selects $407$ Heronian triangles from which one can recover at least
+$36$ nonsimilar $7$-clusters.
 \end{abstract}
 \maketitle
 
@@ -73,15 +73,15 @@ Fit two triangles to $OP$ and two to $OU$. Each time, the common
 side fixes the scale. Here are two ways to do it.
 \begin{center}
 \begin{tabular}{@{}c@{\hspace{13pt}}c@{}}
-\begin{minipage}[c][7.25cm][c]{7.7cm}\centering
+\begin{minipage}[c][7.25cm][c]{7.85cm}\centering
 \clusterpicture{(.532,-.624)}{(.756018,-.688467)}{(.645486,-.528468)}{(.614535,-.855196)}{(O)--(U)--(W)--(R)}
-\node[left] at (V) {$V$}; \node[right] at (W) {$W$};
+\node[left,xshift=1pt] at (V) {$V$}; \node[right] at (W) {$W$};
 \node[above,yshift=2.9pt,xshift=-1.7pt] at (Q) {$Q$}; \node[below right] at (R) {$R$};
 \end{tikzpicture}
 \end{minipage}&
-\begin{minipage}[c][7.25cm][c]{7.7cm}\centering
+\begin{minipage}[c][7.25cm][c]{7.85cm}\centering
 \clusterpicture{(.6776,.3168)}{(.453582,.381267)}{(.621059,.439738)}{(.538462,.287179)}{(O)--(P)--(U)--(Q)--(W)}
-\node[right,xshift=1pt,yshift=-9pt] at (V) {$V$}; \node[left,xshift=-1pt,yshift=2pt] at (W) {$W$};
+\node[right,yshift=-9pt] at (V) {$V$}; \node[left,xshift=-1pt,yshift=2pt] at (W) {$W$};
 \node[above] at (Q) {$Q$}; \node[above,yshift=1pt] at (R) {$R$};
 \end{tikzpicture}
 \end{minipage}\\
@@ -95,7 +95,7 @@ move the other way. All five shapes have been used again.
 
 Could the two pictures be similar? Count the corners of the convex
 hulls. There are four on the left and five on the right.
-We shall see why the sum has to be nine.
+Why must the sum be nine?
 
 \section{Choosing the triangles}
 Scale the two pictures until the points have integer coordinates
@@ -129,13 +129,10 @@ known $7$-clusters \cite[\S9]{KNRS}. The cutoff $6\cdot10^6$ is the limit
 of their exhaustive catalogue of Heronian triangles. We claim no
 priority for the clusters themselves.
 
-\newpage
 \section{Three more points from a quadrilateral}\label{sec:poles}
-How can we arrange the exchange on the first page? Begin with the
-four points $O=0,U,V,W$ in the complex plane. Pair them off, say
-$O$ with $U$ and $V$ with $W$. Look for a fractional linear map that
-interchanges the members of each pair. The first interchange forces
-a map with finite pole $P$ to have the form
+Start with four points $O=0,U,V,W$ in the complex plane.
+We want a fractional linear map exchanging $O$ with $U$ and $V$ with $W$.
+If its pole $P$ is finite, the first exchange forces
 \[
            T_P(z)=P\,\frac{z-U}{z-P}.
 \]
@@ -148,9 +145,8 @@ To put the three pairings on an equal footing, write
           U=a+b,\qquad V=a+c,\qquad W=b+c.
 \]
 Thus $c=\frac{V+W-U}{2}$ is the vector from the midpoint of $OU$
-to the midpoint of $VW$. The other two vectors have the same
-interpretation for the other pairings. We take $a,b,c$ nonzero and
-distinct up to sign. Our three poles are
+to the midpoint of $VW$. The other pairings give $a$ and $b$ in the same way. Take $a,b,c$ nonzero and
+distinct up to sign. The poles are
 \[
           P=\frac{VW}{2c},\qquad Q=\frac{UW}{2b},\qquad R=\frac{UV}{2a}.
 \]
@@ -164,8 +160,9 @@ twelve as well. Indeed,
  P-W&=\frac{W(a-c)}{2c},     & P-Q&=\frac{aW(b-c)}{2bc}.
 \end{aligned}
 \]
-Every factor has nonzero rational length. Permute $a,b,c$ to obtain
-the remaining differences. If $a,b,c\in\mathbb Q(i)$ we can clear
+Permuting $a,b,c$ gives the remaining differences. Each has
+nonzero rational length. In particular $P$ differs from both $O$ and $U$,
+so the formula for $T_P$ really does give a fractional linear map. If $a,b,c\in\mathbb Q(i)$ we can clear
 the denominators of both coordinates and lengths. It remains to
 check the lines and circles.
 
@@ -190,8 +187,9 @@ before we know whether $VW$, of length $|a-b|$, is rational.
 Now replace $a,b,c$ by their reciprocals. Since
 $\left|\frac{1}{a}\pm\frac{1}{c}\right|=\frac{|a\pm c|}{|a||c|}$,
 the top triple scales by $\frac{1}{|a||b|}$ and the next two rows
-trade places, column by column. Even the complex ratio
-$\frac{P}{U}$ stays put. For the drawings on the first page we took
+trade places, column by column. The common triangle even keeps
+its orientation. Indeed, $\frac{P}{U}=\frac{(a+c)(b+c)}{2c(a+b)}$ is unchanged.
+For the drawings on the first page we took
 \[
           a=\frac{15+112i}{195},\qquad
           b=\frac{2035+7392i}{8405},\qquad c=1.
@@ -212,13 +210,12 @@ $b$ and $c$ to get the entry below it.
 What prevents the exchange from giving back the same seven points
 with the letters changed?
 
-\newpage
 \section{Nine corners}\label{sec:nine}
 Adjoin $\infty$ to the seven points. Call the eight points \emph{marks}.
 We may send any mark $p$ to infinity by a fractional linear map and
-draw the other seven. Call this the picture from $p$. It is determined up to
-similarity, since the map taking one such picture to another fixes
-infinity and so has the form $z\mapsto mz+t$. For $p=O$ we can use
+draw the other seven. Call this the picture from $p$. For a fixed $p$ any two
+choices differ by a map fixing infinity, hence by a similarity
+$z\mapsto mz+t$. For $p=O$ we can use
 $z\mapsto\frac{1}{z}$, putting the old $\infty$ at the origin.
 
 By a circle through $\infty$ we mean a straight line together with
@@ -249,8 +246,10 @@ Count each face at its \emph{middle} mark.
 Take any mark $p$ except the first and last. Draw the circle about our
 center through $p$. In the picture from $p$ this circle becomes
 a line, with all earlier marks on one side and all later ones on the other.
-It cuts exactly two hull edges. These give precisely the faces counted
-at $p$. We have $6\cdot2$ faces, each incident to three marks, so
+A hull edge crosses this line precisely when its endpoints come
+one before $p$ and one after. Thus the faces counted at $p$ correspond
+to the two crossings of the hull boundary. Each of the $6\cdot2$ faces
+has three marks, so
 \[
                          \sum_p h(p)=3\cdot12=36.
 \]
@@ -269,8 +268,8 @@ $a,b,c$. The map
                z\longmapsto\frac{UVW}{2abc\,z}
 \]
 sends $\infty,U,V,W,P,Q,R$ to $O',P',Q',R',U',V',W'$ respectively.
-So $4h(\infty)+4h(O)=36$. The two hulls have nine corners in all,
-so they cannot be similar, even after reflection.
+So $4h(\infty)+4h(O)=36$. Since nine is odd, the two hulls have different numbers of corners.
+Even a reflection cannot make the pictures similar.
 \end{proof}
 
 \begin{center}
@@ -288,8 +287,8 @@ so they cannot be similar, even after reflection.
 
 \smallskip
 \begin{minipage}{.9\linewidth}\small
-The twelve faces of the first example. Glue the two diagrams along
-$OUWV$. The four neighbors of $\infty$ are $O,U,W,R$. The five
+Glue the diagrams along $OUWV$ to get the twelve faces of the first
+example. The four neighbors of $\infty$ are $O,U,W,R$. The five
 neighbors of $O$ are $U,V,R,\infty,P$.
 \end{minipage}
 \end{center}
@@ -299,17 +298,21 @@ In the inversion of \cite[\S8]{KNRS} one point is lost. We put
 back the image of the old $\infty$. Repeating this operation merely
 chooses another of the eight marks as pole.
 
-Start with a $7$-cluster $z_1,\dots,z_7$. Could we keep all eight
-marks by choosing a pole $t$ elsewhere? Their images are $0$ and
-$w_i=\frac{m}{z_i-t}$, with $m\ne0$, up to translation.
-If all the new distances are rational, so are the distances to $t$, since
-for $j\ne i$
+Could a new pole $t$ turn a $7$-cluster $z_1,\dots,z_7$ into an
+$8$-cluster? Up to translation the images are $0$ and
+$w_i=\frac{m}{z_i-t}$, with $m\ne0$. For $j\ne i$ we have
 \[
               |z_i-t|=|z_j-z_i|\,\frac{|w_j|}{|w_i-w_j|}.
 \]
-Conversely, if all $|z_i-t|$ are rational, take $m=1$ and read the identity backwards.
+Thus $t$ must already be at rational distances from all seven points.
+Conversely, take $m=1$. Then $|w_i|=\frac{1}{|z_i-t|}$ and the same identity
+gives rational distances between the $w_i$. Even $t$ has rational coordinates. Subtract the first squared distance equation from the next two to get
+\[
+  2(z_j-z_1)\cdot t=|z_j|^2-|z_1|^2+|z_1-t|^2-|z_j-t|^2\qquad (j=2,3).
+\]
+The two rows are independent since $z_1,z_2,z_3$ are noncollinear.
+General position must still be checked.
 
-\newpage
 \section{Finding the four companions}
 Return to the median in \S\ref{sec:shapes} and take $c=1$.
 We need points $z\in\mathbb Q(i)$ at rational distances from $-1,0,1$.
@@ -323,7 +326,7 @@ order. Use the following recipe twice, once as written and once with
 $(r+s,r-s)$ in place of $(r,s)$. This change multiplies the second
 area by four.
 
-Call the larger and smaller of $pr-qs,qr+ps$ respectively $A,B$.
+Write $A\ge B$ for $pr-qs$ and $qr+ps$ in decreasing order.
 Put $u=pr+qs$ and $v=|qr-ps|$. Multiplying out gives
 \[
   A^2+B^2=u^2+v^2,\qquad A^2B^2-u^2v^2=4F(p,q)F(r,s)=Y^2,
@@ -345,8 +348,8 @@ in lowest terms. Keep the pair if $nd$ is a square, possibly zero,
 modulo each of the ten primes from $101$ through $149$. This is necessary
 for $|a-b|$ to be rational. Require five nondegenerate triangles.
 
-Give two points to each shape occurring as $OUP$ and one to each
-remaining shape in the table. Put the higher score first. Break ties by increasing
+Score each distinct shape once. A shape scores two if it occurs as
+$OUP$ in any pair and one otherwise. Rank by decreasing score, then by increasing
 longest side, then middle side, then shortest. Each triangle has rational
 coordinates and sides, even if $|a-b|$ is irrational. Its primitive shape
 is Heronian by \cite[Lemma~2.7]{KNRS}.
@@ -360,7 +363,8 @@ $|a-b|$ exactly. It is rational in $38$ cases. We try each triple
 and its reciprocal.
 
 Reject a set if any of the $35$ signed areas or $35$ determinants
-with rows $(1,x,y,x^2+y^2)$ vanishes. Number the shapes from one.
+with rows $(1,x,y,x^2+y^2)$ vanishes. This leaves $64$ occurrences
+among the $76$ candidates. Number the shapes from one.
 Algorithm~6.1 attaches triangle $j$ to triangle $i$ in every possible
 way whenever $j\ge i$. Thus if the central index is least among the
 five, all four points are tried. They survive together since every
@@ -371,9 +375,10 @@ Each of the following central indices gives two such clusters.
 \]
 For instance, the two pictures use indices $(1,99,98,97,96)$ and
 $(1,97,96,99,98)$ in the order $OUP,OPV,OPW,OUQ,OUR$.
-The ratios of longest to shortest distance are distinct across all $36$
-witnesses. The first seven pairs survive the restriction on the input
-diameter. This proves both lower bounds.
+The ratio of longest to shortest distance is a similarity invariant.
+It takes $36$ distinct values on these witnesses. Equal ratios might
+hide further classes. For the first seven pairs all five shapes meet the
+diameter bound, proving the second claim.
 
 For seven points the Erd\H{o}s--Noll conjecture asks for infinitely
 many similarity classes \cite[\S1]{KNRS}. It would suffice to find
@@ -387,7 +392,7 @@ For eight points, can we find even one cluster?
 
 \smallskip
 \begingroup\hyphenpenalty=10000\relax
-\noindent\textit{Acknowledgment.} GPT 6.3 helped with the brute force aspects of this paper, enumerations, computations and such things.\par\endgroup
+\noindent\textit{Acknowledgment.} GPT 6.3 assisted with the enumeration and the numerical checks.\par\endgroup
 
 \begin{thebibliography}{2}
 \bibitem{H} A.~N.~W. Hone,

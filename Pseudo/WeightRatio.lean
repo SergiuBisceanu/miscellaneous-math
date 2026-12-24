@@ -9,6 +9,14 @@ namespace Pseudo
 goes in the opposite direction. Integrating their cross products compares S at
 two angles, after normalizing by the unweighted mass. -/
 
+/-- Clearing the denominators in the two kernel products leaves a
+difference whose sign on the unit square is the sign of r - u for s < t. -/
+lemma kernel_cross_factor (r u s t : ℝ) :
+    (1 - 2 * r * cos t + r ^ 2) * (1 - 2 * u * cos s + u ^ 2) -
+    (1 - 2 * r * cos s + r ^ 2) * (1 - 2 * u * cos t + u ^ 2) =
+    2 * (r - u) * (1 - r*u) * (cos s - cos t) := by
+  ring
+
 private lemma wgt_cross {s t r u : ℝ} (hs : s ∈ Ioo 0 π) (ht : t ∈ Ioo 0 π)
     (hst : s < t) (hr : r ∈ Ioo (0 : ℝ) 1) (hu : u ∈ Ioo (0 : ℝ) 1) (hur : u ≤ r) :
     K r t * K u s ≤ K r s * K u t := by
@@ -16,8 +24,9 @@ private lemma wgt_cross {s t r u : ℝ} (hs : s ∈ Ioo 0 π) (ht : t ∈ Ioo 0 
   have hp := sub_nonneg.mpr (mul_le_one₀ hr.2.le hu.1.le hu.2.le)
   have he : (1 - 2 * r * cos s + r ^ 2) * (1 - 2 * u * cos t + u ^ 2) ≤
       (1 - 2 * r * cos t + r ^ 2) * (1 - 2 * u * cos s + u ^ 2) := by
-    have hh := mul_nonneg (mul_nonneg (sub_nonneg.mpr hur) hp) (sub_nonneg.mpr hc.le)
-    linarith only [hh]
+    rw [← sub_nonneg, kernel_cross_factor]
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hur)) hp)
+      (sub_nonneg.mpr hc.le)
   unfold K
   rw [div_mul_div_comm, div_mul_div_comm, mul_comm (sin t)]
   exact div_le_div_of_nonneg_left (mul_nonneg (sin_pos_of_pos_of_lt_pi hs.1 hs.2).le

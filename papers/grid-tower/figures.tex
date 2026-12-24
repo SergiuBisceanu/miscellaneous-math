@@ -46,16 +46,16 @@
   \def\pt##1##2{({74*((##1)-(##2))},{29*((##1)+(##2))-22*(##1)*(##2)})}
   \def\rim{plot[domain=0:360,samples=161,smooth,variable=\a]
       ({74*1.65*(cos(\a)-sin(\a))},{29*1.65*(cos(\a)+sin(\a))-22*1.65*1.65*sin(\a)*cos(\a)})--cycle}
-  \shade[top color=black!45,bottom color=black!13,middle color=white,shading angle=18] \rim;
+  \shade[top color=black!32,bottom color=black!9,middle color=white,shading angle=18] \rim;
   \begin{scope}
    \clip \rim;
-   \shade[left color=white,right color=black!34,middle color=white,opacity=.5] (-180,-110) rectangle (180,63);
+   \shade[left color=white,right color=black!25,middle color=white,opacity=.5] (-180,-110) rectangle (180,63);
    % Parallel sections cut by planes s-t=constant and s+t=constant.
    \foreach \k in {-8,...,8}{
     \pgfmathsetmacro{\ext}{sqrt(2*1.65*1.65-\k*\k/16)}
-    \draw[black!45,line width=.24pt] plot[domain=-\ext:\ext,samples=32,variable=\t]
+    \draw[black!34,line width=.27pt] plot[domain=-\ext:\ext,samples=32,variable=\t]
          ({74*\t},{29*\k/4-5.5*((\k/4)^2-\t*\t)});
-    \draw[black!27,line width=.24pt]
+    \draw[black!23,line width=.26pt]
      ({74*\k/4},{-29*\ext-5.5*(\ext*\ext-\k*\k/16)})--
      ({74*\k/4},{29*\ext-5.5*(\ext*\ext-\k*\k/16)});}
 
@@ -69,7 +69,7 @@
     \draw[diagramink,line width=1.12pt] \pt{-\ext}{\k}--\pt{\ext}{\k};}
   \end{scope}
   \draw[black!75,line width=.55pt] \rim;
-  \draw[black!60,densely dashed,line width=.6pt] (0,-100)--(0,43);
+  \draw[black!66,densely dashed,line width=.65pt] (0,-97.62)--(0,37.73);
   \foreach \s in {-1,0,1}{\foreach \t in {-1,0,1}{
     \fill[white] \pt{\s}{\t} circle (4.6);
     \shade[ball color=black!62,draw=black,line width=.4pt] \pt{\s}{\t} circle (3.25);}}
@@ -90,7 +90,7 @@
     \coordinate (V) at (49,10.14);
     \coordinate (W) at (0,-20.28);
     \shade[left color=black!17,right color=black!2,shading angle=-14] (U)--(W)--(O)--cycle;
-    \shade[left color=black!48,right color=black!15,shading angle=-23] (V)--(W)--(O)--cycle;
+    \shade[left color=black!37,right color=black!10,shading angle=-23] (V)--(W)--(O)--cycle;
     \draw[black!60,dashed,line width=.65pt] (U)--(V);
     \draw[diagramink,line width=.85pt] (O)--(U)--(W)--(V)--cycle (O)--(W);
     \foreach \v in {O,U,V,W}{\fill[white] (\v) circle (4.1);
@@ -104,7 +104,7 @@
      \node[left=4pt,crimson] at (U) {$SR$}; \node[right=4pt,crimson] at (V) {$SR^2$};
      \node[below=4pt] at (W) {$S$};
      \draw[<->,crimson,preaction={draw=white,line width=3pt},line width=1pt]
-       (-47,16) .. controls (-24,55) and (24,55) .. (47,16);
+       (-47,16) .. controls (-24,53) and (24,53) .. (47,16);
      \node[fill=white,inner sep=1.8pt,text=crimson] at (0,56) {$\tau$};
     \fi
    \end{scope}}

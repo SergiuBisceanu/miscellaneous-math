@@ -3,13 +3,13 @@
 \foreach \xoff/\q/\mx/\my in {0/0.70/1/1,7.1/0.95/0.83758665/0.80139938}{
 \begin{scope}[xshift=\xoff cm]
 \pgfmathsetmacro{\al}{asin(\q)}
-\draw[->] (.1,0)--(5.58,0) node[below right] {$\theta/\alpha$};
+\draw[->] (.1,0)--(5.58,0) node[below right] {$\frac{\theta}{\alpha}$};
 \draw[->] (.1,0)--(.1,2.77);
 \draw[thin,densely dashed,diagramgray] (.1,1.05)--(5.1,1.05);
 \node[left] at (.1,1.05) {$1$};
 \node[left] at (.1,2.25) {$1.4$};
 \draw (.03,2.25)--(.17,2.25);
-\foreach \i/\l in {.1/{1/2},2.6/{3/4},5.1/{1}}{
+\foreach \i/\l in {.1/{\frac{1}{2}},2.6/{\frac{3}{4}},5.1/{1}}{
 \draw (\i,0)--(\i,-.065) node[below] {$\l$};}
 \node[anchor=east] at (5.15,2.42) {$q=\q$};
 \begin{scope}
@@ -20,5 +20,5 @@
 \fill[crimson] ({10*\mx-4.9},{1.05+3*(\my-1)}) circle (2.05pt);
 \end{scope}}
 \end{tikzpicture}\par
-\small\itshape The bound divided by its spherical value. The red point is the minimum.
+\small\itshape The ordinate is $\frac{F_q(\theta)}{F_q(\alpha)}$. The minimum moves off the endpoint as $q$ passes $q_*$.
 \end{center}

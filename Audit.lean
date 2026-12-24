@@ -2029,6 +2029,7 @@ run_cmd do
 #check Pseudo.shifted_gamma
 
 audit_theorem Pseudo.basis_difference
+audit_theorem Pseudo.kernel_cross_factor
 audit_theorem Pseudo.gamma_ratio
 audit_theorem Pseudo.Lambda_pos
 audit_theorem Pseudo.Lambda_nat
@@ -2063,6 +2064,7 @@ audit_theorem Pseudo.half_integer_data
 #check RotaPairs.two_rows
 #check RotaPairs.sequential_pairs
 audit_theorem RotaPairs.two_rows
+audit_theorem RotaPairs.fixed_pair_weight
 audit_theorem RotaPairs.weight_split
 audit_theorem RotaPairs.plucker_double
 audit_theorem RotaPairs.fix_first

@@ -18,6 +18,7 @@ def main : IO Unit := do
         if base.contains ci.name then throw <| IO.userError s!"Already imported {ci.name}"
         cs := cs.insert ci.name ci
   for root in [`Pseudo.basis_difference,
+      `Pseudo.kernel_cross_factor,
       `Pseudo.gamma_ratio,
       `Pseudo.Lambda_pos,
       `Pseudo.Lambda_nat,

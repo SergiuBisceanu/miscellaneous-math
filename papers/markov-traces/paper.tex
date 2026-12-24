@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=8.27in,paperheight=11.69in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
+\geometry{paperwidth=8.27in,paperheight=11.54in,top=.77in,bottom=.85in,footskip=28pt,left=.89in,right=.85in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
@@ -30,9 +30,9 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \begin{abstract}
-Two strictly positive reversible chains can have the same trace on their common
-states and still have no common extension. Four states suffice. We use first
-exits to describe all extensions. With $k$ shared states and one nonabsorbing private
+Two strictly positive reversible chains can agree after tracing on their shared
+states and still have no common extension. Four states suffice. First exits
+parametrize all common extensions. With $k$ shared states and one nonabsorbing private
 state on each side, the space of extensions has at most $k^2+1$ connected
 components. The bound is sharp. An irreducible chain on $n\ge3$ states is determined by the
 $\binom{n-1}{2}$ three-state traces through one fixed state. Even with all the two-state traces given,
@@ -41,14 +41,15 @@ this number of triples can be necessary.
 \maketitle
 
 \section{Two records of one walk}
-You and I watch the same walk. I miss every visit to $y$. You miss every
-visit to $x$. I have lined up our records for the picture. Neither of us writes down the times.
+You and I watch the same walk. I miss every visit to $y$ and you miss every
+visit to $x$. Neither of us notes the time. Here are the two records,
+lined up with the walk that produced them.
 \begin{center}\records\end{center}
 \noindent
 I wrote $x$ twice in a row. Did the walk stay at $x$? Cover the top line
 and close up the spaces. Between the first $1$ and the first $2$ you saw
-one $y$ and I saw two $x$'s. The walk could have gone through $x,y,x$
-or $x,x,y$. We cannot tell which.
+one $y$ and I saw two $x$'s. The strings $y,x,x$ and $x,x,y$ would have
+left us exactly the same records as $x,y,x$.
 
 For finite strings, agreement on the common letters is enough. Between
 successive common letters we can interleave the two lists of private
@@ -71,18 +72,18 @@ Hoffman, Prakash and \mbox{Chattopadhyay} ask both questions in \cite[Remark 4.1
 \noindent\begin{minipage}[c]{.535\linewidth}
 Here is a walk that could have produced the top line.
 At each step choose an incident edge in proportion to its weight, counting a loop once.
-The weights at $1$ sum to eight. Those at $y$ sum to nine.
+The weights sum to eight at $1$ and nine at $y$.
 I see a step from $1$ to $2$ only by way of $y$, with probability
-$\frac18\cdot\frac59=\frac5{72}$. I see $x$ followed by $x$ with
-probability $\frac39\cdot\frac39=\frac19$. Every such repetition
+$\frac{1}{8}\cdot\frac{5}{9}=\frac{5}{72}$. I see $x$ followed by $x$ with
+probability $\frac{3}{9}\cdot\frac{3}{9}=\frac{1}{9}$. Every such repetition
 hides a visit to $y$.
 \end{minipage}\hfill
 \begin{minipage}[c]{.45\linewidth}\centering\conductance\end{minipage}\par
 \medskip
 \noindent
-Now change the chance of a repetition at each private state from $\frac19$
-to $h$. Keep the odds on departure and the rows at $1,2$ fixed.
-Can any walk, reversible or otherwise, explain both records?
+Change the repetition probability at each private state from $\frac{1}{9}$
+to $h$, leaving the departure odds and the rows at $1,2$ alone.
+For which $h$ can a single walk explain both records?
 
 \principalresult
 \begin{theorem}\label{threshold}
@@ -101,12 +102,11 @@ In the orders $(1,2,x)$ and $(1,2,y)$, let
  \end{pmatrix}.
 \]
 For $0<h<1$ the chains are strictly positive and reversible, with equal
-traces on $\{1,2\}$. For $h<\frac19$ there is no completion.
-At $h=\frac19$ there is exactly one. For $h>\frac19$ there is a
+traces on $\{1,2\}$. For $h<\frac{1}{9}$ there is no completion.
+At $h=\frac{1}{9}$ there is exactly one. For $h>\frac{1}{9}$ there is a
 two-parameter family of strictly positive completions.
 \end{theorem}
 
-\newpage
 \section{How much of a loop can be a round trip?}
 The weights $(1,1,\frac{1}{1-h})$ give detailed balance for either record.
 On leaving $x$ the odds of $1$ against $2$ are two to one. Erase $x$.
@@ -135,7 +135,7 @@ $x$. Counting both ways to see a loop gives
 Why must there be any trips at all? Suppose $r=s=0$. My step from
 $1$ to $2$ could then occur by going first to $y$ and next, after any
 wait there, to $2$. Your record gives the probability of this route.
-It is $\frac13\cdot\frac23=\frac29$. Yet my record allows only $\frac5{72}$
+It is $\frac{1}{3}\cdot\frac{2}{3}=\frac{2}{9}$. Yet my record allows only $\frac{5}{72}$
 for \emph{all} routes combined. We need some crossings between $x$ and
 $y$. Too many, and we see more repetitions than either record allows.
 
@@ -194,15 +194,14 @@ Erasing $y$ adds the entrance column times the exit row,
 This gives $K$, with top left block $D+q(v-su)=T-cu$. Erasing $x$ gives $L$.
 \end{proof}
 
-\newpage
 \section{First contact at one ninth}
 \begin{proof}[Proof of Theorem~\ref{threshold}]
-Here $u=c^\top=(\frac23,\frac13)$ and $v=f^\top=(\frac13,\frac23)$.
-The tests on $u,v,p,q$ say exactly that $0\le r,s\le\frac12$.
+Here $u=c^\top=(\frac{2}{3},\frac{1}{3})$ and $v=f^\top=(\frac{1}{3},\frac{2}{3})$.
+The tests on $u,v,p,q$ say exactly that $0\le r,s\le\frac{1}{2}$.
 Look again at the step from $1$ to $2$ in my record. The part that goes
 through $y$ cannot exceed the whole,
 \[
-           q_1(v_2-su_2)=\frac{(1-2r)(2-s)}{9(1-rs)}\le\frac5{72}.
+           q_1(v_2-su_2)=\frac{(1-2r)(2-s)}{9(1-rs)}\le\frac{5}{72}.
 \]
 Together with the reverse step this gives the two off-diagonal tests on $D$,
 \[
@@ -211,27 +210,26 @@ Together with the reverse step this gives the two off-diagonal tests on $D$,
 Both diagonal entries of $72(1-rs)D$ are $11+16(r+s)-51rs>0$ since
 $r+s\ge4rs$. Only the loop test $rs\le h$ remains.
 
-How small can $rs$ be? By symmetry take $r\le s$. The first inequality
-is tighter. If we replace both probabilities by $t=\sqrt{rs}$, the two
-left sides become equal and the smaller one can only increase.
-To see this, note that $4r\ge\frac{11}{8}-s>s$. Hence
+Fix the product $rs$. We claim that moving to the diagonal can only
+help. By symmetry take $r\le s$, so the smaller left side is $8(4r+s)$.
+The first test gives $4r\ge\frac{11}{8}-s>s$. Thus for $t=\sqrt{rs}$,
 \[
   5t-(4r+s)=(\sqrt{s}-\sqrt{r})(4\sqrt{r}-\sqrt{s})\ge0.
 \]
 So $40t\ge32r+8s\ge11+21t^2$. Factoring gives
-$(3t-1)(11-7t)\ge0$. Since $t\le\frac12$, we get $rs\ge\frac19$,
-with equality only at $r=s=\frac13$. The graph on the first page
-attains equality. For $h>\frac19$ take $r=s$ just above $\frac13$.
+$(3t-1)(11-7t)\ge0$. Since $t\le\frac{1}{2}$, we get $rs\ge\frac{1}{9}$,
+with equality only at $r=s=\frac{1}{3}$. The graph on the first page
+attains equality. For $h>\frac{1}{9}$ take $r=s$ just above $\frac{1}{3}$.
 All the tests are strict, so a whole neighbourhood works.
 \end{proof}
 
 \begin{center}\triptych\end{center}
 \noindent
-The black outline encloses all pairs $(r,s)$ in $[0,\frac12]^2$ that pass
-the two off-diagonal tests. Lift each pair to height $rs$, the least loop
-probability it needs. As we raise the plane $z=h$, it first touches the
-surface at $(\frac13,\frac13,\frac19)$. In the views from above, the part
-of the outlined region on or below the red curve $rs=h$ gives all completions.
+In the bottom row the black outline encloses the pairs $(r,s)$ that pass both
+off-diagonal tests. In the top row each pair sits at height $rs$, the least
+loop probability it needs. The rising plane $z=h$ first touches the surface
+at $(\frac{1}{3},\frac{1}{3},\frac{1}{9})$. In plan view the completions are the points
+inside or on the outline with $rs\le h$.
 
 \medskip
 \noindent
@@ -250,7 +248,6 @@ Now we \emph{can} tell what happened between my two $x$'s.
 The walk went to $y$ and came straight back.
 \end{minipage}
 
-\newpage
 \section{Minimal upper bounds and the smallest obstruction}
 Could extra states rescue the example? Suppose $K,L$ are traces of a chain
 $N$ on a larger set. From $A$ a return to $A$ is certain, since $K$ is
@@ -267,21 +264,22 @@ bound by the preceding argument. Two distinct ones preclude a least one.
 In Theorem~\ref{threshold} every common lower bound is a trace of $T$, so $T$ is always the meet.
 
 Forbidding direct crossings \cite[(A59)--(A60)]{HPC} forces $r=s=0$.
-Uniqueness under this restriction need not give a join. Take both rows of $T$ equal to $u=v=(\frac12,\frac12)$,
-$c=f=(\frac14,\frac14)^\top$ and $a=b=\frac12$.
-Both $(0,0)$ and $(\frac12,\frac12)$ pass \eqref{tests}.
+Uniqueness under this restriction need not give a join. Take both rows of $T$ equal to $u=v=(\frac{1}{2},\frac{1}{2})$,
+$c=f=(\frac{1}{4},\frac{1}{4})^\top$ and $a=b=\frac{1}{2}$.
+Both $(0,0)$ and $(\frac{1}{2},\frac{1}{2})$ pass \eqref{tests}.
 
 \lead{Why four states?}
 Suppose there is just one shared state $o$ and both chains return to it
 almost surely from every private state. Let $p\ge q$ be their probabilities
-of leaving $o$. Run the first chain. When an excursion from $o$ would
-end, append, with probability $q/p$, an excursion of the second chain
-before returning to $o$. Start it with the second chain's conditional
-law on leaving $o$. If $q=0$, append nothing.
+of leaving $o$. Run the first chain. If $q>0$, redirect a fraction
+$\frac{q}{p}$ of the returns from its private set into an excursion of
+the second chain. Choose the first state of that excursion according
+to the second chain's conditional law on leaving $o$. If $q=0$,
+leave all returns alone.
 
-This rule is Markovian. It redirects only steps back to $o$ from the
-first private set. Erase the second excursion and we recover the first chain.
-Erase the first and the second occurs with probability $p(q/p)=q$ if $p>0$.
+The rule depends only on the current state. Erasing the second excursion
+recovers the first chain. After erasing the first, the second excursion
+starts with probability $p\cdot\frac{q}{p}=q$ when $p>0$.
 
 In fact no smaller example is possible, even for reducible inputs.
 Nested sets are immediate, disjoint ones admit the direct sum, and on
@@ -312,10 +310,10 @@ the meet the same mass.
 
 \lead{Three records.}
 In \cite[(26)--(29)]{HPC} the chain on $1,2,3$ has every row equal to
-$\frac14(1,2,1)$. The records on $12,13,23$ have constant rows
-$(\frac13,\frac23)$, $(\frac12,\frac12)$, $(\frac23,\frac13)$, respectively.
+$\frac{1}{4}(1,2,1)$. The records on $12,13,23$ have constant rows
+$(\frac{1}{3},\frac{2}{3})$, $(\frac{1}{2},\frac{1}{2})$, $(\frac{2}{3},\frac{1}{3})$, respectively.
 Even all three leave room for a current around the triangle.
-For $|t|\le\frac12$ put $d=4+2t^2$ and take
+For $|t|\le\frac{1}{2}$ put $d=4+2t^2$ and take
 \begin{center}
 \begin{tabular}{@{}c@{\qquad}c@{}}
 $\displaystyle M_t=\frac{1}{d}
@@ -339,7 +337,6 @@ All three records are unchanged. Within the traces of $M_0$, any two
 have join $M_0$ by \cite[Theorem 4.12]{HPC}. In the full order no two
 have a join.
 
-\newpage
 \section{What pairs forget and triples recover}
 Is $M_t$ the whole family? To see what the parameter measures, it helps
 to count visits instead of steps. Fix a state $o$ of a finite irreducible chain $M$, with stationary weights
@@ -363,22 +360,23 @@ $w_i\rho_{ij}(f_i-f_j)=1$. This is the potential calculation of
 Doyle and Steiner \cite{DS}.
 
 The identities $w_i\rho_{ij}=w_j\rho_{ji}$ fix $w$ up to scale.
-Once we choose the scale, the pairs give exactly the symmetric part of
-$G$. Setting $j=o$ gives $G_{ii}$. With both states different from $o$,
-we learn $G_{ij}+G_{ji}$. The pair tells us nothing further about how the sum splits.
+Once we fix the scale, the pairs give exactly the symmetric part of
+$G$. Setting $j=o$ gives $G_{ii}$. Subtract the quadratic form for
+$i,j$ from $G_{ii}+G_{jj}$ to get $G_{ij}+G_{ji}$. Conversely these sums
+and the diagonal entries recover every $\rho_{ij}$.
 
 \lead{The triangle again.}
 Take $o=3$ and $w=(1,2,1)$. The pairs $13$ and $23$ give the diagonal
-entries $2$ and $\frac32$. The pair $12$ gives $G_{12}+G_{21}=2$.
+entries $2$ and $\frac{3}{2}$. The pair $12$ gives $G_{12}+G_{21}=2$.
 So the entire ambiguity fits in one number,
 \[
- G=\begin{pmatrix}2&1+t\\1-t&\frac32\end{pmatrix},
+ G=\begin{pmatrix}2&1+t\\1-t&\frac{3}{2}\end{pmatrix},
  \qquad G^{-1}=\frac{1}{2+t^2}
- \begin{pmatrix}\frac32&-1-t\\t-1&2\end{pmatrix}.
+ \begin{pmatrix}\frac{3}{2}&-1-t\\t-1&2\end{pmatrix}.
 \]
 Restore the missing row and column by making all row and column sums of
 $H$ zero. We get exactly $M_t$. Its entries are nonnegative precisely
-when $|t|\le\frac12$.
+when $|t|\le\frac{1}{2}$.
 
 \lead{How many triples?}
 On $n\ge3$ states the $\binom{n-1}{2}$ triples containing $o$ recover
@@ -400,7 +398,9 @@ off-diagonal entry is
   (e_a-e_c)^\top\Delta(e_b-e_c)=\Delta_{ab}+\Delta_{bc}+\Delta_{ca},
 \]
 with a zero row and column understood at $o$. The other change is its
-negative. Fewer triples therefore leave a nonzero perturbation invisible.
+negative. With fewer triples than free entries the homogeneous system
+has a nonzero solution. Scaling it down preserves positivity, so the two
+chains really do have the same prescribed records.
 
 \section{First exits from larger private sets}
 Return to our original problem of two records. When only $x$ and $y$
@@ -415,18 +415,17 @@ almost surely from every private state. Write
  L=\begin{pmatrix}D_L&F\\ G&B_0\end{pmatrix}
 \]
 in the orders $(O,X)$ and $(O,Y)$. In the notation of \cite[(A50)]{HPC},
-$(A_0,E,C,B_0)=(A,B,C,H)$. Let $u,v$ give the first hitting laws on $O$ from
-$X,Y$. Summing over the time to reach $O$ gives
+$(A_0,E,C,B_0)=(A,B,C,H)$. Let $u,v$ be the first hitting laws on $O$ from
+$X,Y$. The term $(A_0^n E)_{xj}$ counts paths that take $n$ steps
+within $X$ and then enter $O$ at $j$. Summing over $n$ gives the
+stochastic complement formulas \cite{M}
 \[
  u=(I-A_0)^{-1}E,\qquad v=(I-B_0)^{-1}G,\qquad
  T=D_K+Cu=D_L+Fv.
 \]
 
-From $x$, the probability of taking $n$ steps within $X$ and then entering
-$O$ at $j$ is $(A_0^n E)_{xj}$. Summing gives $u$.
-This is the usual stochastic complement calculation \cite{M}.
 
-\newpage
+
 \noindent
 Starting at $x\in X$, where do we land when we first leave $X$?
 Let $R_{xy}$ be the chance of landing at $y\in Y$. Define $S$ in reverse.
@@ -499,7 +498,7 @@ remaining states of each record give the analogous inverses for $K,L$.
 Beyond inverse $M$-matrix completion \cite{JS}, we need $(H_0)_{ii}\le1$
 and must restore the missing row and column. In discrete time a
 round trip alone can use up the entire probability of a loop, as
-we saw at $h=\frac19$.
+we saw at $h=\frac{1}{9}$.
 
 \medskip
 {\small\noindent
@@ -509,7 +508,6 @@ should read $C',B'$ as in (A53). In a later discussion \cite{HP},
 Hoffman credits Prakash with special cases and mentions the possibility
 of a family of minimal upper bounds.\par}
 
-\newpage
 \section{When a return can fail}
 A chain going from $1$ to an absorbing $2$ has trace $[0]$ on
 $\{1\}$. A missing return contributes zero mass. Thus the assertion of
@@ -539,15 +537,15 @@ and makes both $x$ and $y$ absorbing. Erase $x$ and the row at $o$ is
 zero. The trouble is $R=1$, which promises an exit from an absorbing
 state. A real completion goes from $o$ to $x$ and then alternates $x,y$.
 
-Why does this suffice? With $a=I-P$, the proposed exit law $Z=(u-Rv,\ R)$ satisfies
+To prove sufficiency, put $a=I-P$. The proposed exit law $Z=(u-Rv,\ R)$ satisfies
 \[
                   Z=(M_{XO},M_{XY})+aZ.
 \]
-The true exit law satisfies the same first-step equation and vanishes
-on the same closed sets. Each column $z$ of the difference satisfies
-$z=az$. At a positive maximum every successor must attain that value
-and the whole row must stay in $X$. The maximizers would form a closed
-set, where $z$ is zero. Apply this also to $-z$ to get equality.
+Subtract the true exit law, which satisfies the same first-step equation
+and vanishes on the same closed sets. In any nonzero column $z$ of the
+difference choose the sign so that $\max z>0$. Since $z=az$ and the
+row sums of $a$ are at most one, every maximizing row puts its whole
+mass on maximizers. They form a closed set, where $z$ must vanish.
 The argument on $Y$ is identical. Erasure now works as before, since
 $(I-A_0)u=E$ and $(I-B_0)v=G$ hold by first steps even in the singular
 case. Conversely, actual exits satisfy the condition and \eqref{factor}.
@@ -589,7 +587,7 @@ gives the test
  \bigl((1-m)T_{ij}-c_i u_j-f_i v_j\bigr)r+m f_i u_j\ge0,
  \qquad \frac{m}{S}\le r\le R .
 \end{equation}
-Each quadratic is convex, so it rules out at most one interval.
+The leading coefficient is nonnegative, so each test removes at most one interval.
 The first surviving point must be the left endpoint or a root of a
 nonzero polynomial in \eqref{quad}. Testing these points decides existence.
 
@@ -599,7 +597,6 @@ can stop us, since the numerator of the derivative is constant along
 that line. Test downward motion in the same way. If neither move is
 possible, monotonicity rules out every smaller feasible point.
 
-\newpage
 \section{The sharp component bound}
 \principalresult
 \begin{theorem}\label{pieces}
@@ -622,9 +619,10 @@ This gives a deformation retraction onto the surviving part of the hyperbola.
 It has at most $k^2+1$ components, since each test in \eqref{quad}
 removes at most one interval.
 
-Can every one of the $k^2$ entries cut its own gap? Give each
-quadratic a different double root. Then split all the roots at once
-by changing a single number. Set $a=b=m=\frac14$.
+To attain the bound we need a separate gap for each ordered pair
+$(i,j)$. We first give the corresponding quadratic a double root
+whose exponent $ki+j$ records that pair. A single perturbation will
+then open all the gaps. Set $a=b=m=\frac{1}{4}$.
 Index rows and columns from $0$ to $k-1$. Choose a rational $w>1$
 close to $1$, and put
 \[
@@ -654,10 +652,10 @@ closures inside the test interval. Thus there are exactly $k^2+1$ components.
 \gaps
 \end{center}
 \noindent
-Here $k=2$, $w=\frac{11}{10}$ and $\varepsilon=\frac1{2500}$. The arcs
+Here $k=2$, $w=\frac{11}{10}$ and $\varepsilon=\frac{1}{2500}$. The arcs
 span four open gaps. The five black intervals give five different
-components. The old double roots $z_{ij}$ are at least $\frac1{20}$
-apart. Since $r<1$, each forbidden point lies within $\frac1{50}$ of
+components. The old double roots $z_{ij}$ are at least $\frac{1}{20}$
+apart. Since $r<1$, each forbidden point lies within $\frac{1}{50}$ of
 its root. To check positivity directly, observe that
 \[
   \frac{1-m}{c_i v_j}\,(K_{ij},L_{ij})=

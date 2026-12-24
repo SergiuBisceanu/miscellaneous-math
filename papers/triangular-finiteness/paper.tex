@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=7.96in,paperheight=11.27in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
+\geometry{paperwidth=7.96in,paperheight=11.49in,top=.67in,bottom=.74in,footskip=28pt,left=.8in,right=.76in}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\CC}{\mathbb C}
 \newcommand{\OO}{\mathcal O}
@@ -56,7 +56,7 @@ Both results allow arbitrary intermediate subgroups. The limiting upper bound $8
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{An order at a prime and at its square}
-The element of order $35$ in $\Delta(2,3,35)$ has order five at the prime above seven. At the square of the prime it has order $35$ again. There is a genus-zero congruence cover of degree $420$ at this level, obtained by substituting $z^7$ in Klein's icosahedral function \cite{K}. The residue group has order $60$, far short of the $58\,800$ elements of $\PSL(\F_{49})$.
+Reduce the third generator of $\Delta(2,3,35)$ at the prime above seven. Its order drops from $35$ to five. Reduce instead at the square of that prime and the order is $35$ again. There is a genus-zero congruence cover of degree $420$ at this level, obtained by substituting $z^7$ in Klein's icosahedral function \cite{K}. The residue group has order $60$, far short of the $58\,800$ elements of $\PSL(\F_{49})$.
 
 There are two ways to exclude this example, both suggested by the history of the finiteness question of Duque-Rosero and Voight. The first is to impose the order condition at each prime, as in the finite signatures of \cite[Def.~2.8 and Conj.~1.5]{DV1}. The second is to require the large image used in \cite[Alg.~5.4.1, step 7]{DR}. Duque-Rosero's thesis \cite[Thm.~5.6.1]{DR} treats the Borel subgroups at composite levels. We treat all intermediate subgroups under either of the two hypotheses above. The order condition at the whole ideal after (1.5) of \cite{DV} is different. The family of degrees $60p$ in \cite{K} satisfies that condition.
 
@@ -95,12 +95,12 @@ with an absolute effective constant $C$. More precisely, for every $\epsilon>0$,
                       2g-2\ge \frac{n}{42}-O_\epsilon(n^{\frac{4}{5}+\epsilon}).
 \]
 \end{theoremb}
-The result applies directly to the projective image in the algorithm.
+In particular this applies to the projective image tested in \cite[Alg.~5.4.1]{DR}.
 
 In either theorem a degree bound gives finiteness. There are only finitely many triples of permutations on at most a given number of letters. If the branch permutations retain the original orders, they also determine the signature. The results count neither auxiliary ideals nor presentations of the same cover. The constant in Theorem~B is far too large for enumeration.
 
 \section{From fixed points to cycles}
-For a permutation $t$ let $\fpr(t)$ be the fraction of fixed letters and $c(t)$ its number of cycles. Choose any three positive integers $b_i$. They need not be orders in the permutation group. On a cycle of length $l$, exactly $\bigl\lceil\frac{b_i}{l}\bigr\rceil$ of the exponents $0\le a<b_i$ fix its letters. This cycle contributes $l\bigl\lceil\frac{b_i}{l}\bigr\rceil\ge b_i$ to the sum of the fixed point counts. Hence
+Riemann--Hurwitz counts cycles. We can bound their number by counting fixed points, even when we know the order of a permutation only in a quotient. For a permutation $t$ let $\fpr(t)$ be the fraction of fixed letters and $c(t)$ its number of cycles. Choose any three positive integers $b_i$. They need not be orders in the permutation group. On a cycle of length $l$, exactly $\bigl\lceil\frac{b_i}{l}\bigr\rceil$ of the exponents $0\le a<b_i$ fix its letters. This cycle contributes $l\bigl\lceil\frac{b_i}{l}\bigr\rceil\ge b_i$ to the sum of the fixed point counts. Hence
 \begin{equation}\label{cycles}
  \frac{c(t_i)}{n}\le \frac{1}{b_i}\sum_{a=0}^{b_i-1}\fpr(t_i^a).
 \end{equation}
@@ -108,7 +108,7 @@ Equality holds when $t_i^{b_i}$ acts trivially. For sorted hyperbolic triples th
 \begin{equation}\label{rh}
     \frac{2g-2}{n}=1-\sum_i\frac{c(t_i)}{n}\ \ge\ \frac{1}{42}-3\eps=\frac{1}{84}.
 \end{equation}
-What can replace the three orders when the stabilizer couples several primes? We start on a single orbit.
+For Theorem~B the stabilizer may couple several primes. We first bound the fixed fraction on one orbit at one prime, then choose $b_i$ to exploit many such bounds at once.
 
 \section{Three conjugates}
 Let $R=\mathcal V/(\pi^e)$ have residue field $\F_q$. Use the valuation
@@ -130,6 +130,8 @@ If $\delta=\fpr(t)>0$, then
 \]
 \end{lemma}
 \begin{proof}
+A large fixed fraction puts many conjugates of $T$ in a single coset. We shall recover a lower bound for the size of that coset by multiplying three of its elements, inverting the middle one.
+
 Choose a $K$-orbit on which $t$ fixes at least a fraction $\delta$
 of the letters. Choose a fixed letter $o$ there and pull its
 $K$-stabilizer back to $L\le\SL(R)$, of index $m$. For uniform
@@ -150,7 +152,7 @@ valuation $h$. Thus for one fixed choice $g$, at least a fraction
 $\eta=\frac{\delta}{3}$ of all $X\in\SL(R)$ satisfy both $B\in LT$ and
 $v((gBg^{-1})_{21})=h$.
 
-The point of the next choice is that the lower left entry will record a unit as well as a product of differences. Write $u(z)$ for an upper unipotent and $a(\lambda)=\operatorname{diag}(\lambda,\lambda^{-1})$. Partition the matrices $gX$ into right cosets of the upper triangular subgroup. In a coset of success density at least $\eta$, write
+We keep a translation $z$ and a unit $\lambda$ free. When the trace loses precision, the lower left entry will restrict $\lambda$. Write $u(z)$ for an upper unipotent and $a(\lambda)=\operatorname{diag}(\lambda,\lambda^{-1})$. Partition the matrices $gX$ into right cosets of the upper triangular subgroup. In a coset of success density at least $\eta$, write
 \[
              gX=u(z)a(\lambda)Y,\qquad
              Z_\lambda=\{z:\text{the choice }(z,\lambda)\text{ succeeds}\}.
@@ -164,8 +166,7 @@ Fix $\lambda$ for the moment and write $A=\left(\begin{smallmatrix}a&b\\c&d\end{
 \]
 all lie in the same right coset $g(LT)g^{-1}$, even as $\lambda$ varies.
 
-For $x,y,z\in Z_\lambda$ the product $F=M(x)M(y)^{-1}M(z)$ lies in this
-same coset. Put $r=x-y$, $s=z-y$, $P=rs$ and $D=1+\frac{c^2P}{\det A}$.
+Since $(LT)(LT)^{-1}(LT)=LT$, the product $F=M(x)M(y)^{-1}M(z)$ stays in this coset for all $x,y,z\in Z_\lambda$. Put $r=x-y$, $s=z-y$, $P=rs$ and $D=1+\frac{c^2P}{\det A}$.
 Multiplication gives
 \[
 \begin{gathered}
@@ -189,7 +190,7 @@ Fix $F$ and first count with $\lambda$ prescribed. Put $\tau=\min(v(P),e-h)\le2(
 \[
                          (r'-r)(r'+s)=0.
 \]
-The two factors differ by $r+s$, of valuation at most $k-1$. One must vanish modulo $\pi^{e-k+1}$. This gives at most $2q^{k-1}$ pairs, even at two. Finally $F_{11}$ permits at most $q^{h+v(D)}$ choices of $x$, which determines $y,z$.
+The two factors differ by $r+s$. At least one therefore has valuation at most $k-1$, forcing the other to vanish modulo $\pi^{e-k+1}$. This gives at most $2q^{k-1}$ pairs, even in residue characteristic two. Finally $F_{11}$ permits at most $q^{h+v(D)}$ choices of $x$, which determines $y,z$.
 
 For $\tau=0$ this gives at most $2q^{7h+2(k-1)}$ triples per unit. For $\tau>0$, $D$ is a unit, giving at most $2q^{7h+\tau+k-1}$. The trace has lost precision, but the lower left entry has gained it. Indeed
 \[
@@ -238,18 +239,18 @@ Assign to each step a weight, using natural logarithms,
 \[
  w_j=\max\left\{0,\log\left(\frac{m_j}{2^{53}}\right)\right\},\qquad W=\sum_j w_j\ge\log\left(\frac{n}{4}\right)-53d\log2 .
 \]
-Steps without a triple have weight zero since $m_j\le5^6$. Omit them from sums involving $r_{ij}$. Whenever $r_{ij}\nmid a$, the fixed fraction of $t_i^a$ inside any fixed orbit at step $j$ is at most $\exp\bigl(-\frac{w_j}{5}\bigr)$. Indeed apply the proof of the lemma on that orbit, using $h=0$ at the residue projection and $h\le2$ at depth three. We used $629856\cdot5^{14}<2^{53}$. A fixed letter can only lie in a fixed orbit. Multiplying along the sequence gives
+Steps without a triple have weight zero since $m_j\le5^6$. Omit them from sums involving $r_{ij}$. Whenever $r_{ij}\nmid a$, the fixed fraction of $t_i^a$ inside any fixed orbit at step $j$ is at most $\exp\bigl(-\frac{w_j}{5}\bigr)$. Indeed apply the proof of the lemma on that orbit, using $h=0$ at the residue projection and $h\le2$ at depth three. We used $629856\cdot5^{14}<2^{53}$. A fixed letter can only lie in a fixed orbit. Counting fixed letters one orbit at a time gives
 \begin{equation}\label{multiply}
               \fpr(t_i^a)\le
               \exp\left(-\frac{1}{5}\sum_{j:\,r_{ij}\nmid a}w_j\right).
 \end{equation}
-For clarity, let $X_j$ be the number of fixed letters after step $j$. For each of these $X_j$ letters let $k_y$ count the fixed letters above it. At a step where $r_{ij}\nmid a$ the whole argument is
+Indeed, write $X_j$ for the number of fixed letters after step $j$ and $k_y$ for the number above a fixed letter $y$. When $r_{ij}\nmid a$ we have
 \[
           X_{j-1}=\sum_y k_y\le X_jm_j\exp\left(-\frac{w_j}{5}\right).
 \]
-At every other step use $k_y\le m_j$. Now $X_d\le u$, even when the stabilizers relate different factors.
+At the other steps use $k_y\le m_j$. Multiply, use $X_d\le u$ and divide by $n=u\prod m_j$. No independence assumption enters.
 
-For example, let the same upper unipotent $u(1)$ act on both factors of $\PP^1(\Z/8)\times\PP^1(\F_5)$. First find the fixed row, then the fixed letters in it. Among the last four columns $[1:y]$ goes to $\bigl[1:\frac{y}{1+y}\bigr]$. Thus $y^2=0$ in $\Z/8$, so $y=0$ or $4$. In the first eight columns $x$ goes to $x+1$. The row coordinate is translated in the same way over $\F_5$, with only infinity fixed. The two fixed fractions multiply to give $\frac{1}{6}\cdot\frac{1}{6}=\frac{1}{36}$ on the $72$ letters.
+For example, let the same upper unipotent $u(1)$ act on both factors of $\PP^1(\Z/8)\times\PP^1(\F_5)$. First find the fixed row, then the fixed letters in it. Among the last four columns $[1:y]$ goes to $\bigl[1:\frac{y}{1+y}\bigr]$. Thus $y^2=0$ in $\Z/8$, so $y=0$ or $4$. In the first eight columns $x$ goes to $x+1$. The row coordinate is translated in the same way over $\F_5$, with only infinity fixed. Of the six rows only one is fixed, and in it two of the twelve letters are fixed. The fraction is $\frac{1}{6}\cdot\frac{2}{12}=\frac{1}{36}$.
 \par\medskip
 \noindent\vbox{\centerline{\input{grid.tex}}\vskip4pt
 \centerline{\small\itshape The two \textcolor{crimson}{fixed letters} lie in the row at infinity. Each dot is one sheet.}}\par\medskip
@@ -265,24 +266,24 @@ Unless the triple is $(2,3,7)$ up to order, the defect $1-\sum \frac{1}{b_i}$ is
 \[
                   \frac{2g-2}{n}\ge\frac{1}{24}-\frac{3}{168}=\frac{1}{42}.
 \]
-In the exceptional case the three numbers are \emph{prime}. At each $i$, on weight greater than $W-L$ we have $r_{ij}=b_i$, since $r_{ij}>1$. No smaller positive power vanishes there. Thus for those powers the fixed fraction is at most $168\exp\bigl(-\frac{W}{5}\bigr)$. In both cases
+For $(2,3,7)$ we have no room to spare in the defect. Here each $b_i$ is \emph{prime}, so $r_{ij}\mid b_i$ forces $r_{ij}=b_i$. These steps have total weight greater than $W-L$. For $0<a<b_i$ they all contribute to the sum in \eqref{multiply}, giving a fixed fraction at most $168\exp\bigl(-\frac{W}{5}\bigr)$. In both cases
 \begin{equation}\label{rate}
                  2g-2\ge\frac{n}{42}-504n\exp\left(-\frac{W}{5}\right).
 \end{equation}
 
-To see why $W$ is large, count how often a given residue size can occur.
+It remains to show that $W$ accounts for almost all of $\log n$. Two counts suffice.
 
-Each $q$ occurs at fewer than $q^3$ steps. The first two generators give a pair in $\PGL(\F_q)$ with trivial centralizer, since together they generate all upper and lower unipotents. Conjugate pairs would force a diagonal image. Each pair thus uses $|\PGL(\F_q)|$ of the $|\PGL(\F_q)|^2$ possibilities.
+First, each $q$ occurs at fewer than $q^3$ steps. The first two generators give a pair in $\PGL(\F_q)$ with trivial centralizer, since together they generate all upper and lower unipotents. Conjugate pairs would force a diagonal image. Each pair thus uses $|\PGL(\F_q)|$ of the $|\PGL(\F_q)|^2$ possibilities.
 
-We also have $m_j\ge\frac{q_j+1}{2}$. Here is a count on the letters themselves. In a $K_j$-orbit take a point moved by some $u(t)$. Such a point exists since conjugates of the upper unipotents generate $K_j$. Write $S<R_j$ for its additive stabilizer. Lifting distinct nonzero residue squares to unit squares $a$, the corresponding diagonals give points with stabilizers $aS$.
+Second, $m_j\ge\frac{q_j+1}{2}$. In a $K_j$-orbit take a point moved by some $u(t)$. Such a point exists since conjugates of the upper unipotents generate $K_j$. Write $S<R_j$ for its additive stabilizer. Lifting distinct nonzero residue squares to unit squares $a$, the corresponding diagonals give points with stabilizers $aS$.
 
-Group these squares by the value of $aS$. For each distinct subgroup $B=aS$ choose one point $x_B$ with that stabilizer. The letters
+For each distinct subgroup $B=aS$ choose a point $x_B$ with that stabilizer. We claim that the following letters, taken over all $B$, are distinct.
 \[
-                        x_B,\qquad u(at)x_B\quad(aS=B)
+                        x_B,\qquad u(at)x_B\quad(aS=B).
 \]
-are all different. None of the latter equals $x_B$ since $t\notin S$. For $a\ne b$ in the same group, $a-b$ is a unit and $(a-b)S\subset B$, hence $(a-b)S=B$ by cardinality. A coincidence would give $(a-b)t\in B$, again impossible. Letters from different groups have different additive stabilizers. This counts every nonzero residue square and at least one further letter.
+Indeed $u(at)x_B\ne x_B$ since $t\notin S$. For $a\ne b$ in the same group, $a-b$ is a unit and $(a-b)S\subset B$, hence $(a-b)S=B$ by cardinality. A coincidence would give $(a-b)t\in B$, again impossible. Letters from different groups have different additive stabilizers. This counts every nonzero residue square and at least one further letter.
 
-Here is a direct way to recover almost all of $\log n$ in the weights. Fix $0<\delta<1$ and choose an integer $Q$ with $\delta\log\frac{Q}{2}\ge 53\log2$. When $q_j>Q$ we have $w_j\ge(1-\delta)\log m_j$. For the at most $Q^4$ other steps we have $\log m_j\le w_j+53\log2$. Thus
+Combining the two counts, fix $0<\delta<1$ and choose an integer $Q$ with $\delta\log\frac{Q}{2}\ge 53\log2$. When $q_j>Q$ we have $w_j\ge(1-\delta)\log m_j$. For the at most $Q^4$ other steps we have $\log m_j\le w_j+53\log2$. Thus
 \[
  (1-\delta)\log n\le W+(1-\delta)(\log4+53Q^4\log2).
 \]
@@ -325,7 +326,7 @@ Take $D_j$ to be the stable term of the derived series of $\bigcap_{i\ne j}M_i$.
 Fix $Q\ge48$. A block is large if it has a coordinate of projective type with $q>Q$. All its coordinates then have the same $q$. Indeed the order of the simple group excludes the small coincidences, and an involution centralizer is abelian in even characteristic and nonabelian dihedral in odd characteristic at these sizes. Given parity, the group order determines $q$. On such a block the kernel of $D_j\to S_j$ is a $p$-group times central signs, where $p$ is the residue characteristic. In odd characteristic this follows by splitting a subgroup of the product of the signs and the principal groups across the coprime factors. At two the whole kernel is a $2$-group.
 
 \section{A moving block}
-Suppose $D_j$ moves a letter. For $t\in G$ with nonidentity projective residue in every coordinate of that block,
+Suppose $D_j$ for a large block moves a letter. For $t\in G$ with nonidentity projective residue in every coordinate of that block,
 \[
                               \fpr(t)\le\frac{7}{3q}.
 \]
@@ -375,7 +376,7 @@ The two distinct commuting projective involutions have anticommuting lifts. Inde
 \]
 The four translates, including the original vector, sum to zero. Consequently the product of a group element in this step with its three conjugates by lifts in $K$ lies one step deeper. Modulo $K$ this product is its fourth power. The image of the layer therefore vanishes, since it also has odd order. Only layers in characteristic two can contribute.
 
-If all residue characteristics are odd, every square is now trivial modulo $\langle K,z\rangle$. Otherwise the quotient is a $2$-group, and retention at a dyadic prime allows no even period except two. At most one period is two. The other two generators have odd order before passage to this quotient of the triangle group, so the quotient is trivial. In either case two generators suffice, giving the assertion.
+If all residue characteristics are odd, every square is now trivial modulo $\langle K,z\rangle$. Otherwise the quotient is a $2$-group, and retention at a dyadic prime allows no even period except two. At most one period is two. The other two generators have odd order before passage to this quotient of the triangle group, so the quotient is trivial. In either case the quotient is elementary abelian and two generators suffice.
 \end{proof}
 
 \section{Only fixed places remain}
@@ -445,7 +446,7 @@ Among measurable $E\subset A'$ of positive measure minimize the dimension of
 \[
        W=\sum_{x\in E}(1-\Ad T_x)L .
 \]
-The space $L$ is $C$-invariant by normality. For all $v$ near the identity in $\Gamma$, $E\cap vE$ has positive measure. Its sum lies in both $W$ and $\Ad(v)W$, so minimality gives equality. Thus $W$ is invariant under an open subgroup $V$ of $\Gamma$. Fix $x\in E$. Since $(1-\Ad T_x)L\subset W$, also $T_x$ preserves $W$ and acts trivially on $L/W$.
+Normality makes $L$ invariant under $C$. For $v$ near the identity in $\Gamma$, the intersection $E\cap vE$ has positive measure. Since $T_{vx}=vT_xv^{-1}$, the sum over that intersection lies in $W\cap\Ad(v)W$. Its dimension is at least $\dim W$ by minimality, so $W=\Ad(v)W$. Thus $W$ is invariant under an open subgroup $V$ of $\Gamma$. Fix $x\in E$. Since $(1-\Ad T_x)L\subset W$, also $T_x$ preserves $W$ and acts trivially on $L/W$.
 
 Over $\overline{\Q}_p$ the ambient traceless space splits into copies of $\slt$ indexed by the embeddings of the $F_v$. Each is irreducible under $V$. Indeed an invariant plane gives an invariant line by the nondegenerate trace pairing. A nonzero matrix on such a line has one or two eigenlines permuted by $V$, making the projection virtually triangular. Yet the projection contains the faithful image of a finite-index subgroup of $\widetilde\Delta$, by intersecting the latter with the open subgroup $V\times\prod_{\ell\ne p}U_\ell$ of $C$. A hyperbolic triangle group is not virtually solvable.
 
@@ -479,7 +480,7 @@ Jones and Zvonkin \cite[\S5]{JZ} draw the degree-fourteen Hurwitz dessins. The g
 On the projective line their orders are $2,3,7$. The group is transitive, as one sees by following the edges below, and is perfect. Dickson's list again gives $\PSL(\F_{13})$. The open vertices lie over zero and the solid ones over one. Read the edge labels counterclockwise at each vertex. For example $S$ sends $0$ to $11$, then to $12$ and back to $0$.
 \par\medskip
 \noindent\vbox{\centerline{\input{hurwitz.tex}}\vskip4pt
-\centerline{\small\itshape The four \textcolor{crimson}{red ends} are fixed letters of $R$ or $S$. Each face has seven pairs of edge sides.}}\par\medskip
+\centerline{\small\itshape The edges at the four \textcolor{crimson}{marked ends} are fixed by $R$ (open ends) or $S$ (solid ends).}}\par\medskip
 There are eight, six and two cycles respectively, so $2g=14+2-8-6-2=0$. The two faces correspond to the cycles of $T$, namely
 \[
           (0\ 8\ 3\ 9\ 10\ 6\ 7)\quad
@@ -527,7 +528,7 @@ Even for fixed $r$ the pairs of primes may be chosen disjointly. They give the s
 For Theorem~B even positive genus can recur. Take $(2,3,7\cdot13^a)$, $a\ge1$, and combine a prime over thirteen with one over a large prime $\ell\equiv1\bmod 7\cdot13^a$. The two trace fields are the real cyclotomic field of conductor $7\cdot13^a$, and the discriminant generator is a unit by the calculation of \cite[\S4]{K}. At thirteen the residue field is $\F_{13}$ since $13\equiv-1\bmod7$. The orders are $2,3,7$. At $\ell$ they all survive. Perfection and Dickson's list give $\PSL(\F_{13})$ and $\PSL(\F_\ell)$, hence their product by simplicity. The regular action of the first factor has degree $1092$ and $2g-2=\frac{1092}{42}=26$. Some marked map therefore recurs infinitely often, by finiteness in fixed degree. The whole ideal keeps the three orders. The map already factors through the prime above thirteen, where the third order drops.
 
 \par\medskip
-\noindent\textit{AI acknowledgment.} Astra 6.2 and more recently, Astra 6.3, have substantially helped improve and extend my hypotheses present in their final form in this paper.
+\noindent\textit{AI acknowledgment.} Astra 6.2 and, more recently, Astra 6.3 gave substantial help in refining and extending the hypotheses of this paper.
 
 \begin{thebibliography}{99}
 \bibitem{K} S. A. B\^{\i}sceanu, \href{https://github.com/SergiuBisceanu/miscellaneous-math/blob/main/papers/fourteen-covers/paper.pdf}{Fourteen covers from Klein's icosahedron}, companion paper.

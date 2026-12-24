@@ -1,6 +1,7 @@
 import Pseudo
 import Lean.Util.CollectAxioms
 
+#print axioms Pseudo.kernel_cross_factor
 #print axioms Pseudo.basis_difference
 #print axioms Pseudo.gamma_ratio
 #print axioms Pseudo.Lambda_pos
@@ -92,7 +93,7 @@ run_cmd do
     (`Pseudo.half_integer_data, [`Pseudo.frullani, `Pseudo.polynomial_nodes]),
     (`Pseudo.ulgenes_product, [`Pseudo.originalFactor, `Pseudo.reindex_factor, `Pseudo.product_eq]),
     (`Pseudo.figure_three, [`Pseudo.Lambda, `Pseudo.factor, `Pseudo.product_eq,
-      `Pseudo.wave_sum, `Pseudo.coeff_eq, `Pseudo.Admissible.fourier, `Pseudo.Admissible.h_anti]),
+      `Pseudo.wave_sum, `Pseudo.coeff_eq, `Pseudo.Admissible.fourier, `Pseudo.Admissible.h_anti, `Pseudo.kernel_cross_factor]),
     (`Pseudo.curvature_integral, [`Pseudo.L_eq, `Pseudo.Shape.cos_formula, `Pseudo.derivatives]),
     (`Pseudo.probability_density, [`Pseudo.Shape.mass, `Pseudo.Shape.density_int]),
     (`Pseudo.moment_criterion_on, [`Pseudo.moment_criterion, `Pseudo.Shape.family_converges]),
