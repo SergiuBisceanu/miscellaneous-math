@@ -145,6 +145,8 @@ audit_theorem StableBall.Spectral.Dw_gradient
 audit_theorem StableBall.bolza_harmonic_polar_bound
 audit_theorem StableBall.modelBall_measure
 audit_theorem StableBall.torusPair_normalized_volume_eq_iff
+audit_theorem StableBall.collar_speed_sq
+audit_theorem StableBall.collar_defect
 audit_theorem StableBall.pinch_volume_upper
 
 open StableBall

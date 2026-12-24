@@ -529,6 +529,8 @@ Read the declarations of [Surface](StableBall/Sharp.lean) and [Realization](Stab
 * **Spherical harmonics (§6).** Supply the addition formula, nonnegative cosine expansion with its second moment, and Bessel bounds for the spectral tail in [PhaseSpectrum](StableBall/Phase.lean). The joint phase data include the two radial laws, the identity for the phase average, the identity for the mean weight, the cubic mode decomposition and its pointwise amplitude bound. Measurability and integrability are required where indicated. The spectral estimates, circle bounds and all scalar quadratures used for the sharp lower bound are proved.
 * **Coordinates and differentiation (§7).** Supply the uniform angular law in [Frame](StableBall/Frame.lean), the radial matrix field and its chord bound in [Twist](StableBall/Twist.lean), continuity of the height and Jacobian, and the rotated block description of the derivative in [BlockData](StableBall/Determinant.lean). Lean verifies injectivity, expands the determinant and carries out the volume comparison.
 
+For the neck construction, [Model](StableBall/Model.lean) checks the squared speed inequality in polar coordinates (`collar_speed_sq`). Given the induced bound on the stable norm, $1\le A\le2$ and $|t|\le 1/4$, `collar_defect` proves both the rational estimate in §5 and its upper bound $8(A-1+t^2)$.
+
 The surface existence statements for pinched metrics, the full rigidity theorem, the intersection constant and the higher-genus estimates are outside the certificate. So is the application of Gromov's volume formula to the maximal abelian cover.
 
 ### Map of the proof
@@ -547,7 +549,7 @@ The surface existence statements for pinched metrics, the full rigidity theorem,
 | §§7, 10 | Eight meridian integrals and the common polynomial remainder estimate | [Quadrature](StableBall/Quadrature.lean), [QuadratureKernel](StableBall/QuadratureKernel.lean) |
 | (6), Theorem 1 | Assembly of the strict inequality and quantitative remainder | [Sharp](StableBall/Sharp.lean), [Stable](StableBall/Stable.lean) |
 
-Both sets of Lean quadratures carry their integer coefficients in the project. Lean expands the polynomials, checks the residual bound, integrates every monomial and propagates rational endpoints. The proof in Lean uses the full Legendre expansion and the chord bound for the change of variables. The paper uses rotation on a single circle and a covering argument. The letter $b$ in the Lean triangle coordinates $(b,c)$ corresponds to $\alpha$ in the paper and $c$ to $\beta$. Both arguments give the same sharp lower bound.
+Both sets of Lean quadratures carry their integer coefficients in the project. Lean expands the polynomials, checks the residual bound, integrates every monomial and propagates rational endpoints. The proof in Lean uses the full Legendre expansion and the chord bound for the change of variables. The paper uses rotation on a single circle and the gradient of a strictly convex quartic. The letter $b$ in the Lean triangle coordinates $(b,c)$ corresponds to $\alpha$ in the paper and $c$ to $\beta$. Both arguments give the same sharp lower bound.
 
 ### Arithmetic in the paper
 

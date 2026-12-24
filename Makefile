@@ -21,6 +21,7 @@ papers/magnetic-torus/paper.pdf: papers/magnetic-torus/paper.tex papers/folio-st
 	cd $(@D) && $(TECTONIC) --outdir ../../.lake/torus-paper paper.tex
 	$(PDF_PYTHON) -B $(TORUS)/embed.py .lake/torus-paper/paper.pdf $@
 
+papers/stable-ball/paper.pdf: papers/stable-ball/figures.tex
 papers/grid-tower/paper.pdf: papers/grid-tower/figures.tex
 papers/markov-traces/paper.pdf: papers/markov-traces/figures.tex
 papers/continuous-schedules/paper.pdf: $(wildcard papers/continuous-schedules/figures/*.tex)

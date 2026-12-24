@@ -1,0 +1,108 @@
+% Orthographic views. In the first two pictures the vertical projection is
+% .96 z - .28 y, where y points toward the viewer.
+\tikzset{sb plate/.style={line cap=round,line join=round,>=stealth,
+  every node/.style={inner sep=1.5pt,font=\small}},
+  sb back/.style={black!50,dash pattern=on 1.6pt off 1.9pt,line width=.48pt},
+  sb fine/.style={black!42,line width=.4pt},
+  sb front/.style={black!83,line width=.74pt},
+  sb mark/.style={crimson,line width=1.12pt}}
+% Radii are in units of sqrt(2). Tangent meridians occur at
+% sin(phi) = -7/24 on the upper cone, +7/24 on the lower cone.
+\newcommand{\modelcone}{%
+\begin{tikzpicture}[x=62pt,y=62pt,sb plate]
+  \coordinate (T) at (0,.96);
+  \coordinate (B) at (0,-.96);
+  \def\low{(B)--(.95652,-.08167) arc (-16.958:-163.042:1 and .28)--cycle}
+  \def\high{(T)--(.95652,.08167) arc (16.958:-196.958:1 and .28)--cycle}
+  \shade[left color=black!13,middle color=black!5,right color=black!23] \low;
+  \shade[left color=black!8,middle color=white,right color=black!14] \high;
+  \draw[sb back] (0,1.08)--(0,-1.02);
+  \draw[sb back] (0,0) circle (.707107);
+  \draw[sb back] (.95652,.08167) arc (16.958:163.042:1 and .28);
+  \foreach \a in {0,20,...,180}{
+    \draw[sb fine] (T)--({cos(\a)},{-.28*sin(\a)});
+    \ifnum\a>16\ifnum\a<164
+      \draw[sb fine] (B)--({cos(\a)},{-.28*sin(\a)});
+    \fi\fi}
+  \draw[sb front] (-.95652,.08167)--(T)--(.95652,.08167)
+     arc (16.958:-196.958:1 and .28);
+  \draw[sb front] (-.95652,-.08167)--(B)--(.95652,-.08167);
+  \draw[crimson!60,dashed,line width=.53pt]
+     (.47826,.52083) arc (16.958:163.042:.5 and .14);
+  \draw[crimson!60,dashed,line width=.53pt]
+     (.47826,-.52083) arc (-16.958:196.958:.5 and .14);
+  \draw[sb mark] (.47826,.52083) arc (16.958:-196.958:.5 and .14);
+  \draw[sb mark] (.47826,-.52083) arc (-16.958:-163.042:.5 and .14);
+  \node[right] at (.06,.99) {$z_2=\sqrt2$};
+  \node[right] at (.06,-.99) {$z_2=-\sqrt2$};
+  \draw[sb back] (0,0)--(1.08,0) node[right,black] {$r=\sqrt2$};
+\end{tikzpicture}}
+
+% On the parallel e.x = 3/5 the perpendicular component has length 4/5.
+\newcommand{\axissphere}{%
+\begin{tikzpicture}[x=54pt,y=54pt,sb plate]
+  \shade[inner color=white,outer color=black!12] (0,0) circle (1);
+  \draw[sb front] (0,0) circle (1);
+  \draw[sb back] (-1,0) arc(180:0:1 and .28);
+  \draw[sb fine] (-1,0) arc(180:360:1 and .28);
+  \draw[sb back] (0,-.96)--(0,0);
+  % The parallel changes visibility where .96*y + .28*.6 vanishes.
+  \draw[black!45,dashed,line width=.46pt] (.780625,.625) arc(12.6356:167.3644:.8 and .224);
+  \draw[black!60,line width=.52pt] (.780625,.625) arc(12.6356:-192.6356:.8 and .224);
+  \draw[sb front] (0,0)--(0,.96) node[above=5pt] {$e$};
+  \draw[sb front] (0,0)--(.64,.4416);
+  \draw[sb mark] (0,.576)--(.64,.4416);
+  \draw[crimson,thin] (0,.496)--(.08,.4792)--(.08,.5592);
+  \fill (0,0) circle (1.3pt);
+  \draw[black!75,line width=.54pt] (.64,.4416)--(.97,.73) node[right] {$x$};
+  \fill (.64,.4416) circle (1.9pt);
+  \fill[crimson] (0,.576) circle (1.55pt) node[left=3pt] {$\lambda e$};
+  \fill (0,-.96) circle (1.7pt) node[below=5pt] {$-e$};
+  \fill (0,.96) circle (1.7pt);
+\end{tikzpicture}}
+
+% A meridian parametrized by arclength flares into a flat annulus.
+% The surface is drawn in section, keeping its front half. The two disks
+% in the target are separated for clarity. They have one common centre.
+\newcommand{\pinchneck}{%
+\begin{tikzpicture}[x=56pt,y=56pt,sb plate]
+  % Perspective from (0,5,.2). The shoulder is the limiting circular
+  % bend of radius 2/5, represented by the standard cubic approximation.
+  % Straight ends have length (1-pi/5)/2 each, so a meridian has unit
+  % length. The parallel half way along it has radius .531316.
+  \def\meridian{({.414159*cos(\a)/(1-.414159*sin(\a)/5)},{(\q*0-.04*.414159*sin(\a))/(1-.414159*sin(\a)/5)}) -- ({.414159*cos(\a)/(1-.414159*sin(\a)/5)},{(\q*.185841-.04*.414159*sin(\a))/(1-.414159*sin(\a)/5)})
+       .. controls ({.414159*cos(\a)/(1-.414159*sin(\a)/5)},{(\q*.406755-.04*.414159*sin(\a))/(1-.414159*sin(\a)/5)}) and ({.593245*cos(\a)/(1-.593245*sin(\a)/5)},{(\q*.585841-.04*.593245*sin(\a))/(1-.593245*sin(\a)/5)})
+       .. ({.814159*cos(\a)/(1-.814159*sin(\a)/5)},{(\q*.585841-.04*.814159*sin(\a))/(1-.814159*sin(\a)/5)}) -- ({1*cos(\a)/(1-1*sin(\a)/5)},{(\q*.585841-.04*1*sin(\a))/(1-1*sin(\a)/5)})}
+  \def\ring##1##2{plot[domain=0:180,samples=42,variable=\a] ({##1*cos(\a)/(1-##1*sin(\a)/5)},{(\q*##2-.04*##1*sin(\a))/(1-##1*sin(\a)/5)})}
+  \foreach \q in {1,-1}{
+    \def\neckpath{(-.414159,0) -- (-.414159,{.185841*\q})
+      .. controls (-.414159,{.406755*\q}) and (-.593245,{.585841*\q})
+      .. (-.814159,{.585841*\q}) -- (-1,{.585841*\q}) --
+      plot[domain=180:0,samples=42,variable=\a] ({1*cos(\a)/(1-1*sin(\a)/5)},{(\q*.585841-.04*1*sin(\a))/(1-1*sin(\a)/5)})
+      -- (.814159,{.585841*\q}) .. controls (.593245,{.585841*\q}) and (.414159,{.406755*\q})
+      .. (.414159,{.185841*\q}) -- (.414159,0)}
+    \shade[left color=black!18,middle color=black!2,right color=black!18] \neckpath--cycle;
+    \draw[sb front] \neckpath;
+    \draw[sb back] plot[domain=0:-180,samples=42,variable=\a] ({1*cos(\a)/(1-1*sin(\a)/5)},{(\q*.585841-.04*1*sin(\a))/(1-1*sin(\a)/5)});
+    \draw[sb fine] \ring{.414159}{.185841};
+    \draw[sb fine] \ring{.531316}{.468684};
+    \foreach \a in {22.5,45,...,157.5}{\draw[sb fine] \meridian;}
+    \def\a{45}
+    \draw[sb mark] \meridian;
+  }
+  \def\q{1}
+  \draw[crimson,dashed,line width=.6pt] plot[domain=0:-180,samples=42,variable=\a] ({.414159*cos(\a)/(1-.414159*sin(\a)/5)},{(\q*0-.04*.414159*sin(\a))/(1-.414159*sin(\a)/5)});
+  \draw[sb mark] \ring{.414159}{0};
+  \draw[->,black!75,line width=.75pt] (1.03,0)--(1.94,0)
+    node[above,midway] {$r\le R(r)$};
+  \foreach \q in {1,-1}{
+    \begin{scope}[shift={(2.99,{.52*\q})}]
+      \shade[top color=black!13,bottom color=white] (0,0) ellipse(1 and .34);
+      \draw[sb front] (0,0) ellipse(1 and .34);
+      \draw[sb fine] (0,0) ellipse(.5 and .17);
+      \foreach \a in {0,22.5,...,180}{
+         \draw[sb fine] (0,0)--({cos(\a)},{-.34*sin(\a)});}
+      \draw[sb mark] (0,0)--(.7071,-.2404) node[below right=1.6pt,black] {$\epsilon$};
+      \fill[crimson] (0,0) circle (2pt);
+    \end{scope}}
+\end{tikzpicture}}

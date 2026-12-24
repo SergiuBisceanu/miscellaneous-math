@@ -167,6 +167,50 @@ theorem torusPair_normalized_volume_eq_iff {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     field_simp
     ring
 
+/-- Comparison of the two squared speeds in polar coordinates.  If a collar
+has the larger angular coefficient, collapsing the central circle to a
+point cannot increase length along any smooth arc. -/
+theorem collar_speed_sq {r R : ℝ} (hr : 0 ≤ r) (hR : r ≤ R) (u v : ℝ) :
+    u^2 + (r*v)^2 ≤ u^2 + (R*v)^2 := by
+  rw [mul_pow, mul_pow]
+  exact add_le_add_left (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hr hR 2)
+    (sq_nonneg v)) _
+
+/-- A nonexpanding pinching map gives a finite bound at every neck width.
+The area excess and the squared imbalance are the two errors. Constructing
+the metric, controlling its area and obtaining the comparison on homology
+are geometric inputs. -/
+theorem collar_defect {N : ℂ × ℂ → ℝ} {A t : ℝ}
+    (ht : |t| ≤ 1/4) (ha : 1 ≤ A) (hb : A ≤ 2)
+    (hcomp : ∀ z, Real.sqrt (1/2+t) * ‖z.1‖ + Real.sqrt (1/2-t) * ‖z.2‖ ≤ N z) :
+    A^2 * (volume {z | N z ≤ 1}).toReal / (Real.pi^2/2) - 4/3 ≤
+      4/3 * ((A-1)*(A+1) + 4*t^2) / (1-4*t^2) ∧
+    4/3 * ((A-1)*(A+1) + 4*t^2) / (1-4*t^2) ≤ 8*((A-1) + t^2) := by
+  obtain ⟨hl,hu⟩ := abs_le.mp ht
+  have hp : 0 < 1/2+t := by linarith
+  have hm : 0 < 1/2-t := by linarith
+  have hd : 3/4 ≤ 1-4*t^2 := by nlinarith
+  have hpos : 0 < 1-4*t^2 := by linarith
+  constructor
+  · have hsub : {z | N z ≤ 1} ⊆ torusPairBall (1/2+t) (1/2-t) :=
+      fun z hz => (hcomp z).trans hz
+    have hv := torusPairBall_volume hp hm
+    have hfin : volume (torusPairBall (1/2+t) (1/2-t)) ≠ ⊤ := by
+      intro h
+      rw [h, ENNReal.toReal_top] at hv
+      exact (ne_of_gt (by positivity)) hv.symm
+    have hvol := ENNReal.toReal_mono hfin (measure_mono hsub)
+    rw [hv, show 6*(1/2+t)*(1/2-t) = 3/2 * (1-4*t^2) by ring] at hvol
+    refine le_trans (sub_le_sub_right (div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hvol (sq_nonneg A)) (by positivity)) _) ?_
+    apply le_of_eq
+    field_simp [hpos.ne']
+    ring
+  · apply (div_le_iff₀ hpos).mpr
+    have hfactor := mul_le_mul_of_nonneg_left hd
+      (show 0 ≤ 8*((A-1) + t^2) by have h := sub_nonneg.mpr ha; positivity)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hb) (sub_nonneg.mpr ha)]
+
 /-- The volume consequence of the pinching comparison. Here `N j` can be the
 stable length from the smooth approximating surface, `A j` its area and `L j`
 the Lipschitz bound of its map to the wedge in fixed homology coordinates. -/
