@@ -43,7 +43,7 @@
 \setlength{\abovedisplayshortskip}{3pt plus 2pt}
 \setlength{\belowdisplayshortskip}{4pt plus 2pt}
 \begin{abstract}
-We answer Shulman's two embedding questions in the negative. On $X$ the map from coherent idempotents to pre-idempotents is an embedding precisely when $X$ is a $1$-type. On $\one+X$ the map to quasi-idempotents is an embedding precisely when $X$ is a $2$-type. Both criteria extend to every truncation degree. The isolated point is essential in general. On a connected $3$-type with third homotopy group $\mathbb Z$, the second map can be an embedding.
+We answer Shulman's two embedding questions in the negative. For $n\geq-2$, the map from coherent idempotents to pre-idempotents on $X$ is $n$-truncated exactly when $X$ is an $(n+2)$-type. The map to quasi-idempotents on $\one+X$ is $n$-truncated exactly when $X$ is an $(n+3)$-type. The isolated point matters in every degree. On $X_n=\BA(K(\mathbb Z,n+3))$ the map to quasi-idempotents is $n$-truncated. On $\one+X_n$ its least truncation degree is $n+1$.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 
@@ -180,23 +180,30 @@ At $n=-2$ use existence of lifts. If $\pi i_X$ is an equivalence, $(c_b,\lambda 
 For $\one+X$, work at each $b:X$ separately. Take $d$ to distinguish the summands, $s(0)$ the isolated point and $s(1)=\mathsf{inr}(b)$. The inclusion of $X$ induces equivalences on loop spaces at $b$. Conversely, if $X$ is an $(n+3)$-type, so is $\one+X$. This proves Theorem A.\hfill$\square$
 
 \section{Connected types}
-\marktext{Connected types} If $X$ is a connected $3$-type, the fibre at $q_b^{\Delta e}$ in \S5 is contractible. Indeed, $\Omega^3(X,b)$ is a set. Every map from $X$ to this set is determined by its value at $a$, and evaluation has the constant maps as inverse. To treat all quasi-idempotents we use the action of loops on the family $x\mapsto\Omega^3(X,x)$.
+\marktext{Connected types} On a connected $3$-type the fibre at $q_b^{\Delta e}$ in \S5 is contractible. Indeed, $\Omega^3(X,b)$ is a set, so every map into it from $X$ is determined by its value at $a$. To pass from a constant map to an arbitrary endomap we must allow the base point of the loop group to vary.
 
-For $m=2,3$ put $L_x=\Omega^m(X,x)$ and write $p_*$ for transport in $L$ along $p$. When $X$ is an $m$-type, each $L_x$ is a set.
+For $n\geq-2$ put $k=n+2$ and $m=k+2$. On an $m$-type $X$ consider the family of groups
+\[
+             L_x=\Omega^m(X,x),\qquad p_*:L_x\longrightarrow L_y
+                    \quad(p:x=y).
+\]
+Here $p_*$ denotes transport. Write $1$ for the unit in each group.
 
 \principalresult
 \begin{connected}
-Let $X$ be a connected $m$-type, $m\in\{2,3\}$. Suppose that at some $b:X$ a loop acts on $L_b$ by inversion and that $z=z^{-1}$ in $L_b$ implies $z=1$. Then $i_X$ is an equivalence for $m=2$ and an embedding for $m=3$.
+Let $X$ be a connected $(n+4)$-type. Suppose that at some $b:X$ a loop acts on $L_b$ by inversion and that $z=z^{-1}$ in $L_b$ implies $z=1$. Then $i_X$ is $n$-truncated.
+
+In particular, for $X_n=\BA(K(\mathbb Z,n+3))$ the map $i_{X_n}$ is $n$-truncated. The least truncation degree of $i_{\one+X_n}$ is $n+1$.
 \end{connected}
 
 \section{Restriction and transport}
-\marktext{Restriction and transport} Fix $(f,I,J):Q$. Write $F_x:L_x\to L_{fx}$ for the homomorphism induced by $f$. A family $a_x:L_{fx}$ gives two families in $L_{f^2x}$,
+\marktext{Restriction and transport} Fix $(f,I,J):Q$. Write $F_x:L_x\to L_{fx}$ for the homomorphism induced by $f$. For a section $a_x:L_{fx}$ define
 \[
            (\rho a)_x=a_{fx},\qquad (\sigma a)_x=F_{fx}(a_x).
 \]
-The map $\rho$ has a right inverse. The map $\sigma$ is trivial.
+Both take values in $\prod_x L_{f^2x}$. We claim that $\rho$ has a right inverse and $\sigma$ is trivial.
 
-Given $d_x:L_{f^2x}$, put $a_x=(I_x)_*d_x$. The assertion $a_{fx}=d_x$ is a proposition in $x$. By connectedness it suffices to prove it at $fx$. There it reads
+Given $d_x:L_{f^2x}$, put $c_x=(I_x)_*d_x$. The assertion $c_{fx}=d_x$ is a proposition in $x$. By connectedness it suffices to prove it at $fx$. There it reads
 \[
            (I_{f^2x})_*d_{f^2x}=d_{fx}.
 \]
@@ -205,7 +212,7 @@ This is naturality of $d$ along $I_x$, since two applications of $J$ give
             \ap_{f^2}(I_x)=\ap_f(\ap_f(I_x))=\ap_f(I_{fx})=I_{f^2x}.
 \]
 
-Now apply this right inverse to $d=\sigma a$. We obtain $c_y:L_{fy}$ with $c_{fx}=F_{fx}(a_x)$. Put $y=fx$. To prove the proposition $d_x=1$, choose a path from $b$ to $y$ by connectedness. It carries the given loop to a loop $p$ acting by inversion on $L_y$. By naturality of $c$ and $F$,
+For arbitrary $a$ take $d=\sigma a$. Then $c_{fx}=d_x=F_{fx}(a_x)$. Put $y=fx$. To prove the proposition $d_x=1$, choose a path from $b$ to $y$ by connectedness. It carries the given loop to a loop $p$ acting by inversion on $L_y$. By naturality of $c$ and $F$,
 \begin{equation}\label{vanish}
      d_x=c_y=(\ap_f p)_* c_y
          =(\ap_f p)_* F_y(a_x)=F_y(p_*a_x)=d_x^{-1}.
@@ -219,78 +226,70 @@ The implication $z=z^{-1}\Rightarrow z=1$ transports from $b$ to $fy$. Thus $d_x
           \big(\ap_{\ap_f}(\ell_x)\big)^{-1}
                   \cdot J_x\cdot\ell_{fx}.
 \end{equation}
-For $p:y=z$, path induction identifies $(p=p)$ with $\Omega^2(X,z)$ and $(\rf_p=\rf_p)$ with $\Omega^3(X,z)$. These identifications preserve reflexivity and commute with the action of $f$. Thus the left and right endpoint variations in \eqref{vary} are $\sigma$ and $\rho$ in degree two. Looping once more gives the same two maps in degree three.
-
-Suppose $m=2$. The first factor in \eqref{vary} is reflexivity since $\sigma$ is trivial. For any other coherence $J'$, the right inverse of $\rho$ supplies $\ell$ with
+Write $\mathcal I_f$ for the type of witnesses $I$, and $\mathcal J_{f,I}$ for the type of coherences $J$. Since $T(\rf_I)=J$, we have a pointed map
 \[
-                    \ell_{fx}=J_x^{-1}\cdot J'_x .
+     T:\Omega(\mathcal I_f,I)\longrightarrow(\mathcal J_{f,I},J).
 \]
-Thus $T(\ell)=J'$. Any two coherences over the same pre-idempotent give equal points of $Q$. Applying this to $\pi uv\sim\pi$ gives $uv\sim\id_Q$. Hence $i_X$ is an equivalence.
+We claim that $\Omega^kT$ has a right inverse, with $\Omega^0$ understood as the identity.
 
-Suppose $m=3$. The map $T$ takes reflexivity to $J$. To compute its action on loops, write the first two factors in \eqref{vary} as transport of $J_x$ in $z\mapsto(z=I_{fx})$. At reflexivity this transport reduces to the identity. For $\eta:\rf_I=\rf_I$, the variation of the left endpoint is trivial by \eqref{vanish}. The right endpoint gives
+For a path $p:y=z$, path induction gives a pointed equivalence
 \[
-            \big(\ap_T(\eta)\big)_x
-                 =\ap_{(J_x\cdot-)}(\eta_{fx}).
+           \Omega^{k+1}((y=z),p)\simeq\Omega^{k+2}(X,z)
 \]
-Left composition by $J_x$ is an equivalence. Given any loop at $J$, invert $\ap_{(J_x\cdot-)}$ pointwise and apply the right inverse of $\rho$. This gives a preimage under $\ap_T$.
+natural in maps out of $X$. Since loops commute with dependent products, the source of $\Omega^k T$ identifies with $\prod_x L_{fx}$. In the target, left composition by $J_x$ identifies loops at $I_{fx}$ with paths from $\ap_f(I_x)$ to $I_{fx}$. Looping this equivalence $k$ times identifies the target with $\prod_x L_{f^2x}$.
 
-Put $\iota(K)=(f,I,K)$. The path over $\ell$ with second component reflexivity gives
+Under these identifications $\Omega^k T$ is $\rho$. Indeed, factor \eqref{vary} at $x$ through the pair of endpoint loops by the map
 \[
-                   \iota(J)=\iota(T(\ell))
+                    (r,s)\longmapsto r^{-1}\cdot J_x\cdot s .
 \]
-in $Q$. At $\ell=\rf_I$ this path is reflexivity. Hence $\ap_\iota\circ\ap_T$ is trivial. By the preceding paragraph $\ap_\iota$ kills every loop at $J$.
+Read $r^{-1}\cdot J_x$ as transport of $J_x$ in $z\mapsto(z=I_{fx})$. At reflexivity this gives $J_x$, so the factorization is pointed by path induction. After $k$ loops the pair is $((\sigma a)_x,(\rho a)_x)$ by naturality. The first entry is the unit by \eqref{vanish}. We may therefore restrict to $r=1$ before looping. This leaves $s\mapsto J_x\cdot s$, the equivalence used to identify the target.
 
-Consequently, if $\alpha,\beta:q=q'$ in $Q$ and $\ap_\pi(\alpha)=\ap_\pi(\beta)$, then $\alpha=\beta$. Indeed, the loop $\alpha\cdot\beta^{-1}$ projects to reflexivity, so the path rule for a dependent sum identifies it with a loop in the image of $\ap_\iota$. The same implication holds with $v$ in place of $\pi$, since $\pi uv\sim\pi$. Since $vu\sim\id_R$, the composite $\ap_v\circ\ap_u$ is an equivalence. Thus $(\ap_v\circ\ap_u)^{-1}\circ\ap_v$ is a left inverse to $\ap_u$. Cancelling $\ap_v$ gives the right inverse law. Hence $u$ and $i_X$ are embeddings.\hfill$\square$
+Let $\iota$ include the fibre of $\pi$ at $(f,I)$ into $Q$. The path over $\ell$ with last component reflexivity identifies $\iota(J)$ with $\iota(T(\ell))$. At $\rf_I$ this path is reflexivity. Hence $\iota T$ is pointed nullhomotopic. Since $\Omega^k T$ has a right inverse, $\Omega^k\iota$ is nullhomotopic as well.
 
-\section{Failure of the converse}
-\marktext{Failure of the converse} For $A:\mathcal U$ write
+At every base point of $Q$, $\Omega^k\pi$ therefore reflects the base point. Indeed, looping preserves fibres, so any element sent to the base point comes from $\Omega^k\iota$. The same holds for $\Omega^k v$ since $\pi uv\sim\pi$. The change of base point along this homotopy is a pointed equivalence. For $k=0$, $v(uvq)=vq$ therefore implies $uvq=q$. Thus $u$ is an equivalence.
+
+Let $k>0$. To show that $u$ is $(k-2)$-truncated it suffices to contract the $(k-1)$-fold loops of each fibre at each of its points. By path induction take the point to be $(w,\rf)$ over $uw$. Put $F=\Omega^{k-1}u$ and $D=\Omega^{k-1}v$, based at $w$ and $uw$. Identify base points by the structure paths of these maps. The loops in question form the fibre of $F$ at $F(*)$. Given $(z,r:Fz=F(*))$, the equivalence $DF$ supplies a path $t:z=*$ with
 \[
-       \BA(A)=\sum_{Z:\mathcal U}\lVert A\simeq Z\rVert_{-1}.
+                        \ap_{DF}(t)=\ap_D(r).
 \]
-This is the connected component of $A$ in the universe, pointed at $A$. Take
-\[
- A_2=\mathbb S^1,\qquad A_3=\Omega\lVert\mathbb S^3\rVert_3,\qquad
- X_m=\BA(A_m)\quad(m=2,3).
-\]
-Each $A_m$ is a $K(\mathbb Z,m-1)$. We recall Shulman's calculation of its universe component \cite{E}, keeping track of the action on the top loop group.
+Thus $\Omega D$ sends $r^{-1}\cdot\ap_F(t)$ to reflexivity. Since $\Omega D=\Omega^k v$ reflects the base point, $\ap_F(t)=r$. This makes $t$ a path in the fibre to $(*,\rf)$, as required.\hfill$\square$
 
-By univalence, a path from $Z$ to $W$ in $X_m$ is an equivalence $Z\simeq W$. These equivalences form an $(m-1)$-type since $W$ is an $(m-1)$-type. Thus $X_m$ is a connected $m$-type. At $Z$ the constant path corresponds to the identity equivalence. Looping there and applying function extensionality gives a group isomorphism
+\section{The universe component}
+\marktext{The universe component} Keep $m=n+4$. Take
+\[
+       A=\Omega\lVert\mathbb S^m\rVert_m,\qquad
+       X_n=\BA(A)=\sum_{Z:\mathcal U}\lVert A\simeq Z\rVert_{-1}.
+\]
+The sphere $\mathbb S^m$ is $(m-1)$-connected and $\pi_m(\mathbb S^m)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}. Thus $A$ is an $(m-2)$-connected $(m-1)$-type with top loop group $\mathbb Z$, hence a $K(\mathbb Z,n+3)$. We compute the action in Shulman's description of its universe component \cite{E}.
+
+The type $X_n$ is connected by definition. By univalence its paths from $Z$ to $W$ are equivalences $Z\simeq W$, which form an $(m-1)$-type. Hence $X_n$ is an $m$-type. At $A$ the constant path corresponds to the identity equivalence. Looping there and applying function extensionality gives group isomorphisms
 \begin{equation}\label{sections}
-      \Omega^m(X_m,Z) \simeq
-             \prod_{x:Z}\Omega^{m-1}(Z,x).
+ \Omega^m(X_n,A)\ \cong\
+ \prod_{x:A}\Omega^{m-1}(A,x)
+ \ \xrightarrow[\cong]{\ \mathrm{ev}_*\ }\ \Omega^{m-1}(A,*)\ \cong\ \mathbb Z .
 \end{equation}
-Indeed, being an equivalence is a proposition, so the paths between equivalences are the paths between their underlying maps. Concatenation is pointwise.
-
-At $Z=A_m$ we evaluate at the base point $*$ to obtain
+For the first isomorphism, being an equivalence is a proposition and concatenation is pointwise. For the second, two sections agreeing at $*$ agree everywhere, since $A$ is connected and the fibres are sets. Left translation by $x$ in the loop space $A$ takes $*$ to $x$. Write $\lambda_x$ for the induced isomorphism on $(m-1)$-fold loops. A section with prescribed value $a$ at $*$ is
 \[
- \prod_{x:A_m}\Omega^{m-1}(A_m,x)
-  \ \simeq\ \Omega^{m-1}(A_m,*)\ \simeq\ \mathbb Z .
+                         x\longmapsto\lambda_x(\lambda_*^{-1}(a)).
 \]
-For $m=2$, a loop at the base point of $\mathbb S^1$ extends to a section if it commutes with the generating loop. This holds since the loop group is abelian. The extension is unique by connectedness, since the fibres are sets. For $m=3$, $A_3$ is $1$-connected, so evaluation is an equivalence for any family of sets. Its double loop group is $\pi_3(\mathbb S^3)$. We use \cite[\href{https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf\#page=242}{7.3.12}, \href{https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf\#page=276}{8.1.10} and 8.6.17]{H}.
+The same argument covers $m=2$, when $A$ need only be connected.
 
-Let $p:Z=W$ correspond to $g:Z\simeq W$. By \eqref{sections} and path induction,
+For a path $p:A=W$ in $X_n$ corresponding to $g:A\simeq W$, path induction gives
 \[
-          (p_*h)_{g x}=\ap_g^{\,m-1}(h_x),
+                    (p_*h)_{g x}=\ap_g^{\,m-1}(h_x)
 \]
-where the superscript denotes iterated action on paths. If $g$ fixes $*$, evaluation identifies the action of $p$ with that of $g$ on $\Omega^{m-1}(A_m,*)$.
+in the section coordinates of \eqref{sections}. Now take $W=A$ and let $g$ be path inversion. It fixes $*$ and induces inversion on the next loop space by the Eckmann--Hilton argument. Iterating gives inversion on $\Omega^{m-1}(A,*)$. Thus $p$ acts on $\mathbb Z$ by $r\mapsto-r$.
 
-On $A_2$ take the reflection sending the generating loop to its inverse. On $A_3$ take path inversion. It induces inversion on double loops, since pointwise multiplication and concatenation agree on higher loops. In both cases the action on $\mathbb Z$ is $r\mapsto-r$.
+Only zero is fixed, so $i_{X_n}$ is $n$-truncated. By \eqref{sections}, $X_n$ is an $m$-type with nontrivial $m$-fold loops. Theorem A now gives $m-3=n+1$ as the least truncation degree of $i_{\one+X_n}$.\hfill$\square$
 
-The only fixed integer is zero, so Theorem B applies. Since $X_m$ has nontrivial $m$-fold loops, Theorem A gives the opposite conclusion after adjoining a point. Thus
-\[
- \begin{aligned}
- i_{X_2}&\text{ is an equivalence},& i_{\one+X_2}&\text{ is not an equivalence},\\
- i_{X_3}&\text{ is an embedding},& i_{\one+X_3}&\text{ is not an embedding}.
- \end{aligned}
-\]
 \section{Final remarks}
 \marktext{Final remarks} Take $Y=\one+\mathbb S^3$. Since $\pi_3(\mathbb S^3)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}, $\mathbb S^3$ is not a $2$-type.
-\par\noindent\textbf{Problem 10.2.} The map $i_Y$ is not an embedding, by the second equivalence with $n=-1$.
+\par\noindent\textbf{Problem 10.2.} The map $i_Y$ is not an embedding, by Theorem~A with $n=-1$.
 \par\noindent\textbf{Problem 10.3.} If $\pi i_Y$ were an embedding, $Y$ would be a $1$-type and $i_Y$ an equivalence.
 \begin{thebibliography}{H}
 \bibitem[E]{E} M. Shulman, \href{https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/}{Fibrations with fiber an Eilenberg--MacLane space}, June 2014.
 \bibitem[H]{H} The Univalent Foundations Program, \href{https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf\#page=296}{\emph{Homotopy Type Theory}}, IAS, Princeton, 2013.
-\bibitem[M]{M} M. Shulman, \href{https://mathoverflow.net/q/189412}{Non-unique splittings of homotopy idempotents}, MathOverflow 189412, comments by W. Sawin and answer by C. Rezk.
+\bibitem[M]{M} M. Shulman, \href{https://mathoverflow.net/questions/189412/non-unique-splittings-of-homotopy-idempotents}{Non-unique splittings of homotopy idempotents}, MathOverflow 189412, comments by W. Sawin and answer by C. Rezk.
 \bibitem[S]{S} M. Shulman, \href{https://lmcs.episciences.org/2027/pdf\#page=23}{Idempotents in intensional type theory}, Log. Methods Comput. Sci. \textbf{12} (2016), 3:9.
 \end{thebibliography}
 \end{document}

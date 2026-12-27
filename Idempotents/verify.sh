@@ -15,7 +15,8 @@ trap 'rm -rf "$work"' EXIT
 cp ./*.hlean "$work/"
 cd "$work"
 for name in Constant Limit Local Pre Diagonal Quasi Fibres Split Maps Sharp Resplit Relative Truncation Answers \
-  Vertical Reflection SecondVertical LiftWitness Monodromy CircleComponent ThreeComponent Connected; do
+  Vertical Reflection SecondVertical LiftWitness LocalSystem Monodromy CircleComponent ThreeComponent Connected \
+  Top AtWitness Detection Variation Components AllDegrees; do
   echo "Checking $name"
   "$LEAN" -j2 -t0 -o "$name.olean" "$name.hlean"
 done
@@ -73,6 +74,25 @@ expected={
     'circle_component.double_mul': large,
     'three_component.three_type': localSystem,
     'three_component.triple_mul': large,
+    'vertical_quasi_all': ext,
+    'vertical_detection': small,
+    'degree.lift': localSystem,
+    'degree.kill': localSystem,
+    'theorem_B': localSystem,
+    'components.connectivity_Y': localSystem|{'quotient.eq_of_rel'},
+    'components.truncation_Y': {'trunc.is_trunc_trunc'},
+    'components.degree': large,
+    'components.degree_add': large,
+    'components.connected': localSystem,
+    'components.truncated': localSystem,
+    'components.top_loops': large,
+    'components.top_mul': large,
+    'components.reflection': localSystem|{'quotient.eq_of_rel'},
+    'components.lower_bound': large,
+    'components.before': large,
+    'components.after': large,
+    'components.after_upper': localSystem,
+    'all_degrees': large,
 }
 keys=list(expected)
 starts=[next(i for i,s in enumerate(lines) if s.startswith(k+' :') or s.startswith(k+'.{')) for k in keys]+[len(lines)]

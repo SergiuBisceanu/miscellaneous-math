@@ -18,14 +18,18 @@ The declarations below belong to `splitid`. In [Maps](Maps.hlean), `i` evaluates
 
 ## Connected counterexamples
 
-[Connected](Connected.hlean) concludes with `point_needed`, the negation of the proposed equivalence for all levels and all types in the universe $\mathcal U_1$. The two witnesses lie in that universe because they are components of the universe of small types.
+[AllDegrees](AllDegrees.hlean) proves Theorem B. For each $n\geq-2$ take $X_n=\mathrm{BAut}(K(\mathbb Z,n+3))$. The type $X_n$ is connected and has truncation degree exactly $n+4$. The map $i_{X_n}$ is $n$-truncated. The least truncation degree of $i_{1+X_n}$ is $n+1$.
 
-| Type | Before adjoining a point | After adjoining a point |
-| --- | --- | --- |
-| [`circle_component.X`](CircleComponent.hlean) | `equivalence` and `not_one_type` | `extra_not_equiv` |
-| [`three_component.X`](ThreeComponent.hlean) | `embedding` and `not_two_type` | `extra_not_embedding` |
+The proof uses $k=n+2$ to count iterations of the loop functor. In [Top](Top.hlean), `index k` is $k-2$ and `top k b` is $\Omega^{k+2}(X,b)$. At $k=0$ the zeroth loop map is the map itself.
 
-Both types are connected. In the first, the double loop group is $\mathbb Z$. In the second, the triple loop group is $\mathbb Z$. In each case a loop acts on the group by inversion. The proofs use Shulman’s [universe components of Eilenberg–Mac Lane types](https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/). They establish failure at $n=-2$ and $n=-1$, respectively.
+| Declaration | Result |
+| --- | --- |
+| `theorem_B` | On a connected $(k+2)$-type, a loop acting by inversion on a top group without $2$-torsion suffices for $i_X$ to be $(k-2)$-truncated. |
+| `components.before` | This bound holds on the specified universe component for every $k$. |
+| `components.after` and `components.after_upper` | On adjoining a point, the bound fails and its successor holds. |
+| `all_degrees` | For each truncation index $n$, a single witness in $\mathcal U_1$ satisfies all these conclusions. |
+
+The earlier proofs of the equivalence and embedding cases remain in [Connected](Connected.hlean). The uniform proof uses the same loop space construction for every $k$.
 
 ## Proof
 
@@ -33,13 +37,13 @@ Both types are connected. In the first, the double loop group is $\mathbb Z$. In
 * **§3.** [Relative](Relative.hlean) proves the truncation bound for a section over a base. The proof uses the equivalence on the smaller fibre induced by the two maps. [Truncation](Truncation.hlean) applies this argument to the section $i_X$ and its retraction. To identify the section with the map from splittings, [Limit](Limit.hlean) and [Local](Local.hlean) interchange the two maps in the inverse sequence.
 * **§4.** [Constant](Constant.hlean) and [Local](Local.hlean) reduce the calculation to splittings through the unit type. [Pre](Pre.hlean) proves the equivalence with double loops and gives its inverse. [Quasi](Quasi.hlean) computes transport along that inverse. The general formula for a prescribed coherence is `quasi_at_family` in [Sharp](Sharp.hlean).
 * **§5.** [Diagonal](Diagonal.hlean) identifies the fibre over the constant family with a pointed mapping type. [Truncation](Truncation.hlean) proves the bounds in the converse direction. [Sharp](Sharp.hlean) handles equivalences separately by lifting arbitrary witnesses.
-* **§§6–7.** [LiftWitness](LiftWitness.hlean) proves that restriction on sections of the pulled-back family has a right inverse. [Monodromy](Monodromy.hlean) uses it to show that the induced map on the top loops of a section is trivial.
-* **§8.** [Vertical](Vertical.hlean) computes transport of the last coherence. [SecondVertical](SecondVertical.hlean) computes the induced map on loops. [Reflection](Reflection.hlean) deduces an embedding from the vanishing of the vertical loops in the total space. The two conclusions of Theorem B are `equivalent_connected` and `embedding_connected` in [Monodromy](Monodromy.hlean).
-* **§9.** [CircleComponent](CircleComponent.hlean) and [ThreeComponent](ThreeComponent.hlean) compute the top loop groups, the group laws and the action of reflection. [Connected](Connected.hlean) applies Theorems A and B.
+* **§§6–7.** [LiftWitness](LiftWitness.hlean) constructs a right inverse to restriction. [LocalSystem](LocalSystem.hlean) uses it to prove that the image of the other endpoint is both fixed and inverted. [AtWitness](AtWitness.hlean) identifies iterated loops at a path with iterated loops at its endpoint, naturally in maps.
+* **§8.** [Variation](Variation.hlean) proves that each $k$-loop of the last coherence is obtained by varying the first witness. Its image in the total space contracts. [Detection](Detection.hlean) deduces the truncation bound on the section. [AllDegrees](AllDegrees.hlean) combines the two arguments.
+* **§9.** [Components](Components.hlean) takes $A=\Omega\lVert\mathbb S^{k+2}\rVert_{k+2}$. The declarations `connectivity_Y`, `truncation_Y`, `degree` and `degree_add` give its Eilenberg–Mac Lane data. In [Shulman’s universe component](https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/) of $A$, evaluation at the unit identifies the top group with $\mathbb Z$. The declaration `reflection` computes the action of inversion.
 
 ## Replay
 
-[Audit](Audit.hlean) prints the types and transitive axiom dependencies of 43 declarations. [The recorded run](checked.txt) lists the dependencies individually. Theorem A uses only function extensionality and univalence. Theorem B also uses the library rule for truncations. The abstract bound `relative.truncation` uses neither. The concrete counterexamples also use the rules for higher quotients in [init/hit.hlean](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/init/hit.hlean).
+[Audit](Audit.hlean) prints the types and transitive axiom dependencies of 62 declarations. [The recorded run](checked.txt) lists the dependencies individually. Theorem A uses only function extensionality and univalence. Theorem B also uses the library rule for truncations. The abstract bound `relative.truncation` uses neither. The concrete counterexamples also use the rules for higher quotients in [init/hit.hlean](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/init/hit.hlean).
 
 With the pinned Lean 2 executable and the HoTT library built, run from this directory
 

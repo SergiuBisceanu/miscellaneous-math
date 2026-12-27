@@ -1,4 +1,4 @@
-import Answers Connected
+import Answers Connected AllDegrees
 open splitid splitid.answers
 set_option pp.width 100
 set_option pp.implicit true
@@ -88,3 +88,41 @@ check @three_component.three_type
 print axioms three_component.three_type
 check @three_component.triple_mul
 print axioms three_component.triple_mul
+check @vertical_quasi_all
+print axioms vertical_quasi_all
+check @vertical_detection
+print axioms vertical_detection
+check @degree.lift
+print axioms degree.lift
+check @degree.kill
+print axioms degree.kill
+check @theorem_B
+print axioms theorem_B
+check @components.connectivity_Y
+print axioms components.connectivity_Y
+check @components.truncation_Y
+print axioms components.truncation_Y
+check @components.degree
+print axioms components.degree
+check @components.degree_add
+print axioms components.degree_add
+check @components.connected
+print axioms components.connected
+check @components.truncated
+print axioms components.truncated
+check @components.top_loops
+print axioms components.top_loops
+check @components.top_mul
+print axioms components.top_mul
+check @components.reflection
+print axioms components.reflection
+check @components.lower_bound
+print axioms components.lower_bound
+check @components.before
+print axioms components.before
+check @components.after
+print axioms components.after
+check @components.after_upper
+print axioms components.after_upper
+check @all_degrees
+print axioms all_degrees
