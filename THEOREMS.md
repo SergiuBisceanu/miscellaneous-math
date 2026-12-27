@@ -25,9 +25,11 @@ Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20
 
 [Paper](papers/idempotents/paper.pdf) · [TeX](papers/idempotents/paper.tex) · [Proof guide](Idempotents/README.md) · [Audit](Idempotents/Audit.hlean) · [Replay](Idempotents/checked.txt)
 
-[Shulman’s Problems 10.2 and 10.3](https://lmcs.episciences.org/2027/pdf#page=23) ask whether the two forgetful maps are embeddings. [Both fail](Idempotents/Answers.hlean) on $1+\mathbb S^3$. For all $n\geq -2$, [the classification](Idempotents/Truncation.hlean) gives sharp truncation bounds. On $X$ itself the converse for the map to quasi-idempotents assumes that the two-point type is a retract of $X$. [The fibre calculation](Idempotents/Sharp.hlean) allows an arbitrary choice of the last coherence over the canonical constant pre-idempotent.
+[Shulman’s Problems 10.2 and 10.3](https://lmcs.episciences.org/2027/pdf#page=23) ask whether the two forgetful maps are embeddings. [Both fail](Idempotents/Answers.hlean) on $1+\mathbb S^3$. For all $n\geq -2$, [the classification](Idempotents/Truncation.hlean) gives sharp truncation bounds. A retraction onto the two-point type suffices for the converse on $X$ itself. [The fibre calculation](Idempotents/Sharp.hlean) allows an arbitrary choice of the last coherence over the canonical constant pre-idempotent.
 
-Run `sh Idempotents/build.sh` to build the pinned Lean 2 HoTT kernel and replay the proof. With the toolchain already built, run `make replay-idempotents LEAN2=/absolute/path/to/lean2/bin/lean`. The [instructions](Idempotents/README.md#replay) give the prerequisites. The audit checks 18 declarations at trust level zero. The general theorems use function extensionality and univalence. The sphere application also uses the HoTT library rules for truncations and higher quotients.
+[Theorem B](Idempotents/Monodromy.hlean) uses the action of a loop by inversion on the top loop group. [The connected counterexamples](Idempotents/Connected.hlean) show that the extra point in $1+X$ cannot be omitted in general. Adjoining one point destroys an equivalence on one connected type and an embedding on another.
+
+Run `sh Idempotents/build.sh` to build the pinned Lean 2 HoTT kernel and replay the proof. With the toolchain already built, run `make replay-idempotents LEAN2=/absolute/path/to/lean2/bin/lean`. The [instructions](Idempotents/README.md#replay) give the prerequisites. The audit checks 43 declarations at trust level zero. Theorem A uses function extensionality and univalence. Theorem B also uses the HoTT library rule for truncations. The applications use the library rules for higher quotients.
 
 <a id="moore-pods"></a>
 ## Disjoint $m$-pods in the plane

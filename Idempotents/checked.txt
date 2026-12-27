@@ -13,6 +13,14 @@ Checking Resplit
 Checking Relative
 Checking Truncation
 Checking Answers
+Checking Vertical
+Checking Reflection
+Checking SecondVertical
+Checking LiftWitness
+Checking Monodromy
+Checking CircleComponent
+Checking ThreeComponent
+Checking Connected
 pre_preserved : Π {X} d, @piQ X (@U X (@coherence X) (@V X d)) = @piQ X d
 function_extensionality
 resplit : Π {X} r, @V X (@U X (@coherence X) r) = r
@@ -119,4 +127,275 @@ trunc.is_trunc_trunc
 quotient.eq_of_rel
 univalence
 quotient.rec_eq_of_rel
-All 18 dependency reports match the declared foundations.
+vertical_quasi :
+  Π {X} f w j j' l,
+    (Π x,
+       @eq.ap (f (f x) = f x) (f (f (f x)) = f (f x)) (@eq.ap X X f (f (f x)) (f x)) (w x) (w x)
+         (l x) = @eq.idp (f (f (f x)) = f (f x)) (@eq.ap X X f (f (f x)) (f x) (w x))) →
+    (Π x,
+       @eq.concat
+         (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w)
+            (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w)
+               (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w) x)) = @sigma.pr1 (X → X)
+            (@I X)
+            (@dpair (X → X) (@I X) f w)
+            (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w) x))
+         (@eq.ap X X (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w))
+            (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w)
+               (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w) x))
+            (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w) x)
+            (@sigma.pr2 (X → X) (@I X) (@dpair (X → X) (@I X) f w) x))
+         (@sigma.pr2 (X → X) (@I X) (@dpair (X → X) (@I X) f w)
+            (@sigma.pr1 (X → X) (@I X) (@dpair (X → X) (@I X) f w) x))
+         (w (f x))
+         (j x)
+         (l (f x)) = j' x) →
+    @dpair (Pre X) (@J X) (@dpair (X → X) (@I X) f w) j = @dpair (Pre X) (@J X)
+      (@dpair (X → X) (@I X) f w)
+      j'
+function_extensionality
+vertical_quasi_second :
+  Π {X} f w j,
+    (Π l x,
+       @eq.ap (w x = w x) (@eq.ap X X f (f (f x)) (f x) (w x) = @eq.ap X X f (f (f x)) (f x) (w x))
+         (@eq.ap (f (f x) = f x) (f (f (f x)) = f (f x)) (@eq.ap X X f (f (f x)) (f x)) (w x) (w x))
+         (@eq.idpath (f (f x) = f x) (w x))
+         (@eq.idpath (f (f x) = f x) (w x))
+         (l x) = @eq.idp (@eq.ap X X f (f (f x)) (f x) (w x) = @eq.ap X X f (f (f x)) (f x) (w x))
+         (@eq.ap (f (f x) = f x) (f (f (f x)) = f (f x)) (@eq.ap X X f (f (f x)) (f x)) (w x) (w x)
+            (@eq.idpath (f (f x) = f x) (w x)))) →
+    (Π d, Σ l, Π x, l (f x) = d x) →
+    (Π L,
+       @eq.ap (@J X (@dpair (X → X) (@I X) f w)) (@sigma (Pre X) (@J X))
+         (@dpair (Pre X) (@J X) (@dpair (X → X) (@I X) f w))
+         j
+         j
+         L = @eq.idp (@sigma (Pre X) (@J X))
+         (@dpair (Pre X) (@J X) (@dpair (X → X) (@I X) f w) j))
+function_extensionality
+vertical_embedding :
+  Π {X},
+    (Π p j l,
+       @eq.ap (@J X p) (@sigma (Pre X) (@J X)) (@dpair (Pre X) (@J X) p) j j l = @eq.idp
+         (@sigma (Pre X) (@J X))
+         (@dpair (Pre X) (@J X) p j)) →
+    @is_embedding (Idem X) (Quasi X) (@i X)
+function_extensionality
+univalence
+lift_over :
+  Π {X} f w,
+    @J X (@dpair (X → X) (@I X) f w) →
+    is_conn 0 X →
+    (Π P D,
+       (Π x, D x ≃ P (f x)) → (Π x, is_trunc 0 (D x)) → (Π d, Σ l, Π x, l (f x) = d x))
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+monodromy.kill :
+  Π {X} {P} t f F,
+    (Π x l,
+       F x (@eq.inverse (P x) (t x) (t x) l) = @eq.inverse (P (f x)) (t (f x)) (t (f x))
+         (F x l)) →
+    (Π w,
+       @J X (@dpair (X → X) (@I X) f w) →
+       is_conn 0 X →
+       (Π x, is_trunc 0 (@monodromy.L X P t x)) →
+       (Π b,
+          (Σ p, Π l,
+             @eq.transport X (@monodromy.L X P t) b b p l = @eq.inverse (P b) (t b) (t b) l) →
+          (Π l, l = @eq.inverse (P b) (t b) (t b) l → l = @eq.idp (P b) (t b)) →
+          (Π a x, F (f x) (a x) = @eq.idp (P (f (f x))) (t (f (f x))))))
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+equivalent_connected :
+  Π {X} b,
+    is_conn 0 X →
+    is_trunc 2 X →
+    (Σ p, Π l,
+       @eq.transport X (@two X) b b p l = @eq.inverse (b = b) (@eq.idpath X b) (@eq.idpath X b)
+         l) →
+    (Π l,
+       l = @eq.inverse (b = b) (@eq.idpath X b) (@eq.idpath X b) l →
+       l = @eq.idp (b = b) (@eq.idpath X b)) →
+    @is_equiv (Idem X) (Quasi X) (@i X)
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+embedding_connected :
+  Π {X} b,
+    is_conn 0 X →
+    is_trunc 3 X →
+    (Σ p, Π l,
+       @eq.transport X (@three X) b b p l = @eq.inverse (@eq.idpath X b = @eq.idpath X b)
+         (@eq.idpath (b = b) (@eq.idpath X b))
+         (@eq.idpath (b = b) (@eq.idpath X b))
+         l) →
+    (Π l,
+       l = @eq.inverse (@eq.idpath X b = @eq.idpath X b) (@eq.idpath (b = b) (@eq.idpath X b))
+         (@eq.idpath (b = b) (@eq.idpath X b))
+         l →
+       l = @eq.idp (@eq.idpath X b = @eq.idpath X b) (@eq.idpath (b = b) (@eq.idpath X b))) →
+    @is_embedding (Idem X) (Quasi X) (@i X)
+function_extensionality
+univalence
+trunc.is_trunc_trunc
+circle_component.connected : is_conn 0 circle_component.X
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+three_component.connected : is_conn 0 three_component.X
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+circle_component.double_loops : @two circle_component.X circle_component.b ≃ ℤ
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+circle_component.reflection :
+  Σ p, Π l,
+    @eq.transport circle_component.X (@two circle_component.X) circle_component.b circle_component.b
+      p
+      l = @eq.inverse (circle_component.b = circle_component.b)
+      (@eq.idpath circle_component.X circle_component.b)
+      (@eq.idpath circle_component.X circle_component.b)
+      l
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+function_extensionality
+circle_component.equivalence :
+  @is_equiv (Idem circle_component.X) (Quasi circle_component.X) (@i circle_component.X)
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+circle_component.not_one_type : ¬is_trunc 1 circle_component.X
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+circle_component.extra_not_equiv :
+  ¬@is_equiv (Idem (extra circle_component.X)) (Quasi (extra circle_component.X))
+    (@i (extra circle_component.X))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+three_component.triple_loops : @three three_component.X three_component.b ≃ ℤ
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+three_component.reflection :
+  Σ p, Π l,
+    @eq.transport three_component.X (@three three_component.X) three_component.b three_component.b p
+      l = @eq.inverse
+      (@eq.idpath three_component.X three_component.b = @eq.idpath three_component.X
+         three_component.b)
+      (@eq.idpath (three_component.b = three_component.b)
+         (@eq.idpath three_component.X three_component.b))
+      (@eq.idpath (three_component.b = three_component.b)
+         (@eq.idpath three_component.X three_component.b))
+      l
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+three_component.embedding :
+  @is_embedding (Idem three_component.X) (Quasi three_component.X) (@i three_component.X)
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+three_component.not_two_type : ¬is_trunc 2 three_component.X
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+three_component.extra_not_embedding :
+  ¬@is_embedding (Idem (extra three_component.X)) (Quasi (extra three_component.X))
+    (@i (extra three_component.X))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+point_needed :
+  ¬Π n X,
+    @is_trunc_fun (Idem X) (Quasi X) n (@i X) ↔ is_trunc
+      (trunc_index.succ (trunc_index.succ (trunc_index.succ n)))
+      X
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+constant_connected :
+  Π {X} b,
+    is_trunc 3 X →
+    is_conn 0 X → is_trunc trunc_index.minus_two (@fiber (Idem X) (Quasi X) (@i X) (@q X b))
+function_extensionality
+univalence
+trunc.is_trunc_trunc
+circle_component.two_type : is_trunc 2 circle_component.X
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+circle_component.double_mul :
+  Π l m,
+    @equiv.to_fun (@two circle_component.X circle_component.b) ℤ circle_component.double_loops
+      (@eq.concat (circle_component.b = circle_component.b)
+         (@eq.idpath circle_component.X circle_component.b)
+         (@eq.idpath circle_component.X circle_component.b)
+         (@eq.idpath circle_component.X circle_component.b)
+         l
+         m) = @equiv.to_fun (@two circle_component.X circle_component.b) ℤ
+      circle_component.double_loops
+      l + @equiv.to_fun (@two circle_component.X circle_component.b) ℤ
+      circle_component.double_loops
+      m
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+three_component.three_type : is_trunc 3 three_component.X
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+three_component.triple_mul :
+  Π l m,
+    @equiv.to_fun (@three three_component.X three_component.b) ℤ three_component.triple_loops
+      (@eq.concat
+         (@eq.idpath three_component.X three_component.b = @eq.idpath three_component.X
+            three_component.b)
+         (@eq.idpath (three_component.b = three_component.b)
+            (@eq.idpath three_component.X three_component.b))
+         (@eq.idpath (three_component.b = three_component.b)
+            (@eq.idpath three_component.X three_component.b))
+         (@eq.idpath (three_component.b = three_component.b)
+            (@eq.idpath three_component.X three_component.b))
+         l
+         m) = @equiv.to_fun (@three three_component.X three_component.b) ℤ
+      three_component.triple_loops
+      l + @equiv.to_fun (@three three_component.X three_component.b) ℤ
+      three_component.triple_loops
+      m
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+All 43 dependency reports match the declared foundations.

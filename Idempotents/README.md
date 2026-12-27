@@ -14,7 +14,18 @@ The declarations below belong to `splitid`. In [Maps](Maps.hlean), `i` evaluates
 | `quasi_classification` | $i_{1+X}$ is $n$-truncated precisely when $X$ is an $(n+3)$-type. |
 | `forget_all` | For each $q$, the map from the fibre at $q$ to the fibre at $\pi q$ is nullhomotopic. |
 
-[Answers](Answers.hlean) proves `answers.problem10_2` and `answers.problem10_3` on $Y=1+\mathbb S^3$. The only sphere result required is the library theorem [`sphere.not_is_trunc_sphere`](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/homotopy/sphere2.hlean#L77). Neither negative answer takes an external theorem as an argument.
+[Answers](Answers.hlean) proves `answers.problem10_2` and `answers.problem10_3` on $Y=1+\mathbb S^3$. For these two deductions the only sphere result required is the library theorem [`sphere.not_is_trunc_sphere`](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/homotopy/sphere2.hlean#L77). Neither negative answer takes an external theorem as an argument.
+
+## Connected counterexamples
+
+[Connected](Connected.hlean) concludes with `point_needed`, the negation of the proposed equivalence for all levels and all types in the universe $\mathcal U_1$. The two witnesses lie in that universe because they are components of the universe of small types.
+
+| Type | Before adjoining a point | After adjoining a point |
+| --- | --- | --- |
+| [`circle_component.X`](CircleComponent.hlean) | `equivalence` and `not_one_type` | `extra_not_equiv` |
+| [`three_component.X`](ThreeComponent.hlean) | `embedding` and `not_two_type` | `extra_not_embedding` |
+
+Both types are connected. In the first, the double loop group is $\mathbb Z$. In the second, the triple loop group is $\mathbb Z$. In each case a loop acts on the group by inversion. The proofs use Shulman’s [universe components of Eilenberg–Mac Lane types](https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/). They establish failure at $n=-2$ and $n=-1$, respectively.
 
 ## Proof
 
@@ -22,10 +33,13 @@ The declarations below belong to `splitid`. In [Maps](Maps.hlean), `i` evaluates
 * **§3.** [Relative](Relative.hlean) proves the truncation bound for a section over a base. The proof uses the equivalence on the smaller fibre induced by the two maps. [Truncation](Truncation.hlean) applies this argument to the section $i_X$ and its retraction. To identify the section with the map from splittings, [Limit](Limit.hlean) and [Local](Local.hlean) interchange the two maps in the inverse sequence.
 * **§4.** [Constant](Constant.hlean) and [Local](Local.hlean) reduce the calculation to splittings through the unit type. [Pre](Pre.hlean) proves the equivalence with double loops and gives its inverse. [Quasi](Quasi.hlean) computes transport along that inverse. The general formula for a prescribed coherence is `quasi_at_family` in [Sharp](Sharp.hlean).
 * **§5.** [Diagonal](Diagonal.hlean) identifies the fibre over the constant family with a pointed mapping type. [Truncation](Truncation.hlean) proves the bounds in the converse direction. [Sharp](Sharp.hlean) handles equivalences separately by lifting arbitrary witnesses.
+* **§§6–7.** [LiftWitness](LiftWitness.hlean) proves that restriction on sections of the pulled-back family has a right inverse. [Monodromy](Monodromy.hlean) uses it to show that the induced map on the top loops of a section is trivial.
+* **§8.** [Vertical](Vertical.hlean) computes transport of the last coherence. [SecondVertical](SecondVertical.hlean) computes the induced map on loops. [Reflection](Reflection.hlean) deduces an embedding from the vanishing of the vertical loops in the total space. The two conclusions of Theorem B are `equivalent_connected` and `embedding_connected` in [Monodromy](Monodromy.hlean).
+* **§9.** [CircleComponent](CircleComponent.hlean) and [ThreeComponent](ThreeComponent.hlean) compute the top loop groups, the group laws and the action of reflection. [Connected](Connected.hlean) applies Theorems A and B.
 
 ## Replay
 
-[Audit](Audit.hlean) prints the types and transitive axiom dependencies of 18 declarations. [The recorded run](checked.txt) lists the dependencies individually. The general theorems use only function extensionality and univalence. The abstract bound `relative.truncation` uses neither. The final application to the sphere also uses the library rules for truncations and higher quotients in [init/hit.hlean](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/init/hit.hlean).
+[Audit](Audit.hlean) prints the types and transitive axiom dependencies of 43 declarations. [The recorded run](checked.txt) lists the dependencies individually. Theorem A uses only function extensionality and univalence. Theorem B also uses the library rule for truncations. The abstract bound `relative.truncation` uses neither. The concrete counterexamples also use the rules for higher quotients in [init/hit.hlean](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/init/hit.hlean).
 
 With the pinned Lean 2 executable and the HoTT library built, run from this directory
 

@@ -1,4 +1,4 @@
-import Answers
+import Answers Connected
 open splitid splitid.answers
 set_option pp.width 100
 set_option pp.implicit true
@@ -38,3 +38,53 @@ check @problem10_2
 print axioms problem10_2
 check @problem10_3
 print axioms problem10_3
+check @vertical_quasi
+print axioms vertical_quasi
+check @vertical_quasi_second
+print axioms vertical_quasi_second
+check @vertical_embedding
+print axioms vertical_embedding
+check @lift_over
+print axioms lift_over
+check @monodromy.kill
+print axioms monodromy.kill
+check @equivalent_connected
+print axioms equivalent_connected
+check @embedding_connected
+print axioms embedding_connected
+check @circle_component.connected
+print axioms circle_component.connected
+check @three_component.connected
+print axioms three_component.connected
+check @circle_component.double_loops
+print axioms circle_component.double_loops
+check @circle_component.reflection
+print axioms circle_component.reflection
+check @circle_component.equivalence
+print axioms circle_component.equivalence
+check @circle_component.not_one_type
+print axioms circle_component.not_one_type
+check @circle_component.extra_not_equiv
+print axioms circle_component.extra_not_equiv
+check @three_component.triple_loops
+print axioms three_component.triple_loops
+check @three_component.reflection
+print axioms three_component.reflection
+check @three_component.embedding
+print axioms three_component.embedding
+check @three_component.not_two_type
+print axioms three_component.not_two_type
+check @three_component.extra_not_embedding
+print axioms three_component.extra_not_embedding
+check @point_needed
+print axioms point_needed
+check @constant_connected
+print axioms constant_connected
+check @circle_component.two_type
+print axioms circle_component.two_type
+check @circle_component.double_mul
+print axioms circle_component.double_mul
+check @three_component.three_type
+print axioms three_component.three_type
+check @three_component.triple_mul
+print axioms three_component.triple_mul

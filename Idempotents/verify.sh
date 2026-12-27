@@ -14,7 +14,8 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/fibres.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 cp ./*.hlean "$work/"
 cd "$work"
-for name in Constant Limit Local Pre Diagonal Quasi Fibres Split Maps Sharp Resplit Relative Truncation Answers; do
+for name in Constant Limit Local Pre Diagonal Quasi Fibres Split Maps Sharp Resplit Relative Truncation Answers \
+  Vertical Reflection SecondVertical LiftWitness Monodromy CircleComponent ThreeComponent Connected; do
   echo "Checking $name"
   "$LEAN" -j2 -t0 -o "$name.olean" "$name.hlean"
 done
@@ -24,6 +25,7 @@ python3 - <<'PY'
 from pathlib import Path
 lines=Path('audit.log').read_text().splitlines()
 small={'function_extensionality','univalence'}
+localSystem=small|{'trunc.is_trunc_trunc'}
 large=small|{'trunc.is_trunc_trunc','quotient.eq_of_rel','quotient.rec_eq_of_rel'}
 none={'no axioms'}
 ext={'function_extensionality'}
@@ -46,6 +48,31 @@ expected={
     'quasi_embedding_iff': small,
     'problem10_2': large,
     'problem10_3': large,
+    'vertical_quasi': ext,
+    'vertical_quasi_second': ext,
+    'vertical_embedding': small,
+    'lift_over': localSystem,
+    'monodromy.kill': localSystem,
+    'equivalent_connected': localSystem,
+    'embedding_connected': localSystem,
+    'circle_component.connected': localSystem,
+    'three_component.connected': localSystem,
+    'circle_component.double_loops': large,
+    'circle_component.reflection': large,
+    'circle_component.equivalence': large,
+    'circle_component.not_one_type': large,
+    'circle_component.extra_not_equiv': large,
+    'three_component.triple_loops': large,
+    'three_component.reflection': localSystem|{'quotient.eq_of_rel'},
+    'three_component.embedding': large,
+    'three_component.not_two_type': large,
+    'three_component.extra_not_embedding': large,
+    'point_needed': large,
+    'constant_connected': localSystem,
+    'circle_component.two_type': large,
+    'circle_component.double_mul': large,
+    'three_component.three_type': localSystem,
+    'three_component.triple_mul': large,
 }
 keys=list(expected)
 starts=[next(i for i,s in enumerate(lines) if s.startswith(k+' :') or s.startswith(k+'.{')) for k in keys]+[len(lines)]
