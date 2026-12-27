@@ -142,6 +142,11 @@
 \date{}
 \begin{document}
 \pdfbookmark[1]{Disjoint m-pods in the plane}{moore}
+\begin{abstract}
+Fix a dense sequence in a disk. For each spanning $m$-pod,
+count how many terms it takes to visit every sector. Disjoint pods
+give different counts when $m\ge3$. This proves Moore's triod theorem.
+\end{abstract}
 \maketitle\thispagestyle{folio}
 
 \noindent
@@ -155,62 +160,54 @@ A $3$-pod is a simple triod.
 \medskip
 
 \noindent
-For $m=3$ this is Moore's triod theorem~\cite{M}. Keeping any three
-arms gives the general case. We give a proof in which all $m$ arms
-enter the choice of a single integer.
+For $m=3$ this is Moore's triod theorem~\cite{M}. One could keep just three
+arms of each pod. The argument below uses all $m$.
 
-Following Kuperberg~\cite{K}, enclose the junction of each pod in a
-disk of rational center and radius, leaving all the tips outside.
-Cut each arm at its first meeting with the circle. There are only
-countably many such disks, so fix one closed disk $D$ and consider
-the pods cut down to it.
+Following Kuperberg~\cite{K}, choose for each pod a closed disk of rational
+center and radius with the junction inside and all tips outside. Cut each
+arm at its first contact with the circle. Since there are only countably
+many such disks, it suffices to treat the pods cut down to one disk $D$.
 
 Let $T$ be one of these pods. Its arms divide $D$ into $m$ sectors,
 the components of $D\setminus T$. This follows from the Jordan curve
 theorem, since the first two arms cut the disk in two and each further
-arm splits one sector in two.
+arm splits one sector in two. We use only that the sectors are
+nonempty, disjoint and relatively open, and cover $D\setminus T$.
 
 \medskip
 \noindent
 Fix a dense sequence $p_1,p_2,\ldots$ in $D$, the same for every pod.
-Read the points in order. Whenever $p_i$ lies in an unmarked sector
-of $T$, write $i$ in that sector. Skip points on the arms and visits
-to sectors already marked. Every sector is relatively open, so each
-eventually receives a number.
+Read the points in order. Whenever $p_i$ falls in an unmarked sector
+of $T$, write $i$ there. Skip points on the arms and visits to marked
+sectors. Each sector is relatively open, so each receives a number.
 
 \medskip
 \centerline{\emph{Let $k(T)$ be the largest of the $m$ numbers written in the sectors.}}
 \medskip
 
 \noindent
-Thus $p_{k(T)}$ is the point at which we visit the last unmarked sector.
-The index counts every term up to and including that visit.
+Equivalently, $k(T)$ is the length of the shortest initial segment of the
+sequence that meets every sector.
 
 \par\bigskip
 \centerline{\pods}
 \medskip
 {\small\noindent
-In each disk the points occur in the same order. First visits are black until
-the red point completes the list. In the middle disk $p_3$ repeats the sector
-of $p_1$, so the three first visits occur at $1,2,4$. In the last disk $p_3$
-has a sector of its own, but $p_5$ repeats that of $p_2$.\par}
-
-\medskip
-\noindent
-If $k(T)=k$, the first $k-1$ points therefore meet \emph{exactly $m-1$ sectors}
-of $T$. The remaining sector contains $p_k$ and no earlier point.
+The same six points in each disk. Gray points are skipped and the last
+sector visited is shaded. For the triod, $p_1$ and $p_2$ visit different
+sectors, $p_3$ repeats the first and $p_4$ reaches the third.\par}
 \newpage
 \noindent\llap{\BourbakiBend\hspace{.65em}}%
 \emph{For disjoint pods $T,U$ in the same disk, $k(T)\ne k(U)$.}
 \medskip
 
 \noindent
-Suppose instead that $k(T)=k(U)=k$. Call $p_1,\ldots,p_{k-1}$ the
-earlier points. For each pod, $p_k$ is in the one sector that all the
-earlier points missed.
+Suppose $k(T)=k(U)=k$. Call $p_1,\ldots,p_{k-1}$ the earlier points.
+For each pod they visit \emph{exactly $m-1$ sectors}. The remaining sector
+contains $p_k$ and no earlier point. Hence every path in $D$ from $p_k$
+to an earlier point meets both pods, possibly at its endpoint.
 
-Draw the segment from $p_k$ to $p_1$. It must meet both pods, since
-it has to leave the new sector of each. Suppose it meets $T$ first.
+Follow the segment from $p_k$ to $p_1$. Call the first pod it meets $T$.
 Write $S$ for the sector of $U$ containing $p_k$. At the first contact
 with $T$ we are still in $S$. Since $T$ is connected and disjoint from
 $U$, it lies entirely in $S$.
@@ -231,16 +228,14 @@ All these paths miss $T$.
 \bigskip
 \noindent
 Since $k(U)=k$, every earlier point $p_i$ lies outside $S$. Join $p_i$
-to $U$ by a segment, stopping at first contact. The segment may have
-length zero if $p_i\in U$. It cannot enter $S$ before meeting $U$,
-so it misses $T$.
+to $U$ by a segment, stopping at first contact. If $p_i\in U$, take a segment of length zero.
+Until it meets $U$ the segment stays outside $S$, so it misses $T$.
 
 All the earlier points can now be joined to one another along these
-segments and the arms of $U$, without meeting $T$. They lie in
-\emph{one} sector of $T$. Yet $k(T)=k$ requires them to have visited
-$m-1\ge2$ sectors. This proves the assertion.
+segments and the arms of $U$, without meeting $T$. Thus all the earlier points lie in \emph{one} sector of $T$.
+But they visited $m-1\ge2$ sectors of $T$, a contradiction.
 
-Thus the pair $(D,k(T))$ identifies the original pod. There are only
+The pair $(D,k(T))$ therefore identifies the original pod. There are only
 countably many such pairs.\hfill$\square$
 
 \medskip

@@ -1,6 +1,5 @@
 import MoorePods.Disks
-import MoorePods.Sectors
-import Mathlib.Analysis.Normed.Module.Convex
+import MoorePods.Segments
 
 /-!
 # Moore's theorem for planar pods
@@ -9,7 +8,7 @@ First count disjoint pods spanning a single disk by the index of the
 last sector visited. Then cut arbitrary pods down to countably many disks.
 -/
 
-open Set
+open Set TopologicalSpace
 
 namespace MoorePods
 
@@ -24,13 +23,16 @@ theorem countable_spanning (hm : 3 ≤ m) (T : ι → Pod m) {z : ℂ} {r : ℝ}
   obtain ⟨i⟩ := h
   let o : Fin m := ⟨0, by omega⟩
   have ne := ((T i).connected o).nonempty.mono ((T i).subset_closedBall (hs i))
-  letI : ConnectedSpace (Disk z r) :=
-    isConnected_iff_connectedSpace.mp ((convex_closedBall z r).isConnected ne)
+  letI : Nonempty (Disk z r) := ne.to_subtype
   choose Q hQ using fun j => (T j).question o (hs j)
-  apply Question.countable hm Q
-  intro j k hjk
-  rw [hQ j, hQ k]
-  exact disjoint_left.mpr fun _ hj hk => disjoint_left.mp (hd hjk) hj hk
+  obtain ⟨p, hp⟩ := exists_dense_seq (Disk z r)
+  have separate (j k : ι) (hjk : j ≠ k) : Disjoint (Q j).wall (Q k).wall := by
+    rw [hQ j, hQ k]
+    exact disjoint_left.mpr fun _ hj hk => disjoint_left.mp (hd hjk) hj hk
+  have inj : Function.Injective (fun j => (Q j).last hp) :=
+    fun j k eq => Classical.byContradiction fun ne =>
+      (Q j).last_ne_by_segments (Q k) hm hp (separate j k ne) eq
+  exact inj.countable
 
 /-- Pairwise disjoint m-pods in the plane are countable for every m ≥ 3. -/
 theorem countable_pods (hm : 3 ≤ m) (T : ι → Pod m)
