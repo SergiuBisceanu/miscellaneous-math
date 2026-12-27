@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=7.50in,paperheight=9.90in,top=.69in,bottom=.76in,
+\geometry{paperwidth=7.50in,paperheight=9.60in,top=.69in,bottom=.76in,
           footskip=24pt,left=.83in,right=.75in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson,
@@ -20,51 +20,122 @@
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
 
-% Each row gives the index, point, and horizontal label offset.
-% All three disks use identical coordinates in the same order.
+\definecolor{wash}{RGB}{247,236,237}
+% In each disk the points and their indices are identical.
+% A dark point is the first in its sector. The final such point is red.
 \newcommand{\pods}{%
   \begin{tikzpicture}[graph plate,
-    arm/.style={draw=diagramink,line width=1.04pt},
-    tip/.style={fill=diagramink}]
+    arm/.style={draw=diagramink,line width=1.13pt}]
   \foreach \arity/\dx/\last in {2/0/2,3/141/4,5/282/6}{%
     \begin{scope}[shift={(\dx,0)}]
-    \coordinate (O) at (0,0);
     \coordinate (J) at (-4,-1);
-    \coordinate (L) at (154:52);
-    \coordinate (R) at (26:52);
-    \coordinate (S) at (276:52);
-    \def\crosscut{(L) .. controls (-35,14) and (-21,-1) .. (J)
-                       .. controls (16,-1) and (28,15) .. (R)}
-    \fill[diagrampale] \crosscut arc[start angle=26,end angle=154,radius=52] -- cycle;
-    \draw[plate edge] (O) circle[radius=52];
-    \draw[arm] \crosscut;
-    \node at (0,32) {$A$};
-    \foreach \p in {L,R}{\fill[tip] (\p) circle[radius=1.65pt];}
-    \fill[tip] (J) circle[radius=2.15pt];
-    \ifnum\arity>2
-      \draw[arm] (J) .. controls (-5,-19) and (7,-35) .. (S);
-      \fill[tip] (S) circle[radius=1.65pt];
+    \coordinate (L) at (154:54);
+    \coordinate (R) at (26:54);
+    \coordinate (S) at (276:54);
+    \def\leftarm{(L) .. controls (-35,14) and (-21,-1) .. (J)}
+    \def\rightarm{.. controls (16,-1) and (28,15) .. (R)}
+    \def\lowerarm{(J) .. controls (-5,-19) and (7,-35) .. (S)}
+    \def\outerarm{(J) .. controls (9,-12) and (33,-2) .. (347:54)}
+    \ifnum\arity=2
+      \fill[wash] \leftarm \rightarm arc[start angle=26,end angle=154,radius=54] -- cycle;
+    \fi
+    \ifnum\arity=3
+      \fill[wash] \lowerarm arc[start angle=276,end angle=386,radius=54]
+        .. controls (28,15) and (16,-1) .. (J) -- cycle;
     \fi
     \ifnum\arity=5
-      \draw[arm] (J) .. controls (-17,-10) and (-31,-12) .. (205:52)
-                 (J) .. controls (9,-12) and (33,-2) .. (347:52);
-      \foreach \a in {205,347}{\fill[tip] (\a:52) circle[radius=1.65pt];}
+      \fill[wash] \outerarm arc[start angle=347,end angle=386,radius=54]
+        .. controls (28,15) and (16,-1) .. (J) -- cycle;
+    \fi
+    \draw[plate edge] (0,0) circle[radius=54];
+    \draw[arm] \leftarm \rightarm;
+    \foreach \p in {L,R}{\fill (\p) circle[radius=1.65pt];}
+    \fill (J) circle[radius=2.1pt];
+    \ifnum\arity>2
+      \draw[arm] \lowerarm;
+      \fill (S) circle[radius=1.65pt];
+    \fi
+    \ifnum\arity=5
+      \draw[arm] (J) .. controls (-17,-10) and (-31,-12) .. (205:54)
+                 \outerarm;
+      \foreach \a in {205,347}{\fill (\a:54) circle[radius=1.65pt];}
     \fi
     \foreach \i/\x/\y/\offset in
-      {1/-15/-26/-9,2/-14/21/-9,3/-26/-2/-9,4/16/-26/9,5/14/21/9,6/26/1/9}{%
-      \ifnum\i=\last
-        \def\ink{crimson}\def\rad{2.6pt}%
-      \else
-        \ifnum\i<\last\def\ink{diagramink}\else\def\ink{black!54}\fi
-        \def\rad{1.7pt}%
-      \fi
+      {1/-15/-26/-9,2/-14/23/-9,3/-26/-2/-9,4/16/-26/9,5/14/23/9,6/26/1/9}{%
+      \def\ink{diagramink}\def\rad{1.95pt}
+      \ifnum\i=3 \ifnum\arity<5 \def\ink{black!46}\def\rad{1.38pt}\fi\fi
+      \ifnum\i=5 \def\ink{black!46}\def\rad{1.38pt}\fi
+      \ifnum\i>\last \def\ink{black!46}\def\rad{1.38pt}\fi
+      \ifnum\i=\last \def\ink{crimson}\def\rad{2.6pt}\fi
       \fill[\ink] (\x,\y) circle[radius=\rad];
       \node[text=\ink,inner sep=0pt] at ({\x+\offset},\y) {$p_{\i}$};
     }
-    \node at (0,-66) {$\arity$-pod\quad $k=\last$};
+    \node at (0,-68) {$\arity$-pod};
+    \ifnum\arity=2 \def\visits{1,}\fi
+    \ifnum\arity=3 \def\visits{1,2,}\fi
+    \ifnum\arity=5 \def\visits{1,2,3,4,}\fi
+    \node at (0,-84) {$k(T)=\max\{\visits{\color{crimson}\last}\}=\last$};
     \end{scope}}
   \end{tikzpicture}}
 
+% The two panels show the very same T and U, with the same last point.
+\newcommand{\twopods}{%
+\begin{tikzpicture}[graph plate,>=stealth,
+  walk/.style={line width=.75pt,dash pattern=on 2.4pt off 2.1pt},
+  pathmark/.style={->,line width=.88pt}]
+  \foreach \side/\dx in {0/0,1/209}{
+    \begin{scope}[shift={(\dx,0)}]
+    \coordinate (A) at (167:88);
+    \coordinate (B) at (13:88);
+    \coordinate (C) at (267:88);
+    \coordinate (U) at (0,-5);
+    \coordinate (T) at (8,39);
+    \coordinate (K) at (-24.000,63.000);
+    \coordinate (P) at (-54,-30);
+    \coordinate (Q) at (-18,-59);
+    \coordinate (R) at (43,-35);
+    \def\Uarms{(A) .. controls (-56,13) and (-31,-7) .. (U)
+               .. controls (34,-5) and (45,14) .. (B)}
+    \def\Tarms{(145:88) .. controls (-44,49) and (-13,32) .. (T)
+               .. controls (25,43) and (48,36) .. (34:88)}
+    \fill[wash] \Uarms arc[start angle=13,end angle=167,radius=88] -- cycle;
+    \draw[plate edge] (0,0) circle[radius=88];
+    \draw[diagramink,line width=1.41pt] \Uarms;
+    \draw[diagramink,line width=1.41pt] (U)
+         .. controls (-7,-33) and (5,-55) .. (C);
+    \draw[crimson,line width=1.41pt] \Tarms;
+    \draw[crimson,line width=1.41pt] (T) .. controls (1,54) and (-13,62) .. (100:88);
+    \foreach \w in {A,B,C,U}{\fill[diagramink] (\w) circle[radius=2.15pt];}
+    \foreach \w in {145:88,34:88,100:88,T}{\fill[crimson] (\w) circle[radius=2.15pt];}
+    \node[crimson] at (18,29) {$T$};
+    \node at (11,-15) {$U$};
+    \node at (-52,25) {$S$};
+    % First contacts on the drawn cubic arcs.
+    \coordinate (h) at (-30.799,41.924);
+    \coordinate (j) at (-43.040,3.977);
+    \ifnum\side=0
+       \draw[walk] (K) -- (P);
+       \draw[pathmark] (K) -- (-28.623,48.668);
+       \filldraw[fill=white,draw=crimson,line width=1pt] (h) circle[radius=2.3pt];
+       \filldraw[fill=white,draw=diagramink,line width=.9pt] (j) circle[radius=2.1pt];
+    \else
+       \coordinate (q) at (-1.276,-45.317);
+       \coordinate (r) at (34.115,2.472);
+       \foreach \from/\to/\xx/\yy in {P/j/-47.095/-8.595,Q/q/-7.464/-50.380,R/r/37.402/-11.393}{
+          \draw[walk] (\from) -- (\to);
+          \draw[pathmark] (\from) -- (\xx,\yy);
+          \fill[diagramink] (\from) circle[radius=2.25pt];
+          \filldraw[fill=white,draw=diagramink,line width=.9pt] (\to) circle[radius=2.1pt];
+       }
+       \node at (-28,-61) {$p_i$};
+       \node at (53,-35) {$p_j$};
+    \fi
+    \fill[diagramink] (P) circle[radius=2.25pt];
+    \node at (-64,-30) {$p_1$};
+    \fill[crimson] (K) circle[radius=2.55pt];
+    \node[crimson] at (-37,63) {$p_k$};
+    \end{scope}}
+\end{tikzpicture}}
 \newcommand{\podarity}{\ensuremath{m}}
 \title{Disjoint \texorpdfstring{\podarity}{m}-pods in the plane}
 \author{Sergiu Alexandru B\^{\i}sceanu}
@@ -84,49 +155,98 @@ A $3$-pod is a simple triod.
 \medskip
 
 \noindent
-For $m=3$ this is Moore's theorem~\cite{M}. Keeping any three arms of each
-pod gives the general case. We give a direct proof using all $m$ arms.
+For $m=3$ this is Moore's triod theorem~\cite{M}. Keeping any three
+arms gives the general case. We give a proof in which all $m$ arms
+enter the choice of a single integer.
 
-Following Kuperberg~\cite{K}, choose for each pod a closed disk with
-rational center and radius, its junction inside and its tips outside.
-Stop each arm where it first meets the circle. There are only countably
-many such disks, so fix one, $D$. Each trimmed pod divides $D$ into $m$
-sectors by the Jordan curve theorem.
+Following Kuperberg~\cite{K}, enclose the junction of each pod in a
+disk of rational center and radius, leaving all the tips outside.
+Cut each arm at its first meeting with the circle. There are only
+countably many such disks, so fix one closed disk $D$ and consider
+the pods cut down to it.
 
-Fix a dense sequence $p_1,p_2,\ldots$ in $D$. For each trimmed pod $T$,
-let $k(T)$ be the least $k$ for which $p_1,\ldots,p_k$ meet all $m$ sectors
-of $T$. Points on the arms belong to no sector. Since each sector is relatively
-open, $k(T)$ exists. The last term $p_{k(T)}$ is the \emph{first} in its sector.
+Let $T$ be one of these pods. Its arms divide $D$ into $m$ sectors,
+the components of $D\setminus T$. This follows from the Jordan curve
+theorem, since the first two arms cut the disk in two and each further
+arm splits one sector in two.
 
-\par\medskip
-\centerline{\pods}
-\smallskip
-{\centering\small\itshape
-Each disk shows the same six terms, with $p_{k(T)}$ in red.\\
-In the middle disk $p_1$ and $p_3$ share a sector. In the last, $p_2$ and $p_5$ both lie in $A$.\par}
+\medskip
+\noindent
+Fix a dense sequence $p_1,p_2,\ldots$ in $D$, the same for every pod.
+Read the points in order. Whenever $p_i$ lies in an unmarked sector
+of $T$, write $i$ in that sector. Skip points on the arms and visits
+to sectors already marked. Every sector is relatively open, so each
+eventually receives a number.
+
+\medskip
+\centerline{\emph{Let $k(T)$ be the largest of the $m$ numbers written in the sectors.}}
 \medskip
 
 \noindent
-We show that $k(T)\ne k(U)$ for distinct pods $T,U$. Since $U$ is connected and misses $T$,
-it lies in one sector $A$ of $T$. Likewise $T$ lies in one sector $B$
-of $U$. Then
-\[
-  x\notin A\quad\Longrightarrow\quad x\in B\qquad (x\in D).
-\]
-Indeed, $D\setminus(A\cup B)$ is closed and misses both pods.
-It is also open, since off the arms both sector labels are locally
-constant. Hence it is empty. For a point off both pods, excluding $A$
-leaves $m-1$ possible sectors of $T$ and just one of $U$.
+Thus $p_{k(T)}$ is the point at which we visit the last unmarked sector.
+The index counts every term up to and including that visit.
 
-Suppose $k(T)=k(U)=k$. Since $A\cup B=D$, we may assume $p_k\in A$.
-As this is the first visit to $A$, all of $p_1,\ldots,p_{k-1}$ lie in $B$.
-The single point $p_k$ cannot meet the other $m-1$ sectors of $U$,
-since $m-1\ge2$.
-\hfill$\square$
+\par\bigskip
+\centerline{\pods}
+\medskip
+{\small\noindent
+In each disk the points occur in the same order. First visits are black until
+the red point completes the list. In the middle disk $p_3$ repeats the sector
+of $p_1$, so the three first visits occur at $1,2,4$. In the last disk $p_3$
+has a sector of its own, but $p_5$ repeats that of $p_2$.\par}
 
 \medskip
-\noindent For $m=2$, parallel chords of a disk give an uncountable disjoint family.
+\noindent
+If $k(T)=k$, the first $k-1$ points therefore meet \emph{exactly $m-1$ sectors}
+of $T$. The remaining sector contains $p_k$ and no earlier point.
+\newpage
+\noindent\llap{\BourbakiBend\hspace{.65em}}%
+\emph{For disjoint pods $T,U$ in the same disk, $k(T)\ne k(U)$.}
+\medskip
 
+\noindent
+Suppose instead that $k(T)=k(U)=k$. Call $p_1,\ldots,p_{k-1}$ the
+earlier points. For each pod, $p_k$ is in the one sector that all the
+earlier points missed.
+
+Draw the segment from $p_k$ to $p_1$. It must meet both pods, since
+it has to leave the new sector of each. Suppose it meets $T$ first.
+Write $S$ for the sector of $U$ containing $p_k$. At the first contact
+with $T$ we are still in $S$. Since $T$ is connected and disjoint from
+$U$, it lies entirely in $S$.
+
+\par\bigskip
+\centerline{\twopods}
+\medskip
+\noindent
+\begin{minipage}[t]{.475\linewidth}\small
+From $p_k$ towards $p_1$ we meet $T$ before $U$. The shaded sector
+$S$ of $U$ contains both $p_k$ and $T$.
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}\small
+From each earlier point go towards $U$ and stop at first contact.
+All these paths miss $T$.
+\end{minipage}
+
+\bigskip
+\noindent
+Since $k(U)=k$, every earlier point $p_i$ lies outside $S$. Join $p_i$
+to $U$ by a segment, stopping at first contact. The segment may have
+length zero if $p_i\in U$. It cannot enter $S$ before meeting $U$,
+so it misses $T$.
+
+All the earlier points can now be joined to one another along these
+segments and the arms of $U$, without meeting $T$. They lie in
+\emph{one} sector of $T$. Yet $k(T)=k$ requires them to have visited
+$m-1\ge2$ sectors. This proves the assertion.
+
+Thus the pair $(D,k(T))$ identifies the original pod. There are only
+countably many such pairs.\hfill$\square$
+
+\medskip
+\noindent
+For $m=2$ the earlier points need meet only one sector. Parallel
+chords of a disk give an uncountable disjoint family.
 \bigskip
 \begingroup
 \RenewDocumentCommand{\section}{s o m}{}
