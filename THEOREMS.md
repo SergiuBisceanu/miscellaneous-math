@@ -20,6 +20,19 @@ For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` 
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
+<a id="moore-pods"></a>
+## Disjoint $m$-pods in the plane
+
+[Paper](papers/moore-pods/paper.pdf) · [TeX](papers/moore-pods/paper.tex) · [Library](MoorePods.lean) · [Audit](checks/moore-pods/Audit.lean) · [Replay](checks/moore-pods/Replay.lean)
+
+Run `make replay-moore-pods` to build the proof, check the axiom dependencies and replay all 105 declarations in a fresh kernel environment.
+
+[`MoorePods.countable_pods`](MoorePods.lean#L36) proves countability for every pairwise disjoint family of planar $m$-pods with $m\ge 3$. [Moore’s triod theorem](MoorePods.lean#L51) is the specialization $m=3$. A [pod](MoorePods/Trim.lean#L18) consists of $m$ continuous injections of $[0,1]$ into the complex plane whose images meet only at their common initial point. Lean [chooses a rational disk](MoorePods/Disks.lean#L18) and [cuts each arm at its first contact with the circle](MoorePods/Trim.lean#L65).
+
+The [index argument](MoorePods/Question.lean#L121) works in any connected space with a dense sequence. For each connected wall we require a partition of its complement into $m$ nonempty open sets. For two disjoint walls, the [two sets containing the opposite walls](MoorePods/Question.lean#L57) cover the space. If the two indices agreed, one point would have to meet $m-1$ mutually disjoint sets. The Lean definition counts the terms of the shortest complete prefix, so its value is exactly $k(T)$ in the paper.
+
+The paper uses the Jordan curve theorem. Lean constructs the [$m$ open sets](MoorePods/Sectors.lean#L60) directly. From a point off the pod, follow the angle between two arms as their parameters increase together from zero. The [continuous choice of angle](MoorePods/Lift.lean#L65) starts at zero and [cannot end at zero](MoorePods/Angles.lean#L45). Its [final sign](MoorePods/Side.lean#L42) is locally constant. Comparing one arm with each of the others gives $m$ distinct sign patterns at [$m$ boundary points](MoorePods/Boundary.lean#L124). Assigning these patterns distinct labels and any other patterns to one of the same labels gives the required partition. The proof does not need to show that the sets are themselves connected.
+
 <a id="puthoff"></a>
 ## Three questions about charge and the vacuum
 

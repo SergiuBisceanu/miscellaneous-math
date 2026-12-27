@@ -1,0 +1,141 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.50in,paperheight=9.90in,top=.69in,bottom=.76in,
+          footskip=24pt,left=.83in,right=.75in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson,
+  pdftitle={Disjoint m-pods in the plane},pdfauthor={Sergiu Alexandru Bîsceanu},
+  pdfsubject={A single index distinguishes disjoint spanning m-pods}}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+
+% Each row gives the index, point, and horizontal label offset.
+% All three disks use identical coordinates in the same order.
+\newcommand{\pods}{%
+  \begin{tikzpicture}[graph plate,
+    arm/.style={draw=diagramink,line width=1.04pt},
+    tip/.style={fill=diagramink}]
+  \foreach \arity/\dx/\last in {2/0/2,3/141/4,5/282/6}{%
+    \begin{scope}[shift={(\dx,0)}]
+    \coordinate (O) at (0,0);
+    \coordinate (J) at (-4,-1);
+    \coordinate (L) at (154:52);
+    \coordinate (R) at (26:52);
+    \coordinate (S) at (276:52);
+    \def\crosscut{(L) .. controls (-35,14) and (-21,-1) .. (J)
+                       .. controls (16,-1) and (28,15) .. (R)}
+    \fill[diagrampale] \crosscut arc[start angle=26,end angle=154,radius=52] -- cycle;
+    \draw[plate edge] (O) circle[radius=52];
+    \draw[arm] \crosscut;
+    \node at (0,32) {$A$};
+    \foreach \p in {L,R}{\fill[tip] (\p) circle[radius=1.65pt];}
+    \fill[tip] (J) circle[radius=2.15pt];
+    \ifnum\arity>2
+      \draw[arm] (J) .. controls (-5,-19) and (7,-35) .. (S);
+      \fill[tip] (S) circle[radius=1.65pt];
+    \fi
+    \ifnum\arity=5
+      \draw[arm] (J) .. controls (-17,-10) and (-31,-12) .. (205:52)
+                 (J) .. controls (9,-12) and (33,-2) .. (347:52);
+      \foreach \a in {205,347}{\fill[tip] (\a:52) circle[radius=1.65pt];}
+    \fi
+    \foreach \i/\x/\y/\offset in
+      {1/-15/-26/-9,2/-14/21/-9,3/-26/-2/-9,4/16/-26/9,5/14/21/9,6/26/1/9}{%
+      \ifnum\i=\last
+        \def\ink{crimson}\def\rad{2.6pt}%
+      \else
+        \ifnum\i<\last\def\ink{diagramink}\else\def\ink{black!54}\fi
+        \def\rad{1.7pt}%
+      \fi
+      \fill[\ink] (\x,\y) circle[radius=\rad];
+      \node[text=\ink,inner sep=0pt] at ({\x+\offset},\y) {$p_{\i}$};
+    }
+    \node at (0,-66) {$\arity$-pod\quad $k=\last$};
+    \end{scope}}
+  \end{tikzpicture}}
+
+\newcommand{\podarity}{\ensuremath{m}}
+\title{Disjoint \texorpdfstring{\podarity}{m}-pods in the plane}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\begin{document}
+\pdfbookmark[1]{Disjoint m-pods in the plane}{moore}
+\maketitle\thispagestyle{folio}
+
+\noindent
+An $m$-pod is the union of $m\ge2$ arcs meeting only at a common
+endpoint, the \emph{junction}. The other endpoints are the \emph{tips}.
+A $3$-pod is a simple triod.
+
+\medskip
+\noindent\llap{\BourbakiBend\hspace{.65em}}%
+\emph{For $m\ge3$, every family of pairwise disjoint $m$-pods in the plane is countable.}
+\medskip
+
+\noindent
+For $m=3$ this is Moore's theorem~\cite{M}. Keeping any three arms of each
+pod gives the general case. We give a direct proof using all $m$ arms.
+
+Following Kuperberg~\cite{K}, choose for each pod a closed disk with
+rational center and radius, its junction inside and its tips outside.
+Stop each arm where it first meets the circle. There are only countably
+many such disks, so fix one, $D$. Each trimmed pod divides $D$ into $m$
+sectors by the Jordan curve theorem.
+
+Fix a dense sequence $p_1,p_2,\ldots$ in $D$. For each trimmed pod $T$,
+let $k(T)$ be the least $k$ for which $p_1,\ldots,p_k$ meet all $m$ sectors
+of $T$. Points on the arms belong to no sector. Since each sector is relatively
+open, $k(T)$ exists. The last term $p_{k(T)}$ is the \emph{first} in its sector.
+
+\par\medskip
+\centerline{\pods}
+\smallskip
+{\centering\small\itshape
+Each disk shows the same six terms, with $p_{k(T)}$ in red.\\
+In the middle disk $p_1$ and $p_3$ share a sector. In the last, $p_2$ and $p_5$ both lie in $A$.\par}
+\medskip
+
+\noindent
+We show that $k(T)\ne k(U)$ for distinct pods $T,U$. Since $U$ is connected and misses $T$,
+it lies in one sector $A$ of $T$. Likewise $T$ lies in one sector $B$
+of $U$. Then
+\[
+  x\notin A\quad\Longrightarrow\quad x\in B\qquad (x\in D).
+\]
+Indeed, $D\setminus(A\cup B)$ is closed and misses both pods.
+It is also open, since off the arms both sector labels are locally
+constant. Hence it is empty. For a point off both pods, excluding $A$
+leaves $m-1$ possible sectors of $T$ and just one of $U$.
+
+Suppose $k(T)=k(U)=k$. Since $A\cup B=D$, we may assume $p_k\in A$.
+As this is the first visit to $A$, all of $p_1,\ldots,p_{k-1}$ lie in $B$.
+The single point $p_k$ cannot meet the other $m-1$ sectors of $U$,
+since $m-1\ge2$.
+\hfill$\square$
+
+\medskip
+\noindent For $m=2$, parallel chords of a disk give an uncountable disjoint family.
+
+\bigskip
+\begingroup
+\RenewDocumentCommand{\section}{s o m}{}
+\begin{thebibliography}{9}
+\bibitem{K} G.~Kuperberg, \href{https://mathoverflow.net/a/27248}{MathOverflow
+answer 27248}, 6 June 2010.
+\bibitem{M} R.~L.~Moore, \href{https://doi.org/10.1073/pnas.14.1.85}{Concerning
+triods in the plane and the junction points of plane continua},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{14} (1928), 85--88.
+\end{thebibliography}
+\endgroup
+\end{document}

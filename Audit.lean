@@ -11,6 +11,7 @@ import Clusters
 import MarkovTraces
 import GridTower
 import Puthoff
+import MoorePods
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2288,3 +2289,23 @@ audit_theorem Puthoff.Incidence.admissible
 audit_theorem Puthoff.Incidence.contraction
 audit_theorem Puthoff.Incidence.section_plane
 audit_theorem Puthoff.Envelope.diameter_gap
+
+-- MoorePods
+audit_theorem MoorePods.Pod.connected
+audit_theorem MoorePods.Pod.rational_disk
+audit_theorem MoorePods.Pod.first_contact
+audit_theorem MoorePods.Pod.trim
+audit_theorem MoorePods.lift_angle
+audit_theorem MoorePods.arg_ne_zero
+audit_theorem MoorePods.slit_of_boundary
+audit_theorem MoorePods.boundary_witnesses
+audit_theorem MoorePods.Pod.side
+audit_theorem MoorePods.Pod.question
+audit_theorem MoorePods.Question.facing_cover
+audit_theorem MoorePods.Question.last_spec
+audit_theorem MoorePods.Question.first_in_sector
+audit_theorem MoorePods.Question.last_ne
+audit_theorem MoorePods.Question.countable
+audit_theorem MoorePods.countable_spanning
+audit_theorem MoorePods.countable_pods
+audit_theorem MoorePods.moore
