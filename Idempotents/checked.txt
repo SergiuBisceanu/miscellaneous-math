@@ -1,0 +1,122 @@
+Lean (version 0.2.0, Release)
+Checking Constant
+Checking Limit
+Checking Local
+Checking Pre
+Checking Diagonal
+Checking Quasi
+Checking Fibres
+Checking Split
+Checking Maps
+Checking Sharp
+Checking Resplit
+Checking Relative
+Checking Truncation
+Checking Answers
+pre_preserved : Π {X} d, @piQ X (@U X (@coherence X) (@V X d)) = @piQ X d
+function_extensionality
+resplit : Π {X} r, @V X (@U X (@coherence X) r) = r
+function_extensionality
+univalence
+split_equiv : Π X, Idem X ≃ Retr X
+function_extensionality
+univalence
+relative.truncation :
+  Π {A} {B} {C} s r g,
+    @eq.homotopy A (λ x, A) (@function.compose A B A r s) (@id A) →
+    @eq.homotopy B (λ x, C) (@function.compose B B C g (@function.compose B A B s r)) g →
+    (Π k,
+       @is_trunc_fun B C (trunc_index.succ k) g →
+       @is_trunc_fun A C (trunc_index.succ k) (@function.compose A B C g s) × @is_trunc_fun A B k
+         s)
+no axioms
+pre_at_constant :
+  Π {X} b,
+    @fiber (Idem X) (Pre X) (@function.compose (Idem X) (Quasi X) (Pre X) (@piQ X) (@i X))
+      (@piQ X (@q X b)) ≃ @two X b
+function_extensionality
+univalence
+quasi_at_family :
+  Π {X} b δ,
+    @fiber (Idem X) (Quasi X) (@i X) (@displaced_quasi X b δ) ≃ @fiber (@two X b)
+      (X → @two X b)
+      (@diag X (@two X b))
+      δ
+function_extensionality
+univalence
+quasi_at_constant :
+  Π {X} b,
+    @fiber (Idem X) (Quasi X) (@i X) (@q X b) ≃ Σ h, h b = @eq.idp
+      (@eq.idpath X b = @eq.idpath X b)
+      (@eq.idpath (b = b) (@eq.idpath X b))
+function_extensionality
+univalence
+forget_all : Π {X} d, Σ t, Π a, @forget X (Idem X) (@i X) d a = t
+function_extensionality
+univalence
+pre_classification :
+  Π n X,
+    @is_trunc_fun (Idem X) (Pre X) n
+      (@function.compose (Idem X) (Quasi X) (Pre X) (@piQ X) (@i X)) ↔ is_trunc
+      (trunc_index.succ (trunc_index.succ n))
+      X
+function_extensionality
+univalence
+quasi_upper :
+  Π n X,
+    is_trunc (trunc_index.succ (trunc_index.succ (trunc_index.succ n))) X →
+    @is_trunc_fun (Idem X) (Quasi X) n (@i X)
+function_extensionality
+univalence
+separated.classification :
+  Π {X} d s,
+    @eq.homotopy bool (λ x, bool) (@function.compose bool X bool d s) (@id bool) →
+    (Π n,
+       @is_trunc_fun (Idem X) (Quasi X) n (@i X) ↔ is_trunc
+         (trunc_index.succ (trunc_index.succ (trunc_index.succ n)))
+         X)
+function_extensionality
+univalence
+quasi_classification :
+  Π n X,
+    @is_trunc_fun (Idem (extra X)) (Quasi (extra X)) n (@i (extra X)) ↔ is_trunc
+      (trunc_index.succ (trunc_index.succ (trunc_index.succ n)))
+      X
+function_extensionality
+univalence
+pre_equiv_iff :
+  Π X,
+    @is_equiv (Idem X) (Pre X)
+      (@function.compose (Idem X) (Quasi X) (Pre X) (@piQ X) (@i X)) ↔ is_trunc 0 X
+function_extensionality
+univalence
+i_extra_equiv_iff :
+  Π X,
+    @is_equiv (Idem (extra X)) (Quasi (extra X)) (@i (extra X)) ↔ is_trunc 1 X
+function_extensionality
+univalence
+pre_embedding_iff :
+  Π X,
+    @is_embedding (Idem X) (Pre X)
+      (@function.compose (Idem X) (Quasi X) (Pre X) (@piQ X) (@i X)) ↔ is_trunc 1 X
+function_extensionality
+univalence
+quasi_embedding_iff :
+  Π X,
+    @is_embedding (Idem (extra X)) (Quasi (extra X)) (@i (extra X)) ↔ is_trunc 2 X
+function_extensionality
+univalence
+problem10_2 : ¬@is_embedding (Idem Y) (Quasi Y) (@i Y)
+function_extensionality
+trunc.is_trunc_trunc
+quotient.eq_of_rel
+univalence
+quotient.rec_eq_of_rel
+problem10_3 :
+  ¬@is_embedding (Idem Y) (Pre Y) (@function.compose (Idem Y) (Quasi Y) (Pre Y) (@piQ Y) (@i Y))
+function_extensionality
+trunc.is_trunc_trunc
+quotient.eq_of_rel
+univalence
+quotient.rec_eq_of_rel
+All 18 dependency reports match the declared foundations.

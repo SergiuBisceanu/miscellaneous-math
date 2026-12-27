@@ -2,7 +2,7 @@
 
 ## Reproduce the checks
 
-Use Lean and mathlib v4.24.0, pinned in this directory. From here run
+The [idempotents paper](#idempotents) uses Lean 2 in HoTT mode and has a separate replay. For the Lean 4 papers use Lean and mathlib v4.24.0, pinned in this directory. From here run
 
 ```sh
 lake exe cache get
@@ -10,7 +10,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The first command downloads mathlib's compiled cache. The Lean libraries use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, key structures of hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
+The first command downloads mathlib's compiled cache. The Lean 4 libraries use no Python, external solvers, added axioms, admissions or native decision procedures. The larger integer calculations use `decide +kernel`. [Audit.lean](Audit.lean) prints the main types, key structures of hypotheses and the axiom dependencies. It fails if a listed theorem depends on any axiom outside `propext`, `Classical.choice` or `Quot.sound`. A clean axiom report does not discharge a theorem's hypotheses.
 
 Use `make audit` to repeat the build, audit and [degree 420 example](checks/WholeIdealCheck.lean). To typeset all papers run `make -B papers` with [Tectonic](https://tectonic-typesetting.github.io/). The torus PDF also needs pypdf 6.21.4 to attach its data tables. Set `PDF_PYTHON` to an interpreter with that package. The PDFs and vector figures are included.
 
@@ -19,6 +19,15 @@ Run `make check` with Python 3.9 or later, SymPy 1.14 and a C++17 compiler. The 
 For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` builds just their modules and dependencies. The audit checks 878 named theorems for the first paper and 499 for the second. For the main statements see [the square test](FourteenCovers/SquareTest.lean), [Theorem A](TriangularFiniteness/TheoremA.lean) and [Theorem B](TriangularFiniteness/TheoremB.lean). The guide distinguishes the permutation and algebraic results from their interpretation as complex covers.
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
+
+<a id="idempotents"></a>
+## Truncation and coherent idempotents
+
+[Paper](papers/idempotents/paper.pdf) · [TeX](papers/idempotents/paper.tex) · [Proof guide](Idempotents/README.md) · [Audit](Idempotents/Audit.hlean) · [Replay](Idempotents/checked.txt)
+
+[Shulman’s Problems 10.2 and 10.3](https://lmcs.episciences.org/2027/pdf#page=23) ask whether the two forgetful maps are embeddings. [Both fail](Idempotents/Answers.hlean) on $1+\mathbb S^3$. For all $n\geq -2$, [the classification](Idempotents/Truncation.hlean) gives sharp truncation bounds. On $X$ itself the converse for the map to quasi-idempotents assumes that the two-point type is a retract of $X$. [The fibre calculation](Idempotents/Sharp.hlean) allows an arbitrary choice of the last coherence over the canonical constant pre-idempotent.
+
+Run `sh Idempotents/build.sh` to build the pinned Lean 2 HoTT kernel and replay the proof. With the toolchain already built, run `make replay-idempotents LEAN2=/absolute/path/to/lean2/bin/lean`. The [instructions](Idempotents/README.md#replay) give the prerequisites. The audit checks 18 declarations at trust level zero. The general theorems use function extensionality and univalence. The sphere application also uses the HoTT library rules for truncations and higher quotients.
 
 <a id="moore-pods"></a>
 ## Disjoint $m$-pods in the plane

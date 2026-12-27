@@ -1,0 +1,188 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.83in,paperheight=10.55in,top=.67in,bottom=.72in,footskip=26pt,left=.8in,right=.76in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem*{main}{Theorem}
+\newtheorem*{lem}{Lemma}
+\newcommand{\two}{\mathbf{2}}
+\newcommand{\id}{\mathsf{id}}
+\newcommand{\rf}{\mathsf{refl}}
+\newcommand{\ap}{\mathsf{ap}}
+\newcommand{\fib}{\mathsf{fib}}
+\newcommand{\Ret}{\mathsf{Retr}}
+\newcommand{\Idem}{\mathsf{Idem}}
+\newcommand{\pre}{\mathsf{PIdem}}
+\newcommand{\quasi}{\mathsf{QIdem}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\fst}{\mathsf{pr}_1}
+\newcommand{\marktext}[1]{\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Truncation and coherent idempotents}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\linespread{1.02}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\begin{abstract}
+The forgetful map from coherent idempotents to pre-idempotents on $X$ is an embedding precisely when $X$ is a $1$-type. The map to quasi-idempotents is an embedding on every $2$-type. The converse holds whenever the two-point type is a retract of $X$. We prove both results in every truncation degree and answer Shulman's Problems 10.2 and 10.3 in the negative.
+\end{abstract}
+\maketitle\thispagestyle{folio}
+
+\section{The two maps}
+\marktext{The two maps} A pre-idempotent on $X$ is an endomap $f:X\to X$ with a homotopy $I:f\circ f\sim f$. The two reductions of $f(f(fx))$ to $f(fx)$ give parallel paths. A quasi-idempotent specifies an identification between them. Thus the successive data at $x:X$ are
+\[
+           I_x:f(fx)=fx,\qquad J_x:\ap_f(I_x)=I_{fx}.
+\]
+Shulman \cite[\S\S9--10]{S} defines the type $\Idem(X)$ of fully coherent idempotents with maps
+\[
+      \Idem(X)\xrightarrow{\ i_X\ }\quasi(X)
+                 \xrightarrow{\ \pi\ }\pre(X).
+\]
+Problem 10.2 asks whether $i_X$, which retains $(f,I,J)$, is an embedding. Problem 10.3 asks the same of $\pi i_X$, which retains only $(f,I)$.
+
+Work in univalent type theory. A map $g:A\to B$ is $n$-truncated if every fibre $\fib(g,b)=\sum_{a:A}(ga=b)$ is an $n$-type. At $n=-2$ this means that $g$ is an equivalence, and at $n=-1$ that it is an embedding. Write $\one$ for the unit type and $\two$ for the two-point type.
+
+\principalresult
+\begin{main}
+For every type $X$ and every $n\geq-2$,
+\[
+\begin{aligned}
+ \pi i_X\ \text{is $n$-truncated}
+   &\iff X\ \text{is an $(n+2)$-type},\\
+ i_{\one+X}\ \text{is $n$-truncated}
+   &\iff X\ \text{is an $(n+3)$-type}.
+\end{aligned}
+\]
+On $(n+3)$-types, $i_X$ is $n$-truncated. The converse holds if $\two$ is a retract of $X$.
+
+For every quasi-idempotent $q$ the map
+\[
+       \fib(i_X,q)\longrightarrow\fib(\pi i_X,\pi q),\qquad
+       (z,p)\longmapsto(z,\ap_\pi(p))
+\]
+is nullhomotopic.
+\end{main}
+
+The upper bounds follow from Shulman's retraction \cite[Corollary~6.5]{S}. Constant endomaps detect the bounds. In the discussion of Shulman's question \cite{M}, Will Sawin proposed the constant map on $\mathbb{CP}^{\infty}$ and Charles Rezk computed the alternating differentials for successive coherences. For a constant map we can hold the splitting fixed. A double loop then records how its witness of idempotence is identified with the prescribed one.
+
+\section{Splittings}
+\marktext{Splittings} Write $P=\pre(X)$, $Q=\quasi(X)$ and $R=\Ret(X)$. A point of $R$ consists of a type $Y$ in the universe of $X$ and maps $r:X\to Y$, $s:Y\to X$ with $H:rs\sim\id_Y$. Shulman proves that
+\[
+                  vu\sim\id_R,\qquad \pi uv\sim\pi
+                  \qquad\text{for the maps}\qquad
+                  R\xrightarrow{\ u\ } Q\xrightarrow{\ v\ }R .
+\]
+Here $u$ gives $f=sr$ and $I_x=\ap_s(H_{rx})$, while $v$ splits $(f,I,J)$. For the second homotopy, $uv$ preserves $f$ and returns the witness \cite[Lemma~3.6 and Theorems~5.3, 6.2, 7.1]{S}
+\[
+         \ap_f(I_x)^{-1}\cdot I_{fx}\cdot I_x=I_x\qquad\text{by }J_x .
+\]
+
+Shulman's $i_X$ is the section in a second splitting of $uv$ \cite[Definition~9.1]{S}. Thus there is a map $a:Q\to\Idem(X)$ with $i_Xa\sim uv$ and $ai_X\sim\id$. It follows that $au$ and $vi_X$ are inverse equivalences, with $i_Xau\sim u$. We can compute both fibres using $u$ in place of $i_X$.
+
+\section{The map between the fibres}
+\marktext{The map between the fibres} Fix $p:P$. Put $A=\fib(\pi u,p)$ and $B=\fib(\pi,p)$. The homotopy $h:\pi uv\sim\pi$ gives maps
+\[
+ \begin{aligned}
+       S:A&\longrightarrow B,& (w,t)&\longmapsto(uw,t),\\
+       D:B&\longrightarrow A,& (q,t)&\longmapsto(vq,h_q\cdot t).
+ \end{aligned}
+\]
+The composite $DS$ is an equivalence. On first coordinates it acts by $vu\sim\id_R$, and on second coordinates by left composition with $h_{uw}$. Both are equivalences. Thus $S$ has left inverse $(DS)^{-1}D$. This argument requires no compatibility between the two homotopies of \S2.
+
+Take $p=\pi q$ and $b=(q,\rf):B$. The fibre of $S$ at $b$ is equivalent to $\fib(u,q)$. Indeed, a path $(uw,t)=(q,\rf)$ consists of a path $\alpha:uw=q$ and an identification $t=\ap_\pi(\alpha)$. Contracting the pair formed by $t$ and this identification leaves $(w,\alpha)$. Under this equivalence the map in the theorem is the projection $\fib(S,b)\to A$. Applying the left inverse of $S$ to each path $Sa=b$ contracts this map to the value $(DS)^{-1}Db$.
+
+Suppose $B$ is a $k$-type, $k\geq-1$. Then so is its retract $A$. By the fibre formula for a composite,
+\begin{equation}\label{section}
+       \sum_{z:\fib(D,Db)}\fib(S,\fst z)
+                   \simeq\fib(DS,Db).
+\end{equation}
+The right side is contractible. On the left the base $\fib(D,Db)$ is a $k$-type. Each fibre of the first projection is therefore equivalent to a path type in a $k$-type. At $(b,\rf)$ this says that $\fib(S,b)$ is a $(k-1)$-type.
+
+Now $B$ is the type of witnesses $J$ at $p=(f,I)$. If $X$ is a $(k+2)$-type, then $B$ is a $k$-type. Thus $\pi i_X$ is $k$-truncated and $i_X$ is $(k-1)$-truncated. If $X$ is a set, $B$ is contractible for every $p$, so its retract $A$ is contractible as well.
+
+\section{The fibres at a constant map}
+\marktext{The fibres at a constant map} Fix $b:X$. Let $c_b$ be constant at $b$, and put $p_b=(c_b,\lambda x.\rf_b)$. Write $j_b$ for the coherence obtained from the splitting through $\one$. With $G_b=\Omega^2(X,b)$, every coherence over $p_b$ has the form $x\mapsto j_b(x)\cdot\delta(x)$ for a family $\delta:X\to G_b$. Denote the resulting quasi-idempotent by $q_b^\delta$. Let $\Delta:G_b\to(X\to G_b)$ send a double loop to the constant family.
+
+\begin{lem}
+For every $b$ and $\delta$ there are equivalences
+\begin{equation}\label{tests}
+   \fib(\pi i_X,p_b)\simeq G_b,\qquad
+   \fib(i_X,q_b^\delta)\simeq\fib(\Delta,\delta).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+If $sr=c_b$, the type $Y$ is contractible. Its centre is $rb$, since for each $y:Y$ we have
+\[
+       rb=r(s(r(sy)))\xrightarrow{\ \ap_r(\ap_s(H_y))\ } r(sy)
+                                   \xrightarrow{\ H_y\ } y .
+\]
+In either fibre we can therefore record the contractibility of $Y$, a proposition. By univalence the type of contractible types contracts to $\one$. The choices of $r$ and $H$ then contract, leaving $z=s(*)$. In the first fibre this gives
+\begin{equation}\label{normal}
+    \fib(\pi i_X,p_b)\simeq\sum_{z:X}(p_z=p_b)
+             \simeq\sum_{z:X}\sum_{k:X\to(z=b)}\prod_{x:X}(k_x=k_b).
+\end{equation}
+For the second equivalence, first allow the target $(g,I)$ to vary. Over a path $k:c_z=g$, with value $k_x$ at $x$, the identification of witnesses is equivalent to the equations $k_x=k_{gx}\cdot I_x$. By path induction on $k$ these reduce to $\rf_z=I_x$ by the left unit law. Specializing to $(g,I)=p_b$ gives \eqref{normal}.
+
+Insert the contractible pair $t:z=b$, $r:t=k_b$. Composition with $r$ identifies paths $h_x:k_x=t$ with paths $k_x=k_b$. Contract $(z,t)$ to $(b,\rf_b)$. The remaining type is
+\[
+  \sum_{k:X\to\Omega(X,b)}\ \sum_{h:\prod_x(k_x=\rf_b)}(\rf_b=k_b).
+\]
+The pair $(k,h)$ is contractible by function extensionality. Thus $(k,h,r)\mapsto r\cdot h_b$ is an equivalence with $G_b$, since it is the identity at the centre of $(k,h)$. Its inverse sends $\ell:G_b$ to the representative of \eqref{normal} with $z=b$, $k_x=\rf_b$ and last equation $\ell$ at every $x$. Indeed, taking $r=\rf$ and $h_x=\ell$ gives $r\cdot h_b=\ell$.
+
+This representative fixes $c_b$ and varies $I$ by the constant family of double loops $\ell$. The unit correction in the path induction above is reflexivity at $\rf_b$. It remains to transport $j_b$ in
+\[
+          J_x:\ap_{c_b}(I_x)=I_b .
+\]
+If $L_x$ and $R_x$ are the paths traced by the two endpoints, transport gives
+\[
+              L_x^{-1}\cdot j_b(x)\cdot R_x=j_b(x)\cdot\ell .
+\]
+Indeed $\ap_{c_b}$ is homotopic to the constant map at reflexivity by path induction, so $L_x$ is null. The right endpoint evaluates $I$ at $b$, giving $R_x=\ell$ for every $x$. To identify the transported coherence with the prescribed one we must therefore give
+\[
+         \prod_{x:X}\big(j_b(x)\cdot\ell=j_b(x)\cdot\delta(x)\big).
+\]
+Cancelling $j_b(x)$ and applying function extensionality gives $\Delta\ell=\delta$. Summing over $\ell$ proves the second equivalence.
+\end{proof}
+
+\section{Sharpness}
+\marktext{Sharpness} For $n\geq-1$ and $m\geq1$, $X$ is an $(n+m)$-type precisely when $\Omega^m(X,b)$ is an $n$-type for every $b:X$. Indeed, to prove that a type is $n$-truncated it suffices to do so given one of its elements. For a path type $b=c$, induct on that path. At each subsequent step, left translation identifies loops at reflexivity with loops at any other point of the loop space. The first equivalence of \eqref{tests} gives the converse for $\pi i_X$.
+
+Let $e:G_b$ denote reflexivity. For any $a:X$ the second equivalence gives
+\[
+  \fib(i_X,q_b^{\Delta e})\simeq
+     \sum_{\ell:G_b}\prod_{x:X}(\ell=e)
+      \simeq\sum_{h:X\to\Omega^3(X,b)}(h(a)=\rf_e).
+\]
+For the last step, write $u_x:\ell=e$. Insert $t:\ell=e$ with $u_a=t$ and contract $(\ell,t)$ to $(e,\rf_e)$. If $d:X\to\two$ has a section $s$, take $a=s(0)$. Evaluation at $s(1)$ has a section sending $t$ to the family with values $\rf_e$ over $0$ and $t$ over $1$. Hence $\Omega^3(X,b)$ is a retract of the fibre.
+
+At $n=-2$ use existence of lifts. If $\pi i_X$ is an equivalence, $(c_b,\lambda x.p)$ admits a coherence for every loop $p:b=b$. At $b$ it gives $\rf_b=p$, so $X$ is a set. If $i_X$ is an equivalence, \eqref{tests} makes every $\delta$ homotopic to a constant. If $d:X\to\two$ has a section, assign $e$ and $\ell$ to its two fibres. Then $e=\ell$ for every $\ell:G_b$, so $X$ is a $1$-type.
+
+For $\one+X$, work at each $b:X$ separately. Take $d$ to distinguish the summands, $s(0)$ the isolated point and $s(1)=\mathsf{inr}(b)$. The inclusion of $X$ induces equivalences on loop spaces at $b$. Conversely, if $X$ is an $(n+3)$-type, so is $\one+X$. This proves the theorem.\hfill$\square$
+
+\section{Final remarks}
+\marktext{Final remarks} Take $Y=\one+\mathbb S^3$. Since $\pi_3(\mathbb S^3)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}, $\mathbb S^3$ is not a $2$-type.
+\par\noindent\textbf{Problem 10.2.} The map $i_Y$ is not an embedding, by the second equivalence with $n=-1$.
+\par\noindent\textbf{Problem 10.3.} If $\pi i_Y$ were an embedding, $Y$ would be a $1$-type and $i_Y$ an equivalence.
+\begin{thebibliography}{H}
+\bibitem[H]{H} The Univalent Foundations Program, \href{https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf\#page=296}{\emph{Homotopy Type Theory}}, IAS, Princeton, 2013.
+\bibitem[M]{M} M. Shulman, \href{https://mathoverflow.net/q/189412}{Non-unique splittings of homotopy idempotents}, MathOverflow 189412, comments by W. Sawin and answer by C. Rezk.
+\bibitem[S]{S} M. Shulman, \href{https://lmcs.episciences.org/2027/pdf\#page=23}{Idempotents in intensional type theory}, Log. Methods Comput. Sci. \textbf{12} (2016), 3:9.
+\end{thebibliography}
+\end{document}

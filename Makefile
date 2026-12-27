@@ -7,7 +7,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower check-puthoff replay-puthoff replay-moore-pods
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower check-puthoff replay-puthoff replay-moore-pods replay-idempotents
 all: papers proofs
 papers: $(PAPERS)
 
@@ -40,6 +40,11 @@ checks: check-puthoff check-traces check-clusters check-matrix check-schedules c
 	$(PYTHON) -B checks/triangular.py
 
 papers/puthoff/paper.pdf: $(wildcard papers/puthoff/*.tex papers/puthoff/figures/*.pdf)
+
+LEAN2 ?= $(CURDIR)/Idempotents/toolchain/lean2/bin/lean
+
+replay-idempotents:
+	LEAN="$(LEAN2)" sh Idempotents/verify.sh
 
 replay-moore-pods:
 	lake build MoorePods
