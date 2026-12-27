@@ -16,7 +16,8 @@ cp ./*.hlean "$work/"
 cd "$work"
 for name in Constant Limit Local Pre Diagonal Quasi Fibres Split Maps Sharp Resplit Relative Truncation Answers \
   Vertical Reflection SecondVertical LiftWitness LocalSystem Monodromy CircleComponent ThreeComponent Connected \
-  Top AtWitness Detection Variation Components AllDegrees; do
+  Top AtWitness Detection Variation Components AllDegrees \
+  IdentityTest Odd Line Average Descent PairCover Cover Thirds Degrees RankOne; do
   echo "Checking $name"
   "$LEAN" -j2 -t0 -o "$name.olean" "$name.hlean"
 done
@@ -26,6 +27,7 @@ python3 - <<'PY'
 from pathlib import Path
 lines=Path('audit.log').read_text().splitlines()
 small={'function_extensionality','univalence'}
+trExt={'function_extensionality','trunc.is_trunc_trunc'}
 localSystem=small|{'trunc.is_trunc_trunc'}
 large=small|{'trunc.is_trunc_trunc','quotient.eq_of_rel','quotient.rec_eq_of_rel'}
 none={'no axioms'}
@@ -93,6 +95,33 @@ expected={
     'components.after': large,
     'components.after_upper': localSystem,
     'all_degrees': large,
+    'identity.pre_i_fibre': small,
+    'identity.quasi_fibre': small,
+    'identity_test': small,
+    'odd.unique': ext,
+    'odd.another_section': localSystem,
+    'odd.odd_section': localSystem,
+    'line.dichotomy': none,
+    'line.reversal': localSystem,
+    'rank_one.classification': localSystem,
+    'rank_one.lower': localSystem,
+    'rank_one.higher': small,
+    'rank_one.reversing': localSystem,
+    'rank_one.after': small,
+    'components.sharp': large,
+    'components.integral': large,
+    'average': localSystem,
+    'jump.equivalence': localSystem,
+    'jump.cover_equivalence': localSystem,
+    'pairs.marked': localSystem,
+    'pairs.cover': localSystem,
+    'pairs.swap': localSystem,
+    'jump.reflection': trExt,
+    'jump.maximal': localSystem,
+    'thirds.double': ext,
+    'thirds.power': large,
+    'jump.divisible': large,
+    'jump.arbitrary_jumps': large,
 }
 keys=list(expected)
 starts=[next(i for i,s in enumerate(lines) if s.startswith(k+' :') or s.startswith(k+'.{')) for k in keys]+[len(lines)]

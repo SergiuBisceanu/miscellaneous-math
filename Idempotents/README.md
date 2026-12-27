@@ -16,20 +16,21 @@ The declarations below belong to `splitid`. In [Maps](Maps.hlean), `i` evaluates
 
 [Answers](Answers.hlean) proves `answers.problem10_2` and `answers.problem10_3` on $Y=1+\mathbb S^3$. For these two deductions the only sphere result required is the library theorem [`sphere.not_is_trunc_sphere`](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/homotopy/sphere2.hlean#L77). Neither negative answer takes an external theorem as an argument.
 
-## Connected counterexamples
+## Least degrees
 
-[AllDegrees](AllDegrees.hlean) proves Theorem B. For each $n\geq-2$ take $X_n=\mathrm{BAut}(K(\mathbb Z,n+3))$. The type $X_n$ is connected and has truncation degree exactly $n+4$. The map $i_{X_n}$ is $n$-truncated. The least truncation degree of $i_{1+X_n}$ is $n+1$.
-
-The proof uses $k=n+2$ to count iterations of the loop functor. In [Top](Top.hlean), `index k` is $k-2$ and `top k b` is $\Omega^{k+2}(X,b)$. At $k=0$ the zeroth loop map is the map itself.
+[Degrees](Degrees.hlean) defines `Least f n` as a proof that $f$ is $n$-truncated together with a proof that every truncation bound on $f$ is at least $n$. Write $d(X)$ for the least degree of $i_X$ when it exists.
 
 | Declaration | Result |
 | --- | --- |
-| `theorem_B` | On a connected $(k+2)$-type, a loop acting by inversion on a top group without $2$-torsion suffices for $i_X$ to be $(k-2)$-truncated. |
-| `components.before` | This bound holds on the specified universe component for every $k$. |
-| `components.after` and `components.after_upper` | On adjoining a point, the bound fails and its successor holds. |
-| `all_degrees` | For each truncation index $n$, a single witness in $\mathcal U_1$ satisfies all these conclusions. |
+| `identity.quasi_fibre` | Over the identity with coherence $J$, the fibre is the path type $e=J$ in the space of sections of the double loops. |
+| `identity_test` | If $i_X$ is $(k-2)$-truncated, the $(k+2)$-fold loop family has contractible type of sections. |
+| `rank_one.classification` | For connected $(k+2)$-types with infinite cyclic top loop group, the converse holds. |
+| `rank_one.lower`, `rank_one.higher`, `rank_one.after` | Contractibility gives least degree $k-2$. Its negation gives $k-1$. Adjoining a point gives $k-1$ in either case. |
+| `components.integral` | For $X_n=\mathrm{BAut}(K(\mathbb Z,n+3))$ the least degrees are $n$ and $n+1$ for every $n\geq-2$. |
+| `jump.divisible` | The double cover construction works for any nonzero abelian group with invertible doubling. |
+| `jump.arbitrary_jumps` | For each $r\geq0$ there is a connected type $X$ of exact degree $r+2$ on which $i_X$ is an equivalence and $d(1+X)=r-1$. |
 
-The earlier proofs of the equivalence and embedding cases remain in [Connected](Connected.hlean). The uniform proof uses the same loop space construction for every $k$.
+The two indices count different loops. In [Top](Top.hlean) `index k` means $k-2$ and `top k b` means $\Omega^{k+2}(X,b)$. Theorem B takes $k=m-2$. Theorem C uses $k=0$ in the variation lemma and $r=m-2$ in the double cover.
 
 ## Proof
 
@@ -37,13 +38,16 @@ The earlier proofs of the equivalence and embedding cases remain in [Connected](
 * **§3.** [Relative](Relative.hlean) proves the truncation bound for a section over a base. The proof uses the equivalence on the smaller fibre induced by the two maps. [Truncation](Truncation.hlean) applies this argument to the section $i_X$ and its retraction. To identify the section with the map from splittings, [Limit](Limit.hlean) and [Local](Local.hlean) interchange the two maps in the inverse sequence.
 * **§4.** [Constant](Constant.hlean) and [Local](Local.hlean) reduce the calculation to splittings through the unit type. [Pre](Pre.hlean) proves the equivalence with double loops and gives its inverse. [Quasi](Quasi.hlean) computes transport along that inverse. The general formula for a prescribed coherence is `quasi_at_family` in [Sharp](Sharp.hlean).
 * **§5.** [Diagonal](Diagonal.hlean) identifies the fibre over the constant family with a pointed mapping type. [Truncation](Truncation.hlean) proves the bounds in the converse direction. [Sharp](Sharp.hlean) handles equivalences separately by lifting arbitrary witnesses.
-* **§§6–7.** [LiftWitness](LiftWitness.hlean) constructs a right inverse to restriction. [LocalSystem](LocalSystem.hlean) uses it to prove that the image of the other endpoint is both fixed and inverted. [AtWitness](AtWitness.hlean) identifies iterated loops at a path with iterated loops at its endpoint, naturally in maps.
-* **§8.** [Variation](Variation.hlean) proves that each $k$-loop of the last coherence is obtained by varying the first witness. Its image in the total space contracts. [Detection](Detection.hlean) deduces the truncation bound on the section. [AllDegrees](AllDegrees.hlean) combines the two arguments.
-* **§9.** [Components](Components.hlean) takes $A=\Omega\lVert\mathbb S^{k+2}\rVert_{k+2}$. The declarations `connectivity_Y`, `truncation_Y`, `degree` and `degree_add` give its Eilenberg–Mac Lane data. In [Shulman’s universe component](https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/) of $A$, evaluation at the unit identifies the top group with $\mathbb Z$. The declaration `reflection` computes the action of inversion.
+* **§6.** [IdentityTest](IdentityTest.hlean) contracts the splittings and pre-idempotents with invertible underlying map. Their fibres determine the identity test.
+* **§7.** [Variation](Variation.hlean) obtains each $k$-loop of the last coherence by varying the first witness. [Detection](Detection.hlean) turns its contraction in the total space into a truncation bound.
+* **§8.** [LiftWitness](LiftWitness.hlean) constructs a right inverse to restriction. [LocalSystem](LocalSystem.hlean) proves the inversion calculation for families of sets. [AtWitness](AtWitness.hlean) identifies iterated loops at a path with iterated loops at its endpoint. [Descent](Descent.hlean) proves the same argument for double loops using retractions on families of lifts.
+* **§§9–10.** [Line](Line.hlean) extends fixed elements by connectedness and proves the double negation of a reversing loop when the section type is contractible. [Odd](Odd.hlean) constructs the section one degree lower using the odd elements. [RankOne](RankOne.hlean) gives Theorem B. The two conditional statements on least degrees require no decision of contractibility.
+* **§11.** [Components](Components.hlean) computes the top group and the action of inversion in [Shulman’s universe component](https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/). [AllDegrees](AllDegrees.hlean) gives the upper bound. [Degrees](Degrees.hlean) proves optimality. The earlier special cases remain in [Connected](Connected.hlean).
+* **§12.** [PairCover](PairCover.hlean) constructs the cover and the homotopy induced by exchanging its labels. [Average](Average.hlean) descends the pointed product over any two-element type. [Cover](Cover.hlean) deduces the equivalence on the base. [Thirds](Thirds.hlean) proves the square map is an equivalence on the relevant loop spaces and checks doubling on the group of order three. [Degrees](Degrees.hlean) proves Theorem C, including the optimal bound on adjoining a point.
 
 ## Replay
 
-[Audit](Audit.hlean) prints the types and transitive axiom dependencies of 62 declarations. [The recorded run](checked.txt) lists the dependencies individually. Theorem A uses only function extensionality and univalence. Theorem B also uses the library rule for truncations. The abstract bound `relative.truncation` uses neither. The concrete counterexamples also use the rules for higher quotients in [init/hit.hlean](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/init/hit.hlean).
+[Audit](Audit.hlean) prints the types and transitive axiom dependencies of 89 declarations. [The recorded run](checked.txt) lists the dependencies individually. Theorem A and the identity test use only function extensionality and univalence. The rank-one criterion and the general cover argument also use the library truncation rule. The sphere and Eilenberg–Mac Lane calculations use the library rules for higher quotients in [init/hit.hlean](https://github.com/leanprover/lean2/blob/8072fdf9a0b31abb9d43ab894d7a858639e20ed7/hott/init/hit.hlean).
 
 With the pinned Lean 2 executable and the HoTT library built, run from this directory
 

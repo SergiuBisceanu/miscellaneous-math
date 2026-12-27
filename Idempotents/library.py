@@ -20,5 +20,5 @@ def build(obj):
 
 
 for target in ["types/equiv", "types/fiber", "types/sum", "prop_trunc",
-               "function", "types/trunc", "homotopy/sphere2"]:
+               "function", "types/trunc", "homotopy/sphere2", "homotopy/EM"]:
     build(Path(target).with_suffix(".olean").resolve())

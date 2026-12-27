@@ -28,6 +28,16 @@ Checking Detection
 Checking Variation
 Checking Components
 Checking AllDegrees
+Checking IdentityTest
+Checking Odd
+Checking Line
+Checking Average
+Checking Descent
+Checking PairCover
+Checking Cover
+Checking Thirds
+Checking Degrees
+Checking RankOne
 pre_preserved : Π {X} d, @piQ X (@U X (@coherence X) (@V X d)) = @piQ X d
 function_extensionality
 resplit : Π {X} r, @V X (@U X (@coherence X) r) = r
@@ -2508,4 +2518,2471 @@ trunc.is_trunc_trunc
 univalence
 quotient.eq_of_rel
 quotient.rec_eq_of_rel
-All 62 dependency reports match the declared foundations.
+identity.pre_i_fibre :
+  Π X,
+    is_trunc trunc_index.minus_two
+      (@fiber (Idem X) (Pre X) (@function.compose (Idem X) (Quasi X) (Pre X) (@piQ X) (@i X))
+         (identity.pre X))
+function_extensionality
+univalence
+identity.quasi_fibre :
+  Π {X} j,
+    @fiber (Idem X) (Quasi X) (@i X) (@dpair (Pre X) (@J X) (identity.pre X) j) ≃ identity.origin
+      X = j
+function_extensionality
+univalence
+identity_test :
+  Π k {X},
+    @is_trunc_fun (Idem X) (Quasi X) (index k) (@i X) →
+    is_trunc trunc_index.minus_two (Π x, @top k X x)
+function_extensionality
+univalence
+odd.unique :
+  Π {A} t e,
+    (Π l m,
+       @equiv.to_fun (t = t) ℤ e (@eq.concat A t t t l m) = @equiv.to_fun (t = t) ℤ e
+         l + @equiv.to_fun (t = t) ℤ e m) →
+    is_trunc trunc_index.minus_two (@odd.Cone A t)
+function_extensionality
+odd.another_section :
+  Π {X} {P} t b,
+    is_conn 0 X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@odd.L X P t b) ℤ e
+            (@eq.concat (P b) (t b) (t b) (t b) l m) = @equiv.to_fun (@odd.L X P t b) ℤ e
+            l + @equiv.to_fun (@odd.L X P t b) ℤ e m) →
+       (Σ p, Π l, @eq.transport X (@odd.L X P t) b b p l = @eq.inverse (P b) (t b) (t b) l) →
+       (Σ s, s ≠ t))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+odd.odd_section :
+  Π k {X} b,
+    is_conn 0 X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@top (nat.succ k) X b) ℤ e
+            (@eq.concat
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                        (nat.succ (nat.succ k)))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ (nat.succ k)))
+                     (@pointed.Mk X b)))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ (nat.succ k)))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ (nat.succ k)))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ (nat.succ k)))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ (nat.succ k)))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ (nat.succ k)))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ (nat.succ k)))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ (nat.succ k)))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ (nat.succ k)))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ (nat.succ k)))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ (nat.succ k)))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ (nat.succ k)))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ (nat.succ k)))
+                        (@pointed.Mk X b))))
+               l
+               m) = @equiv.to_fun (@top (nat.succ k) X b) ℤ e l + @equiv.to_fun
+            (@top (nat.succ k) X b)
+            ℤ
+            e
+            m) →
+       (Σ p, Π l,
+          @eq.transport X (@top (nat.succ k) X) b b p l = @eq.inverse
+            (pType.carrier
+               (@prod.pr1 (Type* → Type*)
+                  (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                     (nat.succ (nat.succ k)))
+                  (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                     (@pair (Type* → Type*) poly_unit
+                        (λ a,
+                           @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                             (λ b, a)
+                             (λ a_1 b,
+                                pointed.loop
+                                  (@prod.pr1 (Type* → Type*)
+                                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                                        a_1)
+                                     b
+                                     a))
+                             poly_unit.star)
+                        poly_unit.star)
+                     (λ a v_0,
+                        @pair (Type* → Type*)
+                          ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                          (λ a_1,
+                             @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                               (nat.succ a)
+                               (λ b, a_1)
+                               (λ a_1_1 b,
+                                  pointed.loop
+                                    (@prod.pr1 (Type* → Type*)
+                                       (@nat.rec (λ n, Type) poly_unit
+                                          (λ a, prod (Type* → Type*))
+                                          a_1_1)
+                                       b
+                                       a_1))
+                               v_0)
+                          v_0)
+                     (nat.succ (nat.succ k)))
+                  (@pointed.Mk X b)))
+            (@pointed.point
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                        (nat.succ (nat.succ k)))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ (nat.succ k)))
+                     (@pointed.Mk X b)))
+               (pointed.pointed_carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                        (nat.succ (nat.succ k)))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ (nat.succ k)))
+                     (@pointed.Mk X b))))
+            (@pointed.point
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                        (nat.succ (nat.succ k)))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ (nat.succ k)))
+                     (@pointed.Mk X b)))
+               (pointed.pointed_carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                        (nat.succ (nat.succ k)))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ (nat.succ k)))
+                     (@pointed.Mk X b))))
+            l) →
+       ¬is_trunc trunc_index.minus_two (Π x, @top k X x))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+line.dichotomy :
+  Π {X} {P} t b e,
+    (Π l m,
+       @equiv.to_fun (@odd.L X P t b) ℤ e (@eq.concat (P b) (t b) (t b) (t b) l m) = @equiv.to_fun
+         (@odd.L X P t b)
+         ℤ
+         e
+         l + @equiv.to_fun (@odd.L X P t b) ℤ e m) →
+    (Π p,
+       (Π l, @eq.transport X (@odd.L X P t) b b p l = l) ⊎ Π l,
+         @eq.transport X (@odd.L X P t) b b p l = @eq.inverse (P b) (t b) (t b) l)
+no axioms
+line.reversal :
+  Π {X} {P} t b,
+    is_conn 0 X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@odd.L X P t b) ℤ e
+            (@eq.concat (P b) (t b) (t b) (t b) l m) = @equiv.to_fun (@odd.L X P t b) ℤ e
+            l + @equiv.to_fun (@odd.L X P t b) ℤ e m) →
+       is_trunc trunc_index.minus_two (Π x, @odd.L X P t x) →
+       ¬¬Σ p, Π l,
+         @eq.transport X (@odd.L X P t) b b p l = @eq.inverse (P b) (t b) (t b) l)
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+rank_one.classification :
+  Π k {X} b,
+    is_conn 0 X →
+    is_trunc (trunc_index.of_nat (nat.succ (nat.succ k))) X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@top k X b) ℤ e
+            (@eq.concat
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               l
+               m) = @equiv.to_fun (@top k X b) ℤ e l + @equiv.to_fun (@top k X b) ℤ e m) →
+       (@is_trunc_fun (Idem X) (Quasi X) (index k) (@i X) ↔ is_trunc trunc_index.minus_two
+          (Π x, @top k X x)))
+function_extensionality
+univalence
+trunc.is_trunc_trunc
+rank_one.lower :
+  Π k {X} b,
+    is_conn 0 X →
+    is_trunc (trunc_index.of_nat (nat.succ (nat.succ k))) X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@top k X b) ℤ e
+            (@eq.concat
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               l
+               m) = @equiv.to_fun (@top k X b) ℤ e l + @equiv.to_fun (@top k X b) ℤ e m) →
+       is_trunc trunc_index.minus_two (Π x, @top k X x) →
+       @Least (Idem X) (Quasi X) (@i X) (index k))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+rank_one.higher :
+  Π k {X} b,
+    is_conn 0 X →
+    is_trunc (trunc_index.of_nat (nat.succ (nat.succ k))) X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@top k X b) ℤ e
+            (@eq.concat
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               l
+               m) = @equiv.to_fun (@top k X b) ℤ e l + @equiv.to_fun (@top k X b) ℤ e m) →
+       ¬is_trunc trunc_index.minus_two (Π x, @top k X x) →
+       @Least (Idem X) (Quasi X) (@i X) (trunc_index.succ (index k)))
+function_extensionality
+univalence
+rank_one.reversing :
+  Π k {X} b,
+    is_conn 0 X →
+    is_trunc (trunc_index.of_nat (nat.succ (nat.succ k))) X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@top k X b) ℤ e
+            (@eq.concat
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               l
+               m) = @equiv.to_fun (@top k X b) ℤ e l + @equiv.to_fun (@top k X b) ℤ e m) →
+       (Σ p, Π l,
+          @eq.transport X (@top k X) b b p l = @eq.inverse
+            (pType.carrier
+               (@prod.pr1 (Type* → Type*)
+                  (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                  (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                     (@pair (Type* → Type*) poly_unit
+                        (λ a,
+                           @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                             (λ b, a)
+                             (λ a_1 b,
+                                pointed.loop
+                                  (@prod.pr1 (Type* → Type*)
+                                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                                        a_1)
+                                     b
+                                     a))
+                             poly_unit.star)
+                        poly_unit.star)
+                     (λ a v_0,
+                        @pair (Type* → Type*)
+                          ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                          (λ a_1,
+                             @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                               (nat.succ a)
+                               (λ b, a_1)
+                               (λ a_1_1 b,
+                                  pointed.loop
+                                    (@prod.pr1 (Type* → Type*)
+                                       (@nat.rec (λ n, Type) poly_unit
+                                          (λ a, prod (Type* → Type*))
+                                          a_1_1)
+                                       b
+                                       a_1))
+                               v_0)
+                          v_0)
+                     (nat.succ k))
+                  (@pointed.Mk X b)))
+            (@pointed.point
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (pointed.pointed_carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b))))
+            (@pointed.point
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (pointed.pointed_carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b))))
+            l) →
+       @Least (Idem X) (Quasi X) (@i X) (index k))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+rank_one.after :
+  Π k {X} b,
+    is_conn 0 X →
+    is_trunc (trunc_index.of_nat (nat.succ (nat.succ k))) X →
+    (Π e,
+       (Π l m,
+          @equiv.to_fun (@top k X b) ℤ e
+            (@eq.concat
+               (pType.carrier
+                  (@prod.pr1 (Type* → Type*)
+                     (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*)) (nat.succ k))
+                     (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                        (@pair (Type* → Type*) poly_unit
+                           (λ a,
+                              @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*) 0
+                                (λ b, a)
+                                (λ a_1 b,
+                                   pointed.loop
+                                     (@prod.pr1 (Type* → Type*)
+                                        (@nat.rec (λ n, Type) poly_unit
+                                           (λ a, prod (Type* → Type*))
+                                           a_1)
+                                        b
+                                        a))
+                                poly_unit.star)
+                           poly_unit.star)
+                        (λ a v_0,
+                           @pair (Type* → Type*)
+                             ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                             (λ a_1,
+                                @nat.cases_on (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                  (nat.succ a)
+                                  (λ b, a_1)
+                                  (λ a_1_1 b,
+                                     pointed.loop
+                                       (@prod.pr1 (Type* → Type*)
+                                          (@nat.rec (λ n, Type) poly_unit
+                                             (λ a, prod (Type* → Type*))
+                                             a_1_1)
+                                          b
+                                          a_1))
+                                  v_0)
+                             v_0)
+                        (nat.succ k))
+                     (@pointed.Mk X b)))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               (@pointed.point
+                  (pType.carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b)))
+                  (pointed.pointed_carrier
+                     (@prod.pr1 (Type* → Type*)
+                        (@nat.rec (λ n, Type) poly_unit (λ a, prod (Type* → Type*))
+                           (nat.succ k))
+                        (@nat.rec (λ n, (Type* → Type*) × @nat.below (λ a, Type* → Type*) n)
+                           (@pair (Type* → Type*) poly_unit
+                              (λ a,
+                                 @nat.cases_on
+                                   (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                   0
+                                   (λ b, a)
+                                   (λ a_1 b,
+                                      pointed.loop
+                                        (@prod.pr1 (Type* → Type*)
+                                           (@nat.rec (λ n, Type) poly_unit
+                                              (λ a, prod (Type* → Type*))
+                                              a_1)
+                                           b
+                                           a))
+                                   poly_unit.star)
+                              poly_unit.star)
+                           (λ a v_0,
+                              @pair (Type* → Type*)
+                                ((Type* → Type*) × @nat.below (λ a, Type* → Type*) a)
+                                (λ a_1,
+                                   @nat.cases_on
+                                     (λ a, @nat.below (λ a, Type* → Type*) a → Type*)
+                                     (nat.succ a)
+                                     (λ b, a_1)
+                                     (λ a_1_1 b,
+                                        pointed.loop
+                                          (@prod.pr1 (Type* → Type*)
+                                             (@nat.rec (λ n, Type) poly_unit
+                                                (λ a, prod (Type* → Type*))
+                                                a_1_1)
+                                             b
+                                             a_1))
+                                     v_0)
+                                v_0)
+                           (nat.succ k))
+                        (@pointed.Mk X b))))
+               l
+               m) = @equiv.to_fun (@top k X b) ℤ e l + @equiv.to_fun (@top k X b) ℤ e m) →
+       @Least (Idem (extra X)) (Quasi (extra X)) (@i (extra X)) (trunc_index.succ (index k)))
+function_extensionality
+univalence
+components.sharp :
+  Π k,
+    @Least (Idem (components.X k)) (Quasi (components.X k)) (@i (components.X k)) (index k)
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+components.integral :
+  Π n,
+    @Least (Idem (components.X (trunc_index.add_two n)))
+      (Quasi (components.X (trunc_index.add_two n)))
+      (@i (components.X (trunc_index.add_two n)))
+      n × @Least (Idem (extra (components.X (trunc_index.add_two n))))
+      (Quasi (extra (components.X (trunc_index.add_two n))))
+      (@i (extra (components.X (trunc_index.add_two n))))
+      (trunc_index.succ n)
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+average :
+  Π r {X} x,
+    is_conn (trunc_index.succ (trunc_index.sub_two r)) (@two X x) →
+    is_trunc (trunc_index.of_nat r) (@two X x) →
+    @is_equiv (@two X x) (@eq.idpath X x = @eq.idpath X x)
+      (λ d, @eq.concat (x = x) (@eq.idpath X x) (@eq.idpath X x) (@eq.idpath X x) d d) →
+    (Π T,
+       trunc (trunc_index.succ trunc_index.minus_two) (bool ≃ T) →
+       (Σ F, Π d, F (λ t, d) = d))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+jump.equivalence :
+  Π {X} {Y} r g,
+    is_conn (trunc_index.of_nat r) Y →
+    (Π x, is_trunc (trunc_index.of_nat r) (@two X x)) →
+    (Π x y, @jump.Mean X y (@fiber Y X g x)) →
+    (Π b,
+       (Σ p, Π l,
+          @eq.transport X (@two X) b b p l = @eq.inverse (b = b) (@eq.idpath X b) (@eq.idpath X b)
+            l) →
+       (Π y,
+          @is_equiv (@two X y) (@eq.idpath X y = @eq.idpath X y)
+            (λ l, @eq.concat (y = y) (@eq.idpath X y) (@eq.idpath X y) (@eq.idpath X y) l l)) →
+       @is_trunc_fun (Idem X) (Quasi X) trunc_index.minus_two (@i X))
+function_extensionality
+univalence
+trunc.is_trunc_trunc
+jump.cover_equivalence :
+  Π {X} {Y} g,
+    (Π x,
+       @trunctype.carrier (trunc_index.succ trunc_index.minus_two)
+         (trunc.merely (bool ≃ @fiber Y X g x))) →
+    (Π r y,
+       is_conn (trunc_index.of_nat (nat.succ r)) Y →
+       is_trunc (trunc_index.of_nat (nat.succ (nat.succ r))) Y →
+       @is_equiv (@two Y y) (@eq.idpath Y y = @eq.idpath Y y)
+         (λ l, @eq.concat (y = y) (@eq.idpath Y y) (@eq.idpath Y y) (@eq.idpath Y y) l l) →
+       (Σ p, Π l,
+          @eq.transport X (@two X) (g y) (g y) p l = @eq.inverse (g y = g y) (@eq.idpath X (g y))
+            (@eq.idpath X (g y))
+            l) →
+       @is_trunc_fun (Idem X) (Quasi X) trunc_index.minus_two (@i X))
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+pairs.marked : Π Z, pType.carrier (pointed.loop Z) ≃ @sigma (pairs.X Z) (pairs.label Z)
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+pairs.cover :
+  Π Z x,
+    @trunctype.carrier (trunc_index.succ trunc_index.minus_two)
+      (trunc.merely (bool ≃ @fiber (pType.carrier (pointed.loop Z)) (pairs.X Z) (pairs.u Z) x))
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+pairs.swap :
+  Π Z l,
+    pairs.u Z l = pairs.u Z
+      (@eq.inverse (pType.carrier Z) (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))
+         (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))
+         l)
+trunc.is_trunc_trunc
+univalence
+function_extensionality
+jump.reflection :
+  Π {X} {Z} h,
+    (Π x,
+       @trunctype.carrier (trunc_index.succ trunc_index.minus_two)
+         (trunc.merely (bool ≃ @fiber (pType.carrier (pointed.loop Z)) X h x))) →
+    (Π a,
+       h a = h
+         (@eq.inverse (pType.carrier Z)
+            (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))
+            (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))
+            a)) →
+    (Σ p, Π l,
+       @eq.transport X (@two X)
+         (h
+            (@eq.idp (pType.carrier Z)
+               (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))))
+         (h
+            (@eq.idp (pType.carrier Z)
+               (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))))
+         p
+         l = @eq.inverse
+         (h
+            (@eq.idp (pType.carrier Z)
+               (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))) = h
+            (@eq.idp (pType.carrier Z)
+               (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z))))
+         (@eq.idpath X
+            (h
+               (@eq.idp (pType.carrier Z)
+                  (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z)))))
+         (@eq.idpath X
+            (h
+               (@eq.idp (pType.carrier Z)
+                  (@pointed.point (pType.carrier Z) (pointed.pointed_carrier Z)))))
+         l)
+trunc.is_trunc_trunc
+function_extensionality
+jump.maximal :
+  Π r Z,
+    is_conn (trunc_index.of_nat (nat.succ r)) (pType.carrier (pointed.loop Z)) →
+    is_trunc (trunc_index.of_nat (nat.succ (nat.succ r))) (pType.carrier (pointed.loop Z)) →
+    ¬is_trunc (trunc_index.of_nat (nat.succ r)) (pType.carrier (pointed.loop Z)) →
+    @is_equiv (@two (pType.carrier (pointed.loop Z)) (pointed.Point (pointed.loop Z)))
+      (@eq.idpath (pType.carrier (pointed.loop Z)) (pointed.Point (pointed.loop Z)) = @eq.idpath
+         (pType.carrier (pointed.loop Z))
+         (pointed.Point (pointed.loop Z)))
+      (λ l,
+         @eq.concat (pointed.Point (pointed.loop Z) = pointed.Point (pointed.loop Z))
+           (@eq.idpath (pType.carrier (pointed.loop Z)) (pointed.Point (pointed.loop Z)))
+           (@eq.idpath (pType.carrier (pointed.loop Z)) (pointed.Point (pointed.loop Z)))
+           (@eq.idpath (pType.carrier (pointed.loop Z)) (pointed.Point (pointed.loop Z)))
+           l
+           l) →
+    is_conn 0 (pairs.X Z) × is_trunc (trunc_index.of_nat (nat.succ (nat.succ r)))
+      (pairs.X Z) × ¬is_trunc (trunc_index.of_nat (nat.succ r)) (pairs.X Z) × @is_equiv
+      (Idem (pairs.X Z))
+      (Quasi (pairs.X Z))
+      (@i (pairs.X Z)) × @Least (Idem (extra (pairs.X Z))) (Quasi (extra (pairs.X Z)))
+      (@i (extra (pairs.X Z)))
+      (index (nat.succ r))
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+thirds.double :
+  @is_equiv (fin 3) (fin (nat.succ (@nat.rec (λ a, ℕ) 2 (λ b₁, nat.succ) 0))) thirds.twice
+function_extensionality
+thirds.power :
+  Π G,
+    @is_equiv (algebra._trans_of_Group_of_AbGroup_2 G) (algebra._trans_of_Group_of_AbGroup_2 G)
+      (λ x, x * x) →
+    (Π n,
+       @is_equiv (pType.carrier (pointed.loop (EM.EM G (nat.succ n))))
+         (@pointed.point (pType.carrier (EM.EM G (nat.succ n)))
+            (pointed.pointed_carrier (EM.EM G (nat.succ n))) = @pointed.point
+            (pType.carrier (EM.EM G (nat.succ n)))
+            (pointed.pointed_carrier (EM.EM G (nat.succ n))))
+         (λ l,
+            @eq.concat (pType.carrier (EM.EM G (nat.succ n)))
+              (@pointed.point (pType.carrier (EM.EM G (nat.succ n)))
+                 (pointed.pointed_carrier (EM.EM G (nat.succ n))))
+              (@pointed.point (pType.carrier (EM.EM G (nat.succ n)))
+                 (pointed.pointed_carrier (EM.EM G (nat.succ n))))
+              (@pointed.point (pType.carrier (EM.EM G (nat.succ n)))
+                 (pointed.pointed_carrier (EM.EM G (nat.succ n))))
+              l
+              l))
+trunc.is_trunc_trunc
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+function_extensionality
+univalence
+jump.divisible :
+  Π G,
+    ¬is_trunc trunc_index.minus_two (algebra._trans_of_Group_of_AbGroup_2 G) →
+    @is_equiv (algebra._trans_of_Group_of_AbGroup_2 G) (algebra._trans_of_Group_of_AbGroup_2 G)
+      (λ a, a * a) →
+    (Π r,
+       is_conn 0 (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r))))) × is_trunc
+         (trunc_index.of_nat (nat.succ (nat.succ r)))
+         (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r))))) × ¬is_trunc
+         (trunc_index.of_nat (nat.succ r))
+         (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r))))) × @is_equiv
+         (Idem (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r))))))
+         (Quasi (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r))))))
+         (@i (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r)))))) × @Least
+         (Idem (extra (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r)))))))
+         (Quasi (extra (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r)))))))
+         (@i (extra (pairs.X (EM.EM G (nat.succ (nat.succ (nat.succ r)))))))
+         (index (nat.succ r)))
+trunc.is_trunc_trunc
+function_extensionality
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+jump.arbitrary_jumps :
+  Π r,
+    Σ A, is_conn 0 A × is_trunc (trunc_index.of_nat (nat.succ (nat.succ r))) A × ¬is_trunc
+      (trunc_index.of_nat (nat.succ r))
+      A × @is_equiv (Idem A) (Quasi A) (@i A) × @Least (Idem (extra A)) (Quasi (extra A))
+      (@i (extra A))
+      (index (nat.succ r))
+function_extensionality
+trunc.is_trunc_trunc
+univalence
+quotient.eq_of_rel
+quotient.rec_eq_of_rel
+All 89 dependency reports match the declared foundations.

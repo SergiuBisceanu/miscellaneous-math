@@ -1,4 +1,4 @@
-import Answers Connected AllDegrees
+import Answers Connected RankOne
 open splitid splitid.answers
 set_option pp.width 100
 set_option pp.implicit true
@@ -126,3 +126,57 @@ check @components.after_upper
 print axioms components.after_upper
 check @all_degrees
 print axioms all_degrees
+check @identity.pre_i_fibre
+print axioms identity.pre_i_fibre
+check @identity.quasi_fibre
+print axioms identity.quasi_fibre
+check @identity_test
+print axioms identity_test
+check @odd.unique
+print axioms odd.unique
+check @odd.another_section
+print axioms odd.another_section
+check @odd.odd_section
+print axioms odd.odd_section
+check @line.dichotomy
+print axioms line.dichotomy
+check @line.reversal
+print axioms line.reversal
+check @rank_one.classification
+print axioms rank_one.classification
+check @rank_one.lower
+print axioms rank_one.lower
+check @rank_one.higher
+print axioms rank_one.higher
+check @rank_one.reversing
+print axioms rank_one.reversing
+check @rank_one.after
+print axioms rank_one.after
+check @components.sharp
+print axioms components.sharp
+check @components.integral
+print axioms components.integral
+check @average
+print axioms average
+check @jump.equivalence
+print axioms jump.equivalence
+check @jump.cover_equivalence
+print axioms jump.cover_equivalence
+check @pairs.marked
+print axioms pairs.marked
+check @pairs.cover
+print axioms pairs.cover
+check @pairs.swap
+print axioms pairs.swap
+check @jump.reflection
+print axioms jump.reflection
+check @jump.maximal
+print axioms jump.maximal
+check @thirds.double
+print axioms thirds.double
+check @thirds.power
+print axioms thirds.power
+check @jump.divisible
+print axioms jump.divisible
+check @jump.arbitrary_jumps
+print axioms jump.arbitrary_jumps

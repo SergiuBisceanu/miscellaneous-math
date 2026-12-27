@@ -16,6 +16,9 @@
 \renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
 \newtheorem*{main}{Theorem A}
 \newtheorem*{connected}{Theorem B}
+\newtheorem*{maxjump}{Theorem C}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Sec}{\mathop{\Gamma}\nolimits}
 \newcommand{\tr}{\mathsf{tr}}
 \newcommand{\BA}{\mathsf{BAut}}
 \newtheorem*{lem}{Lemma}
@@ -43,12 +46,12 @@
 \setlength{\abovedisplayshortskip}{3pt plus 2pt}
 \setlength{\belowdisplayshortskip}{4pt plus 2pt}
 \begin{abstract}
-We answer Shulman's two embedding questions in the negative. For $n\geq-2$, the map from coherent idempotents to pre-idempotents on $X$ is $n$-truncated exactly when $X$ is an $(n+2)$-type. The map to quasi-idempotents on $\one+X$ is $n$-truncated exactly when $X$ is an $(n+3)$-type. The isolated point matters in every degree. On $X_n=\BA(K(\mathbb Z,n+3))$ the map to quasi-idempotents is $n$-truncated. On $\one+X_n$ its least truncation degree is $n+1$.
+We answer Shulman's two embedding questions in the negative and give sharp truncation bounds for both forgetful maps. Adjoining one isolated point can raise the least truncation degree of the map to quasi-idempotents by any positive integer. For connected types with infinite cyclic top homotopy group the increase is at most one. On $\BA(K(\mathbb Z,n+3))$ the degree rises from $n$ to $n+1$ for every $n\geq-2$.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 
 \section{The two maps}
-\marktext{The two maps} A pre-idempotent on $X$ is an endomap $f:X\to X$ with a homotopy $I:f\circ f\sim f$. The two reductions of $f(f(fx))$ to $f(fx)$ give parallel paths. A quasi-idempotent specifies an identification between them. Thus the successive data at $x:X$ are
+\marktext{The two maps} A pre-idempotent on $X$ consists of an endomap $f:X\to X$ with a homotopy $I:f\circ f\sim f$. The two reductions of $f(f(fx))$ to $f(fx)$ give parallel paths. A quasi-idempotent specifies an identification between them. Thus the successive data at $x:X$ are
 \[
            I_x:f(fx)=fx,\qquad J_x:\ap_f(I_x)=I_{fx}.
 \]
@@ -59,7 +62,7 @@ Shulman \cite[\S\S9--10]{S} defines the type $\Idem(X)$ of fully coherent idempo
 \]
 Problem 10.2 asks whether $i_X$, which retains $(f,I,J)$, is an embedding. Problem 10.3 asks the same of $\pi i_X$, which retains only $(f,I)$.
 
-Work in univalent type theory. A map $g:A\to B$ is $n$-truncated if every fibre $\fib(g,b)=\sum_{a:A}(ga=b)$ is an $n$-type. At $n=-2$ this means that $g$ is an equivalence, and at $n=-1$ that it is an embedding. Write $\one$ for the unit type and $\two$ for the two-point type.
+We work in univalent type theory. A map $g:A\to B$ is $n$-truncated if every fibre $\fib(g,b)=\sum_{a:A}(ga=b)$ is an $n$-type. At $n=-2$ this means that $g$ is an equivalence, and at $n=-1$ that it is an embedding. Write $\one$ for the unit type and $\two$ for the two-point type.
 
 \principalresult
 \begin{main}
@@ -82,7 +85,7 @@ For every quasi-idempotent $q$ the map
 is nullhomotopic.
 \end{main}
 
-The upper bounds follow from Shulman's retraction \cite[Corollary~6.5]{S}. For the converse we use constant maps. In \cite{M}, Will Sawin proposed the constant map on $\mathbb{CP}^{\infty}$ and Charles Rezk gave the alternating differentials. The calculation below holds the splitting fixed and varies the identification of $I$.
+The upper bounds follow from Shulman's retraction \cite[Corollary~6.5]{S}. For the converse we use constant maps. In \cite{M}, Will Sawin proposed the constant map on $\mathbb{CP}^{\infty}$ and Charles Rezk gave the alternating differentials. The fibre at a constant map detects the bound on $\one+X$. On a connected type the fibre at the identity can detect a sharper bound.
 
 \section{Splittings}
 \marktext{Splittings} Write $P=\pre(X)$, $Q=\quasi(X)$ and $R=\Ret(X)$. A point of $R$ consists of a type $Y$ in the universe of $X$ and maps $r:X\to Y$, $s:Y\to X$ with $H:rs\sim\id_Y$. Shulman proves that
@@ -179,48 +182,27 @@ At $n=-2$ use existence of lifts. If $\pi i_X$ is an equivalence, $(c_b,\lambda 
 
 For $\one+X$, work at each $b:X$ separately. Take $d$ to distinguish the summands, $s(0)$ the isolated point and $s(1)=\mathsf{inr}(b)$. The inclusion of $X$ induces equivalences on loop spaces at $b$. Conversely, if $X$ is an $(n+3)$-type, so is $\one+X$. This proves Theorem A.\hfill$\square$
 
-\section{Connected types}
-\marktext{Connected types} On a connected $3$-type the fibre at $q_b^{\Delta e}$ in \S5 is contractible. Indeed, $\Omega^3(X,b)$ is a set, so every map into it from $X$ is determined by its value at $a$. To pass from a constant map to an arbitrary endomap we must allow the base point of the loop group to vary.
-
-For $n\geq-2$ put $k=n+2$ and $m=k+2$. On an $m$-type $X$ consider the family of groups
-\[
-             L_x=\Omega^m(X,x),\qquad p_*:L_x\longrightarrow L_y
-                    \quad(p:x=y).
-\]
-Here $p_*$ denotes transport. Write $1$ for the unit in each group.
-
-\principalresult
-\begin{connected}
-Let $X$ be a connected $(n+4)$-type. Suppose that at some $b:X$ a loop acts on $L_b$ by inversion and that $z=z^{-1}$ in $L_b$ implies $z=1$. Then $i_X$ is $n$-truncated.
-
-In particular, for $X_n=\BA(K(\mathbb Z,n+3))$ the map $i_{X_n}$ is $n$-truncated. The least truncation degree of $i_{\one+X_n}$ is $n+1$.
-\end{connected}
-
-\section{Restriction and transport}
-\marktext{Restriction and transport} Fix $(f,I,J):Q$. Write $F_x:L_x\to L_{fx}$ for the homomorphism induced by $f$. For a section $a_x:L_{fx}$ define
-\[
-           (\rho a)_x=a_{fx},\qquad (\sigma a)_x=F_{fx}(a_x).
-\]
-Both take values in $\prod_x L_{f^2x}$. We claim that $\rho$ has a right inverse and $\sigma$ is trivial.
-
-Given $d_x:L_{f^2x}$, put $c_x=(I_x)_*d_x$. The assertion $c_{fx}=d_x$ is a proposition in $x$. By connectedness it suffices to prove it at $fx$. There it reads
-\[
-           (I_{f^2x})_*d_{f^2x}=d_{fx}.
-\]
-This is naturality of $d$ along $I_x$, since two applications of $J$ give
-\[
-            \ap_{f^2}(I_x)=\ap_f(\ap_f(I_x))=\ap_f(I_{fx})=I_{f^2x}.
-\]
-
-For arbitrary $a$ take $d=\sigma a$. Then $c_{fx}=d_x=F_{fx}(a_x)$. Put $y=fx$. To prove the proposition $d_x=1$, choose a path from $b$ to $y$ by connectedness. It carries the given loop to a loop $p$ acting by inversion on $L_y$. By naturality of $c$ and $F$,
-\begin{equation}\label{vanish}
-     d_x=c_y=(\ap_f p)_* c_y
-         =(\ap_f p)_* F_y(a_x)=F_y(p_*a_x)=d_x^{-1}.
+\section{The fibre at the identity}
+\marktext{The fibre at the identity} Write $\Sec_j X=\prod_{x:X}\Omega^j(X,x)$, pointed by the unit section $e$. Over $(\id,\rf)$ a coherence is a section $J:\Sec_2 X$. We have
+\begin{equation}\label{identity}
+        \fib(i_X,(\id,\rf,J))\simeq(e=J).
 \end{equation}
-The implication $z=z^{-1}\Rightarrow z=1$ transports from $b$ to $fy$. Thus $d_x=1$.
+Indeed, restrict to invertible endomaps. This restriction preserves the fibre, since invertibility is a proposition. In a splitting, $rs\sim\id$ and $sr$ invertible imply that $r$ and $s$ are equivalences. Univalence reduces $r$ to the identity, leaving the contractible type of pairs $(s,s\sim\id)$. The type of pre-idempotents is also contractible, since cancelling $f$ identifies $I$ with $f\sim\id$. The identity splitting maps to $e$, so $u$ reduces to the inclusion of $e$ in $\Sec_2 X$.
 
-\section{Variation of the witness}
-\marktext{Variation of the witness} Keep $f$ fixed. For $\ell:I=I$ let $T(\ell)$ be transport of $J$ along $\ell$. Write $\ell_x:I_x=I_x$ for evaluation at $x$. As in \S4,
+If $i_X$ is $(k-2)$-truncated, then $\Sec_{k+2}X$ is contractible. For $k=0$ use \eqref{identity} at every $J$. For $k>0$ take $J=e$ and loop the fibre $k-1$ times. Loops commute with dependent products.
+
+\section{Varying the witness}
+\marktext{Varying the witness} The identity gives a necessary condition. For sufficiency we compare the ways of changing the two endpoints of $J_x$. Fix $k\geq0$. Put $L_x=\Omega^{k+2}(X,x)$ and let $F_x:L_x\to L_{fx}$ be the action of $f$. A quasi-idempotent $(f,I,J)$ gives two maps
+\[
+  \rho,\sigma:\prod_x L_{fx}\longrightarrow\prod_x L_{f^2x},
+       \qquad (\rho a)_x=a_{fx},\qquad(\sigma a)_x=F_{fx}(a_x).
+\]
+\begin{lem}
+If for each quasi-idempotent $\rho$ has a right inverse and $\sigma$ is homotopic to the constant map at the unit, then $i_X$ is $(k-2)$-truncated.
+\end{lem}
+
+\begin{proof}
+Keep $f$ fixed. For $\ell:I=I$ let $T(\ell)$ be transport of $J$ along $\ell$. Write $\ell_x:I_x=I_x$ for evaluation at $x$. As in \S4,
 \begin{equation}\label{vary}
           T(\ell)_x =
           \big(\ap_{\ap_f}(\ell_x)\big)^{-1}
@@ -230,7 +212,7 @@ Write $\mathcal I_f$ for the type of witnesses $I$, and $\mathcal J_{f,I}$ for t
 \[
      T:\Omega(\mathcal I_f,I)\longrightarrow(\mathcal J_{f,I},J).
 \]
-We claim that $\Omega^kT$ has a right inverse, with $\Omega^0$ understood as the identity.
+We identify $\Omega^kT$ with $\rho$, taking $\Omega^0$ to be the identity.
 
 For a path $p:y=z$, path induction gives a pointed equivalence
 \[
@@ -238,49 +220,154 @@ For a path $p:y=z$, path induction gives a pointed equivalence
 \]
 natural in maps out of $X$. Since loops commute with dependent products, the source of $\Omega^k T$ identifies with $\prod_x L_{fx}$. In the target, left composition by $J_x$ identifies loops at $I_{fx}$ with paths from $\ap_f(I_x)$ to $I_{fx}$. Looping this equivalence $k$ times identifies the target with $\prod_x L_{f^2x}$.
 
-Under these identifications $\Omega^k T$ is $\rho$. Indeed, factor \eqref{vary} at $x$ through the pair of endpoint loops by the map
+Factor \eqref{vary} at $x$ through the pair of endpoint loops by the map
 \[
                     (r,s)\longmapsto r^{-1}\cdot J_x\cdot s .
 \]
-Read $r^{-1}\cdot J_x$ as transport of $J_x$ in $z\mapsto(z=I_{fx})$. At reflexivity this gives $J_x$, so the factorization is pointed by path induction. After $k$ loops the pair is $((\sigma a)_x,(\rho a)_x)$ by naturality. The first entry is the unit by \eqref{vanish}. We may therefore restrict to $r=1$ before looping. This leaves $s\mapsto J_x\cdot s$, the equivalence used to identify the target.
+Read $r^{-1}\cdot J_x$ as transport of $J_x$ in $z\mapsto(z=I_{fx})$. At reflexivity this gives $J_x$, so the factorization is pointed by path induction. After $k$ loops the pair is $((\sigma a)_x,(\rho a)_x)$ by naturality. The first entry is the unit by hypothesis. Thus the pair factors through $\Omega^k(s\mapsto(1,s))$. The composite is the $k$-fold loop of $s\mapsto J_x\cdot s$, the equivalence used to identify the target. Thus $\Omega^kT$ has a right inverse.
 
-Let $\iota$ include the fibre of $\pi$ at $(f,I)$ into $Q$. The path over $\ell$ with last component reflexivity identifies $\iota(J)$ with $\iota(T(\ell))$. At $\rf_I$ this path is reflexivity. Hence $\iota T$ is pointed nullhomotopic. Since $\Omega^k T$ has a right inverse, $\Omega^k\iota$ is nullhomotopic as well.
+Let $\iota$ include the fibre of $\pi$ at $(f,I)$ into $Q$. By the path rule for a dependent sum, the loop $\ell$ and reflexivity at $T(\ell)$ give a path
+\[
+                        \iota(J)=\iota(T(\ell)).
+\] At $\rf_I$ this path is reflexivity. Hence $\iota T$ is pointed nullhomotopic. Since $\Omega^k T$ has a right inverse, $\Omega^k\iota$ is nullhomotopic as well.
 
-At every base point of $Q$, $\Omega^k\pi$ therefore reflects the base point. Indeed, looping preserves fibres, so any element sent to the base point comes from $\Omega^k\iota$. The same holds for $\Omega^k v$ since $\pi uv\sim\pi$. The change of base point along this homotopy is a pointed equivalence. For $k=0$, $v(uvq)=vq$ therefore implies $uvq=q$. Thus $u$ is an equivalence.
+It follows that $\Omega^k\pi$ reflects the base point at every $q:Q$. Indeed, looping preserves fibres, so the sequence
+\[
+          \Omega^k(\mathcal J_{f,I},J)
+             \xrightarrow{\ \Omega^k\iota\ }\Omega^k(Q,q)
+             \xrightarrow{\ \Omega^k\pi\ }\Omega^k(P,\pi q)
+\]
+is a fibre sequence. Any element sent to the base point comes from $\Omega^k\iota$ and is therefore itself the base point. The same holds for $\Omega^k v$ since $\pi uv\sim\pi$. The change of base point along this homotopy is a pointed equivalence. For $k=0$, $v(uvq)=vq$ therefore implies $uvq=q$. Thus $u$ is an equivalence.
 
-Let $k>0$. To show that $u$ is $(k-2)$-truncated it suffices to contract the $(k-1)$-fold loops of each fibre at each of its points. By path induction take the point to be $(w,\rf)$ over $uw$. Put $F=\Omega^{k-1}u$ and $D=\Omega^{k-1}v$, based at $w$ and $uw$. Identify base points by the structure paths of these maps. The loops in question form the fibre of $F$ at $F(*)$. Given $(z,r:Fz=F(*))$, the equivalence $DF$ supplies a path $t:z=*$ with
+Let $k>0$. The criterion for $(k-2)$-truncation is that the $(k-1)$-fold loops of each fibre be contractible at every point. By path induction it suffices to work at $(w,\rf)$ over $uw$. With base points $w$ and $uw$, put
+\[
+          F=\Omega^{k-1}u,\qquad D=\Omega^{k-1}v.
+\]
+The loops in question form the fibre of $F$ at $F(*)$, where we use the structure paths to identify base points. Given $(z,r:Fz=F(*))$, the equivalence $DF$ supplies a path $t:z=*$ with
 \[
                         \ap_{DF}(t)=\ap_D(r).
 \]
-Thus $\Omega D$ sends $r^{-1}\cdot\ap_F(t)$ to reflexivity. Since $\Omega D=\Omega^k v$ reflects the base point, $\ap_F(t)=r$. This makes $t$ a path in the fibre to $(*,\rf)$, as required.\hfill$\square$
+Thus $\Omega D$ sends $r^{-1}\cdot\ap_F(t)$ to reflexivity. Since $\Omega D=\Omega^k v$ reflects the base point, $\ap_F(t)=r$. This makes $t$ a path in the fibre to $(*,\rf)$, as required.
+\end{proof}
 
-\section{The universe component}
-\marktext{The universe component} Keep $m=n+4$. Take
+\section{Restriction and transport}
+\marktext{Restriction and transport} Consider families of equations
+\begin{equation}\label{extension}
+       P(x)=\prod_{z:Z_x}\bigl(l_x(z)=d_x(z)\bigr),\qquad l_x(z),d_x(z):L_{h x},
+\end{equation}
+where $h:X\to X$ and $Z:X\to\mathcal U$ are arbitrary. Suppose that a proof of $P(a)$ at any one point $a$ gives a proof of $P(x)$ at every $x$. This holds on a connected $X$ when each $L_x$ is a set, since $P(x)$ is then a proposition.
+
+Write $p_*$ for transport in $L$. Given $d_x:L_{f^2x}$ put $c_x=(I_x)_*d_x$. To prove $c_{fx}=d_x$ it suffices by \eqref{extension} to prove it at $fx$. There it reads
 \[
-       A=\Omega\lVert\mathbb S^m\rVert_m,\qquad
-       X_n=\BA(A)=\sum_{Z:\mathcal U}\lVert A\simeq Z\rVert_{-1}.
+           (I_{f^2x})_*d_{f^2x}=d_{fx}.
 \]
-The sphere $\mathbb S^m$ is $(m-1)$-connected and $\pi_m(\mathbb S^m)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}. Thus $A$ is an $(m-2)$-connected $(m-1)$-type with top loop group $\mathbb Z$, hence a $K(\mathbb Z,n+3)$. We compute the action in Shulman's description of its universe component \cite{E}.
+This is naturality of $d$ along $I_x$, since $\ap_{f^2}(I_x)=\ap_f(\ap_f(I_x))=\ap_f(I_{fx})=I_{f^2x}$ by $J$. Thus $\rho c=d$.
 
-The type $X_n$ is connected by definition. By univalence its paths from $Z$ to $W$ are equivalences $Z\simeq W$, which form an $(m-1)$-type. Hence $X_n$ is an $m$-type. At $A$ the constant path corresponds to the identity equivalence. Looping there and applying function extensionality gives group isomorphisms
-\begin{equation}\label{sections}
+Suppose a loop $p:b=b$ acts by inversion on $L_b$ and that $z=z^{-1}$ implies $z=1$ in each $L_y$. Apply the preceding construction to $d=\sigma a$. We claim that
+\[
+           \prod_{l:L_y}\bigl(c_y=F_y(l)\ \longrightarrow\ F_y(l)=1\bigr).
+\]
+This has the form \eqref{extension}, with $z$ comprising $l$ and the given path. At $y=b$ naturality gives
+\begin{equation}\label{vanish}
+     F_b(l)=c_b=(\ap_f p)_* c_b
+         =(\ap_f p)_* F_b(l)=F_b(p_*l)=F_b(l)^{-1}.
+\end{equation}
+Hence $F_b(l)=1$. Taking $y=fx$ and $l=a_x$ gives $d_x=1$, as required.
+
+\section{Infinite cyclic top group}
+\marktext{Infinite cyclic top group} Write $d(X)$ for the least truncation degree of $i_X$ when it exists. Put $m=k+2$. For a connected $m$-type the preceding calculation shows that $i_X$ is $(m-4)$-truncated whenever a loop acts by inversion on the top group and this group has no $2$-torsion. With an infinite cyclic group the identity fibre detects the precise bound.
+
+\principalresult
+\begin{connected}
+Let $X$ be a connected $m$-type with $m\geq2$ and $\Omega^m(X,b)\cong\mathbb Z$. Then
+\[
+    i_X\ \text{is $(m-4)$-truncated}
+        \quad\Longleftrightarrow\quad \Sec_m X\ \text{is contractible}.
+\]
+If this condition holds, $d(X)=m-4$. If it fails, $d(X)=m-3$. In either case $d(\one+X)=m-3$.
+\end{connected}
+
+Theorem A gives $d(\one+X)=m-3$ since $X$ has nontrivial $m$-fold loops. The forward implication follows from \S6. For the converse assume $\Sec_m X$ contractible. If no loop acted by inversion, every loop would fix the generator, since an automorphism of $\mathbb Z$ is multiplication by $\pm1$. Transport of the generator would then define a second section. Indeed, at each $x$ there is a unique value common to all transports along paths $b=x$, by connectedness and invariance.
+
+It follows that
+\[
+           \neg\neg\sum_{p:b=b}\prod_{u:L_b}(p_*u=u^{-1}).
+\]
+This suffices for \eqref{vanish}. Equality in $L_{fb}$ is decidable, so a contradiction from $F_b(l)\ne1$ proves $F_b(l)=1$. If $\Sec_m X$ is not contractible, Theorem A now gives $d(X)=m-3$.
+
+\section{Parity}
+\marktext{Parity} Assume again that $\Sec_m X$ is contractible. If $m=2$, the bound $-2$ is already least. For $m\geq3$ we construct a second section of $D_x=\Omega^{m-1}(X,x)$. Its unit $e_x$ has loop group $L_x$. Call $u:L_x$ odd if it is not a square. At each $x$ consider the type of data
+\[
+  y:D_x,\qquad a_u:e_x=y\quad(u\ \text{odd}),\qquad
+           h^2v=u\ \Longrightarrow\ h\cdot a_v=a_u
+\]
+for all odd $u,v$ and all $h:L_x$.
+
+This type is contractible. As contractibility is a proposition, work at $b$ with a generator $g$. Take $y=e_b$ and $a_{g^{2j+1}}=g^j$. In any other such family the path $a_g$ gives the unique path from this one, since $a_{g^{2j+1}}=g^j\cdot a_g$. The compatibility equations are propositions, as $D_b$ is a $1$-type.
+
+Taking the centres gives a section $y$ without choosing generators. If $y=e$, all $a_u$ become loops. To obtain a contradiction we may now take a reversing loop at $b$. Naturality and the equation $u^2u^{-1}=u$ give
+\[
+              a_{u^{-1}}=a_u^{-1},\qquad u\cdot a_{u^{-1}}=a_u .
+\]
+Thus $u=a_u^2$, impossible for a generator. By \S6, $i_X$ cannot be $(m-5)$-truncated. This proves Theorem B.\hfill$\square$
+
+\section{The integral family}
+\marktext{The integral family} Put $m=n+4$ and $A=\Omega\lVert\mathbb S^m\rVert_m$. Since $\mathbb S^m$ is $(m-1)$-connected and $\pi_m(\mathbb S^m)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}, $A$ is a $K(\mathbb Z,n+3)$. Consider its universe component \cite{E}
+\[
+      X_n=\BA(A)=\sum_{Z:\mathcal U}\lVert A\simeq Z\rVert_{-1}.
+\]
+It is connected. By univalence its paths from $Z$ to $W$ are equivalences $Z\simeq W$, an $(m-1)$-type. Looping at the identity equivalence and applying function extensionality gives
+\[
  \Omega^m(X_n,A)\ \cong\
  \prod_{x:A}\Omega^{m-1}(A,x)
  \ \xrightarrow[\cong]{\ \mathrm{ev}_*\ }\ \Omega^{m-1}(A,*)\ \cong\ \mathbb Z .
-\end{equation}
-For the first isomorphism, being an equivalence is a proposition and concatenation is pointwise. For the second, two sections agreeing at $*$ agree everywhere, since $A$ is connected and the fibres are sets. Left translation by $x$ in the loop space $A$ takes $*$ to $x$. Write $\lambda_x$ for the induced isomorphism on $(m-1)$-fold loops. A section with prescribed value $a$ at $*$ is
-\[
-                         x\longmapsto\lambda_x(\lambda_*^{-1}(a)).
 \]
-The same argument covers $m=2$, when $A$ need only be connected.
+Concatenation is pointwise. Evaluation determines a section since $A$ is connected and the fibres are sets. Left translation by $x$ induces an isomorphism $\lambda_x$ from the fibre at $*$ to the fibre at $x$. The section $x\mapsto\lambda_x(\lambda_*^{-1}(a))$ has value $a$ at $*$.
 
-For a path $p:A=W$ in $X_n$ corresponding to $g:A\simeq W$, path induction gives
+For $p:A=W$ corresponding to $g:A\simeq W$, path induction gives $(p_*h)_{g x}=\ap_g^{\,m-1}(h_x)$. Take $g$ to be path inversion on $A$. Looping inversion gives inversion by the Eckmann--Hilton argument. Thus $p$ acts by $-1$. A section has fixed value at $A$, hence value zero. By connectedness and Theorem B,
 \[
-                    (p_*h)_{g x}=\ap_g^{\,m-1}(h_x)
+                     d(X_n)=n,\qquad d(\one+X_n)=n+1.
 \]
-in the section coordinates of \eqref{sections}. Now take $W=A$ and let $g$ be path inversion. It fixes $*$ and induces inversion on the next loop space by the Eckmann--Hilton argument. Iterating gives inversion on $\Omega^{m-1}(A,*)$. Thus $p$ acts on $\mathbb Z$ by $r\mapsto-r$.
 
-Only zero is fixed, so $i_{X_n}$ is $n$-truncated. By \eqref{sections}, $X_n$ is an $m$-type with nontrivial $m$-fold loops. Theorem A now gives $m-3=n+1$ as the least truncation degree of $i_{\one+X_n}$.\hfill$\square$
+\section{Arbitrary jumps}
+\marktext{Arbitrary jumps} Parity gave a section one degree lower. When doubling is invertible, averaging over two lifts lets us apply \S7 at $k=0$.
+
+\principalresult
+\begin{maxjump}
+For every $m\geq2$ there is a connected type $X$ of least truncation degree $m$ such that
+\[
+                        d(X)=-2,\qquad d(\one+X)=m-3.
+\]
+\end{maxjump}
+
+\begin{proof}
+Let $G$ be a nonzero abelian group on which doubling is invertible, for instance $\mathbb Z/3$. Take $Z=K(G,m+1)$ with base point $*$ \cite{LF}. Write $B=\BA(\two)$ and put
+\[
+           X=\sum_{T:B}\sum_{z:Z}\bigl(T\to(*=z)\bigr).
+\]
+Marking a label $t:T$ gives a double cover $g:Y\to X$. A marked pair has a unique labelling with $t$ first. Contracting the first path with its endpoint leaves a loop $l$ at $*$. Thus $Y\simeq\Omega Z$ and $g(l)$ is represented by $(\rf,l)$. Swap the labels and move the endpoint along $l^{-1}$ to obtain a homotopy $g(l)=g(l^{-1})$.
+
+Since $Y$ is connected and $g$ is surjective, $X$ is connected. The maps on paths induced by $g$ have propositional fibres, since the fibres of $g$ are sets. Thus $g$ induces equivalences on double loops. In particular $X$ is an $m$-type with nontrivial $m$-fold loops.
+
+Write $D_x=\Omega^2(X,x)$ and $b=g(\rf)$. At reflexivity the homotopy gives a loop $p:b=b$. By naturality its transport satisfies
+\[
+             p_*\bigl(\ap_g^2(l)\bigr)=\ap_g^2(l^{-1})
+                         \qquad(l:\Omega^2(Y,\rf)),
+\]
+since looping inversion twice gives inversion. Put $r=m-2$. The group of $r$-fold loops of $D_b$ is $G$, and $D_b$ is $(r-1)$-connected and $r$-truncated. Squaring on $D_b$ is an equivalence. Indeed, looping the square map gives the square map by interchange, and after $r$ steps this is doubling on $G$. At each preceding step we use that a pointed map between connected types is an equivalence if its loop map is. Connectivity, truncation and invertibility of squaring are propositions, so these three conclusions hold at all $x$.
+
+Fix $D=D_x$. For any two-element type $T$ the map $D\to(T\to D)$ of constant families has a retraction. In a labelling it is the average
+\[
+          M_T(a)=\sqrt{a(0)\cdot a(1)},\qquad M_T(\lambda t.u)=u ,
+\]
+where the square root denotes inverse squaring. To dispense with the labelling, observe that pointed maps $(T\to D)\to_*D$ form a set. The source is $(r-1)$-connected and the target $r$-truncated. Indeed, a pointed homotopy is a section of a family of $(r-1)$-types with prescribed value at the base point. Any two such sections agree by connected elimination. The two orders give equal pointed products by Eckmann--Hilton, whose commutativity path at the two units is reflexivity. Hence there is a unique pointed product agreeing with every labelling. Its restriction to the diagonal is squaring, again an equality of pointed maps.
+
+Apply \S8 with $k=0$. Given $P(a)$ in \eqref{extension}, any lifts of $a,x$ to $Y$ give $P(x)$ by connected elimination, since $Y$ is $(m-1)$-connected and $P$ is $(r-1)$-truncated. Each resulting equality in $D$ descends first over one pair of lifts and then over the other. Explicitly, given $q:T\to(u=v)$, function extensionality gives a path between the constant functions at $u$ and $v$. Applying $M_T$ gives
+\[
+                u=M_T(\lambda t.u)=M_T(\lambda t.v)=v .
+\]
+This proves the assertion of \S8. Since $z=z^{-1}$ implies $z^2=1$ and hence $z=1$, \S7 gives the equivalence. By Theorem A, $d(\one+X)=m-3$. The increase is $m-1$, the largest possible for an $m$-type.
+\end{proof}
 
 \section{Final remarks}
 \marktext{Final remarks} Take $Y=\one+\mathbb S^3$. Since $\pi_3(\mathbb S^3)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}, $\mathbb S^3$ is not a $2$-type.
@@ -289,6 +376,7 @@ Only zero is fixed, so $i_{X_n}$ is $n$-truncated. By \eqref{sections}, $X_n$ is
 \begin{thebibliography}{H}
 \bibitem[E]{E} M. Shulman, \href{https://homotopytypetheory.org/2014/06/30/fibrations-with-em-fiber/}{Fibrations with fiber an Eilenberg--MacLane space}, June 2014.
 \bibitem[H]{H} The Univalent Foundations Program, \href{https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf\#page=296}{\emph{Homotopy Type Theory}}, IAS, Princeton, 2013.
+\bibitem[LF]{LF} D. R. Licata and E. Finster, \href{https://ericfinster.github.io/files/emhott.pdf}{Eilenberg--MacLane spaces in homotopy type theory}, CSL--LICS 2014, Art.~66.
 \bibitem[M]{M} M. Shulman, \href{https://mathoverflow.net/questions/189412/non-unique-splittings-of-homotopy-idempotents}{Non-unique splittings of homotopy idempotents}, MathOverflow 189412, comments by W. Sawin and answer by C. Rezk.
 \bibitem[S]{S} M. Shulman, \href{https://lmcs.episciences.org/2027/pdf\#page=23}{Idempotents in intensional type theory}, Log. Methods Comput. Sci. \textbf{12} (2016), 3:9.
 \end{thebibliography}
