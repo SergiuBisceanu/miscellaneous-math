@@ -19,6 +19,6 @@ def build(obj):
     subprocess.run([lean, "-j2", "-o", obj, src], check=True)
 
 
-for target in ["types/equiv", "types/fiber", "types/sum", "prop_trunc",
+for target in ["types/fin", "types/equiv", "types/fiber", "types/sum", "prop_trunc",
                "function", "types/trunc", "homotopy/sphere2", "homotopy/EM"]:
     build(Path(target).with_suffix(".olean").resolve())

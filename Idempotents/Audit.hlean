@@ -1,4 +1,4 @@
-import Answers Connected RankOne
+import Answers Connected RankOne Examples Comparison Evaluation
 open splitid splitid.answers
 set_option pp.width 100
 set_option pp.implicit true
@@ -180,3 +180,35 @@ check @jump.divisible
 print axioms jump.divisible
 check @jump.arbitrary_jumps
 print axioms jump.arbitrary_jumps
+check @examples.sphere_two
+print axioms examples.sphere_two
+check @examples.em_fibre
+print axioms examples.em_fibre
+check @examples.em_three
+print axioms examples.em_three
+check @examples.sawin
+print axioms examples.sawin
+check @adjoints.identity_equiv
+print axioms adjoints.identity_equiv
+check @adjoints.sections
+print axioms adjoints.sections
+check @identity.invertible_fibre
+print axioms identity.invertible_fibre
+check @identity.comparison
+print axioms identity.comparison
+check @three_component.pi_three
+print axioms three_component.pi_three
+check @three_component.adjoint_contraction
+print axioms three_component.adjoint_contraction
+check @three_component.counterexample
+print axioms three_component.counterexample
+check @gottlieb.coords
+print axioms gottlieb.coords
+check @gottlieb.at_base
+print axioms gottlieb.at_base
+check @gottlieb.fixed_iff
+print axioms gottlieb.fixed_iff
+check @gottlieb.trivial_iff
+print axioms gottlieb.trivial_iff
+check @gottlieb.criterion
+print axioms gottlieb.criterion

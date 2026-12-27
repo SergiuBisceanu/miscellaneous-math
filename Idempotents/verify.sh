@@ -17,7 +17,8 @@ cd "$work"
 for name in Constant Limit Local Pre Diagonal Quasi Fibres Split Maps Sharp Resplit Relative Truncation Answers \
   Vertical Reflection SecondVertical LiftWitness LocalSystem Monodromy CircleComponent ThreeComponent Connected \
   Top AtWitness Detection Variation Components AllDegrees \
-  IdentityTest Odd Line Average Descent PairCover Cover Thirds Degrees RankOne; do
+  IdentityTest Odd Line Average Descent PairCover Cover Thirds Degrees RankOne \
+  Examples Adjoints Comparison Evaluation; do
   echo "Checking $name"
   "$LEAN" -j2 -t0 -o "$name.olean" "$name.hlean"
 done
@@ -122,6 +123,22 @@ expected={
     'thirds.power': large,
     'jump.divisible': large,
     'jump.arbitrary_jumps': large,
+    'examples.sphere_two': large,
+    'examples.em_fibre': large,
+    'examples.em_three': large,
+    'examples.sawin': large,
+    'adjoints.identity_equiv': ext,
+    'adjoints.sections': small,
+    'identity.invertible_fibre': small,
+    'identity.comparison': small,
+    'three_component.pi_three': large,
+    'three_component.adjoint_contraction': large,
+    'three_component.counterexample': large,
+    'gottlieb.coords': ext,
+    'gottlieb.at_base': localSystem,
+    'gottlieb.fixed_iff': localSystem,
+    'gottlieb.trivial_iff': localSystem,
+    'gottlieb.criterion': localSystem,
 }
 keys=list(expected)
 starts=[next(i for i,s in enumerate(lines) if s.startswith(k+' :') or s.startswith(k+'.{')) for k in keys]+[len(lines)]
