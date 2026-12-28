@@ -78,7 +78,8 @@ The first fixed group in each of these towers is complete.
 
 \noindent
 The points are the nine rank-one $2\times2$ matrices over $\F$.
-A dark square denotes a one. The arrows show a new symmetry at each step.
+A dark square denotes a one. Follow the three framed matrices as we apply
+one new symmetry at each step.
 \begin{center}
 \gridpicture
 \end{center}
@@ -135,13 +136,15 @@ and on the quotient $K$. What remains is exactly a shear
 $(k,x)\mapsto(k,x+\chi(k))$. Inner automorphisms of $K$ fix every $\chi$.
 
 With $D=C_2$ the two characters give $G_4=K\times\E$. Take $D=\E$ instead.
-Then $\chi$ is a pair of binary characters. Write each as a
-row in the basis $\epsilon,\delta$. Of the sixteen matrices we get in
-this way, six are invertible. Here is one of the six.
-\begin{center}
-\chartable
-\end{center}
-\noindent
+Now $\chi$ is a pair of binary characters. Writing each in the basis
+$\epsilon,\delta$ gives a matrix. For instance,
+\[
+  \chi(k)=
+  \begin{pmatrix}\epsilon(k)+\delta(k)\\ \delta(k)\end{pmatrix}
+  =\begin{pmatrix}1&1\\0&1\end{pmatrix}
+    \begin{pmatrix}\epsilon(k)\\ \delta(k)\end{pmatrix}.
+\]
+This is one of the six invertible matrices among the sixteen.
 Postcomposition by $\Aut D$ operates on the two rows, so
 \[
     G_5=K\times(V\rtimes A),\qquad
@@ -206,10 +209,8 @@ are independent, both factors below are invertible,
        =\begin{pmatrix}u&u'\end{pmatrix}
           \begin{pmatrix}v&v'\end{pmatrix}^{\top}.
 \]
-\begin{center}
-\twosums
-\end{center}
-\noindent
+In the top left corner of the first grid, $E_{11}+E_{12}$ still has rank one,
+whereas $E_{11}+E_{22}$ is the identity.
 Join two points when their sum has rank one. The maximal cliques
 are the rows and columns. A point joined to two members of a row must
 itself lie in that row. Disjointness now recovers the two families of lines. Once the image
@@ -354,9 +355,9 @@ It must preserve both families.
 \rectanglepic
 \end{center}
 \noindent
-For $d=3$ the marked point is the outer product of $01$ and $110$.
-It lies in a row of seven and a column of three. No symmetry can
-interchange the two.
+For $d=3$ the framed matrix is the outer product of $01$ and $110$.
+It belongs to the crimson row of seven and a column of three.
+No symmetry can interchange the two.
 
 The two induced permutations are linear,
 as is seen by restricting to a single row and a single column with zero
@@ -397,12 +398,10 @@ A complete group has no repeated factors, since an interchange is outer.
 When $T_0$ arrives there can be at most one equal pair. Taking automorphisms
 replaces that pair by $T_1$ and leaves the other factors alone. Each
 replacement doubles the order. At the first missing factor the product is complete.
-\begin{center}
-\carries
-\end{center}
-\noindent
-For $d=6$ take $K=T_0\times T_1\times T_2$. The factor in crimson
-occurs twice at three successive stages. The first missing factor is
+
+For $d=6$ take $K=T_0\times T_1\times T_2$. When the extra $T_0$
+arrives we have two copies of $T_0$. Replacing them by $T_1$ leaves two
+copies of $T_1$, then two of $T_2$. The first missing factor is
 $T_3$, so $h=2+3=5$.
 
 Put $c=\dim\Hom(T_0,C_2)$. Each wreath product adds one dimension.

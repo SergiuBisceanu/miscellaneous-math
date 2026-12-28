@@ -1,56 +1,91 @@
 """Rebuild two fibre diagrams and check all local degrees and cycles at seven."""
-from pathlib import Path
 from collections import Counter
-home=Path(__file__).parent
+from pathlib import Path
+
+home = Path(__file__).parent
+
 def picture():
     return [r"\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,font=\small]"]
-def save(name,lines):
+
+def save(name, lines):
     (home/(name+'.tex')).write_text("\n".join(lines+[r"\end{tikzpicture}%"])+"\n")
-def node(x,y,t):
+
+def node(x, y, t):
     return rf"\node[inner sep=0pt] at ({x},{y}) {{{t}}};"
-def dot(x,y,c='black',size='2.1'):
-    return rf"\fill[{c}] ({x},{y}) circle ({size}pt);"
-def guide(y0,y1):
-    return rf"\draw[black!23,line width=.42pt] (0,{y0}) -- (0,{y1});"
-lines=picture()+[guide(-11,51)]
-for x,s in [(-105,1),(105,-1)]:
-    A=set(range(-3,4))
-    cycles=sorted({tuple(sorted({a,s*a})) for a in A})
+
+def dot(point, color, size):
+    return rf"\fill[{color}] {point} circle[radius={size}pt];"
+
+def ring(n, radius):
+    return [f"({90-360*i/n:.4f}:{radius}pt)" for i in range(n)]
+
+# The seven points in a fixed fibre form a torsor for F_7. Take the
+# unique fixed sheet for the negative sign as the origin of its labelling.
+lines = picture()
+for x, s in [(-94, 1), (94, -1)]:
+    A = set(range(-3,4))
+    cycles = sorted({tuple(sorted({a,s*a})) for a in A})
     assert sorted(j for cyc in cycles for j in cyc)==sorted(A)
-    lines += [node(x,48,r"$x\longmapsto "+('x' if s==1 else '-x')+r"$")]
+    lines.append(rf"\begin{{scope}}[shift={{({x},0)}}]")
+    vertices = ring(7, 23)
+    labels = ring(7, 32)
+    lines.append(r"\draw[fill=black!3,draw=diagramguide,line width=.55pt] (0,0) circle[radius=23pt];")
+    if s == -1:
+        lines.append(r"\draw[diagramgray,densely dashed,line width=.52pt] (0,-25)--(0,23);")
     for cyc in cycles:
         if len(cyc)==2:
-            a,b=[x+25*k for k in cyc]
-            h=10+abs(cyc[0])*11
-            lines.append(rf"\draw[line width=.92pt,black!73] ({a},2) .. controls ({a},{h}) and ({b},{h}) .. ({b},2);")
-        else:
-            t=x+25*cyc[0]
-            lines.append(rf"\draw[line width=.84pt,crimson] ({t},2) .. controls ({t-8},16) and ({t+8},16) .. ({t},2);")
+            a,b = [vertices[k] for k in cyc]
+            lines.append(rf"\draw[diagramink,line width=.83pt] {a}--{b};")
         for i in cyc:
-            lines.append(dot(x+25*i,1,'crimson' if len(cyc)==1 else 'black!80','2.65'))
-            lines.append(node(x+25*i,-10,f'$ {i} $'))
+            lines.append(dot(vertices[i],'crimson' if len(cyc)==1 else 'diagramink',2.45))
+            anchor = 'east' if i < 0 else ('west' if i > 0 else 'center')
+            lines.append(rf"\node[inner sep=0pt,anchor={anchor}] at {labels[i]} {{$ {i} $}};")
+    lines.append(r"\end{scope}")
     print('Half-turn sign',s,'cycles in one fixed base fibre',cycles)
     assert 2*sum(len(c)==1 for c in cycles)==(14 if s==1 else 2)
 save('sign',lines)
 
-lines=picture()+[guide(-14,50)]
-widths=[1,5,5,1]
-for x0,s in [(-106,1),(106,5)]:
-    lines += [node(x0,48,rf"$|S|={s}$")]
-    inertia=[]
-    for dx,w in zip([-72,-24,24,72],widths):
-        x=x0+dx
-        count=1 if w==s else 7
-        e=7//count
-        assert e*count==7
-        inertia+=[w*e]*count
-        for k in range(count):
-            x1=x+(k-(count-1)//2)*6
-            if count==1:
-                lines += [rf"\draw[crimson,line width=1.05pt] ({x},0) -- ({x1},29);",dot(x1,29,'crimson','2.85')]
-            else:
-                lines += [rf"\draw[black!48,line width=.47pt] ({x},0) -- ({x1},29);",dot(x1,29,'black!85','1.65')]
-        lines += [dot(x,0,'crimson' if count==1 else 'black!85','2.25'),node(x,-11,f'$ {w} $')]
+# Plot every sheet. Above a cusp of width w one turn advances the base
+# sheet, and on returning it advances the lift precisely at a branch point.
+def lift_cycles(width, branched):
+    unseen = {(a,b) for a in range(width) for b in range(7)}
+    while unseen:
+        a,b = start = min(unseen)
+        length = 0
+        while (a,b) in unseen:
+            unseen.remove((a,b))
+            length += 1
+            a = (a+1) % width
+            if a==0 and branched:
+                b = (b+1) % 7
+        assert (a,b)==start
+        yield length
+
+lines = picture()
+for x0,s in [(-117,1),(117,5)]:
+    lines.append(node(x0,34,rf"$|S|={s}$"))
+    inertia = []
+    for dx,w in zip([-78,-26,26,78],[1,5,5,1]):
+        x = x0+dx
+        lengths = list(lift_cycles(w,w==s))
+        inertia.extend(lengths)
+        assert lengths==([7*w] if w==s else [w]*7)
+        lines.append(node(x,-32,f'$ {w} $'))
+        lines.append(rf"\begin{{scope}}[shift={{({x},0)}}]")
+        centers = ['(0,0)']+ring(6,15)
+        for center,n in zip(centers,lengths):
+            if n==1:
+                lines.append(dot(center,'diagramink',1.8))
+                continue
+            lines.append(rf"\begin{{scope}}[shift={{{center}}}]")
+            vertices = ring(n,{5:5.7,7:15,35:22}[n])
+            edge = 'crimson' if w==s else 'diagramgray'
+            face = 'crimson!6' if w==s else 'black!3'
+            lines.append(rf"\draw[fill={face},draw={edge},line width=.57pt] "+"--".join(vertices)+"--cycle;")
+            for point in vertices:
+                lines.append(dot(point,'crimson' if w==s else 'diagramink',{5:1.04,7:2.1,35:1.37}[n]))
+            lines.append(r"\end{scope}")
+        lines.append(r"\end{scope}")
     assert sum(inertia)==84 and Counter(inertia)==({7:2,5:14} if s==1 else {35:2,1:14})
     print('Support',s,'widths at degree 84',dict(Counter(inertia)))
 save('cusps',lines)

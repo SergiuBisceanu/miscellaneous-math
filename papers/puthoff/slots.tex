@@ -1,35 +1,36 @@
-% A one-form at a point and its Hodge dual in the same oriented rest space.
+% Left: projection onto v. Right: the gradient and the two sides of the base.
 \begin{center}
 \begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,>=stealth,font=\small]
-  \begin{scope}[shift={(-14,0)}]
-  \foreach \x in {120,90,60,30,0}{
-   \begin{scope}[shift={(\x,0)}]
-     \shade[draw=diagramgray,line width=.42pt,left color=black!20,right color=black!3]
-        (-10,-35)--(10,-22)--(10,35)--(-10,22)--cycle;
-     \draw[black!56,line width=.36pt] (-10,-6.5)--(10,6.5);
-   \end{scope}}
-  \draw[densely dashed,black!55] (-17,0)--(153,0);
-  \draw[->,crimson,line width=1.1pt] (0,0)--(120,18.46) node[above right=4pt,xshift=6pt] {$v$};
-  \foreach \k in {1,2,3}
-     \fill[crimson] (30*\k,4.615*\k) circle (1.35);
-  \fill (0,0) circle (1.7);
-  \node[below] at (60,-34) {$\di p(v)$};
+  \begin{scope}
+    \fill[crimson!6] (0,0)--(60,0)--(60,61)--cycle;
+    \draw[diagramgray,densely dashed,thin] (60,61)--(60,0);
+    \draw[diagramgray,thin] (54,0)--(54,6)--(60,6);
+    \draw[->,diagramink,line width=.9pt] (0,0)--(122,0) node[right] {$v$};
+    \draw[->,crimson,line width=1.05pt] (0,0)--(60,61) node[above] {$\nabla p$};
+    \draw[diagramgray,thin] (20,0) arc(0:45.47:20pt);
+    \node at (28,11){$\theta$};
+    \fill[crimson] (60,0) circle(1.7pt);
+    \fill (0,0) circle(1.45pt);
+    \node at (60,-40) {$\di p(v)=|\nabla p|\,|v|\cos\theta$};
   \end{scope}
-  \begin{scope}[shift={(226,-12)}]
-  \coordinate (O) at (0,0); \coordinate (V) at (105,-13);
-  \coordinate (W) at (41,25); \coordinate (U) at (146,12);
-  \shade[left color=black!23,right color=black!4,draw=diagramgray] (O)--(V)--(U)--(W)--cycle;
-  \foreach \u in {.25,.5,.75}
-    \draw[black!35,thin] ({105*\u},{-13*\u})--++(41,25) ({41*\u},{25*\u})--++(105,-13);
-  \draw[->,line width=.93pt] (O)--(V) node[below right] {$v$};
-  \draw[->,line width=.93pt] (O)--(W) node[above left] {$w$};
-  \draw[crimson,dashed] (O)--(0,51);
-  \draw[->,crimson,line width=1.1pt] (O)--(32,51) node[right] {$\nabla p$};
-  \draw[dotted,crimson] (32,51)--(0,51);
-  \draw[->,diagramgray] (73,6)--(73,40) node[above] {$\nu$};
-  \fill (O) circle (1.7);
-  \node[below] at (73,-22) {$(*\di p)(v,w)$};
+  \begin{scope}[shift={(211,-3)}]
+    \coordinate (O) at (0,0); \coordinate (V) at (102,-17);
+    \coordinate (W) at (42,29); \coordinate (U) at (144,12);
+    \coordinate (G) at (34,50); \coordinate (A) at (136,33);
+    \coordinate (B) at (76,79); \coordinate (C) at (178,62);
+    \fill[black!8] (O)--(V)--(U)--(W)--cycle;
+    \fill[crimson!9] (O)--(V)--(A)--(G)--cycle;
+    \fill[crimson!18] (V)--(U)--(C)--(A)--cycle;
+    \fill[crimson!4] (G)--(A)--(C)--(B)--cycle;
+    \draw[diagramgray,thin,densely dashed] (W)--(U) (W)--(B);
+    \draw[diagramgray,line width=.5pt] (V)--(U)--(C)--(B)--(G)--(A)--(C) (V)--(A);
+    \draw[->,diagramink,line width=.88pt] (O)--(V) node[below] {$v$};
+    \draw[->,diagramink,line width=.88pt] (O)--(W) node[below right=1.5pt] {$w$};
+    \draw[->,crimson,line width=1.05pt] (O)--(G) node[left=3pt] {$\nabla p$};
+    \fill (O) circle(1.45pt);
+    \node at (89,-37) {$(*\di p)(v,w)=\vol_h(\nabla p,v,w)$};
   \end{scope}
-\end{tikzpicture}\par
-\small\itshape A covector counts signed crossings. Its Hodge dual measures flux through a parallelogram.
+\end{tikzpicture}\par\smallskip
+\small\itshape Multiply the projection along $v$ by $|v|$ to get $\di p(v)$.
+The signed volume gives the flux through the base.
 \end{center}

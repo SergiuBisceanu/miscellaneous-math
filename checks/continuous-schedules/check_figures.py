@@ -49,6 +49,17 @@ def compare(s, x, y, rows):
 
 
 def halves():
+    # Interpolate the crimson graph in halves.tex, including the stretch
+    # on the boundary where the separator no longer cuts the interval.
+    vertices = [(-1, Q(1, 2)), (Q(-1, 2), Q(1, 2)), (Q(-1, 4), 1),
+                (Q(1, 4), 1), (Q(1, 2), Q(1, 2)), (1, Q(1, 2))]
+    for (a, u), (b, v) in zip(vertices, vertices[1:]):
+        for j in range(17):
+            y, x = a+(b-a)*Q(j, 16), u+(v-u)*Q(j, 16)
+            cuts = () if x == 1 else (68*x,)
+            row = "+" if not cuts else ("+-" if y < 0 else "++")
+            compare(prescribed((2, 1), (1, y)), cuts, (), (row,))
+
     for y, cuts, row in [
         (-1, (34,), "+-"),
         (Q(-3, 8), (51,), "+-"),
@@ -89,4 +100,4 @@ if __name__ == "__main__":
     halves()
     quarters()
     thresholds()
-    print("All 16 panels and 65 parameter values agree with the paper.")
+    print("All 11 panels, the cut graph and 65 threshold samples agree with the paper.")

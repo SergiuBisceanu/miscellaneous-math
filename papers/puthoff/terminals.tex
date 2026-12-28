@@ -4,23 +4,8 @@ Add a third electrode. There need no longer be a plane through all the terminal 
 Prescribe constant data $(y_i,\phi_i)$ on each of finitely many smooth disjoint boundary components of a bounded connected region, with $y_i>0$. If every pair passes the test of Theorem~2, there is a unique regular electrostatic solution in the region.
 \end{lemma}
 
-\begin{center}
-\begin{tikzpicture}[x=1.00cm,y=.73cm,font=\small,line cap=round]
-\fill[crimson!9] (3.3,-.48) rectangle (4.72,2.55);
-\foreach \x/\y/\a/\b in {0/2/0/4.72,1/1/1.5/7.6,2/0/3.3/8.28}{
- \draw[thin,diagramgray] (-.45,\y)--(8.7,\y);
- \draw[thick] (\a,\y)--(\b,\y);
- \draw[fill=white] (\a,\y) circle [radius=2pt] (\b,\y) circle [radius=2pt];
- \fill ({(\a+\b)*.5},\y) circle [radius=1.5pt];
- \node[left] at (-.5,\y) {$I_\x$};
-}
-\draw[crimson] (3.92,-.6)--(3.92,2.65) node[above] {$w$};
-\end{tikzpicture}\par
-\small\itshape The centres are voltages. The half-widths are reciprocal square roots of the indices.
-\end{center}
-
 \begin{proof}
-Put $I_i=(\phi_i-y_i,\phi_i+y_i)$. The largest left endpoint is smaller than the smallest right endpoint. Choose any $w$ between them. Then $S=y^2-(\phi-w)^2$ is strictly positive on the boundary. It remains so for any regular solution by the weighted minimum principle.
+The interval $I_i=(\phi_i-y_i,\phi_i+y_i)$ has centre $\phi_i$ and half-width $y_i=K_i^{-1/2}$. Since every two intervals meet, the largest left endpoint is smaller than the smallest right endpoint. Choose any $w$ between them. Then $S=y^2-(\phi-w)^2$ is strictly positive on the boundary. It remains so for any regular solution by the weighted minimum principle.
 
 Use $\psi=\phi-w$ in \S5, with $\gamma=1$. The boundary values
 \[
@@ -40,7 +25,7 @@ To see the difference from two electrodes, suppose we have a solution. Let $\ome
  y^2=\sum_i\omega_i y_i^2-
        \sum_{i<j}\omega_i\omega_j(\phi_i-\phi_j)^2 .
 \]
-The formula also gives a quantitative version of the interval test. Translate the voltage origin to the common point $w$ in the picture. Since $\sum_i\omega_i=1$,
+The formula also gives a quantitative version of the interval test. Translate the voltage origin to the common point $w$ chosen in the proof. Since $\sum_i\omega_i=1$,
 \[
    y^2=(\phi-w)^2+\sum_i\omega_i\bigl(y_i^2-(\phi_i-w)^2\bigr)
    \ \ge\ \min_i\bigl(y_i^2-(\phi_i-w)^2\bigr)>0 .

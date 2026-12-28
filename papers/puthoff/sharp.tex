@@ -92,9 +92,7 @@ Here $z_+=\max(z,0)$. For \emph{any} orbit interval $J=[a-b,a+b]$,
 \end{equation}
 For $J\subset I$ the integral is zero. For $I\subset J$ it is $a-s$.
 
-\input{hinge.tex}
-
-\noindent To prove this, the cases $b=0$ and $d=0$ follow by inspection.
+The cases $b=0$ and $d=0$ follow by inspection.
 If $q\le h$ the integrand is nonpositive. If $p\ge h$ it is bounded
 above by $x-s$. It remains to consider $p<h<q$. For $t>0$ let $u<v$
 be the roots of
@@ -109,8 +107,9 @@ The signed length is therefore at most
 \[
           q+p-u-v=\frac{2(a-s)}{1+t^2}
 \]
-by Vi\`ete's formula, with equality if $p\le l$. Integrate in $t$
-and divide by $\pi$. This proves all three assertions, including
+by Vi\`ete's formula, with equality if $p\le l$.
+\input{hinge.tex}
+\noindent Integrate in $t$ and divide by $\pi$. This proves all three assertions, including
 coincident endpoints by continuity.
 
 For each $s\ge a_0$ choose $I$ with centre $s$. Now the direction of motion of the centre matters. Smaller intervals have $a\le s$ and larger ones have $a\ge s$. So our family gives equality in \eqref{hinge} orbit by orbit. For any competitor the mean of the left

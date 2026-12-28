@@ -250,10 +250,10 @@ Indeed, write $X_j$ for the number of fixed letters after step $j$ and $k_y$ for
 \]
 At the other steps use $k_y\le m_j$. Multiply, use $X_d\le u$ and divide by $n=u\prod m_j$. No independence assumption enters.
 
-For example, let the same upper unipotent $u(1)$ act on both factors of $\PP^1(\Z/8)\times\PP^1(\F_5)$. First find the fixed row, then the fixed letters in it. Among the last four columns $[1:y]$ goes to $\bigl[1:\frac{y}{1+y}\bigr]$. Thus $y^2=0$ in $\Z/8$, so $y=0$ or $4$. In the first eight columns $x$ goes to $x+1$. The row coordinate is translated in the same way over $\F_5$, with only infinity fixed. Of the six rows only one is fixed, and in it two of the twelve letters are fixed. The fraction is $\frac{1}{6}\cdot\frac{2}{12}=\frac{1}{36}$.
+Let $u(1)$ act on both factors of $\PP^1(\Z/8)\times\PP^1(\F_5)$. The columns $[x:1]$ form an eight-cycle under $x\mapsto x+1$. On $[1:y]$ the map $y\mapsto\frac{y}{1+y}$ interchanges $2,6$ and fixes $0,4$, the roots of $y^2=0\bmod 8$. On the rows, translation fixes $\infty$ and cycles through $\F_5$. A column cycle of length $a$ thus gives two cycles of lengths $a$ and $5a$, since $5\nmid a$. The fixed fraction is $\frac{1}{6}\cdot\frac{2}{12}=\frac{1}{36}$.
 \par\medskip
 \noindent\vbox{\centerline{\input{grid.tex}}\vskip4pt
-\centerline{\small\itshape The two \textcolor{crimson}{fixed letters} lie in the row at infinity. Each dot is one sheet.}}\par\medskip
+\centerline{\small\itshape Each dot is a sheet. The two \textcolor{crimson}{fixed sheets} lie in the row at infinity.}}\par\medskip
 
 \section{Why two, three and seven intervene}
 Suppose $W>3L$, where $L=5\log168$. For each $i$, take the least positive $b_i$ such that
