@@ -13,8 +13,8 @@ Sergiu Alexandru Bîsceanu
 - [Log-convexity of Ulgenes’s pseudogamma function](papers/pseudogamma/paper.pdf)
 - [Matrix convolution in a double groupoid](papers/matrix-convolution/paper.pdf)
 - [Continuous schedules for cubes](papers/continuous-schedules/paper.pdf)
-- [Fourteen covers from Klein’s icosahedron](papers/fourteen-covers/paper.pdf)
 - [Finiteness for two classes of triangular modular covers](papers/triangular-finiteness/paper.pdf)
+- [Fourteen covers from Klein’s icosahedron](papers/fourteen-covers/paper.pdf)
 - [Null sextics and Hitchin’s icosahedron](papers/two-icosahedra/paper.pdf)
 - [The volume of the stable ball in genus two](papers/stable-ball/paper.pdf)
 
