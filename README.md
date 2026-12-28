@@ -1,27 +1,23 @@
 # Miscellaneous mathematics
 
-Sergiu Alexandru Bîsceanu · [@SergiuBisceanu](https://github.com/SergiuBisceanu) · [MathOverflow](https://mathoverflow.net/users/470548/sergiu-alexandru-b%c3%aesceanu)
+Sergiu Alexandru Bîsceanu
 
-| Paper | Result | Source and proof |
-|---|---|---|
-| [Truncation and coherent idempotents](papers/idempotents/paper.pdf) | Adjoining one isolated point can raise the least degree of the map to quasi-idempotents by any positive integer. For the integral family the increase is exactly one. | [Shulman](https://lmcs.episciences.org/2027/pdf#page=23) · [TeX](papers/idempotents/paper.tex) · [Lean HoTT](THEOREMS.md#idempotents) |
-| [Disjoint $m$-pods in the plane](papers/moore-pods/paper.pdf) | Fix a dense sequence in a disk. For $m\ge 3$, the first index by which the sequence meets all $m$ sectors distinguishes disjoint spanning $m$-pods. | [Moore](https://doi.org/10.1073/pnas.14.1.85) · [Kuperberg](https://mathoverflow.net/a/27248) · [TeX](papers/moore-pods/paper.tex) · [Lean](THEOREMS.md#moore-pods) |
-| [Three questions about charge and the vacuum](papers/puthoff/paper.pdf) | The sharp capacity bound in Puthoff’s scalar model changes at $α \tan α=1$. Above it, every minimizing sequence has unbounded diameter at fixed mass and charge. For stationary Kepler ensembles with the hydrogen $1s$ cloud, the largest fourth momentum moment is about $4.765579$. | [Question](https://arxiv.org/abs/1012.5264) · [TeX](papers/puthoff/paper.tex) · [Lean](THEOREMS.md#puthoff) · [Calculations](checks/puthoff) |
-| [A nine-point grid in eight automorphism towers](papers/grid-tower/paper.pdf) | Six cyclic groups first stabilize at step seven and two at step eight. For finite complete $K$ we determine all possible heights of $K\times C_2^2$ at each binary character rank. | [Conjectures](https://oeis.org/A364917) · [TeX](papers/grid-tower/paper.tex) · [Lean](THEOREMS.md#grid-tower) · [GAP](checks/grid-tower/square.g) |
-| [Common extensions of Markov traces](papers/markov-traces/paper.pdf) | Two strictly positive reversible chains can agree after tracing to their common states and still have no common extension. With one nonabsorbing private state on each side and $k$ shared states, the sharp bound is $k^2+1$ connected components. | [Question](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf#page=44) · [TeX](papers/markov-traces/paper.tex) · [Lean](THEOREMS.md#markov-traces) · [Figures](checks/markov-traces/figures.py) |
-| [Five triangles for a seven-point cluster](papers/clusters/paper.pdf) | The same five triangles give two clusters with nine hull vertices between them. A score using no known clusters selects 407 Heronian triangles and recovers at least 36 similarity classes. | [Question](https://arxiv.org/abs/1312.2318) · [TeX](papers/clusters/paper.tex) · [Lean](THEOREMS.md#clusters) · [Search](checks/clusters) |
-| [Two magnetic fields determine a solid torus](papers/magnetic-torus/paper.pdf) | One component on a spherical patch, measured under two independent applied fields, determines a perfectly diamagnetic solid torus. With one field, identical readings allow unbounded surface area at fixed volume and zero hole flux. | [Question](https://mathoverflow.net/q/514674) · [TeX](papers/magnetic-torus/paper.tex) · [Lean](THEOREMS.md#magnetic-torus) · [Experiment](checks/magnetic-torus) |
-| [Rota’s basis conjecture in dimension $p+1$ and characteristic $p$](papers/rota-pairs/paper.pdf) | For every odd prime $p$, each basis can be placed before the next arrives. Two marked vectors of the second basis can go together in a pair of any prescribed perfect matching of the columns. | [TeX](papers/rota-pairs/paper.tex) · [Lean](THEOREMS.md#rota-pairs) · [Calculations](checks/rota-pairs) |
-| [Log-convexity of Ulgenes’s pseudogamma function](papers/pseudogamma/paper.pdf) | The logarithm $L$ is strictly convex to the right of zero and strictly concave to the left. For $x \ne 0$, $0 < xL''(x) < 2$, and $xL''(x)$ tends to $1$ at both ends. | [Figure 3](https://mapletransactions.org/index.php/maple/article/download/16090/17474/58719#page=8) · [TeX](papers/pseudogamma/paper.tex) · [Lean](THEOREMS.md#pseudogamma) |
-| [Matrix convolution in a double groupoid](papers/matrix-convolution/paper.pdf) | One matrix per row computes Brown’s convolution. For linear readout in every larger rectangle, the least dimension is the number of attainable tuples $(w,T,B,L,R)$ of a composite and four boundary paths. | [Question](https://mathoverflow.net/q/86617) · [TeX](papers/matrix-convolution/paper.tex) · [Lean](THEOREMS.md#matrix-convolution-in-a-double-groupoid) · [Calculations](checks/matrix-convolution) |
-| [Continuous schedules for cubes](papers/continuous-schedules/paper.pdf) | A continuous choice of labelled grids exists precisely for numerable covers. For a $2$-Lipschitz square and the two sets $[0,1)$, $(0,1]$, four cuts suffice for any one map. A continuous choice sometimes needs nine, and nine suffice. | [Question](https://mathoverflow.net/q/325716) · [TeX](papers/continuous-schedules/paper.tex) · [Lean](THEOREMS.md#continuous-schedules-for-cubes) · [Calculations](checks/continuous-schedules) |
-| [Fourteen covers from Klein’s icosahedron](papers/fourteen-covers/paper.pdf) | The seventh power gives a congruence sphere of degree $420$. The forty-ninth fails at every level. The paper classifies the spheres for $(2,3,c)$ when $c$ is prime to six and divisible by five and another prime. | [TeX](papers/fourteen-covers/paper.tex) · [Lean](THEOREMS.md#fourteen-covers) · [Calculations](checks/fourteen-covers) |
-| [Finiteness for two classes of triangular modular covers](papers/triangular-finiteness/paper.pdf) | The degree is bounded in fixed genus under primewise order retention or full local product containment. In the first class every map determines its ordered signature except for five maps, each occurring for infinitely many signatures. | [TeX](papers/triangular-finiteness/paper.tex) · [Lean](THEOREMS.md#triangular-finiteness) · [Calculations](checks/triangular-finiteness) |
-| [Null sextics and Hitchin’s icosahedron](papers/two-icosahedra/paper.pdf) | The plane of the cubic is tangent to the Schur quadric precisely when the sextic is null. | [Question](https://arxiv.org/pdf/1504.07998v1#page=8) · [TeX](papers/two-icosahedra/paper.tex) · [Lean](THEOREMS.md#null-sextics-and-hitchins-icosahedron) |
-| [The volume of the stable ball in genus two](papers/stable-ball/paper.pdf) | At area one the sharp infimum is $2\pi^2/3$. Two equal flat tori joined by a thin neck approach it. | [TeX](papers/stable-ball/paper.tex) · [Lean](THEOREMS.md#the-volume-of-the-stable-ball-in-genus-two) |
+- [Truncation and coherent idempotents](papers/idempotents/paper.pdf)
+- [Disjoint *m*-pods in the plane](papers/moore-pods/paper.pdf)
+- [Three questions about charge and the vacuum](papers/puthoff/paper.pdf)
+- [A nine-point grid in eight automorphism towers](papers/grid-tower/paper.pdf)
+- [Common extensions of Markov traces](papers/markov-traces/paper.pdf)
+- [Five triangles for a seven-point cluster](papers/clusters/paper.pdf)
+- [Two magnetic fields determine a solid torus](papers/magnetic-torus/paper.pdf)
+- [Rota’s basis conjecture in dimension *p* + 1 and characteristic *p*](papers/rota-pairs/paper.pdf)
+- [Log-convexity of Ulgenes’s pseudogamma function](papers/pseudogamma/paper.pdf)
+- [Matrix convolution in a double groupoid](papers/matrix-convolution/paper.pdf)
+- [Continuous schedules for cubes](papers/continuous-schedules/paper.pdf)
+- [Fourteen covers from Klein’s icosahedron](papers/fourteen-covers/paper.pdf)
+- [Finiteness for two classes of triangular modular covers](papers/triangular-finiteness/paper.pdf)
+- [Null sextics and Hitchin’s icosahedron](papers/two-icosahedra/paper.pdf)
+- [The volume of the stable ball in genus two](papers/stable-ball/paper.pdf)
 
-The two triangular papers count maps over the ordered three-point line. The first uses order retention at the whole ideal for its counterexamples. The second explains how the conclusion changes under stronger hypotheses.
-
-The [theorem guide](THEOREMS.md) lists the hypotheses of each certificate and the commands for reproducing the proofs and calculations.
+[Proofs and build instructions](THEOREMS.md) · [LaTeX](papers/) · [Calculations](checks/)
 
 The Lean certificates are produced by LLMs.
