@@ -2,6 +2,7 @@
 
 Sergiu Alexandru Bîsceanu
 
+- 2026-12-30 · [From the logarithm to Artin–Schreier](papers/logarithm/paper.pdf)
 - 2026-12-27 · [Truncation and coherent idempotents](papers/idempotents/paper.pdf)
 - 2026-12-27 · [Disjoint *m*-pods in the plane](papers/moore-pods/paper.pdf)
 - 2026-12-24 · [Three questions about charge and the vacuum](papers/puthoff/paper.pdf)

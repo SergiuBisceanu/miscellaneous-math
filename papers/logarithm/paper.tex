@@ -1,0 +1,516 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.83in,paperheight=10.55in,top=.67in,bottom=.72in,footskip=26pt,left=.8in,right=.76in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\DM}{D_{\mathrm{mot}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\arc}{\mathrm{arc}}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\AS}{\mathrm{AS}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{From the logarithm to Artin--Schreier}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\linespread{1.02}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\begin{abstract}
+The logarithm and Artin--Schreier sequences are the generic and
+special fibres of one exact sequence over $\Z_p[\mu_{p^\infty}]$. Its character
+gives a relative Fourier transform. Two sections of the kernel suffice
+for inversion.
+\end{abstract}
+\maketitle
+
+\section{Two lifts of zero}
+In Example~8.5(iii) of \emph{Shtukas over $\operatorname{Spec}(\Z)$},
+Scholze deduces from Corollary~8.4 that there is a Fourier transform
+interpolating between the Fourier--Deligne transform and Ramero's. He writes,
+``I do not know how to write this down directly'' \cite[p.~59]{J}.
+He suggests that one should degenerate the logarithm sequence to the
+Artin--Schreier sequence. We do this below.
+
+Consider first the fibre over zero. Let $p$ be a prime and $\zeta_p$ a
+primitive $p$th root of unity. The zeros $1,\zeta_p$ of the logarithm
+have the same reduction. Take their difference $\lambda=\zeta_p-1$
+as the scale on both sides of the logarithm sequence. Putting
+$z=1+\lambda X$, we obtain
+\begin{equation}\label{log}
+ L_\lambda(X)=-\frac{\log(1+\lambda X)}{\lambda}
+    =\sum_{n\ge1}\frac{(-1)^n\lambda^{n-1}}n X^n,
+ \qquad |\lambda X|<1.
+\end{equation}
+The series on the right is integral and reduces to $X^p-X$. The points
+we began with now have coordinates $0,1$. What becomes of the other
+zeros? The $p$th roots of unity reduce in this coordinate to the elements
+of $\F_p$. All roots of higher order leave every bounded part of the
+$X$-line as $|p|$ tends to zero. For Fourier inversion we shall need
+only $0$ and $1$.
+
+We work with Berkovich motives \cite{B}. Put
+\[
+ R=\widehat{\Z_p[\mu_{p^\infty}]},\qquad
+ S=\mathop{\rm colim}_{0<r<1}\M_{\arc}(R,r^{v_p(-)}),\qquad A=\A^1_S .
+\]
+Thus $|p|<1$ throughout. Write $\eta=\{|p|>0\}$ and $s=\{|p|=0\}$
+in $S$. We use the same convention for $\M(\Z_p)$ below.
+Choose compatible geometric roots $\ee=(1,\zeta_p,\zeta_{p^2},\ldots)$.
+Independently choose compatible primitive roots $\omega_{p^n}$ in
+$\Lambda=\Z[1/p,\mu_{p^\infty}]$ and let
+\[
+  \psi:\Q_p/\Z_p\longrightarrow\Lambda^\times,\qquad
+       a/p^n\longmapsto\omega_{p^n}^{\,a}\quad(a\in\Z).
+\]
+For a torsor with character $\psi$, our convention for the frame at a
+lift $t$ is $e_{t+h}=\psi(h)e_t$. On $A_\eta$ let $\LL_{\log}$
+be the line associated to $z\mapsto\log z$ on $|z-1|<1$, with
+$\zeta_{p^n}\mapsto\omega_{p^n}$. On $A_s$ let $\LL_{\AS}$ be that
+associated to $X\mapsto X^p-X$, with $1\mapsto\omega_p$ on $\F_p$.
+We write $[a]$ for multiplication by $a$.
+
+\principalresult
+\begin{theorem}\label{main}
+There is a rigidified additive invertible object $\LL_\ee$ in $\DM(A,\Lambda)$
+with restrictions
+\[
+  \LL_\ee|_{A_\eta}\simeq[-\lambda]^*\LL_{\log},
+  \qquad
+  \LL_\ee|_{A_s}\simeq\LL_{\AS}.
+\]
+For $m(x,y)=xy$ the unshifted functor
+\[
+  \FT_\ee(M)=\pr_{2!}(\pr_1^*M\otimes m^*\LL_\ee)
+\]
+on $\DM(A,\Lambda)$ is an equivalence with $\FT_\ee^2(M)\simeq[-1]^*M(-1)[-2]$.
+Both the transform and the inversion isomorphism commute with
+base change on $S$.
+\end{theorem}
+
+On $\eta$ the Fourier variable for Ramero's transform is
+$-\lambda y$. On $s$ we obtain the kernel of the Fourier--Deligne
+transform \cite[\S1.2]{L}. The degree $p$ deformation is due to Sekiguchi, Oort and Suwa \cite{OSS}.
+Ramero compares the Kummer and logarithm sheaves on a disc
+\cite[\S\S6.1, 9.3 and (9.4.1)]{R}. We use the disc $|py|<1$. Its radius tends to infinity as $|p|$
+tends to zero, so a single cover of degree $p$ suffices near the whole
+special fibre.
+
+\newpage
+\section{The domain of the logarithm}
+Give $G=\{X\in A:|\lambda X|<1\}$ the law
+\[
+  X\oplus Y=X+Y+\lambda XY.
+\]
+Then $1+\lambda(X\oplus Y)=(1+\lambda X)(1+\lambda Y)$ and the inverse of
+$X$ is $-X/(1+\lambda X)$. In characteristic $p$ we have $G_s=A_s$.
+
+\begin{lemma}\label{extension}
+The series \eqref{log} gives an exact sequence of abelian arc-sheaves
+\[
+  0\longrightarrow K\longrightarrow G
+    \xrightarrow{\,L_\lambda\,} A\longrightarrow 0 .
+\]
+Over $\eta$ this is the logarithm sequence in the coordinates
+$z=1+\lambda X$, $w=-\lambda L_\lambda(X)$. Over $s$ it is the
+Artin--Schreier sequence with map $X\mapsto X^p-X$.
+\end{lemma}
+
+\begin{proof}
+Normalize $v_\lambda(\lambda)=1$. By $(1+\lambda)^p=1$,
+\[
+ \lambda^{p-1}
+  =-p\left(1+\sum_{i=2}^{p-1}\frac1p\binom pi\lambda^{i-1}\right).
+\]
+In particular $v_\lambda(p)=p-1$ and $p/\lambda^{p-1}\equiv-1\bmod\lambda$.
+For $n\ge1$ put $j=(p-1)v_p(n)$. The coefficient of $X^n$ has order
+$n-1-j$. This is nonnegative, as for $k=v_p(n)$ we have
+\[
+  n\ge p^k\ge 1+k(p-1).
+\]
+Equality throughout holds just for $n=1,p$. These terms give $-X+X^p$
+on $s$, also for $p=2$. For the corresponding calculation on the quotients of principal units
+see Gross \cite[p.~502]{G}.
+
+For convergence on a uniform Banach test take $\|X\|\le C$, $C\ge1$,
+and $\|\lambda X\|\le r<1$ with $r>0$. After cancelling powers of
+$\lambda$, the $n$th term has norm at most
+\[
+  C^{1+j}r^{n-1-j}=(C/r)^{1+j}r^n .
+\]
+Since $p^{v_p(n)}\le n$, the factor before $r^n$ grows at most
+polynomially. We may check additivity in residue fields on the strictly
+totally disconnected tests of \cite[Corollary~3.12 and Theorem~3.13]{B}.
+In characteristic $p$ it is clear. In characteristic zero one has
+$\log z=\lim_{m\to\infty}(z^{p^m}-1)/p^m$ on principal units. Indeed,
+the coefficient of $(z-1)^n$ in the quotient is
+$\binom{p^m-1}{n-1}/n$ for $n\ge1$. It tends to $(-1)^{n-1}/n$
+and has norm at most $|1/n|$. The same majorant thus applies.
+As $(z')^{p^m}\to1$, the product formula for the logarithm follows by
+writing $(zz')^{p^m}-1=(z^{p^m}-1)(z')^{p^m}+(z')^{p^m}-1$.
+
+To lift $y$ near the special fibre take $U=\{y\in A:|py|<1\}$. On $U$ use the equation
+\begin{equation}\label{first}
+  P(X)=E(y),\qquad
+  P(X)=\frac{(1+\lambda X)^p-1}{\lambda^p},\quad
+  E(y)=\frac{\exp(-p\lambda y)-1}{\lambda^p}.
+\end{equation}
+Both quotients are integral power series. In fact
+\[
+  P(X)=\prod_{i=0}^{p-1}(X-b_i),\quad
+  b_i=\sum_{j=0}^{i-1}\zeta_p^j,\qquad
+  E(y)=\frac p{\lambda^{p-1}}\,y
+  \sum_{n\ge0}\frac{(-1)^{n+1}\lambda^n}{(n+1)!}(py)^n.
+\]
+As $v_\lambda((n+1)!)=n+1-s_p(n+1)\le n$, where $s_p$ is the base $p$
+digit sum, $E$ converges on $U$. Its first coefficient is $-p/\lambda^{p-1}$
+and all subsequent coefficients are divisible by $p$. Hence $E_s(y)=y$.
+Since $b_i$ reduces to $i$, equation \eqref{first} there is $X^p-X=y$.
+
+\newpage
+On $U_\eta$, equation \eqref{first} reads $z^p=\exp(-p\lambda y)$.
+The exponent has norm $<|\lambda|$, the radius of the exponential.
+For $|a|<|\lambda|$ one can see directly from the preceding limit that
+$\log(\exp a)=a$. Indeed $\exp(a)^{p^m}=\exp(p^ma)$ by the Cauchy
+product, and
+\[
+  \left|\frac{\exp(p^ma)-1}{p^m}-a\right|
+       \le |p|^m |a|^2/|\lambda|
+\]
+by the factorial estimate. Now $z$ reduces to $1$ in the residue field
+of the valuation, so every root belongs to $G$. Taking logarithms gives
+$L_\lambda(X)=y$. The polynomial is monic with derivative
+$(p/\lambda^{p-1})(1+\lambda X)^{p-1}$, a unit along the cover.
+
+The remaining points lie in the opens $U_n=\{y\in A_\eta:|p^ny|<1\}$
+for $n\ge2$. There we use the finite \'etale covers
+\begin{equation}\label{higher}
+               z^{p^n}=\exp(-p^n\lambda y).
+\end{equation}
+Again $|z-1|<1$ and $p^n\log z=-p^n\lambda y$. These covers suffice on the arc-site.
+A compact test admits a finite refinement by closed domains inside the
+indicated opens. On each, adjoining a root of a monic polynomial and
+taking the uniform completion gives an arc-cover since every spectral
+point lifts to a completed algebraic closure. This proves surjectivity.
+\end{proof}
+
+\section{The kernel across the special fibre}
+Write $H=\Q_p/\Z_p$ with the discrete topology. As a sheaf of sets over $S$
+the kernel is
+\begin{equation}\label{kernel}
+ K=\coprod_{h\in H[p]} S\ \amalg\
+           \coprod_{h\in H\setminus H[p]}\eta .
+\end{equation}
+The group law adds labels in $H$. The section labelled $i/p$ is $b_i$ for $0\le i<p$.
+On $\eta$, the section labelled $a/p^m$ is
+$(\zeta_{p^m}^a-1)/\lambda$.
+To see this, note that
+\begin{equation}\label{estimate}
+ |z^p-1|\le \max\{|p|\,|z-1|,|z-1|^p\}.
+\end{equation}
+Hence for $|z-1|<1$ the successive $p$th powers tend to $1$.
+On $|X|\le r<1$ the series $L_\lambda(X)+X$ is $r$-Lipschitz by
+integrality. Thus $\log z$ is injective on $|z-1|<|\lambda|$, and its
+kernel on the full disc of principal units is precisely $\mu_{p^\infty}$.
+
+To verify \eqref{kernel} on families, consider the open
+$|p|\,|X|^p<1$ in $G$. It contains $G_s$. On its
+intersection with $K$ only the $b_i$ occur. Indeed, on the generic part
+of this open, \eqref{estimate} gives
+\[
+ |z^p-1|\le\max\{|p|\,|\lambda X|,|\lambda|\,|p|\,|X|^p\}
+                 <|\lambda|.
+\]
+Thus $\log z=0$ implies $z^p=1$. In particular the other roots satisfy
+$|X|\ge |p|^{-1/p}$. On this open in $K$ we have $P(X)=0$, and
+$b_j-b_i=\zeta_p^i b_{j-i}$ is a unit for $0\le i<j<p$. Now fix a section of $K_\eta$ over a compact test. There $|\lambda|$ is
+bounded away from zero and $|z-1|\le r<1$ for some $r$. By
+\eqref{estimate} the successive $p$th powers of $z$ tend uniformly
+to $1$, so $z^{p^m}=1$ for some $m$ on the whole test.
+Again the polynomial splits with pairwise invertible root differences.
+In either case its factors give a clopen partition of the test.
+This proves \eqref{kernel} for families.
+
+\section{The character}
+Push out the extension of Lemma~\ref{extension} by $K\hookrightarrow H$
+and form the associated $\Lambda$-line by $\psi$. The lift $X=0$ gives the rigidification at zero. Addition of lifts gives
+\[
+ (+)^*\LL_\ee\simeq\pr_1^*\LL_\ee\otimes\pr_2^*\LL_\ee .
+\]
+Indeed $e_{X\oplus Y}\mapsto e_X\otimes e_Y$ respects a change of
+either lift. Associativity and symmetry follow from those of $\oplus$.
+
+Equivalently, use the $p$ lifts
+in \eqref{first} on $U$ and the $p^n$ lifts in \eqref{higher} on $U_n$.
+On a common domain each earlier lift is a later lift, since
+$\exp(w)^p=\exp(pw)$. The label $a/p^n$ becomes $pa/p^{n+1}$.
+The frame relations agree since $\omega_{p^{n+1}}^p=\omega_{p^n}$.
+After choosing a lift at the earlier level, both lines are free on
+its frame. The resulting comparison is independent of the lift and
+the inclusions compose on triple overlaps.
+
+\newpage
+More precisely, form the line first in finitary arc-sheaves.
+If $P_H\to A$ is the pushed-out torsor, use
+\[
+  \Lambda[P_H]\otimes^{\mathbf L}_{\Lambda[H]}\Lambda_\psi .
+\]
+The map $*\to */H$ is finitary by the bar construction and cancellation
+for finitary maps \cite[Lemma~4.23]{B}. Hence so is its pullback $P_H\to A$.
+The free sheaf and the displayed tensor product are finitary by
+\cite[Propositions~4.13 and~4.24]{B}. Locally for the covers above this
+is a free line. Apply symmetric monoidal ball localization and invert the
+Tate twist \cite[\S\S5, 9]{B}. The inverse character supplies the tensor
+inverse. Lemma~\ref{extension} gives both claimed restrictions.
+
+For example, when $p=2$ we have $\lambda=-2$. The first cover is
+\[
+  X^2-X=\frac{\exp(4y)-1}{4},\qquad |2y|<1 .
+\]
+Its involution $X\mapsto 1-X$ exchanges the two lifts of zero.
+In the multiplicative coordinate $1-2X$ it acts by $-1$, and in
+characteristic two it acts by translation by $1$.
+
+\section{Vanishing by translation}
+Let $\pi:A\to S$ and $q:G\to S$ be the projections. The functor $q^*$
+on motives is fully faithful. In fact $G$ is open in $A$, and the map
+\[
+  \BB^1\times G\longrightarrow G,\qquad (t,X)\longmapsto tX,
+       \qquad |t|\le1,
+\]
+contracts $G$ to the zero section. By ball invariance its free motive
+$q_\sharp\one$ is $\one$. The projection formula gives
+$q_\sharp q^*N\simeq N$ by the counit
+\cite[Proposition~5.12 and Theorem~5.14]{B}. This adjunction passes to
+Tate stabilization since $q_\sharp$ commutes with tensoring by the pullback
+of the Tate object.
+
+\begin{lemma}\label{vanish}
+We have $\pi_!\LL_\ee=0$.
+\end{lemma}
+
+\begin{proof}
+Put $N=\pi_!\LL_\ee$. The sections $0$ and $1$ give the same translation
+of $A$ and different trivializations of the character. To compare them,
+translate $y$ by $L_\lambda(X)$ over $G$. Base change, additivity and
+the projection formula give
+\[
+ q^*N \xrightarrow{\ \sim\ } q^*N\otimes L_\lambda^*\LL_\ee
+       \xrightarrow{\ \sim\ }q^*N.
+\]
+Use the tautological lift $X$ for the second arrow, sending its frame
+to $1$. The first arrow restricts to the identity at both $0$ and $1$
+under the rigidification. The second restricts to the identity at $0$
+and to multiplication by $\omega_p^{-1}$ at $1$, since $b_1=1$.
+By fullness the composite comes from $S$, so its two restrictions agree.
+Now $1-\omega_p^{-1}$ is a unit in $\Lambda$ since
+$\prod_{i=1}^{p-1}(1-\omega_p^i)=p$.
+\end{proof}
+
+\section{The square}
+Write $(x,y,z)$ for the coordinates on $A^3$ over $S$. By base change
+and the projection formula the kernel of the square is
+\[
+  \pr_{13!}\bigl((xy)^*\LL_\ee\otimes(yz)^*\LL_\ee\bigr)
+       \simeq\pr_{13!}\bigl(((x+z)y)^*\LL_\ee\bigr).
+\]
+On $x+z\ne0$, the substitution $y\mapsto(x+z)y$ identifies it with
+the pullback of $\pi_!\LL_\ee$, hence with zero. On $z=-x$ it is the
+pullback of $\pi_!\one=\one(-1)[-2]$ by excision at infinity on
+$\mathbb P^1$ \cite[proof of Proposition~9.3]{B}. For $i(x)=(x,-x)$ and the complementary open immersion $j$,
+the excision triangle $j_!j^*\to\mathrm{id}\to i_*i^*$
+\cite[Proposition~4.25 and \S9]{B} therefore identifies the kernel
+with $i_*\one(-1)[-2]$. Applying the kernel gives
+\[
+  \FT_\ee^2\simeq[-1]^*(-)(-1)[-2].
+\]
+Since $\FT_\ee$ commutes with $[-1]^*$ by substitution,
+$[-1]^*\FT_\ee(-)(1)[2]$ is a quasi-inverse. The construction commutes
+with base change on $S$. This proves Theorem~\ref{main}.\unskip\nobreak\hfill\(\blacksquare\)
+
+\newpage
+\section{The Breuil--Kisin coordinate}
+We keep the coefficient roots fixed. Replace $\ee$ by $\ee'=\ee^a$
+for $a\in\Z_p^\times$. Write $i\in\{1,\ldots,p-1\}$ for its residue
+representative, $u_a=b_i$, $\lambda'=\zeta_p^a-1=u_a\lambda$ and
+$c_a=a/u_a$.
+\begin{proposition}\label{change}
+There are compatible isomorphisms
+$[c_a]^*\LL_{\ee'}\simeq\LL_\ee$.
+The character descends over $\M(\Z_p)$ to the arc-locally free line
+with coordinate change $y'=c_a y$.
+\end{proposition}
+
+\begin{proof}
+The change of lift is
+\[
+  T_a(X)=u_a^{-1}\sum_{n\ge1}\binom an\lambda^{n-1}X^n .
+\]
+In characteristic zero, $1+\lambda'T_a(X)=(1+\lambda X)^a$.
+It follows that $L_{\lambda'}T_a=c_a L_\lambda$ and that $T_a$
+preserves the labels in \eqref{kernel}. Over $s$ both $T_a$ and multiplication
+by $c_a$ are the identity. Composition of powers gives the cocycle and
+the inverse. The series converges locally uniformly, also for varying $a$,
+since the binomial coefficients are continuous and integral.
+
+On every closed norm range the cyclotomic map is an arc-cover since
+every spectral point lifts over a completed algebraic closure. We check descent on the ramified fibre product. Take two towers on
+a strictly totally disconnected test $B$. Pass to the arc-cover by the
+bounded product of its residue fields \cite[Example~3.6]{B}. In each
+factor some $a$ carries the first tower to the second. The choices give
+a section of the profinite group $\Z_p^\times$ on the product, by
+partitioning the factors modulo each $p^n$. A continuous $\Z_p$-valued
+coefficient defines a ring section by uniform approximation by locally
+constant functions, since $\|p\|<1$. The resulting maps agree
+on overlaps. Indeed $a$ is unique at each characteristic-zero point,
+and at every characteristic-$p$ point the maps are the identity.
+Uniformity gives equality of the functions. The same argument gives the cocycle on triple overlaps. The extension with labelled kernel therefore descends in arc-sheaves,
+and so does its character.
+\end{proof}
+
+To read the transition intrinsically put $I=\ker\theta$ in $A_{\inf}$
+of the cyclotomic perfectoid ring. The generator of \cite[Example~3.16]{BMS}
+gives
+\[
+ \xi_\ee=\sum_{i=0}^{p-1}[\ee^{1/p}]^i,\qquad
+ \overline{[\ee]-1}=\lambda\bar\xi_\ee\quad\text{in }I/I^2.
+\]
+For $a=m+p^nb$ with $m\in\Z$, $b\in\Z_p$, we have
+$\overline{[\ee^a]-1}=m\overline{[\ee]-1}+p^n\overline{[\ee^b]-1}$.
+Since $I/I^2$ is $p$-adically separated, letting $n$ tend to infinity gives
+$\overline{[\ee^a]-1}=a\overline{[\ee]-1}$.
+Hence $u_a\lambda\bar\xi_{\ee'}=a\lambda\bar\xi_\ee$.
+Cancelling $\lambda$ over $R$ before specialization gives
+$\bar\xi_{\ee'}=c_a\bar\xi_\ee$.
+Thus $y\bar\xi_\ee^\vee=y'\bar\xi_{\ee'}^\vee$.
+These equalities for constant $a$ also hold for varying $a$ by checking
+the coordinates in residue fields. This is the transition of $\A^1\{-1\}$ in \cite[Corollary~8.4]{J},
+with the coefficient $\Z_p(1)$ trivialized by the $\omega_{p^n}$.
+Over $s$ the generator $\xi_\ee$ becomes $p$, independently of $\ee$.
+
+
+It remains to account for the choice in the coefficients. Write
+$\omega=(\omega_{p^n})_n$ and restore it in the notation for the
+character. For $b\in\Z_p^\times$ the endomorphism
+\[
+  X\longmapsto\sum_{n\ge1}\binom bn\lambda^{n-1} X^n
+\]
+of $G$ lies over $[b]$ on $A$ and acts by $h\mapsto bh$ on $K$.
+Indeed, on $\eta$ it raises $1+\lambda X$ to the power $b$, and
+on $s$ it is multiplication by $\bar b$. Comparing frames gives
+\[
+ [b]^*\LL_{\ee,\omega}\simeq\LL_{\ee,\omega^b}.
+\]
+Thus under $(\ee,\omega)\mapsto(\ee^a,\omega^b)$ the dual coordinate
+changes by $y'=c_a y/b$. Equivalently, the tensor
+$y\bar\xi_\ee^\vee\otimes\omega$ is independent of both choices.
+We recover both twists of \cite[Corollary~8.4]{J} from the kernel itself.
+
+\newpage
+\section{The dual line and Whittaker averaging}
+Put $S_0=\M(\Z_p)$, $A_0=\A^1_{S_0}$ and let $B$ be the line of
+Proposition~\ref{change}. With $\omega$ fixed, write $\LL$ for the
+descended character on $B$.
+\begin{corollary}\label{descended}
+Over $S_0$ the pairing $m:A_0\times_{S_0}B\to B$, $(x,y)\mapsto xy$,
+gives an equivalence
+\[
+ \DM(A_0,\Lambda)\xrightarrow{\ \sim\ }\DM(B,\Lambda),\qquad
+ M\longmapsto\pr_{2!}(\pr_1^*M\otimes m^*\LL),
+\]
+compatible with arbitrary base change.
+\end{corollary}
+\begin{proof}
+The projection $\pr_2$ is an ordinary affine line. On each term of
+the \v Cech nerve of $S\to S_0$, the first tower identifies the functor
+with that of Theorem~\ref{main}. By base change we have an equivalence
+of diagrams. Take limits. Here arc-descent passes to Tate stabilization
+since $\underline{\mathrm{Hom}}(\Z(1),-)$ is shifted reduced
+$\mathbb P^1$-cohomology and commutes with pullback by proper base
+change \cite[Theorems~4.20, 5.14 and \S9]{B}.
+\end{proof}
+
+This answers Example~8.5(iii) without appealing to Cartier duality.
+Comparison with a prescribed normalization of the Cartier pairing
+is a further question.
+
+Consider a finite-dimensional analogue of \cite[Remark~8.6]{J}. Let
+$N$ be the upper unitriangular group of size $n$ over $T\to S$ and
+$d=\binom n2$. For $r\in\A^{n-1}(T)$ put
+\[
+ \ell_r(u)=\sum_{i=1}^{n-1}r_i u_{i,i+1},\qquad
+ \chi_r=\ell_r^*\LL_\ee,\qquad e_r=\chi_r(d)[2d].
+\]
+The first superdiagonal adds, so $\chi_r$ is multiplicative.
+We use the usual normalization of Whittaker averaging \cite[p.~3]{BD}.
+For $r,t$ write $Z=\{r=t\}\subset T$ and \mbox{$i:N_Z\hookrightarrow N$}.
+For convolution with compact supports we have
+\begin{equation}\label{whit}
+                    e_r*e_t\simeq i_* e_{r|_Z}.
+\end{equation}
+Indeed, write the two factors of $g$ as $u,u^{-1}g$. Before the twists
+and shifts the integrand is $\chi_t(g)\otimes\chi_{r-t}(u)$. Wherever
+$r_j-t_j$ is invertible, integration in $u_{j,j+1}$ gives zero by
+Lemma~\ref{vanish}. On $Z$ the integral in $u$ contributes
+$\one(-d)[-2d]$, since $N$ is an affine space. Excision gives \eqref{whit}.
+
+For instance, take $n=3$, $T=S$, $r=(1,1)$ and $t=(1+p,1)$. Both
+characters are nondegenerate. Their averaging idempotents are orthogonal
+on $\eta$ and coincide on $s$. Over $S$ their convolution is precisely
+the common idempotent on $s$ extended by zero. This calculation concerns
+the simple root coordinates alone. Passing to the higher Witt and de Rham
+quotients on the Grassmannians of Remark~8.6 requires further input.
+
+\begin{thebibliography}{BMS}
+\bibitem[BD]{BD} R.~Bezrukavnikov and T.~Deshpande,
+\href{https://arxiv.org/abs/2310.14834}{Vanishing sheaves and the geometric Whittaker model},
+preprint, arXiv:2310.14834v2 (2024).
+\bibitem[BMS]{BMS} B.~Bhatt, M.~Morrow and P.~Scholze,
+\href{https://people.mpim-bonn.mpg.de/scholze/integralpadicHodge.pdf}{Integral $p$-adic Hodge theory},
+Publ. Math. IH\'ES \textbf{128} (2018), 219--397.
+\bibitem[G]{G} B.~H.~Gross,
+\href{https://www.math.purdue.edu/~tongliu/seminar/Mlift/Gross.pdf}{A tameness criterion for Galois representations associated to modular forms (mod $p$)},
+Duke Math. J. \textbf{61} (1990), 445--517.
+\bibitem[L]{L} G.~Laumon,
+\href{https://doi.org/10.1007/BF02698937}{Transformation de Fourier, constantes d'\'equations fonctionnelles et conjecture de Weil},
+Publ. Math. IH\'ES \textbf{65} (1987), 131--210.
+\bibitem[R]{R} L.~Ramero,
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/2511/1/preprint_1996_101.pdf}{On a class of \'etale analytic sheaves}, revised and expanded version, MPI 96-101 (1996).
+\bibitem[B]{B} P.~Scholze,
+\href{https://people.mpim-bonn.mpg.de/scholze/BerkovichMotives.pdf}{Berkovich motives},
+J. Amer. Math. Soc. \textbf{39} (2026), 697--764.
+\bibitem[J]{J} P.~Scholze,
+\href{https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf}{Shtukas over $\operatorname{Spec}(\Z)$: Ein Jugendtraum},
+MPIM lecture notes, December 2026, pp.~56--59.
+\bibitem[OSS]{OSS} T.~Sekiguchi, F.~Oort and N.~Suwa,
+\href{https://doi.org/10.24033/asens.1586}{On the deformation of Artin--Schreier to Kummer},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{22} (1989), 345--375.
+\end{thebibliography}
+\end{document}

@@ -7,7 +7,7 @@ SPIN = papers/two-icosahedra
 FIGS = $(SPIN)/figures
 PAPERS = $(patsubst %/paper.tex,%/paper.pdf,$(wildcard papers/*/paper.tex))
 
-.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower check-puthoff replay-puthoff replay-moore-pods replay-idempotents
+.PHONY: all papers check checks figures proofs audit check-mixed check-schedules replay-schedules check-matrix replay-matrix replay-pseudogamma replay-rota check-rota replay-torus check-torus replay-clusters check-clusters replay-traces check-traces replay-grid-tower check-grid-tower check-puthoff replay-puthoff replay-moore-pods replay-idempotents replay-interpolation
 all: papers proofs
 papers: $(PAPERS)
 
@@ -42,6 +42,10 @@ checks: check-puthoff check-traces check-clusters check-matrix check-schedules c
 papers/puthoff/paper.pdf: $(wildcard papers/puthoff/*.tex papers/puthoff/figures/*.pdf)
 
 LEAN2 ?= $(CURDIR)/Idempotents/toolchain/lean2/bin/lean
+
+replay-interpolation:
+	lake build Interpolation
+	lake env lean -DwarningAsError=true checks/interpolation/Audit.lean
 
 replay-idempotents:
 	LEAN="$(LEAN2)" sh Idempotents/verify.sh
@@ -152,3 +156,4 @@ audit: proofs
 	lake env lean -DwarningAsError=true checks/pseudogamma/Statements.lean
 	lake env lean -DwarningAsError=true $(TORUS)/Audit.lean
 	lake env lean -DwarningAsError=true checks/clusters/Audit.lean
+	lake env lean -DwarningAsError=true checks/interpolation/Audit.lean

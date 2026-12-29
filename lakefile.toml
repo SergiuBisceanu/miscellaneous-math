@@ -1,6 +1,6 @@
 name = "miscellaneousMath"
 version = "0.1.0"
-defaultTargets = ["StableBall", "TwoIcosahedra", "FourteenCovers", "TriangularFiniteness", "Schedules", "MatrixConvolution", "Pseudo", "RotaPairs", "MagneticTorus", "Clusters", "MarkovTraces", "GridTower", "Puthoff", "MoorePods"]
+defaultTargets = ["StableBall", "TwoIcosahedra", "FourteenCovers", "TriangularFiniteness", "Schedules", "MatrixConvolution", "Pseudo", "RotaPairs", "MagneticTorus", "Clusters", "MarkovTraces", "GridTower", "Puthoff", "MoorePods", "Interpolation"]
 
 [[require]]
 name = "mathlib"
@@ -55,4 +55,8 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "MoorePods"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Interpolation"
 leanOptions = { warningAsError = true }

@@ -20,6 +20,29 @@ For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` 
 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
+<a id="logarithm"></a>
+## From the logarithm to Artin–Schreier
+
+[Paper](papers/logarithm/paper.pdf) · [TeX](papers/logarithm/paper.tex) · [Library](Interpolation.lean) · [Axiom audit](checks/interpolation/Audit.lean)
+
+In [Example 8.5(iii), p. 59](https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf#page=59), Scholze suggests that a direct construction of the Fourier transform should come from degenerating the logarithm sequence to the Artin–Schreier sequence. Put $\lambda=\zeta_p-1$. The points $0,1$ of the kernel of $-\log(1+\lambda X)/\lambda$ stay distinct in characteristic $p$. Their frames differ by a primitive $p$th root of unity in the coefficients. Translation by the family of lifts forces the compactly supported integral of the character to vanish.
+
+**Start with [Exact.lean](Interpolation/Exact.lean).** Under the stated ring and field hypotheses, `Exact.generic` and `Exact.special` each prove the group law, kernel description and surjectivity on geometric points. Neither assumes identities for the logarithm or exponential. For inversion, [Fourier.lean](Interpolation/Fourier.lean) makes the geometric inputs explicit.
+
+Run `make replay-interpolation` to build the 17 modules, print the main hypotheses and audit the axiom dependencies. In the code, `t` or `l` denotes $\lambda$.
+
+| Passage | Checked in Lean |
+|---|---|
+| §§1–2, equation (1) | [Coefficients](Interpolation/Coefficients.lean) constructs the integral coefficients, proves the exact divisibility law in mixed characteristic and reduces the entire power series to $X^p-X$. [Estimates](Interpolation/Estimates.lean) proves absolute convergence in a complete normed commutative ring for a map taking the integral ring into the unit ball. |
+| §2, equation (2) | [Kummer](Interpolation/Kummer.lean) proves the factorization, derivative, group law after base change and cyclic torsor description on domain-valued points. [Exponential](Interpolation/Exponential.lean) proves convergence and reduction of the divided exponential. [Chart](Interpolation/Chart.lean) identifies both equations as identities of convergent sums. |
+| §§2–3, analytic identities | [Binomial](Interpolation/Binomial.lean), [Product](Interpolation/Product.lean) and [Logarithm](Interpolation/Logarithm.lean) prove the product law by passing to the limit in the binomial expansion. [SmallBall](Interpolation/SmallBall.lean) proves injectivity by strict contraction of the nonlinear terms. [Inverse](Interpolation/Inverse.lean) proves $\log(\exp a)=a$ on the small ball. |
+| §§2–3, lifts and kernel | [Fibres](Interpolation/Fibres.lean) identifies the two series and reduces lifting to the analytic identities. [Kernel](Interpolation/Kernel.lean) proves a uniform contraction estimate for $p$th powers. [Exact](Interpolation/Exact.lean) supplies the analytic identities, proves exactness on geometric points and excludes the higher roots on the open meeting the special fibre. |
+| §§4, 7, character lines | [Tower](Interpolation/Tower.lean) constructs the modules of equivariant functions for compatible equations in a commutative group. Restriction is an isomorphism whenever an earlier lift exists, and the maps satisfy the cocycle identity. [Change](Interpolation/Change.lean) proves functoriality under homomorphisms of the equations, including the character formula for integer powers. |
+| §§5–6, inversion | [Fourier](Interpolation/Fourier.lean) works in ordinary categories. From a contraction and the projection formula it deduces fullness. Given the translation comparisons, the two sections force vanishing. Given the kernel calculus and an additive character, it computes the square as a natural isomorphism and deduces equivalence when the Thom object is invertible. See `Calculus.inversionOfTranslation` and `Calculus.cyclotomicEquivalence` in `Interpolation.Fourier`. |
+| §8, equation (6) | [Whittaker](Interpolation/Whittaker.lean) proves the formula for the first superdiagonal of a product, the splitting of the phase on a convolution fibre and the equality locus over any commutative ring. For the two parameters in the example this locus is exactly $p=0$. |
+
+**Scope.** The Lean certificate covers part of the paper. The passage from points to arc-sheaves, construction of the motivic line and verification of the categorical hypotheses in Berkovich motives are on paper. So are cyclotomic descent, the Breuil–Kisin coordinate, Corollary 5 and the integration and excision in (6). The coordinate calculation identifies both changes of basis in Corollary 8.4 of Scholze's notes. Comparison with a separately normalized Cartier pairing and the Grassmannian constructions in Remark 8.6 lie outside the result.
+
 <a id="idempotents"></a>
 ## Truncation and coherent idempotents
 
