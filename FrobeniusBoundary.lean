@@ -8,3 +8,4 @@ import FrobeniusBoundary.SimplePole
 import FrobeniusBoundary.Digits
 import FrobeniusBoundary.Localization
 import FrobeniusBoundary.Vacuum
+import FrobeniusBoundary.Lattice

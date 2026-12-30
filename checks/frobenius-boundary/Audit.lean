@@ -58,6 +58,9 @@ import Lean.Util.CollectAxioms
 #check FrobeniusBoundary.Vacuum.kronecker
 #check FrobeniusBoundary.Vacuum.graded
 #check FrobeniusBoundary.Vacuum.compose
+#check FrobeniusBoundary.Lattice.preimageQuotient
+#check FrobeniusBoundary.Lattice.reduction
+#check FrobeniusBoundary.Lattice.coordinates
 
 open Lean Elab Command
 
