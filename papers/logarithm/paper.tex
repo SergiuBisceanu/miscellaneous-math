@@ -1,5 +1,5 @@
 \documentclass[11pt,reqno]{amsart}
-\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox}
 \usepackage[unicode,pdfusetitle]{hyperref}
 \urlstyle{same}
 \makeatletter
@@ -8,7 +8,7 @@
 \patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
 \makeatother
 \input{../folio-style.tex}
-\geometry{paperwidth=7.83in,paperheight=10.55in,top=.67in,bottom=.72in,footskip=26pt,left=.8in,right=.76in}
+\geometry{paperwidth=7.97in,paperheight=10.78in,top=.69in,bottom=.72in,footskip=25pt,left=.8in,right=.77in}
 \definecolor{crimson}{HTML}{991F37}
 \hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
 \renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
@@ -66,36 +66,35 @@
 
 \begin{abstract}
 The divided logarithm interpolates between the Fourier kernels of
-Deligne and Ramero. Its torsor extends from simple poles to arbitrary
-principal parts. For split reductive groups
-over $\Z_p$ we give a proof of rational Whittaker--Satake for any
-finite set of legs. The proof recovers the individual
-multiplicities across the diagonals by their highest weight lines.
+Deligne and Ramero. The resulting character on simple poles extends
+to arbitrary principal parts. For split reductive groups over $\Z_p$ we
+propose a rational Whittaker--Satake equivalence with any finite
+set of legs. Highest weight lines recover the separate multiplicities
+when legs coincide.
 \end{abstract}
 \maketitle
 
 \section{Two lifts of zero}
-Scholze observes in \cite[Example~8.5(iii), p.~59]{J} that Cartier
-duality gives an interpolation between the Fourier--Deligne transform
-and Ramero's. He adds, \textquotedblleft I do not know how to write
-this down directly\textquotedblright. We construct it by degenerating
-the logarithm sequence to the Artin--Schreier sequence, as he suggests.
-Its interpretation in terms of simple poles
-(Proposition~\ref{simple}) connects it to Remark~8.6.
+In \cite[Example~8.5(iii)]{J} Scholze deduces from Cartier duality
+an interpolation between the Fourier transforms of Deligne and
+Ramero. He adds, \textquotedblleft I do not know how to write this
+down directly\textquotedblright. The construction below follows
+his suggestion of degenerating the logarithm sequence to the
+Artin--Schreier sequence. Its interpretation on simple poles
+relates the example to Remark~8.6.
 
 Let $p$ be a prime and $\zeta_p$ a primitive $p$th root of unity.
-The zeros $1,\zeta_p$ of the logarithm have the same reduction.
-Rescaling source and target by their difference $\lambda=\zeta_p-1$
-gives, for $z=1+\lambda X$,
+The zeros $1,\zeta_p$ of the logarithm coincide on reduction.
+Put $\lambda=\zeta_p-1$ and $z=1+\lambda X$. Consider
 \begin{equation}\label{log}
  L_\lambda(X)=-\frac{\log(1+\lambda X)}{\lambda}
     =\sum_{n\ge1}\frac{(-1)^n\lambda^{n-1}}n X^n,
  \qquad |\lambda X|<1 .
 \end{equation}
-The series is integral and reduces to $X^p-X$. The two zeros now
-have coordinates $0,1$. They induce the same translation on the target
-and their frames differ by a primitive $p$th root of unity.
-This will give Fourier inversion.
+This integral series reduces to $X^p-X$. The zeros now lie at
+$0,1$. They induce the same translation on the target, but their
+frames differ by a primitive $p$th root of unity. This observation
+will give Fourier inversion.
 
 We work in Berkovich motives \cite{B}. Put
 \[
@@ -211,18 +210,9 @@ Thus $P(X)=0$ on this open in $K$. In either case the roots have
 invertible differences ($b_j-b_i=\zeta_p^i b_{j-i}$ for $j>i$),
 giving \eqref{kernel} by clopen decomposition.
 
-\medskip
-\noindent\begin{minipage}{\linewidth}
-\centering
-\input{figures/cyclotomic.tex}\par
-\smallskip
-\small\raggedright
-\textsc{Figure 1.}\enspace
-Blowing up $(\lambda,z-1)$ over $\Z_3[\zeta_3]$. The sections $z=\zeta_3^i$
-meet the exceptional line at $X=i$. The dashed branch $z=\zeta_9$ meets
-it at infinity.
-\end{minipage}
-\medskip
+Thus on the exceptional line with coordinate $(z-1)/\lambda$
+the sections of $\mu_p$ specialize to the points of $\F_p$.
+Roots of higher $p$-power order specialize at infinity.
 
 \section{The character}
 Push out the torsor of Lemma~\ref{extension} along $K\hookrightarrow H$.
@@ -610,13 +600,15 @@ Schubert bound. We impose finiteness on the set of semi-infinite
 orbits instead.
 
 Fix $\ell\ne p$, $E=\operatorname{Frac}W(\overline{\F}_\ell)(\sqrt p)$,
-its valuation ring $\OO_E$, a half Tate twist and the coefficient
-roots of \S1 in $E$. Write $D(T)$ for the completed étale category
-over $\OO_E$ of \cite[\S26]{D}, with $\ell$ inverted and idempotents
-split. Form localization triangles and compact direct images on the
-compatible torsion systems. We impose equivariance by descent on the action nerve and
-pass to the inverse limit by $*$-pullback over closed bounds,
-both before rationalization. Individual bounds need not be $L_DN$-stable.
+a half Tate twist and the coefficient roots of \S1 in $E$.
+Write $D(T)$ for the idempotent completion of
+$D_{\mathrm{\acute et}}(T,\OO_E)[1/\ell]$ \cite[\S26]{D}.
+Use localization and compact direct image on the compatible
+torsion systems. In each degree of the action nerve
+$(L_DN)^\bullet\times\Gr_{G,D}$ take the inverse limit by
+$*$-pullback over closed bounds in all variables. Bounded translations
+carry bounds into bounds, so the face maps act on the limits.
+Impose twisted descent before rationalizing and splitting idempotents.
 
 Put $B_I=(\Spd\Z_p)^I$. Stratify by the set of characteristic $p$
 legs and the equality partition of the others. Each distinct
@@ -652,7 +644,7 @@ A nonzero geometric stalk cohomology group would trivialize the
 stabilizer character by pairing a vector with a functional taking
 value one on it and using connectedness as in Corollary~\ref{orbit}.
 Now use conservativity of torsion stalks and completeness.
-In a semi-infinite bound only finitely many indices are dominant.
+Only finitely many dominant indices lie below a fixed one.
 Removing the maximal such orbits successively leaves only irrelevant
 orbits, which give zero already at each torsion level on each
 Schubert bound. Thus on a stratum our support condition amounts to
@@ -685,22 +677,24 @@ For $F\in\mathcal D_\chi(T)$ and $M\in D(T)$ there is a natural identification
 \end{equation}
 \end{lemma}
 \begin{proof}
-Adjunction reduces to $A=\one$. Restrict $F$ by $*$ to the closure
-of the unit orbit. Near each configuration keep distinct blocks
-disjoint. The highest weight inequalities of the semi-infinite
-filtration allow the total coweight in each block only to decrease
-under specialization. Since zero is the only dominant coweight
-$\le0$, the boundary is irrelevant. Both objects are therefore
-extensions by zero. On the unit orbit the congruence filtration of
+By rigidity it suffices to take $A=\one$. Restrict by $*$
+to the closed union of the unit orbit and the Borel strata of
+total coweight $<0$ \cite[VI.3.1]{FS}. Indeed the
+unit is closed in the torus Grassmannian, and total coweight
+can only decrease under specialization. A sum of dominant
+coweights cannot be strictly below zero. The boundary is therefore
+irrelevant and both restrictions are extensions by zero.
+On the unit orbit the congruence filtration of
 $L_D^+N$ has successive refinements by the individual leg ideals,
 even at repetitions. Thus \cite[VI.4.1]{FS} identifies equivariant
 maps there with maps at the unit. The support reductions use
 localization on the action nerve levelwise, before inverting $\ell$.
 \end{proof}
 
+\newpage
 \section{A calculation on the line}\label{linecalc}
-Let $i,j$ denote the origin and its complement in the affine line
-over $\Spa(C,\OO_C)$ with $C$ algebraically closed. Suppose
+On the affine line over $\Spa(K,\OO_K)$, $K$ algebraically closed,
+let $i,j$ denote the origin and its complement. Suppose
 \[
  j^*C=E^r[2](1),\qquad \RG_c C=E^b[0],\qquad
  \dim H^0i^*C\le b-r .
@@ -760,18 +754,16 @@ a finite filtration. For dominant $\beta$ the corresponding term is
 Indeed, lifting the intermediate point to $n\xi^{\beta-\eta}$,
 the two characters add as $h_\eta(n)+h_\beta(n')$. Changes of lift
 belong to $\xi^{\beta-\eta}L^+N\xi^{\eta-\beta}$.
-The first character descends and the second integral has trivial
+The first character descends, and the second integral has trivial
 descent by \cite[VI.4.1]{FS} applied to $L^+N$ acting on a point.
 For nondominant $\beta$ the second integral already vanishes on the
 torsor. On the Witt fibre one can equally use the common finite
 torsor of \cite[Lemmas~6.9--6.10, 6.12]{ILZ} on each stratum.
 Trace cancels the identical affine shifts on the two sides.
 
-We compute the row $\eta=0$. On the Witt fibre this is
-\cite[Theorem~1.1]{ILZ}. We give the argument for the other fibre
-in a form which also works with the standard lattices on both.
-
-Assume henceforth that $\eta$ too is dominant.
+Our first aim is the row $\eta=0$, known on the Witt fibre by
+\cite[Theorem~1.1]{ILZ}. We give a common proof, keeping $\eta$
+dominant for the calculation on generators.
 For $A=A_\delta$ with $\delta$ minuscule or quasi-minuscule and $\nu=w\delta$ the
 intersection is $L^+N\cdot\xi^\nu$. The character is trivial there,
 so the weight functor identifies \eqref{matrix} with $E[-d_\nu](-d_\nu/2)$
@@ -892,7 +884,7 @@ tested on geometric fibres. External products give
 \eqref{orthog} on each configuration stratum, with one index per
 distinct position.
 
-There \eqref{core} gives the canonical decomposition
+On each such stratum \eqref{core} gives
 \begin{equation}\label{expansion}
  F\xrightarrow{\ \sim\ }\bigoplus_\lambda P_\lambda\otimes K_\lambda(F).
 \end{equation}
@@ -900,33 +892,27 @@ Indeed this holds for $W_\mu$ tensored with any base complex by
 \eqref{orthog}, hence on their thick closure.
 
 \section{The relative categories}\label{relative}
-Write $\Loc(T)$ for finite free lisse adic systems, rationalized
-and closed under summands. Let $\Sat_I$ be the category of flat
-perverse ULA systems on the local Hecke stack over $B_I$, with a
-common Schubert bound, likewise rationalized and closed under
-summands \cite[VI.7.8]{FS}. All equivalences below are of ordinary
-categories, with morphisms in degree zero.
+Let $\Loc(T)$ denote the category of finite free lisse adic systems, rationalized
+and closed under summands. Apply the same convention to the category
+$\Sat_I$ of flat perverse ULA systems on the local Hecke stack over
+$B_I$ with a common Schubert bound \cite[VI.7.8]{FS}. We take
+morphisms in degree zero.
 
-For $F\in\mathcal D_\chi(B_I)$, $T\to B_I$ and complementary immersions
-$j:U\hookrightarrow T$, $i:Z\hookrightarrow T$, with $U$ open,
-require
+Let $\Whit_I\subset\mathcal D_\chi(B_I)$ consist of the objects $F$
+whose coefficients in \eqref{expansion} belong to $\Loc$ on each
+stratum and which satisfy the following condition. After any base change $T\to B_I$, for an open
+$j:U\hookrightarrow T$ with closed complement $i:Z\hookrightarrow T$,
 \begin{equation}\label{clean}
  \RHom_\chi(i_*C,F_T\otimes Rj_*L)=0
  \quad(C\in\mathcal D_\chi(Z),\ L\in D(U)).
 \end{equation}
-Here $Rj_*$ is taken on the base. Equivalently, apply
-$\RHom_\chi(-,F_T\otimes Rj_*L)$ to $j_!B_U\to B\to i_*B_Z$.
-Restriction must give an isomorphism onto
-$\RHom_\chi(B_U,F_U\otimes L)$ for every $B$.
-Define $\Whit_I\subset\mathcal D_\chi(B_I)$ by \eqref{clean} for
-every such test and by requiring the orbit coefficients of \eqref{expansion} to belong to
-$\Loc$ on each stratum. In \eqref{clean}
-one can test against extensions by zero of the orbit lines with
-arbitrary coefficients, by the finite configuration filtration.
-Requiring local acyclicity on every closed bound excludes even
-$W_0$ by Figure~2 with the two sections interchanged.
+Only $L$ is pushed forward on the base. By localization,
+\eqref{clean} says precisely that $F_T\otimes Rj_*L$ represents
+$B\mapsto\RHom_\chi(B_U,F_U\otimes L)$. In testing it we may take
+for $C$ the orbit lines with arbitrary coefficients, extended by
+zero from individual strata. The torus in \S\ref{consequence}
+explains why testing local acyclicity on each closed bound fails.
 
-\newpage
 \principalresult
 \begin{theorem}\label{equivalence}
 For every finite $I$ there are equivalences
@@ -939,10 +925,9 @@ Both respect exterior products on disjoint configurations
 and restriction to every partial diagonal. For a surjection
 $I\to J$ the latter corresponds to tensor product within each fibre.
 \end{theorem}
-Here representations are finite sums of irreducibles with lisse
-multiplicities. When legs meet, the orbit labels add and the
-representations tensor. We have to recover each multiplicity from
-the resulting sums.
+Representations are finite sums of irreducibles with lisse
+multiplicities. When legs meet, different tuples can have the same
+sum. We must recover their multiplicities separately.
 
 \section{Fusion on the integral base}\label{satproof}
 Adjoin the configuration strata one at a time in increasing
@@ -960,32 +945,28 @@ levelwise and in the adic limit. Consequently free $H$-modules
 on lisse systems are closed under summands, even for $H$-linear
 maps in the homotopy category.
 
+\newpage
 Restriction to $U$ is fully faithful on $\Loc$ and on Satake
-objects. For the latter repeat \cite[VI.9.3]{FS} with
-$\Phi=R\pi_{T*}\operatorname{CT}_B[\deg](\deg/2)$, where $\pi_T$
-projects the torus Grassmannian to the base. On bounds this functor
-detects perverse bounds and carries flat perverse ULA objects to
-lisse free systems \cite[VI.7.4--7]{FS}. It commutes with $i^!$
-by the opposite constant term formula \cite[VI.3.5]{FS}.
-Thus $i_*i^!A\in{}^pD^{\ge2}$ at every level. Localization gives
-the assertion, first integrally and then rationally.
+objects. Indeed the normalized constant term
+$\Phi=R\pi_{T*}\operatorname{CT}_B[\deg](\deg/2)$ detects perverse
+bounds and takes Satake objects to lisse systems
+\cite[VI.7.4--7]{FS}. By the opposite formula \cite[VI.3.5]{FS}
+it commutes with $i^!$. Hence $i_*i^!A\in{}^pD^{\ge2}$ at every
+level and localization gives the assertion as in \cite[VI.9.3]{FS}.
 
-For a tuple $\boldsymbol\lambda$ form $A_{\boldsymbol\lambda}$ by
-successive modifications with the normalized standards of
-\cite[VI.7.5, VI.7.9]{FS}. Proper convolution preserves ULA.
-The normalized total constant term is locally perfect and is free
-in degree zero on the distinct horizontal locus, hence everywhere
-by local constancy and density \cite[VI.6.4, VI.8.1]{FS}.
-For one leg the tensor identifications on $\Spd\Q_p$ therefore
-extend uniquely over $\Spd\Z_p$. We use the pinning of
-\cite[VI.11.1]{FS}, untwisting the Tate action by our half twist.
+Form $A_{\boldsymbol\lambda}$ by successive modifications with
+the normalized standards of \cite[VI.7.5, VI.7.9]{FS}. Proper
+convolution preserves ULA. Thus $\Phi(A_{\boldsymbol\lambda})$
+is locally constant with perfect fibres. It is free in degree zero
+on the dense open $U_0$ of distinct horizontal legs, hence everywhere
+\cite[VI.6.4, VI.8.1]{FS}. For one leg the tensor identifications on
+$\Spd\Q_p$ extend uniquely over $\Spd\Z_p$. We use the pinning of
+\cite[VI.11.1]{FS} with the Tate action removed by the half twist.
 
-For clarity we verify that these kernels exhaust the geometric
-category. On the distinct horizontal locus $U_0$ take finite lower
-sets of bounds in each factor. The normalized weight functor
-$\Phi_\nu$ is represented by the corresponding weight summand
-$Q_\nu$ of the relative projective in \cite[VI.10.1]{FS}, with
-the half twist. Recall why this construction pulls back.
+On $U_0$ fix a finite lower set of dominant coweights in each factor.
+For one factor write $\Phi_\nu$ for the normalized weight functor
+and $Q_\nu$ for the corresponding twisted summand of the relative
+projective of \cite[VI.10.1]{FS}.
 In a finite jet presentation let $b$ be the map from the opposite
 semi-infinite intersection to the quotient and $\omega$ the relative
 dualizing line complex of the atlas restricted to the intersection.
@@ -994,22 +975,21 @@ By opposite localization and adjunction,
  Q_\nu={}^pH^0 (b_!\omega[-d_\nu](-d_\nu/2)),\qquad
  \Hom(Q_\nu\otimes L,A)=\Hom(L,\Phi_\nu A).
 \]
-The complex being
-truncated is perverse nonpositive by exactness of $\Phi_\nu$.
-The construction commutes with base change by \cite[VI.7.4]{FS},
-and with exterior products by Künneth and flatness of the
-projectives. Thus on $U_0$ we may take products of the one-leg
-projectives pulled back from $\operatorname{Div}^1_X$.
-Rationally, on one leg,
+Exactness of $\Phi_\nu$ puts the complex inside ${}^pD^{\le0}$
+before truncation. By \cite[VI.7.4]{FS}, Künneth and flatness of
+$Q_\nu$, the construction commutes with base change and exterior
+products. Thus on $U_0$ we take products of the projectives
+pulled back from $\operatorname{Div}^1_X$.
+On one horizontal leg \cite[VI.10--11]{FS} gives, rationally,
 \[
-             Q_\nu=\bigoplus_\lambda A_\lambda
-                         \otimes V_\lambda(\nu)^\vee
+       Q_\nu\simeq\bigoplus_\lambda A_\lambda
+                         \otimes\Phi_\nu(A_\lambda)^\vee .
 \]
-by \cite[VI.10--11]{FS} with normalized weights.
+We index weights by $S^\nu$. Compact trace on
+$L^+N\xi^\lambda$ identifies $\Phi_\lambda(A_\lambda)$ with $\one$.
 
-It follows that $\Hom(A_{\boldsymbol\lambda}\otimes L,A)$ is
-represented in $L$ by a summand $M_{\boldsymbol\lambda}$ of
-$\Phi_{\boldsymbol\lambda} A$, using the highest line. Moreover
+Thus $L\mapsto\Hom(A_{\boldsymbol\lambda}\otimes L,A)$ is represented
+by a summand $M_{\boldsymbol\lambda}$ of $\Phi_{\boldsymbol\lambda}A$. Also
 \[
  \Hom(A_{\boldsymbol\lambda}\otimes L,A_{\boldsymbol\mu}\otimes M)
        =\delta_{\boldsymbol\lambda,\boldsymbol\mu}\Hom(L,M).
@@ -1019,39 +999,40 @@ duality the reverse, and the highest line detects every coefficient
 map. Thus evaluation
 $\bigoplus A_{\boldsymbol\lambda}\otimes M_{\boldsymbol\lambda}\to A$
 is an isomorphism on testing against all $Q_{\boldsymbol\nu}\otimes L$.
-These tests suffice even after rationalization. With $Q$ their sum,
-the counit gives a presentation
+These tests detect isomorphisms. For $Q=\bigoplus Q_{\boldsymbol\nu}$ the counit gives
 \[
  Q\otimes\Phi(K)\longrightarrow Q\otimes\Phi(A)
                 \longrightarrow A\longrightarrow0
 \]
 for integral $A$, where $K$ is the kernel of the second arrow.
-Indeed the counit splits after $\Phi$, so $\Phi(K)$ is lisse free
-and $K$ is flat Satake by \cite[VI.6.4, VI.7.7]{FS}. Flatness of
-$A$ gives compatibility with reduction. Apply left exactness of
-$\Hom(-,B)$, then pass to rational morphisms and retracts.
+The counit splits after $\Phi$, so $\Phi(K)$ is lisse free
+and $K$ is flat Satake \cite[VI.6.4, VI.7.7]{FS}. Flatness of $A$
+gives compatibility with reduction. Applying $\Hom(-,B)$ expresses
+$\Hom(A,B)$ as a kernel, a description which passes to rational
+morphisms and retracts.
 
 Now each $M_{\boldsymbol\lambda}$ is cut out by a projector on the
 restriction of the global $\Phi(A)$. Extend the projectors by full
 faithfulness on $\Loc$, then evaluation and its inverse by full
 faithfulness on Satake objects. This proves the first equivalence.
 
-Extend exchanges in the same way, multiplying geometric exchange
-by $(-1)^{d_\lambda d_\mu}$ as in \cite[VI.9, p.~228]{FS}.
-Consecutive equal legs give convolution by construction.
-To identify exchange within such a block it suffices to work near
-its horizontal small diagonal. There one may keep all ratios of
-radii strictly between $p^{-1}$ and $p$ on a common annular chart. No nonidentity Frobenius
-translate then meets another leg of the block. The map to the curve
-identifies the formal neighbourhoods of the divisors, so the exchange
-is precisely the pullback of fusion in \cite[VI.9.4]{FS}.
-For several blocks work first where their centres are disjoint,
-using exterior products on $\YY$. Full faithfulness for the smaller
-set of legs extends the comparisons. Adjacent exchanges and
-consecutive mergers generate all reorderings and identifications.
-Their relations follow by the same restriction. In particular for
-two nonzero minuscule legs of $\mathrm{PGL}_2$ the exchange on the diagonal
-is $+1$ on $\operatorname{Sym}^2 V$ and $-1$ on $\bigwedge^2 V$.
+Extend exchanges by full faithfulness, multiplying geometric exchange
+on both sides by $(-1)^{d_\lambda d_\mu}$ \cite[VI.9, p.~228]{FS}.
+This sign depends only on the components since $2\rho$ pairs
+evenly with coroots. Moreover $d_{\lambda^*}=d_\lambda$ and
+the vacuum is even. Consecutive equal legs give convolution.
+
+To check exchange within a block, work near its horizontal small
+diagonal. On a common annular chart keep the ratios of radii strictly
+between $p^{-1}$ and $p$. No nontrivial Frobenius translate meets
+another leg of the block. The map to the curve identifies formal
+neighbourhoods, so exchange is the pullback of \cite[VI.9.4]{FS}.
+For disjoint blocks take exterior products on $\YY$, then use
+full faithfulness for the smaller set of legs. The same restriction
+checks the relations among adjacent exchanges and mergers. Thus
+for $\CG=\mathrm{SL}_2$ interchanging two standard factors on the
+diagonal acts by $+1$ on $\operatorname{Sym}^2 V$ and $-1$ on
+$\bigwedge^2 V$.
 
 \section{Extension of the Whittaker coefficients}\label{glex}
 Return to $U\subset X$ and $Z$ as above. Write $P_\lambda,K_\lambda$
@@ -1082,11 +1063,13 @@ By \eqref{clean} and \eqref{core}, both sides of
 represent maps into $F_U$ after restriction. The isomorphism is
 $Rj_*\one$-linear since the two action maps agree over $U$.
 
-Restrict to $Z$ and use \eqref{expansion}. Each coefficient on the
-left is free over $H$ on a lisse system. On the right
-$R_\lambda=i^*Rj_*M_\lambda$ occurs as a summand of the coefficient
-at the sums of the highest weights in the respective blocks, by
-multiplicity one. Hence $R_\lambda=N_\lambda\otimes H$ with
+Restrict to $Z$ and take orbit coefficients. On the left each is
+free over $H$ on a lisse system. Fix a tuple $\lambda$. In each
+block the sum of its highest weights occurs with multiplicity one.
+Thus the corresponding coefficient on the right contains
+$R_\lambda=i^*Rj_*M_\lambda$ as an $H$-linear summand. Other tuples
+may give the same sum, but the projector onto the $\lambda$-summand
+is already defined in \eqref{Yon}. Hence $R_\lambda=N_\lambda\otimes H$ with
 $N_\lambda\in\Loc(Z)$ by \eqref{hart}. Glue by the unit, setting
 \[
  \widetilde M_\lambda=\operatorname{fib}
@@ -1100,9 +1083,9 @@ $K_\lambda(F)_Z$ is lisse by fusion. We obtain
            F\longrightarrow\bigoplus_\lambda
                          P_\lambda\otimes\widetilde M_\lambda .
 \end{equation}
-On $Z$ extension of scalars to $H$ recovers \eqref{Yon}, since after precomposition with the unit the maps agree by
-\eqref{core}, and these are the free generators. Thus \eqref{lifted} is invertible
-by \eqref{hart} on orbit coefficients.
+Over $Z$ the two $H$-linear maps obtained from \eqref{lifted} and
+\eqref{Yon} agree on the generators by \eqref{core}. Hence
+\eqref{lifted} is invertible by \eqref{hart} on orbit coefficients.
 
 It remains to show that the coefficients are lisse across $Z$.
 Suppress $\lambda$ and write $\Psi=i^*Rj_*$.
@@ -1113,14 +1096,16 @@ same representability argument with $L\in D(U)$ gives
 \]
 Indeed the comparison is invertible after tensoring with $P_{\lambda,Z}$,
 which has a coefficient of rank one. Write $u:N\to \Psi(M)$ for
-the gluing map. Taking $L=M^\vee$ lifts the coevaluation of $M$
-to a map $v:N^\vee\to \Psi(M^\vee)$. Thus $u,v$ carry the coevaluation
-of $N$ to that of $M$ under the lax product of $\Psi$.
+the gluing map. For $L=M^\vee$ lift the image of the coevaluation
+$\one\to\Psi(\one)\to\Psi(M\otimes M^\vee)$ through this isomorphism.
+Its transpose $v:N^\vee\to\Psi(M^\vee)$ has the property that
+$u,v$ carry the coevaluation of $N$ to that of $M$ under the lax
+product of $\Psi$.
 
-Choose lattices in $M,N$ and a uniformizer $\varpi$. Lattices exist
-also for summands. For an idempotent $e$ choose $a$ so that
-$D=\varpi^a e$ is integral and $D^2=\varpi^aD$. At level $n$ take the image of
-$D_{n+a}$ modulo $\varpi^n$ times this image. This works since
+Choose a uniformizer $\varpi$ and lattices in $M,N$. To see that
+summands admit lattices, clear denominators in an idempotent $e$ so that
+$D=\varpi^a e$ is integral and $D^2=\varpi^aD$. At level $n$ take
+$\operatorname{im}(D_{n+a})/\varpi^n\operatorname{im}(D_{n+a})$. This works since
 $\operatorname{im}D$ contains $\varpi^a$ times its saturation.
 Clear denominators in $u,v$ and the coevaluation identity.
 Reduce modulo $\varpi^{n+k}$ and take $H^0$, using compatibility of
@@ -1133,23 +1118,22 @@ point of $Z$ this gives on the punctured neighbourhood maps
 \]
 Here $r$ is the local rank of $N$ and $k$ is fixed before reduction. After pullback by the
 cohomologically smooth cover $\Spd\Q_p\to *$ we may use étale
-neighbourhoods and smooth
-base change \cite[23.16, 24.5]{D}. The columns and rows are sections
+neighbourhoods and smooth base change \cite[23.16, 24.5]{D}. The columns and rows are sections
 of $i^*j_*M_{n+k}$ and its analogue for the dual, and the identity
 holds on shrinking, by the ordinary cup product.
 
-For any set $S$, $j_*\underline S=\underline S$ locally on $X$.
-This follows by purity for the free $\F_\ell$-module on $S$ and
-density of $U$. Thus the two locally constant functions with values
-in the discrete set of submodules of the source,
-$\ker\alpha$ and $\alpha^{-1}(\varpi^k M_{n+k})$, become constant
-on shrinking. But
+For any set $S$ one has $j_*\underline S=\underline S$ locally
+on $X$. Indeed embed $S$ in the free $\F_\ell$-module on $S$ and
+apply purity and density. Now $\ker\alpha$ and
+$\alpha^{-1}(\varpi^k M_{n+k})$ take values in the discrete set of
+submodules of the source. Both are therefore constant after
+shrinking. Their quotient recovers the desired lattice at level $n$,
 \[
   \alpha^{-1}(\varpi^k M_{n+k})/\ker\alpha
                  \simeq\varpi^k M_{n+k}\simeq M_n .
 \]
-Hence the ordinary $j_*M_n$ are lisse free and commute with
-reduction by $j_*\one=\one$, also before the cover by descent.
+Since $j_*\one=\one$, the ordinary $j_*M_n$ are lisse free and
+commute with reduction. These assertions descend along the cover.
 
 Denote the resulting extension by $M'$. Its comparison with
 $\widetilde M$ over $Z$ is the isomorphism
@@ -1173,44 +1157,32 @@ Indeed this follows for the summands of \eqref{lifted} from
 Conversely such an adjoint carries $i_*C$ to an object supported
 on $Z$, which gives \eqref{clean}.
 
-\newpage
-\section{The two questions in Lecture VII}
-On simple poles the boundary of Theorem~\ref{boundary} gives the
-Fourier kernel of \cite[Example~8.5(iii)]{J}. On all principal parts
-it gives the character of Remark~8.6. Along the diagonal
+\section{The vacuum on the diagonal}\label{consequence}
+The boundary of Theorem~\ref{boundary} gives the character of
+\cite[Remark~8.6]{J}. On simple poles it recovers the Fourier
+kernel of Example~8.5(iii) by Proposition~\ref{simple}. Along
 $\Delta:B_1\to B_2$ the character occurs once, while the two
-representations are tensored. Thus the vacuum coefficient can jump.
+representations enter through their tensor product.
 
-\medskip
-\noindent\begin{minipage}{.61\linewidth}
-\centering\input{figures/diagonal.tex}
-\end{minipage}\hfill
-\begin{minipage}{.365\linewidth}
-\small\raggedright
-\textsc{Figure 2.}\enspace
-In $\Gr_{\mathbb G_m,D}$ the section $s_a$ given by
-$\xi_1/\xi_2$ for $a=(1,-1)$ meets the unit $e$ precisely
-over $\Delta$. Base change gives the vacuum coefficient
-\[
-  (P_a)_1=e^*(s_a)_*\one=\Delta_*\one .
-\]
-\end{minipage}
-\medskip
+Take $a=(\lambda,\lambda^*)$ with $\lambda\ne0$ dominant.
+Off $\Delta$ the vacuum coefficient of $P_a$ vanishes by
+\eqref{orthog}. On $\Delta$ it is the line
+$\Hom_{\CG}(\one,V_\lambda\otimes V_\lambda^\vee)$, canonically
+generated by coevaluation. Thus $(P_a)_1=\Delta_*\one$.
+For $\mathbb G_m$ and $\lambda=1$ the section
+$s_a=\xi_1/\xi_2$ meets the unit precisely over $\Delta$.
+In particular $s_a^*W_0=\Delta_*\one$ fails to be lisse.
 
-More generally, let $a=(\lambda,\lambda^*)$ with $\lambda\ne0$ dominant.
-By \eqref{orthog} the vacuum coefficient of $P_a$ vanishes off
-the diagonal. On it, coevaluation identifies the coefficient with
-$\Hom_{\CG}(\one,V_\lambda\otimes V_\lambda^\vee)=\one$.
-Thus $(P_a)_1=\Delta_*\one$. For either projection $q:B_2\to B_1$,
-\eqref{core} and $q\Delta=\mathrm{id}$ give
+For either projection $q:B_2\to B_1$, \eqref{core} now gives
 \[
  \RHom_\chi(P_a,W_0\otimes q^!\one)
-  =\RHom_{B_2}(\Delta_*\one,q^!\one)
-  =\RHom_{B_1}(\one,\one).
+ \simeq\RHom_{B_2}(\Delta_*\one,q^!\one)
+ \simeq\RHom_{B_1}(\one,\one).
 \]
-Since $q^!\one$ is a line shifted by two, the identity gives a class in degree
-two. In the derived category of representations with the componentwise
-exact structure these two labels are orthogonal in every degree. The discrepancy occurs already for $\mathbb G_m$.
+Since $q^!\one$ is a line shifted by two, the identity gives a
+degree-two class in the ambient twisted category. The two labels
+are orthogonal in every degree in the derived category of
+representations with its componentwise exact structure.
 
 \medskip
 {\small\noindent\textit{AI acknowledgment.}\enspace
