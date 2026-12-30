@@ -15,3 +15,6 @@ import Interpolation.Inverse
 import Interpolation.Exact
 import Interpolation.Change
 import Interpolation.Whittaker
+import Interpolation.Trace
+import Interpolation.Labels
+import Interpolation.ProperSupport

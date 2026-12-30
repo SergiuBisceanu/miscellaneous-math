@@ -25,6 +25,15 @@ data-valued constructions of the natural isomorphism and of the equivalence. -/
 #check Interpolation.Fourier.Calculus.inversionOfTranslation
 #check Interpolation.Fourier.Calculus.cyclotomicEquivalence
 
+#check Interpolation.Labels.detect
+#check Interpolation.Labels.refine_denominator
+#check Interpolation.Labels.unique_numerator
+#check Interpolation.Trace.bockstein
+#check Interpolation.Trace.oriented_boundary
+#check Interpolation.ProperSupport.excision_isIso
+#check Interpolation.ProperSupport.pushforward_isIso
+#check Interpolation.ProperSupport.comparison_isIso
+
 open Lean Elab Command
 
 run_cmd do
