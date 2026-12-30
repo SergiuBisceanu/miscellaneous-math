@@ -35,15 +35,11 @@ of the second basis can occupy a pair of columns from any prescribed perfect mat
 \maketitle
 
 \section{Placing the bases}
-Suppose six bases of a six-dimensional space are handed to us, one
-at a time. We may permute the vectors of each basis as we write it
-into a row of a square. Once written, the row must stay put.
-Can we make all six columns bases too?
-
-If we knew all six bases at the outset, this would be the question
-Rota asked. The sequential version is due to Bollen and
-Draisma~\cite{BD}. The following theorem gives an affirmative
-answer in characteristic five.
+Arrange six bases of a six-dimensional space in rows so that each
+column is a basis. Rota allows us to see all six bases at the outset.
+Bollen and Draisma~\cite{BD} require us to fix each row before the next
+basis arrives. In characteristic five we can do this even with a
+restriction on the second row.
 
 \principalresult
 \begin{theorem}
@@ -57,15 +53,15 @@ marked vectors together in one of these pairs and still finish with
 a basis in every column.
 \end{theorem}
 
-Why pairs? The determinant identity of Onn~\cite{O}, following
-Huang and Rota~\cite{HR}, has as its constant the difference
-between the numbers of even and odd Latin squares. In our case
-Drisko~\cite{D} showed that this integer is divisible by \(p^2\) but not by \(p^3\). Fixing the first row divides it by \(n!\), leaving
-one factor of \(p\). A matching allows just \(\frac{n}{2}\) of the
-\(\binom n2\) positions for the marked pair. Keeping this fraction
-\(\frac{1}{p}\) of the terms would remove the last factor if their signed
-weight were evenly distributed. We need this uniformity only after
-summing over the matching.
+The restriction makes Onn's determinant argument work in characteristic
+\(p\). The constant in his identity~\cite{O}, following Huang and
+Rota~\cite{HR}, counts even Latin squares minus odd ones. Drisko~\cite{D}
+proved that for \(n=p+1\) this difference is divisible by \(p^2\) but not
+by \(p^3\). Fixing the first row divides it by \(n!\), leaving one factor
+of \(p\). A matching allows \(\frac{n}{2}\) of the \(\binom n2\) positions
+for the marked pair. Retaining this fraction \(\frac{1}{p}\) of the signed
+weight would remove the last factor. We need uniformity only modulo
+\(p\) and only after summing over the matching.
 
 Ercan~\cite[Theorem A]{E} also uses marked vectors in characteristic
 \(p\). In dimension \(p\) he takes the first \(p-1\) bases together,
@@ -133,8 +129,8 @@ arrows out of \(j,l\) in \(P(\pi)\). The second term is
 \(P((i\ k)\pi)\), in which \(i,j\) form a two-cycle.
 In the first term we have
 \(B_{ij}B_{jl}B_{ki}=-B_{ji}B_{lj}B_{ik}\).
-The three arrows on the right are just what we get by interchanging
-the names \(i,j\) in \(l\to i\to j\to k\). All other arrows stay put.
+Interchanging the names \(i,j\) in \(l\to i\to j\to k\) gives
+the three arrows on the right and leaves all other arrows unchanged.
 Thus the first term contributes \(-w(\pi)\) after applying
 \((-1)^m L\), by conjugacy. This gives
 \[
@@ -156,7 +152,8 @@ Suppose \(n\ge4\). For two-element subsets \(S,T\subseteq [n]\) set
 \[
  W_d=\sum_{\pi(S)=T}w(\pi),\qquad d=|S\cap T|,\qquad \mu=\frac{A_n}{n!}.
 \]
-Conjugation makes this well defined. We claim
+By conjugation the sum depends on \(S,T\) only through \(d\).
+We claim
 \[
  W_2=\frac{2\mu}{n(n-1)},\qquad
  W_1=\frac{\mu}{n(n-1)},\qquad
@@ -171,9 +168,9 @@ letters. Thus (1) gives
              W_2=\frac{A_n}{(n!)^2}\,2(n-2)!
                  =\frac{2\mu}{n(n-1)} .
 \]
-Each letter of \(S\) lands on the other with total weight
-\(\frac{\mu}{n-1}\), by symmetry. Counting \(|\pi(S)\cap S|\) with
-weights, then counting all images, gives
+By symmetry each letter of \(S\) maps to the other with total weight
+\(\frac{\mu}{n-1}\). Summing first \(|\pi(S)\cap S|\) and then \(1\)
+with weights \(w(\pi)\) gives
 \[
  \begin{aligned}
  2W_2+2(n-2)W_1&=\frac{2\mu}{n-1},\\
@@ -240,24 +237,24 @@ By (5) the inner sum is therefore \(2(-1)^{m+1}\). What remains
 is the expansion of \(\det A\), as required.
 
 \section{Placement on arrival}
-Fill every unseen row provisionally with the coordinate basis.
-We maintain one condition. The sum in (6) over all orders of the
-unplaced rows must stay nonzero.
+Fill each unseen row provisionally with the coordinate basis.
+At every step we keep the sum in (6) over all permitted orders of the
+unplaced rows nonzero.
 
-When the second basis arrives, (6) gives this condition. Group the terms
-by the permitted orders of that row and choose a group with nonzero
-sum. For every later row all orders are still available. The retained
+When the second basis arrives, (6) guarantees a nonzero sum.
+Group the terms by the order of that row and fix an order for
+which the corresponding sum is nonzero. For every later row all orders are still available. The retained
 sum is therefore alternating and multilinear in the vectors of the next
 basis. Replacing its provisional entries by the actual basis multiplies
 the sum by a nonzero determinant. Again choose an order with nonzero
 sum. At the end, as in~\cite{BD}, a single term remains. Each column
 determinant in that term is nonzero.\hfill\qedsymbol
 
-\section{Which restrictions give a scalar?}
-How few pairs could we have allowed? In place of the matching
-take any regular graph of degree \(1\le r<p\), and ask that the
-two marked vectors go to the ends of an edge. By (5) this simply
-multiplies the right side of (6) by \(r\). The proof goes through.
+\section{Restrictions giving a nonzero scalar}
+A matching is the sparsest graph for which this argument works.
+Indeed, replace it by any regular graph of degree \(1\le r<p\) and
+require the two marked vectors to occupy the ends of an edge. By (5)
+this multiplies the right side of (6) by \(r\), so the proof still applies.
 
 Conversely, suppose the restricted sum is a fixed nonzero multiple
 of the product of determinants. Take \(A\) to be a permutation matrix.

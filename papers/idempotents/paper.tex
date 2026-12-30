@@ -33,7 +33,7 @@
 \newcommand{\quasi}{\mathsf{QIdem}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\fst}{\mathsf{pr}_1}
-\newcommand{\marktext}[1]{\noindent\textbf{#1.}\enspace}
+
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
 \title{Truncation and coherent idempotents}
@@ -51,7 +51,7 @@ Neither of Shulman's two forgetful maps for coherent idempotents is an embedding
 \maketitle\thispagestyle{folio}
 
 \section{Two embedding problems}
-\marktext{Two embedding problems} We work in univalent type theory. A pre-idempotent on $X$ is a map $f:X\to X$ with a homotopy $I:f^2\sim f$. There are two ways to reduce $f^3$ to $f^2$. A quasi-idempotent identifies them. At $x:X$ the data are
+In univalent type theory a pre-idempotent on $X$ consists of a map $f:X\to X$ and a homotopy $I:f^2\sim f$. Applying $f$ to $I_x$ and evaluating $I$ at $fx$ give two reductions of $f^3x$ to $f^2x$. A quasi-idempotent identifies them. Its data at $x:X$ are
 \[
            I_x:f(fx)=fx,\qquad J_x:\ap_f(I_x)=I_{fx}.
 \]
@@ -60,24 +60,24 @@ Shulman \cite[\S\S9--10]{S} asks whether a fully coherent idempotent is determin
       \Idem(X)\xrightarrow{\ i_X\ }\quasi(X)
                  \xrightarrow{\ \pi\ }\pre(X)
 \]
-$i_X$ retains $(f,I,J)$ and $\pi$ forgets $J$. The questions ask whether $i_X$ and $\pi i_X$ are embeddings, i.e. whether their fibres are propositions. A point of a fibre is a lift \emph{together with} an identification of its image with the given data. Both questions have negative answers.
+$i_X$ retains $(f,I,J)$ and $\pi$ forgets $J$. Thus the two problems concern the fibres of $i_X$ and $\pi i_X$. Each point in a fibre consists of a lift \emph{together with} an identification of its image with the prescribed data. For an embedding every fibre must be a proposition. Neither map has this property in general.
 
 \smallskip
-\noindent\textbf{10.2. The identity.}
-Write $\Sec_j X=\prod_{x:X}\Omega^j(X,x)$, with unit section $e$. Over $(\id,\rf)$ the possible $J$ form $\Sec_2 X$. By Shulman's Lemma~7.2 \cite{S} the type of lifts of $(\id,\rf)$ contracts to the identity splitting, whose coherence is $e$. Hence
+\noindent
+For Shulman's Problem~10.2 take the identity on $X$. Write $\Sec_j X=\prod_{x:X}\Omega^j(X,x)$, with unit section $e$. Over $(\id,\rf)$ the possible $J$ form $\Sec_2 X$. By Shulman's Lemma~7.2 \cite{S}, the type of lifts of $(\id,\rf)$ contracts to the identity splitting, with coherence $e$. Hence
 \begin{equation}\label{identity}
         \fib(i_X,(\id,\rf,J))\simeq(e=J).
 \end{equation}
-For $J=e$ the fibre is $\Omega(\Sec_2 X,e)\simeq\Sec_3 X$. For $X=K(G,3)$ with $G$ abelian, evaluation at the base point identifies $\Sec_3 X$ with $G$. Indeed, $X$ is simply connected and the triple loop spaces are sets. Take $G=\mathbb Z/2$.
+For $J=e$ the fibre is $\Omega(\Sec_2 X,e)\simeq\Sec_3 X$. For $X=K(G,3)$ with $G$ abelian, evaluation at the base point identifies $\Sec_3 X$ with $G$. Indeed, $X$ is simply connected and the triple loop spaces are sets. Taking $G=\mathbb Z/2$ gives a fibre with two elements.
 
 \smallskip
-\noindent\textbf{10.3. A constant map.}
-Fix $b:X$ and let $c_b$ be constant at $b$. Each lift of $(c_b,\rf)$ determines a coherence $J$. The splitting through $\one$ gives $I=\rf$ and $J=j_b$. Keep this splitting and identify its $I$ with $\rf$ by the constant family with value $\ell:\Omega^2(X,b)$. In the equation $\ap_{c_b}(I_x)=I_b$ the left endpoint stays fixed up to homotopy and the right traces $\ell$. Thus the transported coherence is $j_b(x)\cdot\ell$. Evaluation at $b$ followed by cancellation of $j_b(b)$ recovers $\ell$. Thus $\Omega^2(X,b)$ is a retract of the fibre of $\pi i_X$ at $(c_b,\rf)$. Take $X=\mathbb S^2$, where $\pi_2(X)=\mathbb Z$ \cite[Theorem~8.6.17]{H}.
+\noindent
+For Problem~10.3 fix $b:X$ and take the constant map $c_b$ with value $b$. Each lift of $(c_b,\rf)$ determines a coherence $J$. The splitting through $\one$ gives $I=\rf$ and $J=j_b$. Keep this splitting and identify its $I$ with $\rf$ by the constant family with value $\ell:\Omega^2(X,b)$. In the equation $\ap_{c_b}(I_x)=I_b$ the left endpoint stays fixed up to homotopy and the right traces $\ell$. Thus the transported coherence is $j_b(x)\cdot\ell$. Evaluating at $b$ and cancelling $j_b(b)$ recovers $\ell$, exhibiting $\Omega^2(X,b)$ as a retract of the fibre of $\pi i_X$ at $(c_b,\rf)$. Take $X=\mathbb S^2$, where $\pi_2(X)=\mathbb Z$ \cite[Theorem~8.6.17]{H}.
 
 Sawin proposed the identity on $K(\mathbb Z/2,3)$ and a constant map on $\mathbb{CP}^{\infty}$ for the problem with fixed $(f,I)$ \cite{M}. As Shulman observed, the identity has a unique lift there. Fixing $J$ as well leaves the loop space in~\eqref{identity}.
 
 \section{Sharp bounds}
-\marktext{Sharp bounds} A map $g:A\to B$ is $n$-truncated if each fibre $\fib(g,b)=\sum_{a:A}(ga=b)$ is an $n$-type. Degrees $-2$ and $-1$ mean equivalence and embedding. Write $\one$ for the unit type and $\two=\one+\one$.
+A map $g:A\to B$ is $n$-truncated if each fibre $\fib(g,b)=\sum_{a:A}(ga=b)$ is an $n$-type. Degrees $-2$ and $-1$ mean equivalence and embedding. Write $\one$ for the unit type and $\two=\one+\one$.
 
 \principalresult
 \begin{main}
@@ -100,7 +100,8 @@ Write $d(X)$ for the least truncation degree of $i_X$ when it exists. If $X$ has
 The index $n$ measures the complexity of the fibres of two fixed maps. Harpaz, Nuiten and Prasma \cite[Example~3.3.11]{HNP} study lifts of a diagram in the homotopy $(2,1)$-category $P_2(\mathcal C)$. Its mapping groupoids retain the class of $I$ and impose commutativity as a condition. They prove that the space of lifts is simply connected. In Problem~10.3 we identify witnesses in the original mapping space.
 
 \smallskip
-\noindent\textbf{Splittings.} Write $P=\pre(X)$, $Q=\quasi(X)$ and $R=\Ret(X)$. A point of $R$ consists of a type $Y$ in the universe of $X$ and maps $r:X\to Y$, $s:Y\to X$ with $H:rs\sim\id_Y$. Shulman proves that
+\noindent
+To compute the fibres we use two splittings. Write $P=\pre(X)$, $Q=\quasi(X)$ and $R=\Ret(X)$. A point of $R$ consists of a type $Y$ in the universe of $X$ and maps $r:X\to Y$, $s:Y\to X$ with $H:rs\sim\id_Y$. Shulman proves that
 \[
                   vu\sim\id_R,\qquad \pi uv\sim\pi
                   \qquad\text{for the maps}\qquad
@@ -116,14 +117,14 @@ Shulman's $i_X$ is the section in a second splitting of $uv$ \cite[Definition~9.
 For invertible $f$, the fibre of $\pi i_X$ is contractible for \emph{every} $I$. Indeed, $rs\sim\id$ and invertibility of $sr$ make $r$ and $s$ equivalences. Univalence reduces $r$ to the identity, leaving the contractible type of pairs $(s,s\sim\id)$. The restricted type of pre-idempotents is likewise contractible, since cancellation of $f$ identifies $I$ with $f\sim\id$.
 
 \section{The map between the fibres}
-\marktext{The map between the fibres} Fix $p:P$. Put $A=\fib(\pi u,p)$ and $B=\fib(\pi,p)$. The homotopy $h:\pi uv\sim\pi$ gives maps
+Fix $p:P$. Put $A=\fib(\pi u,p)$ and $B=\fib(\pi,p)$. The homotopy $h:\pi uv\sim\pi$ gives maps
 \[
  \begin{aligned}
        S:A&\longrightarrow B,& (w,t)&\longmapsto(uw,t),\\
        D:B&\longrightarrow A,& (q,t)&\longmapsto(vq,h_q\cdot t).
  \end{aligned}
 \]
-The composite $DS$ is an equivalence. On first coordinates it acts by $vu\sim\id_R$, and on second coordinates by left composition with $h_{uw}$. Both are equivalences. Thus $S$ has left inverse $(DS)^{-1}D$. This proves \cite[Corollary~6.5]{S} with the given $S$ and no compatibility assumption on the two homotopies.
+The composite $DS$ acts on first coordinates by $vu\sim\id_R$ and on second coordinates by left composition with $h_{uw}$. Both actions are equivalences, so $DS$ is an equivalence and $S$ has left inverse $(DS)^{-1}D$. This proves \cite[Corollary~6.5]{S} with the given $S$ and no compatibility assumption on the two homotopies.
 
 Take $p=\pi q$ and $b=(q,\rf):B$. The fibre of $S$ at $b$ is equivalent to $\fib(u,q)$. Indeed, a path $(uw,t)=(q,\rf)$ consists of a path $\alpha:uw=q$ and an identification $t=\ap_\pi(\alpha)$. Contracting the pair formed by $t$ and this identification leaves $(w,\alpha)$. Under this equivalence the map $(z,p)\mapsto(z,\ap_\pi(p))$ of Theorem~A is the projection $\fib(S,b)\to A$. Applying the left inverse of $S$ to each path $Sa=b$ contracts this map to the value $(DS)^{-1}Db$.
 
@@ -132,12 +133,12 @@ Suppose $B$ is a $k$-type, $k\geq-1$. Then so is its retract $A$. By the fibre f
        \sum_{z:\fib(D,Db)}\fib(S,\fst z)
                    \simeq\fib(DS,Db).
 \end{equation}
-The right side is contractible. On the left the base $\fib(D,Db)$ is a $k$-type. Each fibre of the first projection is therefore equivalent to a path type in a $k$-type. At $(b,\rf)$ this says that $\fib(S,b)$ is a $(k-1)$-type.
+The right side is contractible. Thus the first projection on the left has contractible domain and $k$-truncated codomain $\fib(D,Db)$. Each of its fibres is equivalent to a path type in that codomain. At $(b,\rf)$ this says that $\fib(S,b)$ is a $(k-1)$-type.
 
 Now $B$ is the type of witnesses $J$ at $p=(f,I)$. If $X$ is a $(k+2)$-type, then $B$ is a $k$-type. Thus $\pi i_X$ is $k$-truncated and $i_X$ is $(k-1)$-truncated. If $X$ is a set, $B$ is contractible for every $p$, so its retract $A$ is contractible as well.
 
 \section{The fibres at a constant map}
-\marktext{The fibres at a constant map} Fix $b:X$. Let $c_b$ be constant at $b$, and put $p_b=(c_b,\lambda x.\rf_b)$. Write $j_b$ for the coherence obtained from the splitting through $\one$. With $G_b=\Omega^2(X,b)$, every coherence over $p_b$ has the form $x\mapsto j_b(x)\cdot\delta(x)$ for a family $\delta:X\to G_b$. Denote the resulting quasi-idempotent by $q_b^\delta$. Let $\Delta:G_b\to(X\to G_b)$ send a double loop to the constant family.
+Fix $b:X$. Let $c_b$ be constant at $b$, and put $p_b=(c_b,\lambda x.\rf_b)$. Write $j_b$ for the coherence obtained from the splitting through $\one$. With $G_b=\Omega^2(X,b)$, every coherence over $p_b$ has the form $x\mapsto j_b(x)\cdot\delta(x)$ for a family $\delta:X\to G_b$. Denote the resulting quasi-idempotent by $q_b^\delta$. Let $\Delta:G_b\to(X\to G_b)$ send a double loop to the constant family.
 
 \begin{lem}
 For every $b$ and $\delta$ there are equivalences
@@ -150,7 +151,7 @@ For every $b$ and $\delta$ there are equivalences
 Kraus obtained $G_b$ from a candidate for the retract object \cite[Example~5.1]{S}. Here $G_b$ classifies the lifts over $p_b$. The retract object is contractible.
 
 \begin{proof}
-If $sr=c_b$, the type $Y$ is contractible. Its centre is $rb$, since for each $y:Y$ we have
+If $sr=c_b$, then $Y$ contracts to $rb$. Indeed, for each $y:Y$ we have
 \[
        rb=r(s(r(sy)))\xrightarrow{\ \ap_r(\ap_s(H_y))\ } r(sy)
                                    \xrightarrow{\ H_y\ } y .
@@ -184,7 +185,7 @@ Cancelling $j_b(x)$ and applying function extensionality gives $\Delta\ell=\delt
 \end{proof}
 
 \section{Sharpness}
-\marktext{Sharpness} For $n\geq-1$ and $m\geq1$, $X$ is an $(n+m)$-type precisely when $\Omega^m(X,b)$ is an $n$-type for every $b:X$. Indeed, to prove that a type is $n$-truncated it suffices to do so given one of its elements. For a path type $b=c$, induct on that path. At each subsequent step, left translation identifies loops at reflexivity with loops at any other point of the loop space. The first equivalence of \eqref{tests} gives the converse for $\pi i_X$.
+For $n\geq-1$ and $m\geq1$, $X$ is an $(n+m)$-type precisely when $\Omega^m(X,b)$ is an $n$-type for every $b:X$. Indeed, to prove that a type is $n$-truncated it suffices to do so given one of its elements. For a path type $b=c$, induct on that path. At each subsequent step, left translation identifies loops at reflexivity with loops at any other point of the loop space. The first equivalence of \eqref{tests} gives the converse for $\pi i_X$.
 
 Let $e:G_b$ denote reflexivity. For any $a:X$ the second equivalence gives
 \[
@@ -201,7 +202,7 @@ For $\one+X$, work at each $b:X$ separately. Take $d$ to distinguish the summand
 Thus $\one+\mathbb S^3$ answers both questions at once. Since $\pi_3(\mathbb S^3)\cong\mathbb Z$, the sphere fails both truncation bounds at $n=-1$.
 
 \section{Evaluation}
-\marktext{Evaluation} Let $k\geq0$. If $i_X$ is $(k-2)$-truncated, then $\Sec_{k+2}X$ is contractible. For $k=0$ apply \eqref{identity} to every $J$. For $k>0$ loop the fibre at $e$ exactly $k-1$ times.
+Let $k\geq0$. If $i_X$ is $(k-2)$-truncated, then $\Sec_{k+2}X$ is contractible. For $k=0$ apply \eqref{identity} to every $J$. For $k>0$ loop the fibre at $e$ exactly $k-1$ times.
 
 Put $m=k+2$. For a connected $m$-type, evaluation at $b$ identifies $\Sec_m X$ with the subgroup of $\pi_m(X,b)$ fixed by all loops at $b$. Indeed, a fixed element has a unique transport to each $x$, since the fibres are sets and any two paths $b=x$ differ by a loop. Conversely, every section is invariant under transport. By function extensionality
 \[
@@ -210,7 +211,7 @@ Put $m=k+2$. For a connected $m$-type, evaluation at $b$ identifies $\Sec_m X$ w
 Thus the subgroup is precisely Gottlieb's evaluation subgroup $G_m(X)$ \cite{G}. For an infinite cyclic top group its vanishing will suffice for the bound on $i_X$.
 
 \section{Varying the witness}
-\marktext{Varying the witness} The identity gives a necessary condition. For sufficiency we compare the ways of changing the two endpoints of $J_x$. Fix $k\geq0$. Put $L_x=\Omega^{k+2}(X,x)$ and let $F_x:L_x\to L_{fx}$ be the action of $f$. A quasi-idempotent $(f,I,J)$ gives two maps
+The fibre over the identity gave a necessary condition. To obtain a sufficient one we compare the changes at the two endpoints of $J_x$ as $I$ varies. Fix $k\geq0$. Put $L_x=\Omega^{k+2}(X,x)$ and let $F_x:L_x\to L_{fx}$ be the action of $f$. A quasi-idempotent $(f,I,J)$ gives two maps
 \[
   \rho,\sigma:\prod_x L_{fx}\longrightarrow\prod_x L_{f^2x},
        \qquad (\rho a)_x=a_{fx},\qquad(\sigma a)_x=F_{fx}(a_x).
@@ -230,7 +231,7 @@ Passing to abelian homotopy groups gives, up to sign, Rezk's difference of the t
 \[
      T:\Omega(\mathcal I_f,I)\longrightarrow(\mathcal J_{f,I},J).
 \]
-We identify $\Omega^kT$ with $\rho$, taking $\Omega^0$ to be the identity.
+We shall identify $\Omega^kT$ with $\rho$ up to homotopy, taking $\Omega^0$ to be the identity.
 
 For a path $p:y=z$, path induction gives a pointed equivalence
 \[
@@ -269,7 +270,7 @@ Thus $\Omega D$ sends $r^{-1}\cdot\ap_F(t)$ to reflexivity. Since $\Omega D=\Ome
 \end{proof}
 
 \section{Restriction and transport}
-\marktext{Restriction and transport} Consider families of equations
+Consider families of equations
 \begin{equation}\label{extension}
        E(x)=\prod_{z:Z_x}\bigl(l_x(z)=r_x(z)\bigr),\qquad l_x(z),r_x(z):L_{h x},
 \end{equation}
@@ -293,7 +294,7 @@ This has the form \eqref{extension}, with $z$ comprising $l$ and the given path.
 Hence $F_b(l)=1$. Taking $y=fx$ and $l=a_x$ gives $d_x=1$, as required.
 
 \section{Infinite cyclic top group}
-\marktext{Infinite cyclic top group} Put $m=k+2$. For a connected $m$-type the preceding calculation shows that $i_X$ is $(m-4)$-truncated whenever a loop acts by inversion on the top group and this group has no $2$-torsion. With an infinite cyclic group the identity fibre detects the precise bound.
+Put $m=k+2$. For a connected $m$-type the preceding calculation shows that $i_X$ is $(m-4)$-truncated whenever a loop acts by inversion on the top group and this group has no $2$-torsion. With an infinite cyclic group the identity fibre detects the precise bound.
 
 \principalresult
 \begin{connected}
@@ -305,7 +306,7 @@ Let $X$ be a connected $m$-type with $m\geq2$ and $\Omega^m(X,b)\cong\mathbb Z$.
 If this condition holds, $d(X)=m-4$. If it fails, $d(X)=m-3$. In all cases $d(\one+X)=m-3$.
 \end{connected}
 
-Equivalently, the criterion is $G_m(X)=0$ by \S6. The assertions about $d(X)$ require no decision of contractibility.
+Equivalently, the criterion is $G_m(X)=0$ by \S6. The two conditional assertions about $d(X)$ require no decision procedure for contractibility.
 
 Theorem A gives $d(\one+X)=m-3$ since $X$ has nontrivial $m$-fold loops. The forward implication follows from \S6. For the converse assume $\Sec_m X$ contractible. If no loop acted by inversion, every loop would fix the generator, since an automorphism of $\mathbb Z$ is multiplication by $\pm1$. Transport of the generator would then define a second section. Indeed, at each $x$ there is a unique value common to all transports along paths $b=x$, by connectedness and invariance.
 
@@ -316,7 +317,7 @@ It follows that
 This suffices for \eqref{vanish}. Equality in $L_{fb}$ is decidable, so a contradiction from $F_b(l)\ne1$ proves $F_b(l)=1$. If $\Sec_m X$ is not contractible, Theorem A now gives $d(X)=m-3$.
 
 \section{Parity}
-\marktext{Parity} Assume again that $\Sec_m X$ is contractible. If $m=2$, the bound $-2$ is already least. For $m\geq3$ we construct a second section of $D_x=\Omega^{m-1}(X,x)$. Its unit $e_x$ has loop group $L_x$. Call $u:L_x$ odd if it is not a square. At each $x$ consider the type of data
+Assume again that $\Sec_m X$ is contractible. If $m=2$, the bound $-2$ is already least. For $m\geq3$ we construct a second section of $D_x=\Omega^{m-1}(X,x)$. Its unit $e_x$ has loop group $L_x$. Call $u:L_x$ odd if it is not a square. At each $x$ consider the type of data
 \[
   y:D_x,\qquad a_u:e_x=y\quad(u\ \text{odd}),\qquad
            h^2v=u\ \Longrightarrow\ h\cdot a_v=a_u
@@ -325,7 +326,7 @@ for all odd $u,v$ and all $h:L_x$.
 
 This type is contractible. As contractibility is a proposition, work at $b$ with a generator $g$. Take $y=e_b$ and $a_{g^{2j+1}}=g^j$. In any other such family the path $a_g$ gives the unique path from this one, since $a_{g^{2j+1}}=g^j\cdot a_g$. The compatibility equations are propositions, as $D_b$ is a $1$-type.
 
-Taking the centres gives a section $y$ without choosing generators. If $y=e$, all $a_u$ become loops. To obtain a contradiction we may now take a reversing loop at $b$. Naturality and the equation $u^2u^{-1}=u$ give
+Taking the centres gives a section $y$ without any choice of generators. If $y=e$, all $a_u$ become loops. Since our goal is now a contradiction, the double negation in \S9 allows us to assume a reversing loop at $b$. Naturality and the equation $u^2u^{-1}=u$ give
 \[
               a_{u^{-1}}=a_u^{-1},\qquad u\cdot a_{u^{-1}}=a_u .
 \]
@@ -334,7 +335,7 @@ Thus $u=a_u^2$, impossible for a generator. By \S6, $i_X$ cannot be $(m-5)$-trun
 In classical terms the odd elements form the torsor of lifts of $1$ in the exact sequence of local systems $0\to L\xrightarrow{2}L\to\mathbb Z/2\to0$. Its class is the connecting image of $1$, nonzero since $H^0(X;L)=0$.
 
 \section{The integral family}
-\marktext{The integral family} For $n\geq-2$ put $m=n+4$ and $A=\Omega\lVert\mathbb S^m\rVert_m$. Since $\mathbb S^m$ is $(m-1)$-connected and $\pi_m(\mathbb S^m)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}, $A$ is a $K(\mathbb Z,n+3)$. Consider its universe component \cite{E}
+For $n\geq-2$ put $m=n+4$ and $A=\Omega\lVert\mathbb S^m\rVert_m$. Since $\mathbb S^m$ is $(m-1)$-connected and $\pi_m(\mathbb S^m)\cong\mathbb Z$ \cite[Theorem~8.6.17]{H}, $A$ is a $K(\mathbb Z,n+3)$. Consider its universe component \cite{E}
 \[
       X_n=\BA(A)=\sum_{Z:\mathcal U}\lVert A\simeq Z\rVert_{-1}.
 \]
@@ -352,8 +353,8 @@ For $p:A=W$ corresponding to $g:A\simeq W$, path induction gives $(p_*h)_{g x}=\
 \]
 
 \smallskip
-\noindent\textbf{Remark on 2-adjoint equivalences.}
-Combining \eqref{identity} with Theorem~3.13 of Carranza, Chang, Kapulkin and Sandford \cite{CCKS} gives
+\noindent
+There is a related application to $2$-adjoint equivalences. Combining \eqref{identity} with Theorem~3.13 of Carranza, Chang, Kapulkin and Sandford \cite{CCKS} gives
 \[
   \fib(i_X,(\id,\rf,e))\simeq\Sec_3 X\simeq\mathsf{2adj}(\id_X).
 \]
@@ -362,7 +363,7 @@ For the second equivalence, set $f=\id$ in their Definition~3.12. Contract $(g,\
 Take $X=X_{-1}=\BA(K(\mathbb Z,2))$. Then $\pi_3 X\cong\mathbb Z$, yet $\mathsf{2adj}(\id_X)$ is contractible, since a section must satisfy $a=-a$. Thus the inference preceding \cite[Corollary~3.14]{CCKS} requires more than $\pi_3 X\ne0$. This example leaves the corollary for $\mathbb S^2$ untouched.
 
 \section{Arbitrary jumps}
-\marktext{Arbitrary jumps} Parity forced a section one degree lower. When doubling is invertible, averaging over two lifts lets us apply \S7 at $k=0$. Compare the norm argument in \cite[Proposition~6.1.10]{W}.
+For an infinite cyclic top group, parity forced a second section one degree lower. When doubling is invertible, averaging over two lifts lets us apply \S7 at $k=0$. Compare the norm argument in \cite[Proposition~6.1.10]{W}.
 
 \principalresult
 \begin{maxjump}
@@ -392,7 +393,7 @@ Fix $D=D_x$. For any two-element type $T$ the map $D\to(T\to D)$ of constant fam
 \[
           M_T(a)=\sqrt{a(0)\cdot a(1)},\qquad M_T(\lambda t.u)=u ,
 \]
-where the square root denotes inverse squaring. To dispense with the labelling, observe that pointed maps $(T\to D)\to_*D$ form a set. The source is $(r-1)$-connected and the target $r$-truncated. Indeed, a pointed homotopy is a section of a family of $(r-1)$-types with prescribed value at the base point. Any two such sections agree by connected elimination. The two orders give equal pointed products by Eckmann--Hilton, whose commutativity path at the two units is reflexivity. The type of pointed products agreeing with every labelling is a proposition. Indeed, equality of two candidates is a proposition, so to prove it we may choose a labelling and compare both with its product. A labelling supplies such a product, so mere existence of a labelling suffices. The resulting product restricts on the diagonal to squaring, again an equality of pointed maps.
+where the square root denotes inverse squaring. To dispense with the labelling, observe that pointed maps $(T\to D)\to_*D$ form a set. The source is $(r-1)$-connected and the target $r$-truncated. Indeed, a pointed homotopy is a section of a family of $(r-1)$-types with prescribed value at the base point. Any two such sections agree by connected elimination. Eckmann--Hilton identifies the pointed products for the two orders, since its commutativity path at the two units is reflexivity. The type of pointed products agreeing with every labelling is a proposition. Indeed, equality of two candidates is a proposition, so to prove it we may choose a labelling and compare both with its product. A labelling supplies such a product, so mere existence of a labelling suffices. The resulting product restricts on the diagonal to squaring, again an equality of pointed maps.
 
 Apply \S8 with $k=0$. Given $E(a)$ in \eqref{extension}, any lifts of $a,x$ to $Y$ give $E(x)$ by connected elimination, since $Y$ is $(m-1)$-connected and each $E(x)$ is $(r-1)$-truncated. Each resulting equality in $D$ descends first over one pair of lifts and then over the other. Explicitly, given $q:T\to(u=v)$, function extensionality gives a path between the constant functions at $u$ and $v$. Applying $M_T$ gives
 \[

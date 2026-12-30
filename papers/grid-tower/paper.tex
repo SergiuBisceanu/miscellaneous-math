@@ -42,19 +42,19 @@ We also compute the height of $K\times\E$ for every finite complete group $K$.
 \maketitle
 
 \section{Eight cyclic groups}
-Start with the cyclic group
-of order $344$ and take automorphism groups repeatedly. At the fifth
-step a three-by-three grid appears. Its nine points are matrices.
-We can already permute the rows of the grid. At step six we can also
-permute its columns. At step seven we can exchange rows with columns.
+Iterate the automorphism group construction starting from the cyclic
+group of order $344$. At the fifth step nine matrices form a
+three-by-three grid. The group already permutes the rows. The sixth
+step gives independent permutations of the columns, and the seventh
+allows us to exchange rows and columns.
 
 Put $G_0=G$, $G_{i+1}=\Aut G_i$. The \emph{height} $h(G)$ is the least
 $i$ with $G_i\simeq G_{i+1}$, or $\infty$ if there is none. For the
 cyclic groups here it agrees with Palcoux's index $\alpha(n)$
 \cite{P,OE}, which allows repetition at any positive lag. Song proposed
-two chains for eight orders $n$ \cite{OE,S}. He had already seen the
-same three factors of orders $96$, $576$, and $1152$ in the tower of
-$C_{324}$. We shall see why they recur.
+two chains for eight orders $n$ \cite{OE,S}. The successive symmetries of the grid explain the recurrence in these
+chains of three factors of orders $96$, $576$ and $1152$ that Song had
+already observed in the tower of $C_{324}$.
 
 Write $W=S_4\Wr C_2$, with the involution interchanging the two copies of
 $S_4$. A group is \emph{complete} if it has trivial center and all its
@@ -84,11 +84,11 @@ one new symmetry at each step.
 \gridpicture
 \end{center}
 \noindent
-Why three rows and three columns? A row names a nonidentity element
-of a central four-group. A column names a nonzero homomorphism from
-another group to $C_2$, a \emph{binary character}. By step seven the
-group law no longer distinguishes the two kinds of label. Transpose
-exchanges them, fixing the three diagonal points.
+The rows correspond to the three nonidentity elements of a central
+four-group. The columns correspond to the three nonzero homomorphisms
+from another group to $C_2$, its nonzero \emph{binary characters}.
+By step seven transpose exchanges the two kinds of label, fixing
+the three diagonal points.
 
 \section{How the matrices arise}
 Since $1033$ is prime, $C_{1033}$ and $C_{2066}$ both go to $C_{1032}$.
@@ -131,8 +131,9 @@ For a complete group $K$ and an abelian group $D$ we have
  \Aut(K\times D)\simeq K\times\bigl(\Hom(K,D)\rtimes\Aut D\bigr).
 \end{equation}
 This is the central case of Ochoa's formula \cite[Lemma 3.3]{O}.
-An automorphism preserves the center $D$. Remove its actions on $D$
-and on the quotient $K$. What remains is exactly a shear
+An automorphism preserves the center $D$. After composing with the
+inverses of the induced automorphisms of $D$ and of the quotient $K$,
+we are left with a shear
 $(k,x)\mapsto(k,x+\chi(k))$. Inner automorphisms of $K$ fix every $\chi$.
 
 With $D=C_2$ the two characters give $G_4=K\times\E$. Take $D=\E$ instead.
@@ -151,10 +152,10 @@ Postcomposition by $\Aut D$ operates on the two rows, so
     V=M_2(\F),\qquad A=\GL_2(2)\quad\text{acting on the left}.
 \]
 \noindent
-A change of basis in the character space acts on the right. It commutes
-with $A$, so it will be available at the next step. To prove that this
-accounts for all the new automorphisms, we first recover $V$ from the
-group law.
+A change of basis in the character space acts on the right. Since it
+commutes with $A$, it induces an automorphism at the next step.
+To see that these account for all the new symmetries, we first recover
+$V$ from the group law.
 
 \section{Finding the translations}
 Let $B$ consist of the maps $X\mapsto gXh^{\top}$ with $g,h\in\GL_2(2)$ and put
@@ -163,9 +164,9 @@ write $F_H=V\rtimes H$. Then
 \begin{equation}\label{affine}
   \Aut F_H\simeq V\rtimes N_{\GL(V)}(H).
 \end{equation}
-Think of $F_H$ as the maps $X\mapsto v+hX$ on our sixteen points.
-An automorphism must preserve the translations, but it need not
-preserve the origin. These are the two issues in \eqref{affine}.
+View $F_H$ as the group of maps $X\mapsto v+hX$ on the sixteen
+matrices. We prove \eqref{affine} by recovering first the translation
+subgroup and then the stabilizer of the origin up to conjugacy.
 
 In $A$ take its subgroup of order three,
 and in $B,C$ take the product of the two such subgroups. In every case
@@ -194,8 +195,8 @@ $F_H$ is trivial since $H$ acts faithfully and has no common nonzero
 fixed vector.
 
 \section{Reading off the normalizers}
-Which part of the multiplication table remembers the grid?
-Each of $A,B,C$ has a unique orbit of size six, the invertible matrices.
+The orbit sizes distinguish the grid. Each of $A,B,C$ has a unique
+orbit of size six, consisting of the invertible matrices.
 For $A$ the other nonzero orbits have size three, one for each possible
 kernel. For $B$ and $C$ the nine rank-one matrices form a single orbit.
 Consequently every normalizer preserves the nine points of the picture.
@@ -217,7 +218,7 @@ itself lie in that row. Disjointness now recovers the two families of lines. Onc
 of a single row is known, the other two rows must go to its parallels.
 
 \noindent
-Here is the grid again. Place $uv^{\top}$ at $(s,t,st)$, using $-1,0,1$
+To draw the two families, place $uv^{\top}$ at $(s,t,st)$, using $-1,0,1$
 for the labels $10,01,11$ in each coordinate. Fixing either coordinate
 draws a straight line on the saddle. The picture records incidence.
 Addition still takes place over $\F$.
@@ -238,7 +239,7 @@ This gives all three normalizers at once,
 \]
 
 \section{The two planes}
-Where is the wreath product? Look at the six points we left out.
+The six invertible matrices give the wreath product decomposition.
 Write $\GL_2(2)=S_3$ using the symmetric generators
 \[
  R=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
@@ -258,8 +259,8 @@ Each tetrahedron represents one affine plane over $\F$.
 Its affine group acts faithfully on the four vertices and has order
 $4\cdot6=24$, so every permutation is affine.
 
-One can even read the saddle off the two tetrahedra. Choose a nonzero
-vertex $p$ on the left and $q$ on the right. The nine sums $p+q$ are
+The two tetrahedra also recover the grid. Choose a nonzero vertex
+$p$ on the left and a nonzero vertex $q$ on the right. The nine sums $p+q$ are
 distinct and none lies in either plane. These are exactly our nine
 rank-one matrices. Change just one vertex and the difference is
 invertible. Change both and the difference has rank one. Thus a line
@@ -278,8 +279,8 @@ whole stabilizer of the unordered pair of planes. Including translations gives
 All three affine groups are directly indecomposable. For $F_A$, in a
 direct splitting the two images in $S_3$ commute and generate it. As
 $S_3$ is centerless and indecomposable, one image is trivial. That
-factor lies in $V$, so it is abelian. An abelian direct factor is central. For $F_B,F_C$, the orbit sizes $6,9$ leave no room
-for $1,3$ or $7$ nonzero vectors in an invariant subspace. Thus $V$ is minimal normal,
+factor lies in $V$, so it is abelian. An abelian direct factor is central. For $F_B,F_C$, a proper nonzero invariant subspace would contain
+$1,3$ or $7$ nonzero vectors, incompatible with the orbit sizes $6,9$. Thus $V$ is minimal normal,
 and a disjoint normal subgroup would centralize $V$, whose centralizer
 is $V$. The only solvable indecomposable factor of $K$ is $S_3$, too small to be any of the three. Uniqueness of
 the direct decomposition therefore gives
@@ -298,10 +299,11 @@ each $C_{ab}$ stops for the first time at step seven. Both $C_{1033}$ and $C_{20
 This adds one step and proves Theorem~1.
 
 \section{Adjoining a Klein four-group}
-In these eight towers $K$ survived every step from the third onwards.
-What can interrupt this pattern? Let $K$ be any finite complete group and write $d=\dim_{\F}\Hom(K,C_2)$. The number $d$ determines
-the width of the matrix in \eqref{shears}. It also bounds how often
-a new factor can duplicate a factor already present in $K$.
+In these eight towers $K$ remains a direct factor from the third
+step onwards. For a general finite complete group $K$ the obstruction
+is a repeated factor. Write $d=\dim_{\F}\Hom(K,C_2)$. This number
+determines the width of the matrix in \eqref{shears} and bounds how
+often a new factor can duplicate one already present in $K$.
 
 \principalresult
 \begin{second}
@@ -316,8 +318,8 @@ For fixed $d$, the possible heights $h(K\times\E)$ are exactly
 \end{second}
 Two isomorphic factors can be interchanged. Taking automorphisms
 replaces that pair by a wreath product. Each time the new factor
-already occurs in $K$, we get one more step. The triangular numbers
-count the characters used up by these repetitions.
+already occurs in $K$, we get one more step. The triangular numbers count the independent characters required by
+these repetitions.
 
 \section{The first complete factor}
 Start with the $2\times d$ matrices in \eqref{shears}. Write $b$ for
@@ -336,9 +338,9 @@ d\ge3&2&V_d\rtimes(\GL_2(2)\times\GL_d(2))&1\\
 \end{array}
 \]
 The first two groups are $\GL_2(2)$ and $\mathrm{AGL}_2(2)$.
-The third is the group of the two planes. In the
-last row the same fixed-point argument works for the left group and
-the product. Use the normal group of order three on the left in both.
+The third is the group of the two planes. For the last row, the normal
+subgroup of order three on the left gives the fixed-point argument
+of \S4 for both the left group and the product.
 Neither linear group has a nontrivial normal $2$-subgroup. Indeed a
 $2$-group acting on the odd number of nonzero vectors fixes one, and
 normality makes its fixed space invariant under the whole general
@@ -371,9 +373,9 @@ row, add it to the other, and subtract the original matrix. The result
 has just one nonzero row. Its orbit spans $V_d$. This proves
 indecomposability as in the two-plane case.
 
-Each factor of $K$ is complete. Its automorphisms extend by the
-identity, hence are inner. So none can match an incomplete affine
-factor. We reach $K\times T_0$ in exactly $b$ steps. The first kills
+Each direct factor of $K$ is centerless, and its automorphisms
+extend by the identity and hence are inner. Thus no factor of $K$ is
+isomorphic to an incomplete affine factor. We reach $K\times T_0$ in exactly $b$ steps. The first kills
 the center and the other $b-1$ increase the order.
 
 Every binary character kills the translations. For a left rotation
@@ -416,8 +418,8 @@ dimensions with distinct $S_m$ of orders exceeding $|T_r|$, $m\ge7$.
 Each is complete and directly indecomposable and contributes one
 character. The product is complete and lacks $T_r$, proving Theorem~2.
 
-For a prescribed height $h\ge5$ this even gives the unique smallest
-$K$, up to isomorphism. Put $r=h-2$ and $d=\binom{r+1}{2}$. The first
+For a prescribed height $h\ge5$ the construction gives the unique
+group $K$ of least order, up to isomorphism. Put $r=h-2$ and $d=\binom{r+1}{2}$. The first
 $r$ factors are compulsory, each grows strictly in order with $d$, and
 at this least admissible $d$ their product alone suffices.
 

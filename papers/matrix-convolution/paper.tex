@@ -33,25 +33,25 @@ We compute Brown's convolution in a finite double groupoid by multiplying matric
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{Two rows with the same product}
-Both rows below have the same product. Can we stack them?
+The following rows have the same product, yet neither fits above the other.
 \[
        [\,I_a\quad I_{a^{-1}}\,]\qquad\qquad
        [\,I_{1_p}\quad I_{1_p}\,]
 \]
-Here $a:p\to q$ is a nonidentity horizontal arrow and $I_a$ is the vertical identity square on $a$. The product in either row is $I_{1_p}$. Each row fits under itself, but stacking one on the other would force $a=1_p$ in the first column.
+Here $a:p\to q$ is a nonidentity horizontal arrow and $I_a$ its vertical identity square. Both rows multiply to $I_{1_p}$. Each fits under itself, but stacking one on the other forces $a=1_p$.
 
-Take point masses at the four squares. Convolve along the rows and then down the column. We get $\delta_{I_{1_p}}$. In the other order we get zero. Multiplying a row has erased the very edge we needed to check.
+With point masses at the four squares, convolving by rows first gives $\delta_{I_{1_p}}$ and by columns first gives zero. The row product has lost the edges needed to test the fit.
 
 \section{The matrix of a row}
 Fix a finite double groupoid. We join squares $u,v$ along equal edges, writing $u\HH v$ for $u$ to the left of $v$, and $u\VV v$ for $u$ above $v$. If all neighbouring edges in an array match, interchange gives the same composite $[x_{ij}]$ whether we take rows or columns first.
 
-Brown \cite[p.~2]{B} asks how to relate the convolutions of $m$ by $n$ arrays of functions on the squares,
+Brown's problem \cite[p.~2]{B} concerns the relations among the convolutions of $m$ by $n$ arrays of functions on the squares,
 \[
  [f_{ij}](w)=\sum_{[x_{ij}]=w}\prod_{i,j}f_{ij}(x_{ij}).\tag{1}
 \]
-The sum runs over composable arrays. Rom\'an and Villatoro \cite[\S9]{RV} propose convolving on groupoids of such arrays. We keep the vertical groupoid of squares fixed and let the matrix indices record the paths.
+The sum runs over composable arrays. Rom\'an and Villatoro \cite[\S9]{RV} propose convolution on groupoids of arrays. We use path indices and the fixed vertical groupoid of squares.
 
-In its algebra $A$, write each complex function on the squares as $g=\sum_u g(u)\delta_u$, where $\delta_u$ is the point mass at $u$. Thus $\delta_u\delta_v=\delta_{u\VV v}$ if $u$ fits above $v$, and zero otherwise.
+In its algebra $A$, write each function on squares as $g=\sum_u g(u)\delta_u$, where $\delta_u$ is the point mass at $u$. Thus $\delta_u\delta_v=\delta_{u\VV v}$ if $u$ fits above $v$, and zero otherwise.
 
 Index matrices by paths of $n$ horizontal edges, counting identities. For each composable row $X=(x_1,\ldots,x_n)$ let $T(X),B(X)$ be its top and bottom paths. Put
 \[
@@ -72,23 +72,23 @@ In the ordinary multiplication rule
 \[
   (M_1M_2)(T,B)=\sum_C M_1(T,{\color{crimson}C})M_2({\color{crimson}C},B)
 \]
-the index $C$ runs over entire paths. Expand the product of all $m$ matrices. Every term gives a stack of matching rows. Conversely, cutting an array along its $m-1$ internal seams recovers the rows and all the intermediate indices uniquely. Interchange gives the point mass at $[x_{ij}]$. Summing over the two outside paths gives (1).
+the index $C$ ranges over entire paths. Each term in the full product thus gives a stack of matching rows. Conversely, cutting an array along its $m-1$ internal seams recovers the rows and all the intermediate indices uniquely. Interchange gives the point mass at $[x_{ij}]$. Summing over the two outside paths gives (1).
 \end{proof}
 
-Return to \S1. Take the two paths $(a,a^{-1})$ and $(1_p,1_p)$ as the first two indices and put $e=\delta_{I_{1_p}}$. Omitting zero rows and columns common to both matrices, we get
+In \S1 put $e=\delta_{I_{1_p}}$. Only the indices $(a,a^{-1})$ and $(1_p,1_p)$ contribute, giving
 \[
      M_1=\begin{pmatrix} \color{crimson}e&0\\0&0\end{pmatrix},
  \qquad M_2=\begin{pmatrix}0&0\\0&\color{crimson}e\end{pmatrix},
  \qquad M_1M_2=0 .
 \]
-Each has entry sum $e$, and $e^2=e$. This is why we sum the entries last.
+Summing the entries before multiplication would give $e^2=e$ in place of zero.
 
-One can use scalar matrices throughout. Replace $\delta_u$ by the zero-one matrix which sends the basis vector at $v$ to the one at $u\VV v$, or to zero if the squares fail to match. Associativity gives the multiplication rule in $A$. Transposing the matrix for $u$ gives that for its vertical inverse. Read the coefficient at $w$ in entry $(w,I_b)$, where $b$ is the bottom edge of $w$. Indeed $u\VV I_b=w$ precisely when $u=w$.
+For scalar matrices use the left regular representation. The matrix of $\delta_u$ sends the basis vector at $v$ to that at $u\VV v$, or to zero if the squares fail to match. Associativity gives the multiplication rule in $A$. Transposing the matrix for $u$ gives that for its vertical inverse. Read the coefficient at $w$ in entry $(w,I_b)$, where $b$ is the bottom edge of $w$. Indeed $u\VV I_b=w$ precisely when $u=w$.
 
 The map $M\mapsto\uno^*M\uno$ is completely positive. Indeed $\uno^*Y^*Y\uno=(Y\uno)^*(Y\uno)$, and at level $k$ we simply replace $\uno$ by $I_k\otimes\uno$.
 
 \section{Cutting in both directions}
-To attach a block on the right we need the path down the right side. This suggests keeping all four boundary paths. Let $c_P(w,T,B,L,R)$ denote (1) for the block $P$ with top, bottom, left and right paths prescribed. Arrange the same coefficients in two ways, using the vertical and horizontal groupoid algebras respectively,
+To attach blocks on any side, keep all four boundary paths. Let $c_P(w,T,B,L,R)$ denote (1) for the block $P$ with top, bottom, left and right paths prescribed. Arrange the same coefficients in two ways, using the vertical and horizontal groupoid algebras respectively,
 \[
  M_P(L,R)_{T,B}=\sum_w c_P(w,T,B,L,R)\,\delta_w,\qquad
  N_P(T,B)_{L,R}=\sum_w c_P(w,T,B,L,R)\,\delta_w.
@@ -102,14 +102,14 @@ For the $i$th row $P$ we have $M_i=\sum_{L,R} M_P(L,R)$. Write $L_1L_2$ for the 
 \]
 The repeated index matches the two paths along the join. Each matching pair gives one array, and cutting recovers the pair. For a grid subdivision the paths agree if and only if they agree on each piece. Hence interchange holds, with the same arrays and the same weights in either order.
 
-\section{How many coefficients are necessary?}
-Let $S_{m,n}$ be the set of tuples $(w,T,B,L,R)$ realised by composable $m$ by $n$ arrays. Regard $c_P$ as a vector in $\C^{S_{m,n}}$. How much smaller can we make this table? Allow any encoding $P\mapsto v(P)\in E$ in a complex vector space, even a nonlinear one. For each fixed exterior we require a linear map on $E$ that recovers the convolution of the whole rectangle from $v(P)$ for every $P$.
+\section{The minimum number of coefficients}
+Let $S_{m,n}$ be the set of tuples $(w,T,B,L,R)$ realised by composable $m$ by $n$ arrays. Regard $c_P$ as a vector in $\C^{S_{m,n}}$. Allow any encoding $P\mapsto v(P)\in E$ in a complex vector space, even a nonlinear one. For each fixed exterior a linear map on $E$ must recover the full convolution from $v(P)$ for every $P$.
 
 \begin{theoremb}
 One has $\dim E\ge |S_{m,n}|$, with equality precisely when $v(P)$ is obtained from $c_P$ by a fixed invertible linear change of coordinates.
 \end{theoremb}
 \begin{proof}
-Attach the top and bottom strips, then the two full sides. Each multiplication in (3) has one fixed factor, so $c_P$ suffices. To read a single coordinate $s=(w,T,B,L,R)$, frame $P$ with point masses.
+Attach the top and bottom strips, then the full sides. Each product in (3) has one fixed factor, so $c_P$ suffices. To read $s=(w,T,B,L,R)$, frame $P$ with point masses.
 \[
   \left[\begin{array}{c|c|c}
      \cdot&I(T)&\cdot\\ \hline
@@ -123,7 +123,7 @@ Together the tests give a linear map $D:E\to\C^{S_{m,n}}$ with $Dv(P)=c_P$. For 
 \end{proof}
 
 \section{Interchange and the two units}
-Why does the Eckmann--Hilton argument in Rachel's comment \cite{MO} not apply? Suppose two products on one set have units $h,v$ and satisfy interchange everywhere. Read
+The Eckmann--Hilton argument in Rachel's comment \cite{MO} requires two products on one set, with units $h,v$ and interchange valid everywhere. Read
 \[
   \begin{pmatrix}h&v\\v&h\end{pmatrix}\qquad
   \begin{pmatrix}x&e\\e&y\end{pmatrix}\qquad
@@ -131,7 +131,7 @@ Why does the Eckmann--Hilton argument in Rachel's comment \cite{MO} not apply? S
 \]
 by rows and by columns, with $h$ the horizontal unit. The first gives $v=h$, say $e$. The second makes the products equal and the third makes them commutative \cite[\S1.1]{K}.
 
-For the two ordinary convolutions on squares, \S1 rules out interchange as soon as there is a nonidentity horizontal edge. Transpose for a vertical edge. If all edges are identities, the argument above applies at each vertex and products across vertices vanish (cf.~\cite[Prop.~5.9]{RV}).
+For ordinary convolutions, any nonidentity edge rules out interchange by \S1 or its transpose. If all edges are identities, the argument applies at each vertex and products across vertices vanish (cf.~\cite[Prop.~5.9]{RV}).
 
 In (3) a horizontal join adds widths and a vertical join adds heights. Neither is a product on blocks of a fixed size. The matrices in (2) have just one multiplication.
 

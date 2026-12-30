@@ -43,7 +43,7 @@ Two independent uniform fields determine a perfectly diamagnetic solid torus. In
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{The upright probe}
-I hide one of these three bodies inside a ball. You can move a magnetic probe anywhere outside the ball. It reads the vertical component of the field.
+Place one of the three bodies below inside a ball. A probe outside the ball measures the vertical component of the magnetic field.
 
 \par\medskip
 \centerline{\includegraphics[width=\linewidth]{figures/gallery.pdf}}
@@ -55,9 +55,9 @@ I hide one of these three bodies inside a ball. You can move a magnetic probe an
 Here $S_m$ is the area of the $m$-fold surface ($M=9$, $\epsilon=0.28$).\par}
 \medskip
 
-I apply a uniform field pointing down. Each body carries just enough current to make the net flux through its hole zero. I can replace the seven-fold torus by either of the others without changing a single reading, even if you record all three components.
+Apply a uniform field pointing downwards. Each body carries just enough current to make the net flux through its hole zero. Replacing the seven-fold torus by either of the others leaves every reading unchanged, even if the probe records all three components.
 
-Now turn the applied field sideways. \emph{Keep the probe upright.} The applied field contributes nothing to the reading. All you see is the vertical field made by the body. The three maps differ even on a small patch of a surrounding sphere.
+Now turn the applied field sideways and \emph{keep the probe upright}. The entire vertical signal now comes from the body. The three maps differ on every open patch of a surrounding sphere.
 
 The material of the tube excludes the field. Its hole is empty space, so zero net flux allows the field to pass through in both directions. Let $K$ be a smooth closed solid torus, possibly knotted, with outward normal $\n$. In $\Omega=\R^3\setminus K$ the static field is smooth up to the boundary and
 \begin{equation}\label{model}
@@ -78,7 +78,7 @@ First recover the missing components. For one applied field suppose two bodies g
 \[
  |x+t\mathbf v|^2=|x|^2+2t\,x\cdot\mathbf v+t^2\ge |x|^2\qquad(t\ge0).
 \]
-The entire ray stays outside. Along it $\mathbf D$ is constant and tends to zero. By continuation the fields agree on the unbounded component $G$ of the common exterior. This leaves a geometric question. Can two different boundaries be tangent to the very same field?
+The entire ray stays outside. Along it $\mathbf D$ is constant and tends to zero. By continuation the fields agree on the unbounded component $G$ of the common exterior. The ambiguity is geometric. Distinct boundaries can be tangent to the same field.
 
 \section{The field of a circular wire}\label{filament}
 Start with a circular wire of radius one carrying unit current along $\e_{\hat\phi}$ in the field $-M\e_{\hat z}$. In Gaussian units with $c=1$, Biot--Savart gives on the axis
@@ -88,7 +88,7 @@ Start with a circular wire of radius one carrying unit current along $\e_{\hat\p
 \]
 Opposite elements cancel horizontally. For $M=9$ the probe at $z=\sqrt3$ reads $-9+\frac{\pi}{4}$. We shall remove the wire and preserve every reading outside the ball of radius $\frac{3}{2}$.
 
-In a meridian half-plane the wire is a point. Draw a closed field line around it. As we turn the plane about the axis we may choose a different line at each angle. All belong to the same field, so the resulting surface is everywhere tangent to it.
+In a meridian half-plane the wire is a point. A closed field line surrounds it. As the plane turns about the axis, we can vary the choice of field line smoothly with the angle. Their union is a surface tangent to the field.
 
 In cylindrical coordinates the vector potential is the one-form $A=\Psi\dd\phi$, where \cite{M,W}
 \begin{equation}\label{psi}
@@ -122,7 +122,7 @@ For any analytic $2\pi$-periodic $f$ in the allowed range, choose the level $s=f
         K_f=\{r\le R(\theta,f(\phi))\},\qquad
         \Psi|_{\partial K_f}=f(\phi).
 \]
-Keep the field outside and set it to zero inside. Since $\B\cdot\nabla(\Psi-f)=0$, tangency holds however fast $f$ varies. The jump calls for a sheet current \cite{H},
+Retain the wire field outside $K_f$ and set it to zero inside. Since $\B\cdot\nabla(\Psi-f)=0$, tangency holds however fast $f$ varies. The jump determines the sheet current \cite{H},
 \[
                       4\pi\K=\n\times\B_{\rm out}.
 \]
@@ -136,14 +136,14 @@ The inner rim $\theta=\pi$ bounds the opening $\Sigma$ in $z=0$. Since $\frac{\P
 \end{equation}
 
 \section{Zero flux}
-Flux sees only the mean of $f$. Take $f_m(\phi)=\epsilon\cos m\phi$ for $m=1,2,\ldots$ and $0<\epsilon<1$ for large $M$, or $\epsilon=.28$ for $M=9$.
+The hole flux depends only on the mean of $f$. Take $f_m(\phi)=\epsilon\cos m\phi$ for $m=1,2,\ldots$ and $0<\epsilon<1$ for large $M$, or $\epsilon=.28$ for $M=9$.
 
 \fig{.935}{flux}{The dots give the upward flux per radian along the three marked rays, integrated\\ from the axis to the rim. The two positive lobes together exactly fill the trough.}
 
 The cancellation takes place twice. For $M=9$ the field points down at the centre, where $B^{\hat z}=2\pi-9$, and up beyond $\varpi\simeq0.610$. Integrating along each ray leaves a signed flux. Integrating those remainders around one fold gives zero.
 
 \section{The cost of a fold}
-Squeeze the seven folds into half a turn and repeat them in the second half. Each section now occurs twice as often and occupies half its former angle. This preserves the volume. What happens to the area?
+Compress the seven folds into half a turn and repeat them in the second half. Each section occurs twice as often and occupies half its former angle. The volume stays fixed, but the increase in slope enlarges the surface area.
 
 Put $u=m\phi$ and abbreviate $R(\theta,\epsilon\cos u)$ to $R$. Integrating $r(1+r\cos\theta)$ from $0$ to $R$ gives
 \[
@@ -167,7 +167,7 @@ Indeed $\frac{1}{2}|\partial_u R^2|$ counts the swept area on each half-period. 
 Rotate and rescale the field to get any nonzero applied vector. A similarity fits the family inside any prescribed ball.
 
 \section{Turn the field sideways}
-Why does a second field suffice? Suppose two different bodies give the same maps in both experiments. Number them so that a little ball lies outside the first and inside the second. In the first exterior $\Omega$ let $W$ be the component of $\Omega\setminus\overline G$ containing the ball. It is open and bounded. We shall trap a nonzero gradient field in $W$ and show that this contradicts conservation of volume.
+Suppose two distinct bodies give the same maps in both experiments. Number them so that a small ball lies outside the first and inside the second. In the first exterior $\Omega$ let $W$ be the component of $\Omega\setminus\overline G$ containing the ball. We shall construct a gradient field whose flow preserves both $W$ and volume. Since $W$ is open and bounded, this will force the field to vanish there.
 
 The obstacle to a potential is circulation. For a positive meridian $\mu$ of the first tube, Ampère's law gives
 \[
@@ -181,29 +181,29 @@ We have two fields and just one circulation to cancel. Take
 \]
 unless both periods vanish, in which case take $\B=\B_1$. This field has a single-valued potential $\B=\nabla u$ on $\Omega$. It cannot vanish at infinity since $\bvec_1,\bvec_2$ are independent.
 
-We need never measure the $p_j$. Use the \emph{same} coefficients for the second body. The combinations agree on $G$. We need a potential only on the first side.
+The periods $p_j$ need never be measured. Using the \emph{same} coefficients for the second body gives a field agreeing with $\B$ on $G$. Only the first field needs a potential.
 
 \section{A roomful of dots}
-Fill $W$ with dots and move them according to $\dot x=\B(x)$. Each dot traces a field line.
+Imagine marking every point of $W$ with a dot. Move the dots by the flow $\Phi_t$ of $\dot x=\B(x)$. To prove that none escapes we work on $G$, avoiding any regularity assumption on the boundary of $W$ where the bodies touch.
 
-Why can no dot escape? The boundary of $W$ may be awkward where the two bodies touch. Instead follow the flow on $G$. In each exterior the field is bounded and tangent to the smooth boundary, so its flow is complete. Start a dot at the same point of $G$ in each exterior. The times at which the two dots coincide in $G$ form an open set by local uniqueness. They form a closed set too. At a limiting time the common position is still in both exteriors, and $G$ is relatively closed in their intersection. The dots therefore stay together in $G$ for all time.
+In each exterior the field is bounded and tangent to the smooth boundary, so its flow is complete. Start both trajectories at the same point of $G$. The times at which they coincide in $G$ form an open set by local uniqueness. This set is also closed. At a limiting time the common position is still in both exteriors, and $G$ is relatively closed in their intersection. Thus the trajectories agree and remain in $G$ for all time.
 
 Running the flow backwards shows that $\Phi_t$ maps $G$ onto itself. It preserves the relative closure of $G$ in $\Omega$ and hence its complement there. A continuous path cannot switch components of that complement, so $\Phi_t(W)=W$.
 
-Every moving dot goes uphill, since
+Along each nonconstant trajectory the potential increases, since
 \[
         \frac{\di}{\di t}u(\Phi_t x)=|\B(\Phi_t x)|^2 .
 \]
-Yet the distribution of heights stays exactly the same. The dots fill the same region and the flow preserves volume since $\nabla\cdot\B=0$. To avoid any assumption on the size of $u$ near the boundary, measure height on the bounded scale $\arctan u$. One unit of time suffices.
+On the other hand, $\nabla\cdot\B=0$ implies that the flow preserves volume, so the distribution of $u$ on $W$ is unchanged. To avoid any assumption on the size of $u$ near the boundary, integrate the bounded function $\arctan u$ before and after one unit of time.
 \begin{equation}\label{identity}
  0=\int_W\big[\arctan u(\Phi_1 x)-\arctan u(x)\big]\dd^3x .
 \end{equation}
-A moving dot would give a strictly positive integrand, and by continuity so would its neighbours. Thus $\B=0$ on $W$, hence throughout $\Omega$ by continuation. This contradicts the nonzero field at infinity.\hfill\qedsymbol
+A nonconstant trajectory would give a strictly positive integrand at its starting point and hence on a neighbourhood. Thus $\B=0$ on $W$, hence throughout $\Omega$ by continuation. This contradicts the nonzero field at infinity.\hfill\qedsymbol
 
 We used a potential only in the exterior containing $W$. Thus one nonzero applied field suffices among candidates of zero circulation. The examples on page~1 show how much depends on the distinction between zero circulation and zero flux. For scalar cavities see Rondi \cite[Thms.~3.3, 3.6 and (4.1)]{R} and for a related low-frequency argument see \cite[Thm.~4.1]{D}.
 
 \section{Where a second body could hide}
-Look again at the integral. It needs a potential only on $W$. No shared field with a nonzero limit at infinity can be a gradient there. Thus $q$ shared fields with independent limits give $q$ independent classes on $W$ by restriction from $\Omega$. Dualizing,
+The integral argument requires a potential only on $W$. Hence no shared field with a nonzero limit at infinity can be a gradient there. Thus $q$ shared fields with independent limits give $q$ independent classes on $W$ by restriction from $\Omega$. Dualizing,
 \[
  q\le\operatorname{rank}\big[H_1(W;\R)\longrightarrow H_1(\Omega;\R)\big]\le b_1(\Omega).
 \]
@@ -221,7 +221,7 @@ Draw any smooth disk in $\varpi>0$. Revolve it about the $z$-axis and put
  \B^\flat_{\rm in}=2I\dd\phi,\qquad B^{\hat\phi}_{\rm in}=\frac{2I}{\varpi},
  \qquad \B_{\rm out}=0.
 \]
-In the overlap of two such tori a probe cannot tell which cross section we chose. The field is tangent to the boundary, curl-free and divergence-free inside \cite[Fig.~6]{CDG}. The sheet carries the current $\K=-\frac{I}{2\pi\varpi}\,\n\times\e_{\hat\phi}$.
+For fixed $I$, any two such tori give identical readings throughout their overlap. The field is tangent to the boundary, curl-free and divergence-free inside \cite[Fig.~6]{CDG}. The sheet carries the current $\K=-\frac{I}{2\pi\varpi}\,\n\times\e_{\hat\phi}$.
 
 \fig{.886}{solenoid}{The current takes the short way round, the field the long way.\\ In $U$ an azimuthal probe reads $\frac{2I}{\varpi}$ for either cross section.}
 
@@ -294,7 +294,7 @@ I used periodic quadrature and GMRES, then differentiated the potential at the p
 \section{One turn around the ring}
 Shift both probes along $+x$ by $1.2\%$ of the loop radius. For twenty-four folds the reading rises to $-29.92\ut$, past the midpoint $-29.96\ut$ between the two nominal readings for seven and twenty-four folds. Now centre the scan on the axis at radius $\sqrt2$ and heights $\pm\frac{1}{2}$. Record $D$ at $\phi_j=\frac{2\pi j}{42}$.
 \fig{.904}{scan}{One turn with the first harmonic removed for display. The curves use 336 angles.\\ The crimson dots mark the 42 sites. The bottom scale is in nanotesla.}
-Which harmonics does symmetry allow? The horizontal drive contributes a turn of its own. Combine the two horizontal responses into $F_j=D_x(\phi_j)+iD_y(\phi_j)$. Put $g=\gcd(m,42)$, $h=\frac{42}{g}$ and $\omega=e^{\frac{2\pi i}{g}}$. A rotation by $h$ sites preserves the body. Rotating the drive back instead gives $F_{j+h}=\omega F_j$ by linearity.
+The rotational symmetry of the body restricts the harmonics of the scan. The horizontal drive contributes one turn. Combine the two horizontal responses into $F_j=D_x(\phi_j)+iD_y(\phi_j)$. Put $g=\gcd(m,42)$, $h=\frac{42}{g}$ and $\omega=e^{\frac{2\pi i}{g}}$. A rotation by $h$ sites preserves the body. Rotating the drive back instead gives $F_{j+h}=\omega F_j$ by linearity.
 
 Shifting the sum for its $k$th Fourier coefficient by $h$ multiplies it by $\omega^{1-k}$ without changing the sum. Thus $k\equiv1\bmod g$ for a nonzero coefficient. Taking the real part allows $k\equiv\pm1\bmod g$. Two folds allow every odd mode. For twenty-four folds $g=6$, ruling out both $3$ and $8$.
 \[
@@ -311,7 +311,7 @@ Symmetry forces the zeros. The nonzero entries are numerical. Together the two h
 \section{Position and noise}
 I fitted all $42$ half-differences by least squares, keeping the first harmonic. The applied field and orientation were known. I computed test signals on another surface grid, shifting the whole scan along $x$ by one of $41$ equally spaced offsets from $-2\%$ to $2\%$ of the loop radius.
 
-Without noise the stationary pair missed $17$ of the $123$ cases. The scan got all $123$ right. How much error would change a decision? For a test scan $x$, its nominal template $a$ and a rival $b$, adding an error $e$ changes the squared error gap by $2e\cdot(a-b)$. Choosing the worst sign at each site gives the least $\|e\|_\infty$ that can force a tie,
+Without noise the stationary pair misclassified $17$ of the $123$ cases. The scan classified all $123$ correctly. We can compute the smallest perturbation that produces a tie. For a test scan $x$, its nominal template $a$ and a rival $b$, adding an error $e$ changes the squared error gap by $2e\cdot(a-b)$. Choosing the worst sign at each site gives the least $\|e\|_\infty$ that can force a tie,
 \[
  \min_{x,b}\frac{\|x-b\|_2^2-\|x-a\|_2^2}{2\|a-b\|_1}\simeq0.42365\ut .
 \]
@@ -330,5 +330,5 @@ Common shift along $x$ & $5{,}715$ & $4{,}933$ & $18$\\
 \hline
 \end{tabular}\par\endgroup\medskip
 \noindent
-Projecting the noise onto the line between each pair of templates predicts about $17$ scan errors in either row. With the probes misplaced, averaging gives a very precise reading at the wrong spot.
+Projecting the noise onto the line between each pair of templates predicts about $17$ scan errors in either row. Averaging reduces the noise in a stationary reading but leaves the error due to probe displacement.
 \end{document}

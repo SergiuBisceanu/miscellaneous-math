@@ -66,11 +66,11 @@ the unit modulo $p$ to compact supports.
 \maketitle
 
 \section{Two lifts of zero}
-In Example~8.5(iii) of \emph{Ein Jugendtraum}, Scholze deduces an
+In Example~8.5(iii) of \emph{Ein Jugendtraum}, Scholze derives the
 interpolation from Cartier duality and writes
 \textquotedblleft I~do not know how to write this down directly\textquotedblright\
-\cite[p.~59]{J}. The logarithm vanishes at $1$ and $\zeta_p$. These points
-have the same reduction. To keep them apart, put $\lambda=\zeta_p-1$, $z=1+\lambda X$ and
+\cite[p.~59]{J}. The zeros $1$ and $\zeta_p$ of the logarithm have the
+same reduction. To separate them, put $\lambda=\zeta_p-1$, $z=1+\lambda X$ and
 \begin{equation}\label{log}
  L_\lambda(X)=-\frac{\log(1+\lambda X)}{\lambda}
    =\sum_{n\ge1}\frac{(-1)^n\lambda^{n-1}}n X^n,
@@ -78,10 +78,10 @@ have the same reduction. To keep them apart, put $\lambda=\zeta_p-1$, $z=1+\lamb
 \end{equation}
 The series and its reduction $X^p-X$ occur, up to sign, in the work
 of Dang and Nguyen-Dang \cite[\S4.1, (25)]{DN}. See also Gross \cite[p.~502]{G}.
-We retain the whole domain of the logarithm over the cyclotomic base.
-Only the subgroup of order $p$ in its kernel survives in the special
-fibre. Labelling the roots of unity compatibly gives a single additive
-character.
+We use the full domain of convergence over the cyclotomic base.
+Only the order-$p$ subgroup of the kernel survives in the special
+fibre. A compatible labelling of the roots of unity gives one additive
+character over the base.
 
 We use Berkovich motives \cite{B}. Put
 \[
@@ -133,9 +133,9 @@ For $k=v_p(n)$ the coefficient in \eqref{log} has $\lambda$-adic order
 $n-1-(p-1)k\ge0$, with equality just for $1,p$ since $n\ge p^k$.
 Thus the reduction is $X^p-X$. On a uniform Banach test with
 $\|X\|\le C$, $C\ge1$, $\|\lambda X\|\le r<1$, $r>0$, the $n$th term
-is bounded by $(C/r)^{1+(p-1)k}r^n$. This gives local uniform convergence.
-Additivity can be checked in residue fields \cite[3.12--3.13]{B},
-where it is additivity of Artin--Schreier or of the logarithm.
+is bounded by $(C/r)^{1+(p-1)k}r^n$. This bound gives local uniform convergence. It suffices to check
+additivity in residue fields \cite[3.12--3.13]{B}, where it follows
+from the Artin--Schreier map or the logarithm.
 
 
 \section{The finite covers}
@@ -148,8 +148,8 @@ Put $F=[p]_G$ and write
  b_i=\sum_{j=0}^{i-1}\zeta_p^j,\qquad F=\lambda^{p-1}P .
 \]
 Then $|F(X)|\le\max(|p|,|\lambda X|^{p-1})|X|$.
-On compact tests the factor is bounded away from $1$ and can only
-decrease under iteration. Hence the $F^{-n}D$ exhaust $G$.
+On compact tests the factor is bounded strictly below $1$ and
+cannot increase under iteration. Thus the $F^{-n}D$ exhaust $G$.
 On $F^{-n}D$ we have $p^n L_\lambda(X)=L_\lambda(F^n X)$.
 
 Over $U_1=\{|py|<1\}$ the graph of $L_\lambda$ on $F^{-1}D$ is
@@ -160,7 +160,8 @@ the pullback of the isogeny of Sekiguchi, Oort and Suwa
  E(y)=\frac{p}{\lambda^{p-1}}\,y
                  \left.\frac{J(T)}{T}\right|_{T=py}.
 \end{equation}
-Over $\eta$ this says $F(X)=J(py)$, over $s$ it says $X^p-X=y$.
+Over $\eta$ this equation reads $F(X)=J(py)$ and over $s$ it
+reduces to $X^p-X=y$.
 For $n>1$ put $U_n=\{|p^ny|<1\}\subset A_\eta$.
 Over $U_n$ the graph on $F^{-n}D$ is
 \begin{equation}\label{higher}
@@ -177,9 +178,8 @@ $1-\zeta_p$ in place of $\lambda$.
 
 At $y=0$ the sections $b_i$ are disjoint, since
 $b_j-b_i=\zeta_p^i b_{j-i}$ is a unit for $i<j$. Label $b_i$ by $i/p$.
-Over $\eta$ label $z=\zeta_{p^n}^a$ by $a/p^n$. The inclusions of the
-graphs on overlaps preserve the labels and over $s$ we have $b_i=i$.
-This proves the lemma.
+Over $\eta$ label $z=\zeta_{p^n}^a$ by $a/p^n$. The graph inclusions preserve the labels on overlaps, and
+$b_i=i$ over $s$. This proves the lemma.
 \end{proof}
 
 \section{The character}\label{character}
@@ -204,23 +204,23 @@ kernel for $(\psi|_{H[p]})^{-1}$ in Laumon's convention
 \cite[\S\S1.1.3, 1.2]{L}, without the shift.
 
 \section{Vanishing by translation}
-Let $\pi:A\to S$. We apply Ramero's argument \cite[6.1.5--6.1.6]{R}
-over $S$. Put $N=\pi_!\LL_\ee$ and $q:\{|X|\le1\}\to S$.
+For $\pi:A\to S$ we apply Ramero's vanishing argument
+\cite[6.1.5--6.1.6]{R} to $N=\pi_!\LL_\ee$. Put $q:\{|X|\le1\}\to S$.
 Translation by $L_\lambda(X)$ followed by the tautological frame gives
 \[
  q^*N\simeq q^*N\otimes L_\lambda^*\LL_\ee\simeq q^*N .
 \]
 This automorphism comes from $S$. Indeed $q_*\one=\one$ by ball
 invariance at each level of the Tate tower, so $q^*$ is fully faithful
-by the projection formula \cite[5.3, 9.1--9.2]{B}. At $X=0,1$ the
-translation is the identity but $e_1=\omega_p e_0$. Thus $N=0$,
-as $1-\omega_p$ divides $p$ in $\Lambda$.
+by the projection formula \cite[5.3, 9.1--9.2]{B}. At both lifts $X=0,1$ of zero the translation is trivial, whereas
+$e_1=\omega_p e_0$. Thus $N=0$ since $1-\omega_p$ divides $p$
+in $\Lambda$.
 
 \section{The square as a kernel}
 The convolution square of $m^*\LL_\ee$ is
 $\pr_{13!}(((x+z)y)^*\LL_\ee)$ by additivity.
-Off the antidiagonal $i(x)=(x,-x)$ it vanishes by the substitution
-$y\mapsto(x+z)y$. On it the character is trivial. Excision at
+Off the antidiagonal $i(x)=(x,-x)$ it vanishes by \S5 after the
+substitution $y\mapsto(x+z)y$. On the antidiagonal the character is trivial. Excision at
 $\infty$ in $\mathbb P^1$ gives $\pi_!\one=\one(-1)[-2]$, so excision
 again identifies the square with $i_*\one(-1)[-2]$
 \cite[4.25, 9.3--9.4]{B}. All operations commute with base change.
@@ -253,7 +253,7 @@ coefficients by uniform approximation since $\|p\|<1$. Put
  [a]_G(X)=\sum_{n\ge1}\binom an\lambda^{n-1}X^n,\qquad
  T_a=u_a^{-1}[a]_G .
 \]
-The series converges locally uniformly, uniformly in $a$. Over $\eta$,
+The convergence is locally uniform in $X$ and uniform in $a$. Over $\eta$,
 by continuity from integral powers,
 \[
  1+\lambda'T_a(X)=z^a,\qquad L_{\lambda'}(T_a(X))=c_a L_\lambda(X).
@@ -265,7 +265,7 @@ the labelled extension can be checked in residue fields.
 \end{proof}
 
 A lift at one stage of a filtered system of strictly totally disconnected
-tests lifts the whole tail. Thus finitariness is local for this cover
+tests induces lifts at all later stages. Thus finitariness is local for this cover
 and its base changes \cite[4.10--4.13]{B}. Arc-descent and ball invariance
 give descent for effective motives. The two affine charts give
 $\widetilde{\Z}_{\Mot}[\mathbb P^1]=\Z(1)[2]$. Thus Tate looping
@@ -324,24 +324,24 @@ The composite $q^*e^!\one\to e_*e^!\one\to\one$ restricts to that map at
 $0$ and to zero at $1$. These agree by full faithfulness of $q^*$.
 
 Let $D$ be the quotient of two such lines on $V=\A^d_S$, trivialized over $\eta$.
-For $\pi:V\to S$, $\pi^*$ is fully faithful by contraction and base
-change for $j_*$ is adjoint to that for $\pi_\sharp$
+For $\pi:V\to S$, contraction makes $\pi^*$ fully faithful.
+Base change for $j_*$ is adjoint to base change for $\pi_\sharp$
 \cite[5.14, 9.1--9.3]{B}. Thus
 \[
  D_s\otimes\pi_s^*T\simeq i_V^*j_{V*}D_\eta\simeq\pi_s^*T .
 \]
-As $u$ splits, $D_s$ is a retract of $\pi_s^*T$. It comes from $s$ by
-full faithfulness and idempotent completeness. The gluing arrow
-$D_s\to\pi_s^*T$ likewise comes from $s$. Recollement now gives
+Since $u$ splits, $D_s$ is a retract of $\pi_s^*T$. By full
+faithfulness and idempotent completeness, both $D_s$ and the
+gluing arrow $D_s\to\pi_s^*T$ descend to $s$. Recollement now gives
 $D\simeq\pi^*0^*D$ respecting the generic trivialization. The space of
 rigidified automorphisms of the unit is contractible over both bases,
 again by full faithfulness.
 \end{proof}
 
 \section{The Cartier pairing}
-Transmute over $S$ as in \cite[\S7.1]{J}, \cite[p.~112]{Gst}.
-Indeed $\sum_{m\ge1}p^{2m}\zeta_{p^m}$ embeds $S$ as a closed subspace
-of $A_0$. On fields the first unequal term has norm
+For transmutation over $S$ as in \cite[\S7.1]{J}, \cite[p.~112]{Gst},
+we use the closed embedding of $S$ in $A_0$ given by
+$\sum_{m\ge1}p^{2m}\zeta_{p^m}$. On fields the first unequal term has norm
 $|p|^{2m+1/(p-1)}$ and dominates the tail. On $|p|\le r<1$ the spectral image is compact
 and tests in it lift arc-locally by completed base change \cite[3.2(i)]{B}.
 
@@ -395,8 +395,8 @@ factors through $i^!\one\to\one$, zero by \S9. Tensoring with $i^*Q$
 makes this zero map invertible. Hence $i^*Q=0$ and $Q=0$.
 
 \section{The generic pairing}
-Over $\eta$ we fix the sign in \cite[8.3]{J}. For the comparison with
-Ramero see \cite[4.6]{ALB}. On the perfectoid site write $C$ for the
+Over $\eta$ we determine the sign in \cite[8.3]{J}. For the comparison
+with Ramero see \cite[4.6]{ALB}. On the perfectoid site write $C$ for the
 untilt, $D$ for its divisor on the Fargues--Fontaine curve and put $\mu=[\ee]-1$, $t=\log[\ee]$.
 The divisor of $t$ is $D$ \cite[II.2.2--3]{FS}. Indeed on a compact
 annulus $t$ is associated to $\varphi^n\mu$ for $n\gg0$ by the logarithm,
@@ -422,7 +422,7 @@ $e_{u\ee^q}=\psi(\bar q)e_u$. This proves the comparison on the
 perfectoid site, before transmutation.
 
 \section{The integral trace}
-For the remaining comparison we adopt the local setting of
+For the integral trace we adopt the local setting of
 \cite[pp.~54, 58]{J}. Work internally over $T_p=[\M(\F_p)]_{\Mot}/(\mathbb R_{>0}/p^\Z)$ with the
 same extension of coefficients. Put $W=(\operatorname{Spa}\Z_p)^{\rm Weil}$,
 $\rho=|p|$, $X=\{\rho=r\}$ for $0<r<1$, and $c:\RG_c\to\RG$
@@ -435,7 +435,7 @@ for a $\Z_p$-line $M$, and the internal untilt and curve formulas of
 \cite[5.10, pp.~57--58, n.~31]{J}. In particular we use \S11,
 $\RG(X,\cO(1))=1+\mathfrak m_{C^\flat}$ in degree zero and
 $\RG(W,\cO)=\Z_p\hookrightarrow\RG(X,\cO)=\Q_p$.
-We take these inputs compatibly with base change.
+We assume these identifications are compatible with base change.
 For $n=p^k$ we use $\DD(\Z/n)=\mu_n$ \cite[11.1, 12.4]{Gst}.
 
 Write $U,V$ for the units on $[0,r),[0,r]$ extended by zero,
@@ -467,7 +467,8 @@ By naturality of $c$ the resulting character is $\psi c_X\,n^{-1}\RG_c(l)$. Henc
 \[
        \DD\RG_c(l)(v/n)=\DD\RG_c(l)(\gamma/n).
 \]
-Thus $\gamma\equiv v\bmod n$ for every $n$, proving both assertions.
+Hence $\gamma\equiv v\bmod n$ for all $n=p^k$. These residues
+determine $\gamma$ independently of $r$.
 \end{proof}
 
 \section{The conormal map}
@@ -564,8 +565,8 @@ by coinduction $R\underline{\Hom}_{\mathcal A}(B_Z,\mathcal A)
 $\mathcal A$-modules by the Bockstein. Both section complexes are
 discrete. Lifting the identity gives (ii).
 In fact (ii) makes $c$ invertible on every object $L$ killed by a power
-of $p$. Indeed $L/p$ is a retract of $B_Z\otimes L=i_*i^*L$. Thus $p$
-acts invertibly on the cone of $c_L$, and nilpotently. This gives (iii).
+of $p$. Indeed $L/p$ is a retract of $B_Z\otimes L=i_*i^*L$. Thus $p$ acts both invertibly and nilpotently on the cone of
+$c_L$, giving (iii).
 
 Conversely, a lift of $1$ splits $c_{\mathcal A}$ over $\F_p$, so
 $\DD(c_{\mathcal A})$ detects $\omega_p$.
@@ -589,9 +590,9 @@ $0$-proper space anticipated in \cite[pp.~54--56]{J} over one such
 base, with the same six operations. Indeed, writing $j$ for the inclusion,
 $j_!\mathcal A\to j_*\mathcal A$ is invertible on $W$ and both sides vanish
 on $\rho>0$. Proper pushforward gives $c_{\mathcal A}$ \cite[6.11]{SF}.
-We do not construct such a realization. Whether the local adjunction
-alone implies (iii) remains unclear. Theorem~\ref{cartier} is independent
-of this question.
+We leave open the construction of such a realization and whether
+the local adjunction alone implies (iii). Theorem~\ref{cartier}
+requires neither assertion.
 
 \medskip
 {\small\noindent\textit{AI acknowledgment.}\enspace

@@ -51,11 +51,10 @@ harmonic volume bound by an exponential factor.
 \setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
 
 \section{The cost of changing handles}
-Take two square tori, each of area $\frac{1}{2}$, and identify one point
-of the first with one point of the second. How much thread does it take
-to wind once horizontally and once vertically? On the same torus a
-diagonal of length one does the job. Put the horizontal turn on one
-torus and the vertical turn on the other. We now need $\sqrt2$.
+Join two square tori of area $\frac{1}{2}$ at a single point.
+A diagonal of length one winds once horizontally and once vertically
+on the same torus. If the horizontal turn lies on one torus and the
+vertical turn on the other, the shortest path has length $\sqrt2$.
 
 \medskip
 \noindent\begin{minipage}{.59\linewidth}
@@ -71,12 +70,12 @@ occur where $|z_1|=|z_2|$.
 \begin{minipage}{.39\linewidth}\centering\modelcone\end{minipage}
 \par\medskip
 \noindent
-To recover the four-volume put $r=|z_1|$, $s=|z_2|$ and turn each
-coordinate through a full circle. We get
+Integrating in polar coordinates on each complex line, with
+$r=|z_1|$ and $s=|z_2|$, gives the four-dimensional volume
 \[
   4\pi^2\int_0^{\sqrt2} r\int_0^{\sqrt2-r}s\dd s\dd r=\frac{2\pi^2}{3}.
 \]
-Can a smooth surface of genus two and area one have so small a ball?
+Smooth surfaces of genus two and area one approach this volume but never attain it.
 
 Let $S$ be a closed connected oriented Riemannian surface of genus two and area $A$. The stable norm of $z\in H_1(S,\R)$ is the infimum of $\sum_i|a_i|\ell(\gamma_i)$ over finite sums $z=\sum_i a_i[\gamma_i]$ with real coefficients and oriented rectifiable closed curves. Write $B$ for its unit ball and give the integral lattice covolume one. In the maximal abelian cover, Gromov's volume formula \cite[\S7.5, p.~99]{G} reads
 \[
@@ -94,13 +93,10 @@ We have $A\,\Omega(S)=A^2|B|>\frac{2\pi^2}{3}$, with sharp constant. Put $\delta
 The constant $C$ is absolute. The exponent cannot be increased, even for the norm alone. As $\delta\to0$, the conformal class leaves every compact set in moduli space.
 \end{theorem}
 
-How do the two tori arise? At each point take the orthogonal complement of the holomorphic differentials vanishing there. These lines form a sphere. On the two tori only two lines occur, one on each
-component, and the two points of the sphere are antipodes. We will
-show that small volume excess concentrates almost all the canonical
-area near two antipodes.
+At each point of $S$, the orthogonal complement of the holomorphic differentials vanishing there is a complex line. The space of these lines is a sphere. On the two tori only two lines occur, one on each component, and they correspond to antipodes. We show that when the volume excess is small, almost all the canonical area maps near two antipodes.
 
-One can also ask how many times two short curves can cross. Count
-crossings with signs and put
+A related estimate controls the algebraic intersection of two short
+curves. Put
 $\KVol(S)=A\sup \frac{|[\alpha]\cdot[\beta]|}{\ell(\alpha)\ell(\beta)}$,
 over nonconstant rectifiable closed curves. By bilinearity and the
 definition of the stable norm, $\frac{\KVol}{A}$ is the norm of the
@@ -127,7 +123,7 @@ Identify $\C^2$ with harmonic real one-forms by $Mu=\Re\sum u_j\eta_j$, and then
 \end{equation}
 Here and below pointwise lengths of forms are canonical. For integral periods, integrate $Mu+d\phi$ to a map to $\R/\Z$. Each oriented regular fiber, taken in full, represents the dual class. Its mean length is the right side of \eqref{co} by coarea. Clear denominators for rational periods, scaling $\phi$ as well, then pass to real classes by continuity. Taking $\phi=0$ gives $N(u)\le|u|$ by Cauchy--Schwarz.
 
-Which forms are large at a given point? On cotangent planes $i\Re(f\,dz)=\Re(if\,dz)$, so $i$ acts by minus the Hodge star. For $r\in\R^3$ put
+To compare the pointwise lengths of the forms, observe that on cotangent planes $i\Re(f\,dz)=\Re(if\,dz)$, so $i$ acts by minus the Hodge star. For $r\in\R^3$ put
 \[
  \pa r=\begin{pmatrix}r_3&r_1-ir_2\\r_1+ir_2&-r_3\end{pmatrix},
  \qquad \pa r^2=|r|^2 I.
@@ -168,7 +164,7 @@ Take $\phi=0$ in \eqref{co}. The resulting cost
 $H(u)=\int\rho\,|Mu|\dd\mu$ has mean
 $\frac{2\sqrt2}{3}\int\rho\dd\mu\le\frac{2\sqrt2}{3}$. By polar integration
 and Jensen, $|B|\ge\kappa_4\E H^{-4}\ge\frac{81\pi^2}{128}$.
-How much did we lose by using Jensen?
+Even the exact volume of the harmonic ball can fall short of the desired bound.
 
 \begin{example}[The Bolza surface]
 Give $w^2=z^5-z$ its canonical metric, so $\rho=1$. The forms $\frac{dz}{w},\frac{z\,dz}{w}$ are orthogonal with equal norms. Indeed $(iz,e^{\frac{i\pi}{4}}w)$ acts diagonally with distinct eigenvalues and $(\frac{1}{z},\frac{iw}{z^3})$ swaps the forms up to a factor $i$. Thus $z$ is a stereographic coordinate on the canonical sphere up to conjugation and rotation. The six branch values form a regular octahedron \cite[\S4]{KKSV}. Its rotations lift and preserve $\mu$, so $T=\frac{I}{3}$.
@@ -179,16 +175,16 @@ Fix $s$ and put $r=|Mu|=\sqrt{1+x\cdot s}$. Then $\int r^2\dd\mu=1$ and $\int r^
   \le 1+\frac{7}{9}\,\frac{1-\frac{2\sqrt2}{3}}{1-\frac{\sqrt3}{2}}
   <\frac{4}{3} .
 \]
-The harmonic ball itself is too small. We must use the freedom to add $d\phi$.
+Thus a sharper estimate of the stable ball must use the freedom to add $d\phi$.
 \end{example}
 
 \section{An exact correction}
 The harmonic representative minimizes the mean square. To reduce
-the mean length, try multiplying $Mu$ by
-$1-a(2-3t)$, with $0<a<\frac{1}{2}$. This shortens the form where it was
-small and lengthens it where it was large. Why $2-3t$? It is the
-affine function with value two at zero and mean zero against $t\dd t$.
-Thus, on averaging over directions, the mean square has no linear
+the mean length, first multiply $Mu$ by
+$1-a(2-3t)$, with $0<a<\frac{1}{2}$. This shortens the form where it is
+small and lengthens it where it is large. The affine function $2-3t$
+has value two at zero and integral zero against $t\dd t$.
+Consequently the mean square, averaged over directions, has no linear
 term in $a$. At each point, with $Y=(2-3t)Mu$,
 \[
    \E |Mu-aY|^2=1+\frac{a^2}{2},\qquad
@@ -208,7 +204,7 @@ potential by elliptic regularity. Integrating gives
 \]
 Indeed $\pa s u=u$, $\E\|Y\|_2^2=\int_0^1 2t(2-3t)^2\dd t=\frac{1}{2}$ and $\E\|PY\|_2^2=\E |Ds|^2=\frac{m}{2}$.
 
-The harmonic term $PY$ tells us which class to use. On the unit
+The harmonic part $PY$ determines the change of homology class. On the unit
 sphere put $q(u)=u-aM^*Y=u+a\pa{Ds}u$ and extend by homogeneity of
 degree one. Subtracting $a(v+Uv)$ from $Mq(u)$ leaves just
 $Mu-aY-aUv$. Thus \eqref{co} gives
@@ -250,7 +246,7 @@ Let $J$ be the real Jacobian of $q$. We verify in \S7 that $q$ is a diffeomorphi
 \begin{equation}\label{polar}
  V:=\frac{|B|}{\kappa_4}=\E\frac{J}{d^4}.
 \end{equation}
-For $q_*$ the phases stay fixed. The squared radii $r_1,r_2$ become $r_1A(\tau)^2,r_2A(1-\tau)^2$, with $\tau=\frac{r_1}{r_1+r_2}$. The resulting determinant is $J_*=C(C+6a(2-a)\tau(1-\tau))$, where $C=A(\tau)A(1-\tau)$. How much volume do we lose by increasing the cost on a ray? Differentiating $\frac{J_*}{d^4}$ at $d=h$ gives $-4w$, where
+For $q_*$ the phases stay fixed. The squared radii $r_1,r_2$ become $r_1A(\tau)^2,r_2A(1-\tau)^2$, with $\tau=\frac{r_1}{r_1+r_2}$. The resulting determinant is $J_*=C(C+6a(2-a)\tau(1-\tau))$, where $C=A(\tau)A(1-\tau)$. The sensitivity of the volume to an increase in cost along a ray determines the weight $w$. The derivative of $\frac{J_*}{d^4}$ at $d=h$ is $-4w$, where
 \[
   w=\frac{J_*}{h^5},\qquad c=\E wh=\frac{4}{3} .
 \]
@@ -275,7 +271,7 @@ We have $r\ge-\frac{1}{6}$ and
 \end{lemma}
 
 We prove the length estimate in \S6 and the Jacobian estimate in \S7.
-Here is why they enter in just these proportions. Put $t_0=\frac{d}{h}$. For $r\ge-\frac{1}{6}$,
+The coefficients arise from the following scalar inequality. Put $t_0=\frac{d}{h}$. For $r\ge-\frac{1}{6}$,
 \[
  \frac{1+r}{t_0^4}+4t_0\ \ge\ 5(1+r)^{\frac{1}{5}}
                           \ \ge\ 5+r-.45r^2 .
@@ -321,10 +317,11 @@ Replace $\rho$ by $1$ in the other term and move $x$ to the poles. Uniformly in 
 \]
 In particular $N\le N_*+O(\sqrt\delta)$ on bounded sets.
 
-Can the mean of $D_0$ control its maximum? On a three-sphere
-a Lipschitz bound gives only a fourth root. Look back at the cone in
-\S1. Along a generator we have equality in the triangle inequality.
-A small change of angle costs only its square.
+For the reverse bound we must pass from the mean of $D_0$ to a
+uniform estimate. On a three-sphere a Lipschitz bound gives only a
+fourth root. The cone of \S1 gives a square root instead. Along a
+generator the triangle inequality is an equality, and a small angular
+displacement incurs only a quadratic error.
 
 Suppose $\sigma=N_*(z)-N(z)>C_0\sqrt\delta$ at $|z|=1$, with $C_0$
 large. Take $1\le|v_j|\le2$ and $|\arg v_j-\arg z_j|\le\epsilon\sqrt\sigma$
@@ -343,10 +340,9 @@ is two, attained on a single complex coordinate. Since $N_*(z)\ge
 \frac{|z|}{\sqrt2}$, our comparison gives $\frac{N}{N_*}=1+O(\sqrt\delta)$ off zero.
 Thus $\KVol=2+O(\sqrt\delta)$.
 
-\emph{A smooth neck.}
-Take square tori of areas $\frac{1}{2}\pm t$, $0\le t\le\frac{1}{4}$.
-One family tests both the constant and the exponent. The idea is to
-collapse the neck without stretching any curve. Compare
+To test both the constant and the exponent, join square tori of areas
+$\frac{1}{2}\pm t$, $0\le t\le\frac{1}{4}$, by a smooth neck that
+can be collapsed without stretching any curve. Compare
 \cite[\S2.4]{MP} and \cite[Proposition 6.2]{Mo}.
 
 Remove an open disk of radius $\epsilon<\frac{1}{4}$ from each torus. Replace it
@@ -381,8 +377,8 @@ $A\le2$,
 At $t=0$ this proves sharpness as $\epsilon\to0$.
 
 Now take $\epsilon=t^2$ and let $t\downarrow0$. The volume excess
-is $O(t^2)$. The side length of the smaller square has changed to
-first order. Can a choice of Hodge coordinates hide this change? Let
+is $O(t^2)$. The side length of the smaller square changes to
+first order, and this change is visible in every Hodge frame. Let
 $\ell=\sqrt{\frac{1}{2}-t}$ and take a horizontal loop on that square missing
 the neck. Its harmonic Poincar\'e dual has period one on each untouched
 vertical circle. The circles fill a strip of width $\ell-2\epsilon$.
@@ -408,7 +404,7 @@ Since $w$ is even, the two means agree and $F(\pm e)=c$. For $\lambda=e\cdot x$ 
 \end{equation}
 All terminating decimals in estimates denote rationals.
 
-\emph{Moving the pole.} For even $g$ on $[-1,1]$ put $g_e(s)=g(e\cdot s)$ and
+To estimate the effect of moving the pole, take an even function $g$ on $[-1,1]$. Put $g_e(s)=g(e\cdot s)$ and
 $\mathcal D_g=\langle(1-y^2)g'(y)^2\rangle$, where brackets denote the uniform mean on $[-1,1]$. Suppose $g_e$ is Lipschitz on the sphere. If $x$ makes angle $\theta$ with $e$, then
 \[
   \E(g_e-g_x)^2\le\frac{1}{2}\sin^2\theta\,\mathcal D_g.
@@ -425,7 +421,7 @@ by parts gives $\mathcal D_{g-5g_2L}=\mathcal D_g-30g_2^2$. Applying the increme
 \end{equation}
 The one-variable integrals in \S10 give $1.326\le F\le c+.0035(1-\lambda^2)$, proving the second part of \eqref{pointwise}.
 
-\emph{The reflected cubic.} For $r\ge0$ write $\mathcal A(r)$ for the circular mean of $|1+r e^{i\theta}|$. We use
+The reflected cubic enters through a circular mean. For $r\ge0$ write $\mathcal A(r)$ for the mean of $|1+r e^{i\theta}|$ over the circle. We use
 \[
                         \mathcal A(r)\le 1+.31r^2.
 \]
@@ -567,9 +563,9 @@ Since $\int b^2\dd\mu\le\frac{1}{50}$, Cauchy--Schwarz in \eqref{move} gives
 Thus $\KVol\ge\frac{128000}{108709}>\frac{20}{17}$, proving Theorem~\ref{int}.
 
 \section{A gain in every genus}
-Do $g$ equal flat tori still give the infimum in genus $g$?
-A single counterexample would change the asymptotic answer. The
-reason is that we can join many copies of it by thin necks. For a surface of genus $g$ and area $A$, the coefficient of $R^{2g}$ in the growth of the homology cover is $A|B|$. Let $\kappa_{2g}=\frac{\pi^g}{g!}$. Write
+If a surface of some genus $g$ has a smaller stable ball than $g$ equal
+flat tori of the same total area, the improvement persists in the limit
+of large genus. We can join arbitrarily many copies by thin necks. For a surface of genus $g$ and area $A$, the coefficient of $R^{2g}$ in the growth of the homology cover is $A|B|$. Let $\kappa_{2g}=\frac{\pi^g}{g!}$. Write
 \[
  v_g=\inf_S\left(\frac{A^g|B|}{\kappa_{2g}}\right)^{\frac{1}{g}},\quad
  a_g=4g\left(\frac{\binom{2g}{g}}{4^g}\right)^2,\quad
@@ -610,7 +606,7 @@ Extend $q$ by homogeneity of degree one. Just as in \eqref{move},
 A large $V$ makes the reflection expensive but reduces distortion
 by $q$. We shall choose a cutoff so the two terms in $V$ cancel.
 
-\emph{Length.} Write $f=\sqrt{gt}(c_0+a(g+1)t)$ and $W=\max(f,b)$ for $b>0$. By Cauchy--Schwarz on the product of the surface and sphere, with weights $\rho\sqrt W$ and $\frac{1}{\sqrt W}$, and cancellation of the cross term under phase averaging,
+To bound the mean length, write $f=\sqrt{gt}(c_0+a(g+1)t)$ and $W=\max(f,b)$ for $b>0$. By Cauchy--Schwarz on the product of the surface and sphere, with weights $\rho\sqrt W$ and $\frac{1}{\sqrt W}$, and cancellation of the cross term under phase averaging,
 \begin{align*}
  \E N(q)&\le\sqrt{\E W\left(\E(\frac{f^2}{W})+\frac{a^2 V}{b}\right)}
    \le \E f+\frac{\E(b-f)_+^2+a^2V}{2b}\\
@@ -621,7 +617,7 @@ The law of $W$ is the same at every point, so the first factor
 uses $\int\rho^2\dd\mu=1$. For the next step use AM--GM and
 $W+\frac{f^2}{W}=2f+\frac{(b-f)_+^2}{b}$. Also $\frac{\E t^{\frac{3}{2}}}{\E\sqrt t}=\frac{3}{2g+1}$ and the density of $r=\sqrt{gt}$ is at most $\frac{2(g-1)r}{g}$, while $f\ge c_0 r$.
 
-\emph{Jacobian.} For arbitrary $z\in\C^g$ put
+To compute the Jacobian of $q$, define for $z\in\C^g$
 \[
   B_3(z)=\frac{g+1}{g}M^*(|Mz|^2Mz),\qquad S=DB_3(u).
 \]
@@ -659,7 +655,7 @@ $\log(\frac{c_0+\frac{a\lambda}{3}}{c_0+a\lambda})$. This scalar function is con
                     -\frac{\log(1+4a)}{g}+6d\,\frac{g+2}{g}V.
 \]
 
-\emph{Cancellation.} By polar integration and Jensen,
+Combining these estimates by polar integration and Jensen's inequality gives
 \[
  \frac{1}{g}\log\frac{|B|}{\kappa_{2g}a_g^g}
  \ge\frac{\E\log J}{g}-2\log\frac{\E N(q)}{c_g}
@@ -678,7 +674,7 @@ over all metrics of genus $g$. Since $4a-4d-\log(1+4a)>\frac{1}{50}$ by the fift
 \]
 The right side tends to $\frac{27}{1000}$. To see that the shortfall is less than $\frac{1}{24g}$, subtract $\frac{27}{1000}-\frac{1}{24g}$ and multiply by $3000g(2g+1)(g+2)^3$. The coefficients in ascending powers of $g-2$ are $1000,1220,2710,1398,204$.
 
-\emph{Joining surfaces.} Write $F_g=\kappa_{2g}v_g^g=\inf_S A^g|B|$ and put
+For the upper bound we join surfaces of different genera. Write $F_g=\kappa_{2g}v_g^g=\inf_S A^g|B|$ and put
 \[
              D_g=\frac{(2g)!}{g^g}\,F_g .
 \]
@@ -711,7 +707,7 @@ Fekete's lemma gives $\lim_g \frac{v_g}{b_g}=\inf_{h\ge1} \frac{v_h}{b_h}$, and 
 \end{proof}
 
 \section{Thirteen integrals}
-Here are details for checking the arithmetic in \S\S6--7. Only thirteen one-variable integrals are needed. The first five, in the notation of \S6, satisfy
+The arithmetic in \S\S6--7 reduces to thirteen one-variable integrals. The first five, in the notation of \S6, satisfy
 \[
  \begin{gathered}
  .008<-h_2<.009,\qquad .0239<-w_2<.025,\\
@@ -726,7 +722,7 @@ For the other eight put $z=y^2$ and let $v$ be the squared cosine of the azimuth
 \]
 Carry both endpoints of each interval through the expansion, interchanging them for negative multipliers. To obtain the Bernstein coefficients of \eqref{poly}, multiply each monomial $\alpha^i\beta^j$ by $(\alpha+\beta+\gamma)^{8-i-j}$ and divide each resulting coefficient by the corresponding multinomial coefficient. The smallest away from the origin occurs at $\alpha^8$ and exceeds $.001$.
 
-\emph{One substitution for all thirteen.} Write each integral as a uniform mean in $y$, using evenness. Set $y=\cos(4\arctan x)$ for $0\le x\le1$. Then
+A single substitution handles all thirteen integrals. By evenness, write each as a uniform mean in $y$ and set $y=\cos(4\arctan x)$ for $0\le x\le1$. Then
 \[
  R=\frac{4x(1-x^2)}{(1+x^2)^2},\qquad
  \sqrt{\frac{1+R}{2}}=\frac{1+2x-x^2}{\sqrt2(1+x^2)},\qquad
@@ -741,7 +737,7 @@ Subscripts denote coefficients. This follows at once from $|t|\le1$. To find $C$
 $P-QC$ tests the final polynomial directly. The factors in the denominators are bounded below using $1+x^2,1+2x-x^2\ge1$ and $0\le R\le1$. The errors before restoring $\sqrt2$ are at most $10^{-7}$ for the first five and $10^{-11}$ for the last eight. The file \texttt{checks/verify.py} carries out these operations over the rationals and checks the lower bounds for the denominators by their Bernstein coefficients. It also compares the result with a second calculation by Taylor expansion in $R-\frac{1}{2}$ and interpolation of the Hessian determinant.
 
 \medskip
-\noindent\emph{Verification.} The accompanying Lean files establish the
+\noindent The accompanying Lean files establish the
 lower bound and its remainder from geometric and analytic hypotheses.
 They also verify the wedge volumes and the defect estimate from
 the pinching comparison. The constructions on surfaces, rigidity and

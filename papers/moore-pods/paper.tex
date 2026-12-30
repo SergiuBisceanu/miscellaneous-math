@@ -143,9 +143,10 @@
 \begin{document}
 \pdfbookmark[1]{Disjoint m-pods in the plane}{moore}
 \begin{abstract}
-Fix a dense sequence in a disk. For each spanning $m$-pod,
-count how many terms it takes to visit every sector. Disjoint pods
-give different counts when $m\ge3$. This proves Moore's triod theorem.
+Fix a dense sequence in a disk. To each spanning $m$-pod assign
+the first index by which the sequence has visited all its sectors.
+For $m\ge3$ disjoint pods have distinct indices. The case $m=3$
+gives Moore's triod theorem.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 
@@ -160,26 +161,26 @@ A $3$-pod is a simple triod.
 \medskip
 
 \noindent
-For $m=3$ this is Moore's triod theorem~\cite{M}. One could keep just three
-arms of each pod. The argument below uses all $m$.
+Keeping three arms of each pod reduces this assertion to Moore's
+triod theorem~\cite{M}. The proof below uses all $m$ arms.
 
-Following Kuperberg~\cite{K}, choose for each pod a closed disk of rational
-center and radius with the junction inside and all tips outside. Cut each
-arm at its first contact with the circle. Since there are only countably
-many such disks, it suffices to treat the pods cut down to one disk $D$.
+Following Kuperberg~\cite{K}, enclose the junction of each pod in
+a closed disk with rational center and radius, small enough to exclude
+all the tips. Cut each arm at its first contact with the boundary.
+There are only countably many such disks, so we may fix one disk $D$
+and consider the pods cut down to it.
 
-Let $T$ be one of these pods. Its arms divide $D$ into $m$ sectors,
-the components of $D\setminus T$. This follows from the Jordan curve
-theorem, since the first two arms cut the disk in two and each further
-arm splits one sector in two. We use only that the sectors are
-nonempty, disjoint and relatively open, and cover $D\setminus T$.
+The arms of each such pod $T$ divide $D$ into $m$ sectors, the
+components of $D\setminus T$. Indeed, by the Jordan curve theorem
+the first two arms divide the disk in two and each additional arm
+splits one sector in two. Every sector is relatively open in $D$.
 
 \medskip
 \noindent
 Fix a dense sequence $p_1,p_2,\ldots$ in $D$, the same for every pod.
 Read the points in order. Whenever $p_i$ falls in an unmarked sector
-of $T$, write $i$ there. Skip points on the arms and visits to marked
-sectors. Each sector is relatively open, so each receives a number.
+of $T$, write $i$ there. Skip points on the arms and in sectors already marked.
+Density ensures that every sector receives a number.
 
 \medskip
 \centerline{\emph{Let $k(T)$ be the largest of the $m$ numbers written in the sectors.}}
@@ -231,17 +232,18 @@ Since $k(U)=k$, every earlier point $p_i$ lies outside $S$. Join $p_i$
 to $U$ by a segment, stopping at first contact. If $p_i\in U$, take a segment of length zero.
 Until it meets $U$ the segment stays outside $S$, so it misses $T$.
 
-All the earlier points can now be joined to one another along these
-segments and the arms of $U$, without meeting $T$. Thus all the earlier points lie in \emph{one} sector of $T$.
-But they visited $m-1\ge2$ sectors of $T$, a contradiction.
+The segments together with $U$ form a connected set disjoint
+from $T$. Hence all the earlier points lie in \emph{one} sector of $T$,
+although they visited $m-1\ge2$ sectors. This is a contradiction.
 
 The pair $(D,k(T))$ therefore identifies the original pod. There are only
 countably many such pairs.\hfill\qedsymbol
 
 \medskip
 \noindent
-For $m=2$ the earlier points need meet only one sector. Parallel
-chords of a disk give an uncountable disjoint family.
+For $m=2$ the earlier points need meet only one sector, so the
+contradiction disappears. The parallel chords of a disk form an
+uncountable disjoint family.
 
 \medskip
 {\small\noindent\textit{AI acknowledgment.}\enspace 6.3 helped with illustrations.

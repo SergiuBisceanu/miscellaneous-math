@@ -1,5 +1,5 @@
 \section{More than two terminals}
-Add a third electrode. There need no longer be a plane through all the terminal matrices and the origin. The intervals still give a sufficient test.
+With three or more electrodes the terminal matrices and the origin need no longer be coplanar. The interval test still gives a sufficient condition for solvability.
 \begin{lemma}
 Prescribe constant data $(y_i,\phi_i)$ on each of finitely many smooth disjoint boundary components of a bounded connected region, with $y_i>0$. If every pair passes the test of Theorem~2, there is a unique regular electrostatic solution in the region.
 \end{lemma}
@@ -19,7 +19,7 @@ Minimize \eqref{saddle} on the region with $\rho=0$, both traces prescribed and 
 For uniqueness, any regular solution maximizes in $t$ at fixed $x$. At fixed $t$ it minimizes in $v$, since the functional is convex in $v$ and its first variation vanishes. It must therefore minimize the supremum. Strictness in the differential and fixed trace determine $v$ uniquely, and the linear equation determines $t$.
 \end{proof}
 
-To see the difference from two electrodes, suppose we have a solution. Let $\omega_i$ be the harmonic measure of terminal $i$ for the operator $\dv(y^{-2}\nabla\,\cdot\,)$. Thus $\omega_i$ is one on that terminal and zero on the others, and $\sum_i\omega_i=1$. The three functions $1,\phi,y^2-\phi^2$ are harmonic for this same operator. Entry by entry,
+The role of the number of electrodes becomes clear from the harmonic measures. Given a solution, let $\omega_i$ be the harmonic measure of terminal $i$ for the operator $\dv(y^{-2}\nabla\,\cdot\,)$. Thus $\omega_i$ is one on that terminal and zero on the others, and $\sum_i\omega_i=1$. The three functions $1,\phi,y^2-\phi^2$ are harmonic for this same operator. Entry by entry,
 \[
  yX=\sum_i\omega_i y_i X_i,\qquad
  y^2=\sum_i\omega_i y_i^2-

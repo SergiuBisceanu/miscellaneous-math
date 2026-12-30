@@ -37,19 +37,21 @@ value $\log(k!)$ at $k=1,\ldots,n$. The first two nonzero interpolants are
  P_2(x)=\frac{\log 2}{6}\,x(x^2-1),\qquad
  P_3(x)=P_2(x)-\frac{1}{120}\log\left(\frac{8}{3}\right)x(x^2-1)(x^2-4).
 \]
-For $x>0$ we have $P_2''(x)=x\log 2>0$. Yet $P_3$ bends the other
-way at its last node, since
+The first is strictly convex for $x>0$, since $P_2''(x)=x\log 2>0$.
+The second is strictly concave near its last node, where
 \[
  P_3''(3)=3\log 2-\frac{15}{4}\log\frac{8}{3}<0.
 \]
-Does convexity return in the limit?
+Nevertheless, the limit of the $P_n$ is strictly convex on the entire
+positive half-line.
 
-Ulgenes's pseudogamma function $\Lambda$ takes the value $k!$ at $k$
-and $\frac{1}{k!}$ at $-k$. In the caption to
+We identify this limit with the logarithm of Ulgenes's pseudogamma
+function $\Lambda$, which takes the value $k!$ at $k$ and
+$\frac{1}{k!}$ at $-k$. In the caption to
 \href{https://mapletransactions.org/index.php/maple/article/download/16090/17474/58719\#page=8}{Figure~3}
 on page~8 of \cite{U}, Ulgenes suggests that $\log\Lambda$ is convex
-to the right of zero and concave to the left. Both inequalities are strict.
-The key is to express $x(\log\Lambda)''(x)$ as an average of $1-\cos(xt)$.
+to the right of zero and concave to the left. We prove both assertions
+in strict form by expressing $x(\log\Lambda)''(x)$ as an average of $1-\cos(xt)$.
 
 \principalresult
 \begin{theorem}
@@ -99,14 +101,14 @@ extends to $B_m(x)$. Thus the first $n$ outer factors of his product
 \cite[Eq.~(18)]{U} multiply to $e^{P_n(x)}$.
 
 \section{Two differences}
-One difference gave us the coefficients. A second gives us a sequence
-of moments. Put $a_n=\log(n!)$ and $w(r)=\int_0^1r^u\dd u$. For $n\ge1$,
+Taking a second difference turns the interpolation data into
+moments of a positive measure. Put $a_n=\log(n!)$ and $w(r)=\int_0^1r^u\dd u$. For $n\ge1$,
 \begin{equation}\label{moment}
  a_{n+1}-2a_n+a_{n-1}=\log(n+1)-\log n
  =\int_0^1 r^{n-1}w(r)\dd r.
 \end{equation}
 Indeed, integrating first in $r$ gives $\int_0^1\frac{\dd u}{n+u}$.
-Notice that $w$ increases from zero to one.
+The weight $w$ increases from zero to one.
 
 Sines are eigenfunctions of both the second difference and the second derivative.
 Writing
@@ -136,8 +138,8 @@ integrability. Orthogonality yields
  \frac{2}{\pi}\int_0^\pi S(t)\sin(nt)\dd t=\log(n+1)-\log n .
 \]
 
-We can now undo the two differences. Divide $\sin(xt)$ by $-q(t)$
-and add a linear term to make the value at $1$ zero. This gives
+To invert the second difference, divide $\sin(xt)$ by $-q(t)$
+and add a linear term to make the value at $1$ zero. We obtain
 \begin{equation}\label{H}
  H(x)=\frac{2}{\pi}\int_0^\pi
        \frac{x\sin t-\sin(xt)}{q(t)}\,S(t)\dd t .
@@ -147,11 +149,12 @@ term in $t$, leaving a numerator of order $t^3$ at zero.
 So $H(0)=H(1)=0$ and $\delta^2 H(n)=a_{n+1}-2a_n+a_{n-1}$ for $n\ge1$.
 Induction gives $H(n)=a_n$ for $n\ge0$.
 
-\section{Which interpolant?}
-The integer values alone would allow us to add $\sin(\pi x)$ to $H$.
-To identify the limit we need to recover the polynomials themselves.
+\section{Recovering the Newton interpolants}
+Adding $\sin(\pi x)$ to $H$ would leave all its integer values unchanged.
+To prove convergence to $H$, we recover each $P_n$ by truncating a series
+inside \eqref{H}.
 
-Here the polynomials $B_m$ reappear. For $0<t<\pi$, put $a=x$ and
+For $0<t<\pi$, put $a=x$ and
 $z=\frac{t}{2}$ in the classical cosine identity \cite[Eq.~15.4.12]{D}.
 In powers of $q(t)$ it reads
 \[
@@ -164,9 +167,10 @@ Since $0<q(t)<4$, we can differentiate term by term. Using $q'(t)=2\sin t$ gives
    =\sum_{m=0}^\infty \frac{(-1)^m B_m(x)}{(2m+1)!}\,q(t)^m .
 \end{equation}
 For $x=0$ the identity is immediate. Substitute \eqref{wave} into
-\eqref{H}. The term $m=0$ cancels $x\sin t$. Stop at $m=n-1$ and integrate.
-The result is odd of degree at most $2n-1$. At $x=1,\ldots,n$ every omitted
-term vanishes, so we still get $\log(x!)$. This identifies the polynomial as $P_n$.
+\eqref{H}. The term $m=0$ cancels $x\sin t$. Integrating through $m=n-1$
+gives an odd polynomial of degree at most $2n-1$. At $x=1,\ldots,n$
+every omitted term vanishes, so this polynomial agrees with $H$ at the nodes
+and hence equals $P_n$.
 
 To pass to the limit, fix $x$ and observe that
 \[
@@ -188,9 +192,9 @@ On compact $x$-intervals the numerator in \eqref{H} and its first two
 $x$-derivatives are $O(t^3)$ as $t\downarrow0$, so both differentiations
 are justified.
 
-We shall prove that $h$ decreases. The factor $\frac{t^2}{q(t)}$
-increases, so the question is how fast $S$ falls. To separate the
-effect of the weight $w$ from that of the kernel, write
+The decrease of $S$ must outweigh the increase of $\frac{t^2}{q(t)}$.
+To see that it does, separate the effect of the weight $w$ from that
+of the kernel by writing
 \[
  h(t)=\frac{S(t)}{M(t)}\cdot\frac{t^2M(t)}{q(t)}.
 \]
@@ -236,9 +240,9 @@ in \eqref{second} gives
  \boxed{\displaystyle
  xL''(x)=\int_0^\pi\bigl(1-\cos(xt)\bigr)p(t)\dd t .}
 \]
-The density $p$ gives zero mass to the isolated points where
-$1-\cos(xt)$ equals $0$ or $2$ for a fixed $x\ne0$. This gives both strict
-inequalities. The cosine integral tends to zero by the Riemann--Lebesgue lemma.\hfill\qedsymbol
+For fixed $x\ne0$ the integrand $1-\cos(xt)$ attains either endpoint
+of $[0,2]$ only at isolated points. Its mean therefore lies strictly
+between $0$ and $2$. The mean tends to one by the Riemann--Lebesgue lemma.\hfill\qedsymbol
 
 \section{Other data}
 The argument from \eqref{moment} onward works for any data with $a_0=0$ and

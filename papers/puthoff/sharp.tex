@@ -1,8 +1,8 @@
 \section{Two clocks on an ellipse}
-How much did we lose by using just the tail? Equality in the estimate of
-\S21 would leave the electron at rest whenever $r>\frac{2}{\lambda}$. Even for
-a very eccentric orbit this is too much to ask. To find the best ensemble
-we need to keep track of the time spent at \emph{every} radius.
+Equality in the tail estimate of \S21 would require the electron to
+be at rest whenever $r>\frac{2}{\lambda}$, which no Kepler ellipse can
+achieve on that tail. To find the sharp bound we account for the time
+spent at \emph{every} radius.
 
 Every invariant probability on complete collision-free Kepler motions is
 a mixture of ellipses, circles included, each sampled uniformly in time.
@@ -61,7 +61,7 @@ the new clock their centres are least in convex order. In physical
 time the same is true of the orbital energy.
 \end{extremal}
 
-The left endpoint is easy. Since $a$ is the conditional mean of $x$,
+The left endpoint follows from conditional expectation. Since $a$ is the conditional mean of $x$,
 Jensen gives $\E_\nu(\frac{1}{a})\le\int x^{-1}\dd\mu=1$, with equality only
 for circles. Mixing ensembles fills the interval. At the other end we must concentrate the centres while keeping the mixture exactly equal to $\mu$.
 
@@ -75,11 +75,11 @@ supremum of affine functions and observe that each becomes affine again.
 We compare expectations whenever finite.
 
 \section{How to recognize the best family}
-Imagine growing an interval continuously from one point $a_0>0$.
-Its left end moves left, its right end moves right, and its centre moves
-strictly to the right, eventually to infinity. Suppose the corresponding
-arcsine laws can be mixed to give $\mu$. We shall see that this alone
-solves the minimization, whatever the weights.
+Consider a family of intervals expanding continuously from a point
+$a_0>0$. The left endpoint decreases, the right endpoint increases,
+and the centre increases strictly to infinity. Any mixture of the
+corresponding arcsine laws that gives $\mu$ solves the minimization
+problem.
 
 Fix one interval $I=[l,h]=[s-d,s+d]$ in the family. Draw two
 branches of a hyperbola, laying the intervening part flat,
@@ -124,9 +124,9 @@ The weight is strictly positive. Equality for the reciprocal forces
 equality at every threshold by continuity.
 
 \section{Where the endpoints must go}
-Which interval should we choose at a given half-width $b$? If the
-proposed mixture exists, every smaller interval lies inside it. Every
-larger interval puts equal weighted mass on its two flanks. Indeed, the
+For a given half-width $b$, a balance condition determines the centre.
+In the proposed family every smaller interval lies inside the chosen
+one, and every larger interval puts equal weighted mass on its two flanks. Indeed, the
 mean of $S_I$ on a strictly larger interval stays $a_{\!J}-s$ as the
 half-width of $I$ varies slightly. Differentiate in that half-width.
 Differentiating instead in $s$ gives a second identity. On a
@@ -173,8 +173,7 @@ analytic in $v^2$. Away from zero split at $z=k$ and differentiate the
 smooth pieces, the infinite tail decaying exponentially. Thus $a(0)=a_0$,
 $a'(0)=0$ and $W(a_0,0)=\frac{1}{a_0}$.
 
-There is a useful short calculation behind the nesting. Differentiating
-the hyperbolic integral gives
+To prove nesting we need three derivatives of the hyperbolic integral,
 \[
    W_a=\frac{1}{k}-W,\quad bW_b=aW-\frac{a}{k}-F,\quad bF_b=k^2W-k-aF.
 \]
@@ -216,7 +215,7 @@ at most $\sqrt{\frac{p}{q}}$. On the right put $x=q+y$ and bound it by
 $1+\sqrt{\frac{2b}{y}}$ against $(q+y)e^{-q-y}\dd y$. Thus $w$ is a probability
 density.
 
-It remains to show that mixing with these weights really gives $\mu$. We compare the means of $(s+x)^{-1}$ for every $s>0$. Write
+To identify the mixture with $\mu$, we compare their integrals of $(s+x)^{-1}$ for every $s>0$. Write
 \[
   D=\sqrt{(s+a)^2-b^2},\qquad
   H=\int_{\rm out}\frac{S}{s+x}\dd\mu,\qquad

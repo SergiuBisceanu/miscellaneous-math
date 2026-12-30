@@ -50,15 +50,17 @@
 \newcommand{\ax}{\mathcal A}
 \newcommand{\cy}[1]{C_{#1}}
 \begin{abstract}
-We bound the degree $n$ of a triangular modular cover of genus $g$ when the three orders survive at every residue prime. Apart from five maps, each cover in this class determines its ordered signature. Each exception occurs for infinitely many signatures. When the image contains the full product of the local special projective groups we prove
+We bound the degree $n$ of a triangular modular cover in terms of its genus $g$ when the three orders survive at every residue prime. In this class all but five maps determine their ordered signature. Each exception occurs for infinitely many signatures. When the image contains the full product of the local special projective groups we prove
 $2g-2\ge\frac{n}{42}-O_\epsilon(n^{\frac{4}{5}+\epsilon})$.
 Both results allow arbitrary intermediate subgroups. The limiting upper bound $84$ for $\frac{n}{g}$ is sharp in both classes.
 \end{abstract}
 \maketitle\thispagestyle{folio}
 \section{An order at a prime and at its square}
-Reduce the third generator of $\Delta(2,3,35)$ at the prime above seven. Its order drops from $35$ to five. Reduce instead at the square of that prime and the order is $35$ again. There is a genus-zero congruence cover of degree $420$ at this level, obtained by substituting $z^7$ in Klein's icosahedral function \cite{K}. The residue group has order $60$, far short of the $58\,800$ elements of $\PSL(\F_{49})$.
+The third generator of $\Delta(2,3,35)$ has order five modulo the prime above seven but recovers its full order $35$ modulo the square of that prime. There is a genus-zero congruence cover of degree $420$ at this level, obtained by substituting $z^7$ in Klein's icosahedral function \cite{K}. The residue group has order $60$, far short of the $58\,800$ elements of $\PSL(\F_{49})$.
 
-There are two ways to exclude this example, both suggested by the history of the finiteness question of Duque-Rosero and Voight. The first is to impose the order condition at each prime, as in the finite signatures of \cite[Def.~2.8 and Conj.~1.5]{DV1}. The second is to require the large image used in \cite[Alg.~5.4.1, step 7]{DR}. Duque-Rosero's thesis \cite[Thm.~5.6.1]{DR} treats the Borel subgroups at composite levels. We treat all intermediate subgroups under either of the two hypotheses above. The order condition at the whole ideal after (1.5) of \cite{DV} is different. The family of degrees $60p$ in \cite{K} satisfies that condition.
+Two hypotheses in earlier work on the finiteness question of Duque-Rosero and Voight exclude this example for different reasons. The order condition for finite signatures in \cite[Def.~2.8 and Conj.~1.5]{DV1} applies at each prime. The image test in \cite[Alg.~5.4.1, step 7]{DR} requires a large projective group. The condition after (1.5) of \cite{DV} tests orders at the whole ideal and admits the entire family of degrees $60p$ in \cite{K}.
+
+Duque-Rosero's thesis \cite[Thm.~5.6.1]{DR} treats Borel subgroups at composite levels. We allow all intermediate subgroups and prove finiteness under either the primewise order condition or the large image hypothesis.
 
 We count connected complex covers up to isomorphism over the line with $0,1,\infty$ fixed. A cover presented at two levels counts once. Throughout, $g$ is the genus of the smooth source and $n$ the degree. We use the orientation-preserving hyperbolic triangle group $\Delta=\Delta(s_1,s_2,s_3)$, with $2\le s_i<\infty$ and $\sum \frac{1}{s_i}<1$. Its elliptic generators have product one. The signature may vary.
 
@@ -76,7 +78,7 @@ $n\le45(g-1)$. Hence in genus zero or one, only the five exceptions can have $s\
 \end{theorema}
 The order hypothesis holds under \cite[Def.~2.8]{DV1}. At residue characteristic $p$, an eigenvalue ratio of order prime to $p$ retains its order. If $p\mid s_i$, that definition requires $s_i=p$. The reduction is then nontrivial unipotent projectively. Indeed a scalar generator would leave a cyclic projective image, whose lifts could not span the full matrix algebra. Conversely, an element of $\PGL$ over a field of characteristic $p$ whose finite order is divisible by $p$ is projectively unipotent, of order $p$. For finite signatures at levels prime to $\beta$, the two conditions are therefore equivalent. Theorem~A gives finiteness for maps in this earlier formulation without a maximality hypothesis. The distinction between maps and signatures is essential even for maximal triangles, as we show in \S15.
 
-For example, reduction at a prime above seven for $(2,3,7)$ retains the order seven by this unipotent case. For $(2,3,35)$ it retains only the prime-to-seven part. The distinction is already visible in a single residue field, even when the level contains many primes.
+For example, at a prime above seven the third generator of $(2,3,7)$ retains its order by the unipotent case. For $(2,3,35)$ only the prime-to-seven part survives. A single residue field detects this distinction even at a level with many prime divisors.
 
 For a finite local ring $R$ write $\PSL(R)$ for the image of $\SL(R)$ in $\PGL(R)$. Scalars in the kernel can include more than the two signs. In the next statement $R_v$ ranges over quotients of discrete valuation rings of finite residue field by nonzero powers of their maximal ideals. We allow arbitrary ramification. The containment in Theorem~B concerns the entire product. Surjectivity onto each residue group alone would also allow diagonal subgroups.
 
@@ -97,10 +99,10 @@ with an absolute effective constant $C$. More precisely, for every $\epsilon>0$,
 \end{theoremb}
 In particular this applies to the projective image tested in \cite[Alg.~5.4.1]{DR}.
 
-In either theorem a degree bound gives finiteness. There are only finitely many triples of permutations on at most a given number of letters. If the branch permutations retain the original orders, they also determine the signature. The results count neither auxiliary ideals nor presentations of the same cover. The constant in Theorem~B is far too large for enumeration.
+In either theorem a degree bound gives finiteness because it bounds the number of permutation triples. If the branch permutations retain the original orders, they also determine the signature. We count covers, identifying presentations of the same cover at different ideals. The constant in Theorem~B is too large for practical enumeration.
 
 \section{From fixed points to cycles}
-Riemann--Hurwitz counts cycles. We can bound their number by counting fixed points, even when we know the order of a permutation only in a quotient. For a permutation $t$ let $\fpr(t)$ be the fraction of fixed letters and $c(t)$ its number of cycles. Choose any three positive integers $b_i$. They need not be orders in the permutation group. On a cycle of length $l$, exactly $\bigl\lceil\frac{b_i}{l}\bigr\rceil$ of the exponents $0\le a<b_i$ fix its letters. This cycle contributes $l\bigl\lceil\frac{b_i}{l}\bigr\rceil\ge b_i$ to the sum of the fixed point counts. Hence
+We estimate the cycle counts in Riemann--Hurwitz from fixed points of powers. The estimate applies even when only the order in a quotient is known. For a permutation $t$ let $\fpr(t)$ be the fraction of fixed letters and $c(t)$ its number of cycles. Take arbitrary positive integers $b_i$. On a cycle of length $l$, exactly $\bigl\lceil\frac{b_i}{l}\bigr\rceil$ of the exponents $0\le a<b_i$ fix its letters. This cycle contributes $l\bigl\lceil\frac{b_i}{l}\bigr\rceil\ge b_i$ to the sum of the fixed point counts. Hence
 \begin{equation}\label{cycles}
  \frac{c(t_i)}{n}\le \frac{1}{b_i}\sum_{a=0}^{b_i-1}\fpr(t_i^a).
 \end{equation}
@@ -130,7 +132,7 @@ If $\delta=\fpr(t)>0$, then
 \]
 \end{lemma}
 \begin{proof}
-A large fixed fraction puts many conjugates of $T$ in a single coset. We shall recover a lower bound for the size of that coset by multiplying three of its elements, inverting the middle one.
+A large fixed fraction puts many conjugates of $T$ in one coset. Products of three such conjugates, with the middle one inverted, give a lower bound for the size of the coset.
 
 Choose a $K$-orbit on which $t$ fixes at least a fraction $\delta$
 of the letters. Choose a fixed letter $o$ there and pull its
@@ -152,7 +154,7 @@ valuation $h$. Thus for one fixed choice $g$, at least a fraction
 $\eta=\frac{\delta}{3}$ of all $X\in\SL(R)$ satisfy both $B\in LT$ and
 $v((gBg^{-1})_{21})=h$.
 
-We keep a translation $z$ and a unit $\lambda$ free. When the trace loses precision, the lower left entry will restrict $\lambda$. Write $u(z)$ for an upper unipotent and $a(\lambda)=\operatorname{diag}(\lambda,\lambda^{-1})$. Partition the matrices $gX$ into right cosets of the upper triangular subgroup. In a coset of success density at least $\eta$, write
+We vary both a translation $z$ and a unit $\lambda$. The freedom to vary $\lambda$ will compensate for a loss of precision in the trace. Write $u(z)$ for an upper unipotent and $a(\lambda)=\operatorname{diag}(\lambda,\lambda^{-1})$. Partition the matrices $gX$ into right cosets of the upper triangular subgroup. In a coset of success density at least $\eta$, write
 \[
              gX=u(z)a(\lambda)Y,\qquad
              Z_\lambda=\{z:\text{the choice }(z,\lambda)\text{ succeeds}\}.
@@ -174,8 +176,7 @@ Multiplication gives
  \operatorname{tr}F=(a+d)D+\frac{c^3}{\det A}P(r-s).
 \end{gathered}
 \]
-The lower left entry controls the product of the differences and the
-trace controls their difference.
+The lower left entry constrains $rs$ and the trace then constrains $r-s$.
 
 Let $k$ be least with $q^k\ge\frac{6}{\eta}$. For $k>e$ or $h=e$ the trivial bound $m\le q^{3e}$ suffices. Otherwise keep triples for which $r,s,r+s,D$ are nonzero modulo $\pi^k$. For each $y$ this costs at most one class of $x$ and then three of $z$. In the condition on $D$, a nonunit coefficient of $z$ makes $D$ a unit.
 
@@ -200,7 +201,7 @@ Comparing with one admissible $\lambda_0$ for this $F,\tau$ gives $\lambda^2\equ
 \[
            8q^{-\frac{2(k-1)-\tau}{2}} .
 \]
-Thus the largest term comes last. Summing backwards from $\tau=2(k-1)$, then including $\tau=0$, gives a fibre bound of
+Summing the geometric bound backwards from $\tau=2(k-1)$ and adding the contribution at $\tau=0$ gives a fibre bound of
 \[
  |R^\times|q^{7h+2(k-1)}
  \left(2+\frac{8}{1-\frac{1}{\sqrt2}}\right)
@@ -233,13 +234,13 @@ To exclude a metabelian image write $v(z)$ for a lower unipotent and put $H=[u(1
  H=\begin{pmatrix}3&-1\\1&0\end{pmatrix},\qquad
  [H,K]\equiv I+\pi\begin{pmatrix}1&-2\\1&-1\end{pmatrix}\pmod{\pi^2}.
 \]
-The lower left entry works even at two. Thus this triple too is hyperbolic. We leave the small rings with $e<3$ out of the list of triples.
+The lower left entry is nonzero modulo $\pi^2$ even in residue characteristic two. Thus this triple too is hyperbolic. We leave the small rings with $e<3$ out of the list of triples.
 
 Assign to each step a weight, using natural logarithms,
 \[
  w_j=\max\left\{0,\log\left(\frac{m_j}{2^{53}}\right)\right\},\qquad W=\sum_j w_j\ge\log\left(\frac{n}{4}\right)-53d\log2 .
 \]
-Steps without a triple have weight zero since $m_j\le5^6$. Omit them from sums involving $r_{ij}$. Whenever $r_{ij}\nmid a$, the fixed fraction of $t_i^a$ inside any fixed orbit at step $j$ is at most $\exp\bigl(-\frac{w_j}{5}\bigr)$. Indeed apply the proof of the lemma on that orbit, using $h=0$ at the residue projection and $h\le2$ at depth three. We used $629856\cdot5^{14}<2^{53}$. A fixed letter can only lie in a fixed orbit. Counting fixed letters one orbit at a time gives
+Steps without a triple have weight zero since $m_j\le5^6$. Omit them from sums involving $r_{ij}$. Whenever $r_{ij}\nmid a$, the fixed fraction of $t_i^a$ inside any fixed orbit at step $j$ is at most $\exp\bigl(-\frac{w_j}{5}\bigr)$. Indeed apply the proof of the lemma on that orbit, using $h=0$ at the residue projection and $h\le2$ at depth three. We used $629856\cdot5^{14}<2^{53}$. Every fixed letter lies in a fixed orbit. Counting through the successive orbit spaces gives
 \begin{equation}\label{multiply}
               \fpr(t_i^a)\le
               \exp\left(-\frac{1}{5}\sum_{j:\,r_{ij}\nmid a}w_j\right).
@@ -250,7 +251,7 @@ Indeed, write $X_j$ for the number of fixed letters after step $j$ and $k_y$ for
 \]
 At the other steps use $k_y\le m_j$. Multiply, use $X_d\le u$ and divide by $n=u\prod m_j$. No independence assumption enters.
 
-Let $u(1)$ act on both factors of $\PP^1(\Z/8)\times\PP^1(\F_5)$. The columns $[x:1]$ form an eight-cycle under $x\mapsto x+1$. On $[1:y]$ the map $y\mapsto\frac{y}{1+y}$ interchanges $2,6$ and fixes $0,4$, the roots of $y^2=0\bmod 8$. On the rows, translation fixes $\infty$ and cycles through $\F_5$. A column cycle of length $a$ thus gives two cycles of lengths $a$ and $5a$, since $5\nmid a$. The fixed fraction is $\frac{1}{6}\cdot\frac{2}{12}=\frac{1}{36}$.
+For example, let $u(1)$ act on both factors of $\PP^1(\Z/8)\times\PP^1(\F_5)$. The columns $[x:1]$ form an eight-cycle under $x\mapsto x+1$. On $[1:y]$ the map $y\mapsto\frac{y}{1+y}$ interchanges $2,6$ and fixes $0,4$, the roots of $y^2=0\bmod 8$. On the rows, translation fixes $\infty$ and cycles through $\F_5$. A column cycle of length $a$ thus gives two cycles of lengths $a$ and $5a$, since $5\nmid a$. The fixed fraction is $\frac{1}{6}\cdot\frac{2}{12}=\frac{1}{36}$.
 \par\medskip
 \noindent\vbox{\centerline{\input{grid.tex}}\vskip4pt
 \centerline{\small\itshape Each dot is a sheet. The two \textcolor{crimson}{fixed sheets} lie in the row at infinity.}}\par\medskip
@@ -266,12 +267,12 @@ Unless the triple is $(2,3,7)$ up to order, the defect $1-\sum \frac{1}{b_i}$ is
 \[
                   \frac{2g-2}{n}\ge\frac{1}{24}-\frac{3}{168}=\frac{1}{42}.
 \]
-For $(2,3,7)$ we have no room to spare in the defect. Here each $b_i$ is \emph{prime}, so $r_{ij}\mid b_i$ forces $r_{ij}=b_i$. These steps have total weight greater than $W-L$. For $0<a<b_i$ they all contribute to the sum in \eqref{multiply}, giving a fixed fraction at most $168\exp\bigl(-\frac{W}{5}\bigr)$. In both cases
+For $(2,3,7)$ the defect is exactly the target $\frac{1}{42}$. Here each $b_i$ is \emph{prime}, so $r_{ij}\mid b_i$ forces $r_{ij}=b_i$. These steps have total weight greater than $W-L$. For $0<a<b_i$ they all contribute to the sum in \eqref{multiply}, giving a fixed fraction at most $168\exp\bigl(-\frac{W}{5}\bigr)$. In both cases
 \begin{equation}\label{rate}
                  2g-2\ge\frac{n}{42}-504n\exp\left(-\frac{W}{5}\right).
 \end{equation}
 
-It remains to show that $W$ accounts for almost all of $\log n$. Two counts suffice.
+Two counts show that $W$ accounts for almost all of $\log n$.
 
 First, each $q$ occurs at fewer than $q^3$ steps. The first two generators give a pair in $\PGL(\F_q)$ with trivial centralizer, since together they generate all upper and lower unipotents. Conjugate pairs would force a diagonal image. Each pair thus uses $|\PGL(\F_q)|$ of the $|\PGL(\F_q)|^2$ possibilities.
 
@@ -305,7 +306,7 @@ Every projective residue group fixes no point over the algebraic closure, since 
                         A_5,\qquad \PSL(\F_q),\qquad \PGL(\F_q)
                         \qquad(q\ge4).
 \]
-Here is why the two smaller polyhedral groups drop out. In $A_4$ no order exceeds three. In $S_4$ hyperbolicity and the signs of the generators leave only $(4,4,3)$ up to cyclic order. The characteristic must be odd. The squares of the two four-cycles are distinct, since four-cycles with the same square belong to one cyclic group. Their product is therefore an involution. But the standard determinant-one lifts $X,Y$ have trace $\sqrt2$ and $\operatorname{tr}(XY)=-1$ by \cite[\S5, before (5.3)]{CV}. Cayley--Hamilton gives
+Hyperbolicity excludes $A_4$, where no order exceeds three. In $S_4$ hyperbolicity and the signs of the generators leave only $(4,4,3)$ up to cyclic order. The characteristic must be odd. The squares of the two four-cycles are distinct, since four-cycles with the same square belong to one cyclic group. Their product is therefore an involution. But the standard determinant-one lifts $X,Y$ have trace $\sqrt2$ and $\operatorname{tr}(XY)=-1$ by \cite[\S5, before (5.3)]{CV}. Cayley--Hamilton gives
 \[
              \operatorname{tr}(X^2Y^2)=2\operatorname{tr}(XY)-2-2+2=-4,
 \]
@@ -313,7 +314,7 @@ whereas a projective involution has trace zero. The $S_4$ example at three in \c
 
 Each residue group $R$ thus has a nonabelian simple normal subgroup $S$ of index at most two with trivial centralizer. For the projective groups take $S=\PSL(\F_q)$, whose upper and lower unipotents already have trivial common centralizer. Every nontrivial normal subgroup of $R$ contains $S$, by taking commutators with $S$.
 
-Group the coordinates in blocks with the same kernel $M_j$ in $G$ of projective residue reduction. Write $R_j=G/M_j$ and $S_j$ for its simple subgroup. Distinct kernels are incomparable, since every proper quotient of $R_j$ has order at most two. We will use the following observation twice.
+Group two coordinates in the same block if their projective residue maps on $G$ have the same kernel. Denote the kernel for block $j$ by $M_j$. Write $R_j=G/M_j$ and $S_j$ for its simple subgroup. Distinct kernels are incomparable, since every proper quotient of $R_j$ has order at most two. We will use the following observation twice.
 \begin{lemma}
 If a normal subgroup $K$ of $G$ has nontrivial image in $R_j$, then
 $K\cap\bigcap_{i\ne j}M_i$ maps onto a subgroup containing $S_j$.
@@ -326,7 +327,7 @@ Take $D_j$ to be the stable term of the derived series of $\bigcap_{i\ne j}M_i$.
 Fix $Q\ge48$. A block is large if it has a coordinate of projective type with $q>Q$. All its coordinates then have the same $q$. Indeed the order of the simple group excludes the small coincidences, and an involution centralizer is abelian in even characteristic and nonabelian dihedral in odd characteristic at these sizes. Given parity, the group order determines $q$. On such a block the kernel of $D_j\to S_j$ is a $p$-group times central signs, where $p$ is the residue characteristic. In odd characteristic this follows by splitting a subgroup of the product of the signs and the principal groups across the coprime factors. At two the whole kernel is a $2$-group.
 
 \section{A moving block}
-Suppose $D_j$ for a large block moves a letter. For $t\in G$ with nonidentity projective residue in every coordinate of that block,
+Suppose the subgroup $D_j$ of a large block moves a letter. Then every $t\in G$ with nonidentity projective residue in each coordinate of that block satisfies
 \[
                               \fpr(t)\le\frac{7}{3q}.
 \]
@@ -386,7 +387,7 @@ If a large $D_j$ moves a letter, every power $t_i^a$ with $0<a<s_i$ satisfies th
 \]
 In particular let $s=\max_i s_i\ge50$ and take $Q=48$. Every coordinate is large, since projective orders over $\F_q$ are at most $q+1$. If no $D_j$ moves, the lemma of \S9 applied to $K=\prod D_j$ gives one of the five actions of \S15. Otherwise the displayed error is at most $\frac{7}{s-1}$.
 
-We can keep the exact weights. Put $D_0=1-\sum_i\frac{1}{s_i}$. The other two periods cannot both be two, so $D_0\ge1-\frac{1}{2}-\frac{1}{3}-\frac{1}{50}=\frac{11}{75}$. Since $\frac{7}{3q}\le\frac{1}{21}$, the nonidentity terms in \eqref{cycles} give
+Keeping the exact weights improves the degree bound. Put $D_0=1-\sum_i\frac{1}{s_i}$. The other two periods cannot both be two, so $D_0\ge1-\frac{1}{2}-\frac{1}{3}-\frac{1}{50}=\frac{11}{75}$. Since $\frac{7}{3q}\le\frac{1}{21}$, the nonidentity terms in \eqref{cycles} give
 \[
             \frac{2g-2}{n}\ge D_0-\frac{2+D_0}{21}
                      \ge\frac{2}{45},\qquad n\le45(g-1).
@@ -396,7 +397,7 @@ Here $2+D_0$ is the sum of the three weights $1-\frac{1}{s_i}$ of the nonidentit
 
 Suppose now that the asymptotic in Theorem~A fails along a sequence with $n\to\infty$. Passing to a subsequence in \eqref{cycles}, some power $t_i^a$, $0<a<s_i$, has fixed fraction at least $\delta>0$. Both the power and the signature may vary.
 
-Choose $Q\ge48$ with $\frac{7}{3Q}<\delta$. Every large $D_j$ acts trivially. For the raw projection $P$ onto the large blocks put $D=\prod_{j\ \mathrm{large}}D_j$. Then $|P/D|\le8$ by \S9, also when the product is empty. Since $D$ is supported there, the action factors through the joint image in the small projection and $P/D$. Eventually there must be a small coordinate. Its bounded projective residue group sees all three orders, so after passage to a subsequence the signature, index $i$ and exponent $a$ are fixed.
+Choose $Q\ge48$ with $\frac{7}{3Q}<\delta$. Every large $D_j$ acts trivially. For the raw projection $P$ onto the large blocks put $D=\prod_{j\ \mathrm{large}}D_j$. Then $|P/D|\le8$ by \S9, also when the product is empty. Since $D$ is supported there, the action factors through the joint image in the small projection and $P/D$. Since $n\to\infty$, a small coordinate must eventually occur. Its bounded projective residue group retains all three orders. Passing to a subsequence, we may therefore fix the signature, index $i$ and exponent $a$.
 
 Only finitely many places of the fixed field $F$ have such a small image. Otherwise take an infinite-order element of the triangle group and raise its lift to a common multiple of the bounded residual group orders. It would be scalar at infinitely many primes and therefore scalar in characteristic zero, by taking coordinates in an $F$-basis of the algebra. Pass to a fixed set of small places, and fix the bounded auxiliary group and the images of the marked generators there, up to isomorphism. The remaining finite actions now come from one compact group.
 
@@ -461,7 +462,7 @@ For Theorem~A use the signature and for Theorem~B divide the quantitative estima
 
 The projective-line examples of Jones and Zvonkin \cite[\S8]{JZ} attain the limit. To see why they belong to both classes, take $(2,3,7)$ and rational primes $q\equiv1\bmod 14$. The trace field is contained in $\Q(\zeta_{14})$, so the residue fields are $\F_q$. Discard primes dividing $42$ or the discriminant.
 
-The orders survive and the residual group fixes no point or pair. Only $\PSL(\F_q)$ remains. Seven excludes the exceptional groups, $q$ is prime and the triangle group is perfect.
+The orders survive and the residue group fixes no point or pair. An element of order seven excludes the exceptional groups. Since $q$ is prime and the triangle group is perfect, the image is $\PSL(\F_q)$.
 
 In its action on $\PP^1(\F_q)$ each nontrivial power below the corresponding order fixes at most two letters. Hence $\frac{2g-2}{n}\to\frac{1}{42}$ and $\frac{n}{g}\to84$.
 
@@ -489,7 +490,7 @@ There are eight, six and two cycles respectively, so $2g=14+2-8-6-2=0$. The two 
 Here $-T$ has trace $3$, a root modulo thirteen of $x^3-x^2-2x+1$, the polynomial of $2\cos\bigl(\frac{\pi}{7}\bigr)$. The four fixed letters of $R$ and $S$ account for the difference between this sphere and the limiting genus calculation.
 
 \section{Five maps that forget their signature}
-The discussion after Conjecture~1.5 of \cite{DV1} treats a family of double covers as infinite when the signature varies. A map over the ordered line may have more than one such presentation. The orders in the full congruence image \cite[Lemma~2.15]{DV1} can drop in the action on the cosets of an intermediate subgroup. How much redundancy can there be?
+The discussion after Conjecture~1.5 of \cite{DV1} treats a family of double covers as infinite when the signature varies. A map over the ordered line may have more than one such presentation. The orders in the full congruence image \cite[Lemma~2.15]{DV1} can drop in the action on the cosets of an intermediate subgroup. Such a drop forces the permutation group to be elementary abelian of order at most four.
 
 \principalresult
 \begin{prop}
@@ -525,7 +526,7 @@ For each prime of $E$ use one residue coordinate above it. Its determinant class
 Even for fixed $r$ the pairs of primes may be chosen disjointly. They give the same kernel since the abelianization is the four-group. Hence this map has no least level under divisibility.
 
 \section{A map of genus fourteen}
-For Theorem~B even positive genus can recur. Take $(2,3,7\cdot13^a)$, $a\ge1$, and combine a prime over thirteen with one over a large prime $\ell\equiv1\bmod 7\cdot13^a$. The two trace fields are the real cyclotomic field of conductor $7\cdot13^a$, and the discriminant generator is a unit by the calculation of \cite[\S4]{K}. At thirteen the residue field is $\F_{13}$ since $13\equiv-1\bmod7$. The orders are $2,3,7$. At $\ell$ they all survive. Perfection and Dickson's list give $\PSL(\F_{13})$ and $\PSL(\F_\ell)$, hence their product by simplicity. The regular action of the first factor has degree $1092$ and $2g-2=\frac{1092}{42}=26$. Some marked map therefore recurs infinitely often, by finiteness in fixed degree. The whole ideal keeps the three orders. The map already factors through the prime above thirteen, where the third order drops.
+Under the hypotheses of Theorem~B even a map of positive genus can occur for infinitely many signatures. Take $(2,3,7\cdot13^a)$, $a\ge1$, and combine a prime over thirteen with one over a large prime $\ell\equiv1\bmod 7\cdot13^a$. The two trace fields are the real cyclotomic field of conductor $7\cdot13^a$, and the discriminant generator is a unit by the calculation of \cite[\S4]{K}. At thirteen the residue field is $\F_{13}$ since $13\equiv-1\bmod7$. The orders are $2,3,7$. At $\ell$ they all survive. Perfection and Dickson's list give $\PSL(\F_{13})$ and $\PSL(\F_\ell)$, hence their product by simplicity. The regular action of the first factor has degree $1092$ and $2g-2=\frac{1092}{42}=26$. Some marked map therefore recurs infinitely often, by finiteness in fixed degree. The whole ideal keeps the three orders. The map already factors through the prime above thirteen, where the third order drops.
 
 \par\medskip
 \noindent\textit{AI acknowledgment.} Astra 6.2 and, more recently, Astra 6.3 gave substantial help in refining and extending the hypotheses of this paper.
