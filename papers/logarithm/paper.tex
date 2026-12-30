@@ -63,220 +63,151 @@
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
 \setlength{\abovedisplayshortskip}{3pt plus 2pt}
 \setlength{\belowdisplayshortskip}{4pt plus 2pt}
+
 \begin{abstract}
-The divided logarithm gives a Fourier kernel over $\Z_p[\mu_{p^\infty}]$.
-Its torsor is the boundary of a simple pole. Allowing arbitrary poles
-gives the Whittaker character for moving legs. We propose a rational
-Whittaker--Satake equivalence for the relative category of \S\ref{relative}.
+The divided logarithm interpolates between the Fourier kernels of
+Deligne and Ramero. Its torsor extends from simple poles to arbitrary
+principal parts. We propose a rational Whittaker--Satake equivalence
+for any finite set of legs, in the category of \S\ref{relative}.
 \end{abstract}
 \maketitle
 
 \section{Two lifts of zero}
-In Example~8.5(iii) of \emph{Shtukas over $\operatorname{Spec}(\Z)$},
-Scholze deduces from Corollary~8.4 that there is a Fourier transform
-interpolating between the Fourier--Deligne transform and Ramero's. He writes,
-``I do not know how to write this down directly'' \cite[p.~59]{J}.
-He suggests that one should degenerate the logarithm sequence to the
-Artin--Schreier sequence. We do this below.
-The coordinate which separates two zeros of the logarithm will
-reappear in \S\ref{poles} as the coordinate of a simple pole.
+Scholze observes in \cite[Example~8.5(iii), p.~59]{J} that Cartier
+duality gives an interpolation between the Fourier--Deligne transform
+and Ramero's. He adds, \textquotedblleft I do not know how to write
+this down directly\textquotedblright. We construct it by degenerating
+the logarithm sequence to the Artin--Schreier sequence, as he suggests.
+Its interpretation in terms of simple poles
+(Proposition~\ref{simple}) connects it to Remark~8.6.
 
-Consider first the fibre over zero. Let $p$ be a prime and $\zeta_p$ a
-primitive $p$th root of unity. The zeros $1,\zeta_p$ of the logarithm
-have the same reduction. Take their difference $\lambda=\zeta_p-1$
-as the scale on both sides of the logarithm sequence. Putting
-$z=1+\lambda X$, we obtain
+Let $p$ be a prime and $\zeta_p$ a primitive $p$th root of unity.
+The zeros $1,\zeta_p$ of the logarithm have the same reduction.
+Rescaling source and target by their difference $\lambda=\zeta_p-1$
+gives, for $z=1+\lambda X$,
 \begin{equation}\label{log}
  L_\lambda(X)=-\frac{\log(1+\lambda X)}{\lambda}
     =\sum_{n\ge1}\frac{(-1)^n\lambda^{n-1}}n X^n,
- \qquad |\lambda X|<1.
+ \qquad |\lambda X|<1 .
 \end{equation}
-The series on the right is integral and reduces to $X^p-X$. The points
-we began with now have coordinates $0,1$. What becomes of the other
-zeros? The $p$th roots of unity reduce in this coordinate to the elements
-of $\F_p$. All roots of higher order leave every bounded part of the
-$X$-line as $|p|$ tends to zero. For Fourier inversion we shall need
-only $0$ and $1$.
+The series is integral and reduces to $X^p-X$. The two zeros now
+have coordinates $0,1$. They induce the same translation on the target
+and their frames differ by a primitive $p$th root of unity.
+This will give Fourier inversion.
 
-We work with Berkovich motives \cite{B}. Put
+We work in Berkovich motives \cite{B}. Put
 \[
  R=\widehat{\Z_p[\mu_{p^\infty}]},\qquad
- S=\mathop{\rm colim}_{0<r<1}\M_{\arc}(R,r^{v_p(-)}),\qquad A=\A^1_S .
+ S=\col_{0<r<1}\M_{\arc}(R,r^{v_p(-)}),\qquad A=\A^1_S .
 \]
-Thus $|p|<1$ throughout. Write $\eta=\{|p|>0\}$ and $s=\{|p|=0\}$
-in $S$. We use the same convention for $\M(\Z_p)$ below.
-Choose compatible geometric roots $\ee=(1,\zeta_p,\zeta_{p^2},\ldots)$.
-Independently choose compatible primitive roots $\omega_{p^n}$ in
-$\Lambda=\Z[1/p,\mu_{p^\infty}]$ and let
+Write $\eta=\{|p|>0\}$, $s=\{|p|=0\}$, also over $\M(\Z_p)$.
+Fix compatible primitive roots $\ee=(1,\zeta_p,\zeta_{p^2},\ldots)$
+in $R$ and, independently, $\omega=(\omega_{p^n})_n$ in
+$\Lambda=\Z[1/p,\mu_{p^\infty}]$. For the character
 \[
-  \psi:\Q_p/\Z_p\longrightarrow\Lambda^\times,\qquad
-       a/p^n\longmapsto\omega_{p^n}^{\,a}\quad(a\in\Z).
+ \psi:\Q_p/\Z_p\longrightarrow\Lambda^\times,\qquad
+                  a/p^n\longmapsto\omega_{p^n}^a\quad(a\in\Z),
 \]
-For a torsor with character $\psi$, our convention for the frame at a
-lift $t$ is $e_{t+h}=\psi(h)e_t$. On $A_\eta$ let $\LL_{\log}$
-be the line associated to $z\mapsto\log z$ on $|z-1|<1$, with
-$\zeta_{p^n}\mapsto\omega_{p^n}$. On $A_s$ let $\LL_{\AS}$ be that
-associated to $X\mapsto X^p-X$, with $1\mapsto\omega_p$ on $\F_p$.
-We write $[a]$ for multiplication by $a$.
+we use the convention $e_{t+h}=\psi(h)e_t$ for the frame at a lift $t$. Let $\LL_{\log}$ and $\LL_{\AS}$ be the lines
+associated respectively to $\log$ on principal units and $X^p-X$, with
+$\zeta_{p^n}\mapsto\omega_{p^n}$ and $1\mapsto\omega_p$.
+Write $[a]$ for multiplication by $a$.
 
 \principalresult
 \begin{theorem}\label{main}
-There is a rigidified additive invertible object $\LL_\ee$ in $\DM(A,\Lambda)$
-with restrictions
+There is a rigidified additive invertible object $\LL_\ee\in\DM(A,\Lambda)$
+with
 \[
   \LL_\ee|_{A_\eta}\simeq[-\lambda]^*\LL_{\log},
-  \qquad
-  \LL_\ee|_{A_s}\simeq\LL_{\AS}.
+  \qquad \LL_\ee|_{A_s}\simeq\LL_{\AS}.
 \]
-For $m(x,y)=xy$ the unshifted functor
+For $m(x,y)=xy$ the functor
 \[
   \FT_\ee(M)=\pr_{2!}(\pr_1^*M\otimes m^*\LL_\ee)
 \]
-on $\DM(A,\Lambda)$ is an equivalence with $\FT_\ee^2(M)\simeq[-1]^*M(-1)[-2]$.
-Both the transform and the inversion isomorphism commute with
+is an autoequivalence of $\DM(A,\Lambda)$ with
+$\FT_\ee^2(M)\simeq[-1]^*M(-1)[-2]$, compatibly with arbitrary
 base change on $S$.
 \end{theorem}
 
-On $\eta$ the Fourier variable for Ramero's transform is
-$-\lambda y$. On $s$ we obtain the kernel of the Fourier--Deligne
-transform \cite[\S1.2]{L}. The degree $p$ deformation is due to Sekiguchi, Oort and Suwa \cite{OSS}.
-Ramero compares the Kummer and logarithm sheaves on a disc
-\cite[\S\S6.1, 9.3 and (9.4.1)]{R}. We use the disc $|py|<1$. Its radius tends to infinity as $|p|$
-tends to zero, so a single cover of degree $p$ suffices near the whole
-special fibre.
+Thus Ramero's Fourier variable is $-\lambda y$, while over $s$ we
+recover the usual Fourier--Deligne kernel \cite[\S1.2]{L}.
+On $|py|<1$, a neighbourhood of the entire special fibre, we use
+the degree $p$ deformation of \cite{OSS} and the Kummer comparison
+of \cite[\S\S6.1, 9.3 and (9.4.1)]{R}.
 
 \section{The domain of the logarithm}
-Give $G=\{X\in A:|\lambda X|<1\}$ the law
-\[
-  X\oplus Y=X+Y+\lambda XY.
-\]
-Then $1+\lambda(X\oplus Y)=(1+\lambda X)(1+\lambda Y)$ and the inverse of
-$X$ is $-X/(1+\lambda X)$. In characteristic $p$ we have $G_s=A_s$.
+Give $G=\{X\in A:|\lambda X|<1\}$ the law $X\oplus Y=X+Y+\lambda XY$.
 
 \begin{lemma}\label{extension}
 The series \eqref{log} gives an exact sequence of abelian arc-sheaves
 \[
   0\longrightarrow K\longrightarrow G
-    \xrightarrow{\,L_\lambda\,} A\longrightarrow 0 .
+    \xrightarrow{\,L_\lambda\,} A\longrightarrow 0 ,
 \]
-Over $\eta$ this is the logarithm sequence in the coordinates
-$z=1+\lambda X$, $w=-\lambda L_\lambda(X)$. Over $s$ it is the
-Artin--Schreier sequence with map $X\mapsto X^p-X$.
+the logarithm sequence over $\eta$ and the Artin--Schreier sequence over $s$.
 \end{lemma}
 
 \begin{proof}
-Normalize $v_\lambda(\lambda)=1$. By $(1+\lambda)^p=1$,
-\[
- \lambda^{p-1}
-  =-p\left(1+\sum_{i=2}^{p-1}\frac1p\binom pi\lambda^{i-1}\right).
-\]
-In particular $v_\lambda(p)=p-1$ and $p/\lambda^{p-1}\equiv-1\bmod\lambda$.
-For $n\ge1$ put $j=(p-1)v_p(n)$. The coefficient of $X^n$ has order
-$n-1-j$. This is nonnegative, as for $k=v_p(n)$ we have
-\[
-  n\ge p^k\ge 1+k(p-1).
-\]
-Equality throughout holds just for $n=1,p$. These terms give $-X+X^p$
-on $s$, also for $p=2$. For the corresponding calculation on the quotients of principal units
-see Gross \cite[p.~502]{G}.
+The cyclotomic equation gives $p/\lambda^{p-1}\equiv-1\bmod\lambda$.
+For $k=v_p(n)$ the $\lambda$-adic order of the coefficient of $X^n$ is
+$n-1-(p-1)k\ge0$, with equality just for $n=1,p$ since $n\ge p^k$.
+This gives the reduction (cf.\ \cite[p.~502]{G}). On a uniform Banach
+test with $\|X\|\le C$, $C\ge1$, $\|\lambda X\|\le r$, $0<r<1$, the
+$n$th term is bounded by $(C/r)^{1+(p-1)k}r^n$, summable as $k\le\log_p n$.
+For additivity pass to residue fields \cite[Corollary~3.12 and Theorem~3.13]{B}.
+There one has either $X^p-X$ or the convergent identity
+$\log(zz')=\log z+\log z'$ on principal units.
 
-For convergence on a uniform Banach test take $\|X\|\le C$, $C\ge1$,
-and $\|\lambda X\|\le r<1$ with $r>0$. After cancelling powers of
-$\lambda$, the $n$th term has norm at most
-\[
-  C^{1+j}r^{n-1-j}=(C/r)^{1+j}r^n .
-\]
-Since $p^{v_p(n)}\le n$, the factor before $r^n$ grows at most
-polynomially. We may check additivity in residue fields on the strictly
-totally disconnected tests of \cite[Corollary~3.12 and Theorem~3.13]{B}.
-In characteristic $p$ it is clear. In characteristic zero one has
-$\log z=\lim_{m\to\infty}(z^{p^m}-1)/p^m$ on principal units. Indeed,
-the coefficient of $(z-1)^n$ in the quotient is
-$\binom{p^m-1}{n-1}/n$ for $n\ge1$. It tends to $(-1)^{n-1}/n$
-and has norm at most $|1/n|$. The same majorant thus applies.
-As $(z')^{p^m}\to1$, the product formula for the logarithm follows by
-writing $(zz')^{p^m}-1=(z^{p^m}-1)(z')^{p^m}+(z')^{p^m}-1$.
-
-To lift $y$ near the special fibre take $U=\{y\in A:|py|<1\}$. On $U$ use the equation
+For $y$ in $U=\{|py|<1\}$ take the cover
 \begin{equation}\label{first}
   P(X)=E(y),\qquad
-  P(X)=\frac{(1+\lambda X)^p-1}{\lambda^p},\quad
+  P(X)=\frac{(1+\lambda X)^p-1}{\lambda^p},\qquad
   E(y)=\frac{\exp(-p\lambda y)-1}{\lambda^p}.
 \end{equation}
-Both quotients are integral power series. In fact
+Indeed $P(X)=\prod_{i=0}^{p-1}(X-b_i)$ with
+$b_i=\sum_{j=0}^{i-1}\zeta_p^j\equiv i\bmod\lambda$, and
 \[
-  P(X)=\prod_{i=0}^{p-1}(X-b_i),\quad
-  b_i=\sum_{j=0}^{i-1}\zeta_p^j,\qquad
-  E(y)=\frac p{\lambda^{p-1}}\,y
-  \sum_{n\ge0}\frac{(-1)^{n+1}\lambda^n}{(n+1)!}(py)^n.
+ E(y)=-\frac p{\lambda^{p-1}}y
+             \sum_{n\ge0}\frac{(-\lambda)^n}{(n+1)!}(py)^n .
 \]
-As $v_\lambda((n+1)!)=n+1-s_p(n+1)\le n$, where $s_p$ is the base $p$
-digit sum, $E$ converges on $U$. Its first coefficient is $-p/\lambda^{p-1}$
-and all subsequent coefficients are divisible by $p$. Hence $E_s(y)=y$.
-Since $b_i$ reduces to $i$, equation \eqref{first} there is $X^p-X=y$.
+By Legendre's formula $v_\lambda((n+1)!)\le n$. Thus $E$ converges on
+$U$ and reduces to $y$. Over $s$ we obtain $X^p-X=y$.
+Over $\eta$ we have $z^p=\exp(-p\lambda y)$, with exponent of norm
+$<|\lambda|$. Hence $|z-1|<1$ and taking logarithms gives
+$L_\lambda(X)=y$. The derivative $(p/\lambda^{p-1})z^{p-1}$ of $P$
+is a unit along the cover.
 
-On $U_\eta$, equation \eqref{first} reads $z^p=\exp(-p\lambda y)$.
-The exponent has norm $<|\lambda|$, the radius of the exponential.
-For $|a|<|\lambda|$ one can see directly from the preceding limit that
-$\log(\exp a)=a$. Indeed $\exp(a)^{p^m}=\exp(p^ma)$ by the Cauchy
-product, and
-\[
-  \left|\frac{\exp(p^ma)-1}{p^m}-a\right|
-       \le |p|^m |a|^2/|\lambda|
-\]
-by the factorial estimate. Now $z$ reduces to $1$ in the residue field
-of the valuation, so every root belongs to $G$. Taking logarithms gives
-$L_\lambda(X)=y$. The polynomial is monic with derivative
-$(p/\lambda^{p-1})(1+\lambda X)^{p-1}$, a unit along the cover.
-
-The remaining points lie in the opens $U_n=\{y\in A_\eta:|p^ny|<1\}$
-for $n\ge2$. There we use the finite \'etale covers
+On $U_n=\{y\in A_\eta:|p^ny|<1\}$, $n\ge2$, the same argument applies to
 \begin{equation}\label{higher}
                z^{p^n}=\exp(-p^n\lambda y).
 \end{equation}
-Again $|z-1|<1$ and $p^n\log z=-p^n\lambda y$. These covers suffice on the arc-site.
-A compact test admits a finite refinement by closed domains inside the
-indicated opens. On each, adjoining a root of a monic polynomial and
-taking the uniform completion gives an arc-cover since every spectral
-point lifts to a completed algebraic closure. This proves surjectivity.
+Refine a compact test by finitely many closed domains in these opens.
+On each the finite étale cover, uniformly completed, is an arc-cover
+since every spectral point lifts over a completed algebraic closure.
 \end{proof}
 
 \section{The kernel across the special fibre}
-Write $H=\Q_p/\Z_p$ with the discrete topology. As a sheaf of sets over $S$
-the kernel is
+Put $H=\Q_p/\Z_p$ with the discrete topology. As a sheaf of sets over $S$ we have
 \begin{equation}\label{kernel}
  K=\coprod_{h\in H[p]} S\ \amalg\
            \coprod_{h\in H\setminus H[p]}\eta .
 \end{equation}
-The group law adds labels in $H$. The section labelled $i/p$ is $b_i$ for $0\le i<p$.
-On $\eta$, the section labelled $a/p^m$ is
-$(\zeta_{p^m}^a-1)/\lambda$.
-To see this, note that
+Labels add. They give $i/p\mapsto b_i$ for $0\le i<p$ and
+$a/p^m\mapsto(\zeta_{p^m}^a-1)/\lambda$ over $\eta$.
+
+Indeed $L_\lambda$ is injective on $|X|<1$, since its nonlinear
+part is $r$-Lipschitz on $|X|\le r<1$. Moreover
 \begin{equation}\label{estimate}
  |z^p-1|\le \max\{|p|\,|z-1|,|z-1|^p\}.
 \end{equation}
-Hence for $|z-1|<1$ the successive $p$th powers tend to $1$.
-On $|X|\le r<1$ the series $L_\lambda(X)+X$ is $r$-Lipschitz by
-integrality. Thus $\log z$ is injective on $|z-1|<|\lambda|$, and its
-kernel on the full disc of principal units is precisely $\mu_{p^\infty}$.
-
-To verify \eqref{kernel} on families, consider the open
-$|p|\,|X|^p<1$ in $G$. It contains $G_s$. On its
-intersection with $K$ only the $b_i$ occur. Indeed, on the generic part
-of this open, \eqref{estimate} gives
-\[
- |z^p-1|\le\max\{|p|\,|\lambda X|,|\lambda|\,|p|\,|X|^p\}
-                 <|\lambda|.
-\]
-Thus $\log z=0$ implies $z^p=1$. In particular the other roots satisfy
-$|X|\ge |p|^{-1/p}$. On this open in $K$ we have $P(X)=0$, and
-$b_j-b_i=\zeta_p^i b_{j-i}$ is a unit for $0\le i<j<p$. Now fix a section of $K_\eta$ over a compact test. There $|\lambda|$ is
-bounded away from zero and $|z-1|\le r<1$ for some $r$. By
-\eqref{estimate} the successive $p$th powers of $z$ tend uniformly
-to $1$, so $z^{p^m}=1$ for some $m$ on the whole test.
-Again the polynomial splits with pairwise invertible root differences.
-In either case its factors give a clopen partition of the test.
-This proves \eqref{kernel} for families.
+On a compact test over $\eta$, $z^{p^m}\to1$ uniformly and $|\lambda|$
+is bounded below by a positive constant. Hence $\log z=0$ implies
+$z^{p^m}=1$ for some common $m$. On $|p|\,|X|^p<1$, an open containing
+$G_s$, \eqref{estimate} already gives $|z^p-1|<|\lambda|$ over $\eta$.
+Thus $P(X)=0$ on this open in $K$. In either case the roots have
+invertible differences ($b_j-b_i=\zeta_p^i b_{j-i}$ for $j>i$),
+giving \eqref{kernel} by clopen decomposition.
 
 \medskip
 \noindent\begin{minipage}{\linewidth}
@@ -292,183 +223,134 @@ it at infinity.
 \medskip
 
 \section{The character}
-Push out the extension of Lemma~\ref{extension} by $K\hookrightarrow H$
-and form the associated $\Lambda$-line by $\psi$. The lift $X=0$ gives the rigidification at zero. Addition of lifts gives
+Push out the torsor of Lemma~\ref{extension} along $K\hookrightarrow H$.
+For the resulting $H$-torsor $P_H$ on $A$ put
 \[
- (+)^*\LL_\ee\simeq\pr_1^*\LL_\ee\otimes\pr_2^*\LL_\ee .
+  \LL_\ee=\Lambda[P_H]\otimes^{\mathbf L}_{\Lambda[H]}\Lambda_\psi .
 \]
-Indeed $e_{X\oplus Y}\mapsto e_X\otimes e_Y$ respects a change of
-either lift. Associativity and symmetry follow from those of $\oplus$.
-
-Equivalently, use the $p$ lifts
-in \eqref{first} on $U$ and the $p^n$ lifts in \eqref{higher} on $U_n$.
-On a common domain each earlier lift is a later lift, since
-$\exp(w)^p=\exp(pw)$. The label $a/p^n$ becomes $pa/p^{n+1}$.
-The frame relations agree since $\omega_{p^{n+1}}^p=\omega_{p^n}$.
-After choosing a lift at the earlier level, both lines are free on
-its frame. The resulting comparison is independent of the lift and
-the inclusions compose on triple overlaps.
-
-More precisely, form the line first in finitary arc-sheaves.
-If $P_H\to A$ is the pushed-out torsor, use
+This is a line, trivialized by a lift. On overlaps the lifts in
+\eqref{first} and \eqref{higher} at the lower level are lifts at the
+higher, by $\exp(w)^p=\exp(pw)$. The frame is unchanged since
+$a/p^n=pa/p^{n+1}$ and $\omega_{p^{n+1}}^p=\omega_{p^n}$.
+Addition of lifts gives the coherent isomorphism
 \[
-  \Lambda[P_H]\otimes^{\mathbf L}_{\Lambda[H]}\Lambda_\psi .
+ (+)^*\LL_\ee\simeq\pr_1^*\LL_\ee\otimes\pr_2^*\LL_\ee,\qquad
+ e_{X\oplus Y}\longmapsto e_X\otimes e_Y ,
 \]
-The map $*\to */H$ is finitary by the bar construction and cancellation
-for finitary maps \cite[Lemma~4.23]{B}. Hence so is its pullback $P_H\to A$.
-The free sheaf and the displayed tensor product are finitary by
-\cite[Propositions~4.13 and~4.24]{B}. Locally for the covers above this
-is a free line. Apply symmetric monoidal ball localization and invert the
-Tate twist \cite[\S\S5, 9]{B}. The inverse character supplies the tensor
-inverse. Lemma~\ref{extension} gives both claimed restrictions.
+rigidified by $X=0$. Lemma~\ref{extension} identifies both restrictions.
 
-For example, when $p=2$ we have $\lambda=-2$. The first cover is
-\[
-  X^2-X=\frac{\exp(4y)-1}{4},\qquad |2y|<1 .
-\]
-Its involution $X\mapsto 1-X$ exchanges the two lifts of zero.
-In the multiplicative coordinate $1-2X$ it acts by $-1$, and in
-characteristic two it acts by translation by $1$.
+Here one first works in finitary arc-sheaves. The map $P_H\to A$
+is a pullback of $*\to */H$, finitary by the bar construction
+and cancellation \cite[Lemma~4.23]{B}. The free sheaf and tensor
+product above are finitary by \cite[Propositions~4.13 and~4.24]{B}.
+Ball localization and Tate stabilization are symmetric monoidal
+\cite[\S\S5, 9]{B}, so the inverse character still gives the tensor inverse.
 
 \section{Vanishing by translation}
-Let $\pi:A\to S$ and $q:G\to S$ be the projections. The functor $q^*$
-on motives is fully faithful. In fact $G$ is open in $A$, and the map
-\[
-  \BB^1\times G\longrightarrow G,\qquad (t,X)\longmapsto tX,
-       \qquad |t|\le1,
-\]
-contracts $G$ to the zero section. By ball invariance its free motive
-$q_\sharp\one$ is $\one$. The projection formula gives
-$q_\sharp q^*N\simeq N$ by the counit
-\cite[Proposition~5.12 and Theorem~5.14]{B}. This adjunction passes to
-Tate stabilization since $q_\sharp$ commutes with tensoring by the pullback
-of the Tate object.
-
+Let $\pi:A\to S$ and $q:G\to S$ be the projections.
 \begin{lemma}\label{vanish}
-We have $\pi_!\LL_\ee=0$.
+$\pi_!\LL_\ee=0$.
 \end{lemma}
-
 \begin{proof}
-Put $N=\pi_!\LL_\ee$. The sections $0$ and $1$ give the same translation
-of $A$ and different trivializations of the character. To compare them,
-translate $y$ by $L_\lambda(X)$ over $G$. Base change, additivity and
-the projection formula give
+Put $N=\pi_!\LL_\ee$. Translation by $L_\lambda(X)$ over $G$,
+followed by trivialization in the tautological frame, gives
 \[
  q^*N \xrightarrow{\ \sim\ } q^*N\otimes L_\lambda^*\LL_\ee
-       \xrightarrow{\ \sim\ }q^*N.
+       \xrightarrow{\ \sim\ }q^*N .
 \]
-Use the tautological lift $X$ for the second arrow, sending its frame
-to $1$. The first arrow restricts to the identity at both $0$ and $1$
-under the rigidification. The second restricts to the identity at $0$
-and to multiplication by $\omega_p^{-1}$ at $1$, since $b_1=1$.
-By fullness the composite comes from $S$, so its two restrictions agree.
-Now $1-\omega_p^{-1}$ is a unit in $\Lambda$ since
+The composite comes from $S$. Indeed $(t,X)\mapsto tX$, $|t|\le1$,
+contracts $G$, so $q_\sharp\one=\one$ by ball invariance.
+By the projection formula the counit $q_\sharp q^*\to\mathrm{id}$
+is invertible. This persists under Tate stabilization since $q_\sharp$
+commutes with tensoring by the pullback of the Tate object
+\cite[Proposition~5.12 and Theorem~5.14]{B}.
+
+At $X=0,1$ the translation is the identity. Since $e_1=\omega_p e_0$,
+the two restrictions give $1=\omega_p^{-1}$ on $N$. Now
+$1-\omega_p^{-1}$ is a unit since
 $\prod_{i=1}^{p-1}(1-\omega_p^i)=p$.
 \end{proof}
 
 \section{The square}
-Write $(x,y,z)$ for the coordinates on $A^3$ over $S$. By base change
-and the projection formula the kernel of the square is
+By base change, the projection formula and additivity, the kernel of
+$\FT_\ee^2$ on the $(x,z)$-plane is
 \[
-  \pr_{13!}\bigl((xy)^*\LL_\ee\otimes(yz)^*\LL_\ee\bigr)
+ \pr_{13!}\bigl((xy)^*\LL_\ee\otimes(yz)^*\LL_\ee\bigr)
        \simeq\pr_{13!}\bigl(((x+z)y)^*\LL_\ee\bigr).
 \]
-On $x+z\ne0$, the substitution $y\mapsto(x+z)y$ identifies it with
-the pullback of $\pi_!\LL_\ee$, hence with zero. On $z=-x$ it is the
-pullback of $\pi_!\one=\one(-1)[-2]$ by excision at infinity on
-$\mathbb P^1$ \cite[proof of Proposition~9.3]{B}. For $i(x)=(x,-x)$ and the complementary open immersion $j$,
-the excision triangle $j_!j^*\to\mathrm{id}\to i_*i^*$
-\cite[Proposition~4.25 and \S9]{B} therefore identifies the kernel
-with $i_*\one(-1)[-2]$. Applying the kernel gives
-\[
-  \FT_\ee^2\simeq[-1]^*(-)(-1)[-2].
-\]
-Since $\FT_\ee$ commutes with $[-1]^*$ by substitution,
-$[-1]^*\FT_\ee(-)(1)[2]$ is a quasi-inverse. The construction commutes
-with base change on $S$. This proves Theorem~\ref{main}.\unskip\nobreak\hfill\(\blacksquare\)
+Off the antidiagonal $i(x)=(x,-x)$ it vanishes by the substitution
+$y\mapsto(x+z)y$ and Lemma~\ref{vanish}. On it we get
+$\pi_!\one=\one(-1)[-2]$ by excision at infinity in $\mathbb P^1$.
+Thus the kernel is $i_*\one(-1)[-2]$
+\cite[Proposition~4.25 and proof of Proposition~9.3]{B}.
+As $\FT_\ee$ commutes with $[-1]^*$ by substitution, its inverse is
+$[-1]^*\FT_\ee(-)(1)[2]$. All constructions commute with base change.
+This proves Theorem~\ref{main}.\unskip\nobreak\hfill\(\blacksquare\)
 
 \section{The Breuil--Kisin coordinate}
-We keep the coefficient roots fixed. Replace $\ee$ by $\ee'=\ee^a$
-for $a\in\Z_p^\times$. Write $i\in\{1,\ldots,p-1\}$ for its residue
-representative, $u_a=b_i$, $\lambda'=\zeta_p^a-1=u_a\lambda$ and
-$c_a=a/u_a$.
+Keep $\omega$ fixed. For $a\in\Z_p^\times$ put $\ee'=\ee^a$,
+$u_a=b_i$ for $i\in\{1,\ldots,p-1\}$ congruent to $a$ modulo $p$,
+and $c_a=a/u_a$. Thus $\lambda'=u_a\lambda$.
 \begin{proposition}\label{change}
-There are compatible isomorphisms
-$[c_a]^*\LL_{\ee'}\simeq\LL_\ee$.
-The character descends over $\M(\Z_p)$ to the arc-locally free line
-with coordinate change $y'=c_a y$.
+The character descends by $[c_a]^*\LL_{\ee'}\simeq\LL_\ee$
+to the arc-locally free line over $\M(\Z_p)$ with transition
+$y'=c_a y$.
 \end{proposition}
-
 \begin{proof}
-The change of lift is
+Write
 \[
-  T_a(X)=u_a^{-1}\sum_{n\ge1}\binom an\lambda^{n-1}X^n .
+ [a]_G(X)=\sum_{n\ge1}\binom an\lambda^{n-1}X^n,\qquad
+ T_a(X)=u_a^{-1}[a]_G(X).
 \]
-In characteristic zero, $1+\lambda'T_a(X)=(1+\lambda X)^a$.
-It follows that $L_{\lambda'}T_a=c_a L_\lambda$ and that $T_a$
-preserves the labels in \eqref{kernel}. Over $s$ both $T_a$ and multiplication
-by $c_a$ are the identity. Composition of powers gives the cocycle and
-the inverse. The series converges locally uniformly, also for varying $a$,
-since the binomial coefficients are continuous and integral.
+Integrality gives locally uniform convergence in $X$ and $a$.
+Over $\eta$ we have $1+\lambda'T_a(X)=(1+\lambda X)^a$.
+Thus $L_{\lambda'}T_a=c_a L_\lambda$ and $T_a$ preserves the labels
+in \eqref{kernel}. Over $s$ both $T_a$ and $[c_a]$ are the identity.
+Composition of powers gives the cocycle.
 
-On every closed norm range the cyclotomic map is an arc-cover since
-every spectral point lifts over a completed algebraic closure. We check descent on the ramified fibre product. Take two towers on
-a strictly totally disconnected test $B$. Pass to the arc-cover by the
-bounded product of its residue fields \cite[Example~3.6]{B}. In each
-factor some $a$ carries the first tower to the second. The choices give
-a section of the profinite group $\Z_p^\times$ on the product, by
-partitioning the factors modulo each $p^n$. A continuous $\Z_p$-valued
-coefficient defines a ring section by uniform approximation by locally
-constant functions, since $\|p\|<1$. The resulting maps agree
-on overlaps. Indeed $a$ is unique at each characteristic-zero point,
-and at every characteristic-$p$ point the maps are the identity.
-Uniformity gives equality of the functions. The same argument gives the cocycle on triple overlaps. The extension with labelled kernel therefore descends in arc-sheaves,
-and so does its character.
+On each closed norm range the cyclotomic map is an arc-cover by lifting
+spectral points to completed algebraic closures. On the ramified fibre
+product we must compare two towers. On a strictly totally disconnected
+test pass to the arc-cover by the bounded product of the residue fields
+\cite[Example~3.6]{B}. Choose $a$ in each factor carrying one tower to
+the other. Partitioning the factors modulo each $p^n$ gives a section of
+the profinite group $\Z_p^\times$. The continuous binomial coefficients
+then define ring sections by uniform approximation since $\|p\|<1$.
+On overlaps $a$ is unique at characteristic-zero points, while the
+maps at characteristic-$p$ points are independent of $a$. Uniformity
+gives equality, and likewise the cocycle on triple overlaps. This
+descends the labelled extension and hence the character.
 \end{proof}
 
-To read the transition intrinsically put $I=\ker\theta$ in $A_{\inf}$
-of the cyclotomic perfectoid ring. The generator of \cite[Example~3.16]{BMS}
-gives
+For the intrinsic coordinate let $I=\ker\theta\subset A_{\inf}(R)$.
+By \cite[Example~3.16]{BMS},
 \[
- \xi_\ee=\sum_{i=0}^{p-1}[\ee^{1/p}]^i,\qquad
- \overline{[\ee]-1}=\lambda\bar\xi_\ee\quad\text{in }I/I^2.
+ I=(\xi_\ee),\qquad \xi_\ee=\sum_{i=0}^{p-1}[\ee^{1/p}]^i,\qquad
+ \overline{[\ee]-1}=\lambda\bar\xi_\ee\quad\text{in }I/I^2 .
 \]
-For $a=m+p^nb$ with $m\in\Z$, $b\in\Z_p$, we have
-$\overline{[\ee^a]-1}=m\overline{[\ee]-1}+p^n\overline{[\ee^b]-1}$.
-Since $I/I^2$ is $p$-adically separated, letting $n$ tend to infinity gives
-$\overline{[\ee^a]-1}=a\overline{[\ee]-1}$.
-Hence $u_a\lambda\bar\xi_{\ee'}=a\lambda\bar\xi_\ee$.
-Cancelling $\lambda$ over $R$ before specialization gives
-$\bar\xi_{\ee'}=c_a\bar\xi_\ee$.
-Thus $y\bar\xi_\ee^\vee=y'\bar\xi_{\ee'}^\vee$.
-These equalities for constant $a$ also hold for varying $a$ by checking
-the coordinates in residue fields. This is the transition of $\A^1\{-1\}$ in \cite[Corollary~8.4]{J},
-with the coefficient $\Z_p(1)$ trivialized by the $\omega_{p^n}$.
-Over $s$ the generator $\xi_\ee$ becomes $p$, independently of $\ee$.
+The map $a\mapsto\overline{[\ee^a]-1}$ is additive, hence
+$\Z_p$-linear by $p$-adic separatedness. Cancelling $\lambda$ over $R$
+before specialization gives $\bar\xi_{\ee'}=c_a\bar\xi_\ee$.
+For varying $a$ this may be checked in residue fields.
+Over $s$ the generator becomes $p$.
 
-It remains to account for the choice in the coefficients. Write
-$\omega=(\omega_{p^n})_n$ and restore it in the notation for the
-character. For $b\in\Z_p^\times$ the endomorphism
+Now vary $\omega$. For $b\in\Z_p^\times$, $[b]_G$ lies over $[b]$
+and multiplies labels by $b$, so
+$[b]^*\LL_{\ee,\omega}\simeq\LL_{\ee,\omega^b}$.
+Thus under $(\ee,\omega)\mapsto(\ee^a,\omega^b)$ we have
 \[
-  X\longmapsto\sum_{n\ge1}\binom bn\lambda^{n-1} X^n
+ y'=c_a y/b,\qquad
+ y'\bar\xi_{\ee'}^\vee\otimes\omega^b
+       =y\bar\xi_\ee^\vee\otimes\omega .
 \]
-of $G$ lies over $[b]$ on $A$ and acts by $h\mapsto bh$ on $K$.
-Indeed, on $\eta$ it raises $1+\lambda X$ to the power $b$, and
-on $s$ it is multiplication by $\bar b$. Comparing frames gives
-\[
- [b]^*\LL_{\ee,\omega}\simeq\LL_{\ee,\omega^b}.
-\]
-Thus under $(\ee,\omega)\mapsto(\ee^a,\omega^b)$ the dual coordinate
-changes by $y'=c_a y/b$. Equivalently, the tensor
-$y\bar\xi_\ee^\vee\otimes\omega$ is independent of both choices.
-We recover both twists of \cite[Corollary~8.4]{J} from the kernel itself.
+These are the two twists $\{-1\}$ and $\Z_p(1)$ of
+\cite[Corollary~8.4]{J}.
 
 \section{The dual line and Whittaker averaging}
-Put $S_0=\M(\Z_p)$, $A_0=\A^1_{S_0}$ and let $B$ be the line of
-Proposition~\ref{change}. With $\omega$ fixed, write $\LL$ for the
-descended character on $B$.
+Put $S_0=\M(\Z_p)$, $A_0=\A^1_{S_0}$ and write $\LL$ for the
+descended character on the line $B$ of Proposition~\ref{change}.
 \begin{corollary}\label{descended}
-Over $S_0$ the pairing $m:A_0\times_{S_0}B\to B$, $(x,y)\mapsto xy$,
+The pairing $m:A_0\times_{S_0}B\to B$, $(x,y)\mapsto xy$,
 gives an equivalence
 \[
  \DM(A_0,\Lambda)\xrightarrow{\ \sim\ }\DM(B,\Lambda),\qquad
@@ -477,729 +359,647 @@ gives an equivalence
 compatible with arbitrary base change.
 \end{corollary}
 \begin{proof}
-The projection $\pr_2$ is an ordinary affine line. On each term of
-the \v Cech nerve of $S\to S_0$, the first tower identifies the functor
-with that of Theorem~\ref{main}. By base change we have an equivalence
-of diagrams. Take limits. Here arc-descent passes to Tate stabilization
-since $\underline{\mathrm{Hom}}(\Z(1),-)$ is shifted reduced
-$\mathbb P^1$-cohomology and commutes with pullback by proper base
-change \cite[Theorems~4.20, 5.14 and \S9]{B}.
+On the \v Cech nerve of $S\to S_0$ the first tower identifies this
+functor termwise with the equivalence of Theorem~\ref{main}. It
+remains to take limits. Arc-descent passes to Tate stabilization since
+$\underline{\mathrm{Hom}}(\Z(1),-)$ is shifted reduced $\mathbb P^1$-cohomology
+and commutes with pullback by proper base change
+\cite[Theorems~4.20, 5.14 and \S9]{B}.
 \end{proof}
 
-This answers Example~8.5(iii) without appealing to Cartier duality.
-Comparison with a prescribed normalization of the Cartier pairing
-is a further question.
+This answers Example~8.5(iii). Comparison with a prescribed
+normalization of the Cartier pairing is a separate question.
 
-Consider the simple root coordinates of \cite[Remark~8.6]{J}.
-Let $N$ be the upper unitriangular group of size $n$ over $T\to S$ and
+Let $N$ be the upper unitriangular group of size $n$ over $T\to S$,
 $d=\binom n2$. For $r\in\A^{n-1}(T)$ put
 \[
  \ell_r(u)=\sum_{i=1}^{n-1}r_i u_{i,i+1},\qquad
  \chi_r=\ell_r^*\LL_\ee,\qquad e_r=\chi_r(d)[2d].
 \]
 The first superdiagonal adds, so $\chi_r$ is multiplicative.
-We use the usual normalization of Whittaker averaging \cite[p.~3]{BD}.
-For $r,t$ write $Z=\{r=t\}\subset T$ and \mbox{$i:N_Z\hookrightarrow N$}.
-For convolution with compact supports we have
+With the normalization of \cite[p.~3]{BD} we have
 \begin{equation}\label{whit}
-                    e_r*e_t\simeq i_* e_{r|_Z}.
+ e_r*e_t\simeq i_* e_{r|_Z},\qquad Z=\{r=t\},\quad i:N_Z\hookrightarrow N .
 \end{equation}
-Indeed, write the two factors of $g$ as $u,u^{-1}g$. Before the twists
-and shifts the integrand is $\chi_t(g)\otimes\chi_{r-t}(u)$. Wherever
-$r_j-t_j$ is invertible, integration in $u_{j,j+1}$ gives zero by
-Lemma~\ref{vanish}. On $Z$ the integral in $u$ contributes
-$\one(-d)[-2d]$, since $N$ is an affine space. Excision gives \eqref{whit}.
-
-For $r=(1,1)$ and $t=(1+p,1)$ the averaging idempotents are
-orthogonal on $\eta$ and coincide on $s$. Their convolution is the
-common idempotent on $s$ extended by zero.
+Indeed on the convolution fibre $(u,u^{-1}g)$ the character is
+$\chi_t(g)\otimes\chi_{r-t}(u)$. Wherever $r_j-t_j$ is invertible,
+integration in $u_{j,j+1}$ gives zero by Lemma~\ref{vanish}.
+On $Z$ integration over $N\simeq\A^d$ contributes $\one(-d)[-2d]$.
+Now apply excision. For $r=(1,1)$, $t=(1+p,1)$ the two idempotents
+are orthogonal on $\eta$ and coincide on $s$.
 
 \section{The boundary of a principal part}
-In Remark~8.6 of \cite{J}, Scholze explains that the Whittaker
-constructions on the Witt vector and $B_{\rm dR}^+$-Grassmannians
-are compatible for any number of legs. Here is a direct proof.
-The groups $\Z_p$ and $\Q_p$ are the constants of one Frobenius
-equation read at opposite ends of the integral period space.
+One Frobenius equation gives both Whittaker constructions in
+Remark~8.6 of \cite{J}. Its constants at opposite ends of the
+integral period space are $\Z_p$ and $\Q_p$.
 
-We pass to the $v$-site in characteristic $p$, retaining the finite
-covers and labels of \S4.
-For $S=\Spa(R,R^+)$ write, as in \cite[\S22]{SW},
+Pass to the $v$-site in characteristic $p$, keeping the covers and
+labels of \S4. For $S=\Spa(R,R^+)$ use the notation of \cite[\S22]{SW}
 \[
  \YY_S=Y_{[0,\infty)}(S),\qquad Y_S=Y_{(0,\infty)}(S),\qquad
  X_S=Y_S/\varphi^\Z,\qquad F=\varphi^*,\quad \Delta=F-1 .
 \]
-Thus $V(p)$ is the end $0$ and $\varphi$ multiplies the radius
-parameter $\kappa$ by $p$. A finite family of legs $S\to\Spd\Z_p$
-gives a divisor $D=\sum_i D_i$ on $\YY_S$. Repetitions are allowed.
-Write $P(D)=\Gamma(\YY_S,\OO(D)/\OO)$ and $H=\cst{\Q_p/\Z_p}$.
-We sheafify in $S$ and underline topological groups viewed as sheaves.
+The end $0$ is $V(p)$ and the radius satisfies $\kappa\circ\varphi=p\kappa$.
+Finitely many legs $S\to\Spd\Z_p$ with repetitions cut out
+$D=\sum_i D_i$ on $\YY_S$. Put $P(D)=\Gamma(\YY_S,\OO(D)/\OO)$
+and $H=\cst{\Q_p/\Z_p}$. Sheafify in $S$ and underline topological groups.
 
 \principalresult
 \begin{theorem}\label{boundary}
-There is a canonical additive boundary
-$\partial_D:P(D)\to */H$, compatible with base change and
-enlargement of $D$.
-For $D=mV(p)$ it is the Artin--Schreier--Witt boundary with
-$j\mapsto j/p^m$. For $D$ supported on $Y_S$ it is the fundamental
-boundary pulled back by $-\Tr_{Y_S/X_S}$ and pushed out by
-$\cst{\Q_p}\to H$.
+There is a canonical additive boundary $\partial_D:P(D)\to */H$
+compatible with base change and enlargement of $D$.
+For $D=mV(p)$ it is the Artin--Schreier--Witt boundary pushed out
+by $j\mapsto j/p^m$. For $D$ on $Y_S$ it is the fundamental boundary
+pulled back by $-\Tr_{Y_S/X_S}$ and pushed out by $\cst{\Q_p}\to H$.
 \end{theorem}
 
 \section{Two rings of constants}
 Put $A=\Gamma(\YY_S,\OO)$, $M_D=\Gamma(\YY_S,\OO(D))$ and
 $B=\col_{r\to\infty}\Gamma(Y_{[r,\infty)}(S),\OO)$.
-Restriction to the latter germ will be denoted by $\rho$.
-For $C(L)=[L\xrightarrow{\Delta}L]$ in degrees $0,1$ we have
+Write $\rho$ for restriction to this germ.
+For $C(L)=[L\xrightarrow{\Delta}L]$ in degrees $0,1$,
 \begin{equation}\label{constants}
  C(A)\simeq\cst{\Z_p},\qquad C(B)\simeq\cst{\Q_p}.
 \end{equation}
-Indeed, to solve $\Delta g=f$ is to lift $e_2$ modulo $e_1$ to
-an invariant vector in the extension with $Fe_1=e_1$,
-$Fe_2=e_2-fe_1$. On $Y_{[r,\infty)}$ this gives an extension of
-$\OO$ by $\OO$ on $X_S$, hence of slope zero on every fibre.
-It comes from a $\Q_p$-local system. Near $0$ use $F^{-1}$ and
-$g=F^{-1}(g+f)$. Here the local system is integral
-\cite[22.1.1, 22.3.1--2]{SW}. In either case it is an extension
-of the constant systems, as one sees on geometric fibres, reducing
-modulo $p$ in the integral case. It splits pro-étale locally.
-Full faithfulness gives the constants. For $f\in A$ the last formula
-prolongs a solution near $0$ uniquely to $\YY_S$. Restriction in
-\eqref{constants} is the usual inclusion.
+Indeed $\Delta g=f$ makes $e_2+ge_1$ invariant for
+$Fe_1=e_1$, $Fe_2=e_2-fe_1$. On $Y_{[r,\infty)}$ this extension
+descends to $X_S$ with slope zero on every fibre, hence comes
+from a $\Q_p$-local system. Near $0$ use $F^{-1}$ and
+$g=F^{-1}(g+f)$ to obtain an integral local system
+\cite[22.1.1, 22.3.1--2]{SW}. In both cases we get an extension of constant systems, as one
+checks on geometric fibres, modulo $p$ in the integral case.
+Such extensions split pro-étale locally. For $f\in A$ the recursion
+prolongs $g$ uniquely to $\YY_S$. Full faithfulness identifies
+restriction on constants with the usual inclusion.
 
-The divisor is bounded towards $\infty$ and $M_D/A=P(D)$.
-Indeed for local equations $\xi_i$ of the legs and a
-pseudouniformizer $\varpi$ of $R$, every principal part lifts to
-$a/\prod_i\xi_i$ with $a\in W(R^+)[1/[\varpi]]$
-\cite[proof of VI.1.2]{FS}. Consider the complex in degrees $-1,0,1$
+As $D$ is bounded towards $\infty$, $\rho$ extends to $M_D$.
+Moreover $M_D/A=P(D)$ since principal parts lift locally to
+$a/\prod_i\xi_i$ for equations $\xi_i$ of the legs and
+$a\in W(R^+)[1/[\varpi]]$ with $\varpi$ a pseudouniformizer
+\cite[proof of VI.1.2]{FS}. In degrees $-1,0,1$ form
 \begin{equation}\label{cone}
  K_D=\bigl[A\xrightarrow{(\Delta,\rho)}M_D\oplus B
               \xrightarrow{\rho-\Delta} B\bigr].
 \end{equation}
-For $D=0$ this is the cone of $C(A)\to C(B)$, with the convention
-that $q\in\cst{\Q_p}$ gives $(0,q)$. Hence $K_0\simeq H$
-and $K_D/K_0=P(D)[0]$. The extension
+Thus $K_0$ is the cone of $C(A)\to C(B)$. By \eqref{constants},
+$H\simeq K_0$ via $\bar q\mapsto[0,q]$, and $K_D/K_0=P(D)[0]$.
+The resulting extension
 \[
-           0\longrightarrow H\longrightarrow H^0K_D
-             \longrightarrow P(D)\longrightarrow0
+ 0\longrightarrow H\longrightarrow H^0K_D
+ \longrightarrow P(D)\longrightarrow0
 \]
-defines $\partial_D$. Its fibre at $x$ consists locally of pairs
-$[f,g]$ with polar part $[f]=x$ and $\Delta g=\rho f$.
-Addition of pairs gives the contracted product of the fibres.
+defines $\partial_D$. Locally $[f,g]$ lies over $x=[f]$ with
+$\Delta g=\rho f$. Addition realizes the contracted product.
 
 \section{The two restrictions}
-For $D=mV(p)$ we have $P(D)=A/p^m=W_m(R)$ via $a/p^m\mapsto\bar a$.
-The morphism from the Artin--Schreier--Witt extension to ours is
+For $D=mV(p)$, $P(D)=A/p^m=W_m(R)$ via $a/p^m\mapsto\bar a$.
+The map
 \[
  W_m(R)\longrightarrow H^0K_D,\qquad
-       \bar b\longmapsto [\Delta b/p^m,b/p^m].
+       \bar b\longmapsto [\Delta b/p^m,b/p^m]
 \]
-Indeed changing $b$ by $p^mc$ adds exactly the boundary of $c$
-in \eqref{cone}. The projection is $\Delta\bar b$, and on kernels
-the map is $j\mapsto j/p^m$. This proves the pushout assertion
-at every level.
+projects to $\Delta\bar b$ and sends $j$ in the kernel to $j/p^m$.
+Replacing $b$ by $b+p^mc$ adds the boundary of $c$ in \eqref{cone},
+giving the asserted pushout.
 
-Now let $D$ lie on $Y_S$. Write $\bar D$ for its image divisor on
-$X_S$, counted with multiplicities. Pulled back to $Y_S$,
-$\bar D$ and $\Tr x$ are the locally finite sums of all translates
-of $D$ and $x$. Given $[f,g]$ over $x$, choose $h$ regular near $0$ with $\Delta h=f$.
-Prolong $g$ inwards and $h$ outwards meromorphically. On each
-compact subannulus finitely many substitutions give
+For $D$ on $Y_S$ let $\bar D$ be its image on $X_S$ with
+multiplicities. Upstairs $\bar D$ and $\Tr x$ are the locally
+finite sums of all translates of $D$ and $x$. Given $[f,g]$ over
+$x$, solve $\Delta h=f$ regularly near $0$. Prolong $g$ inwards
+and $h$ outwards meromorphically. On compact subannuli finite iteration gives
 \[
  g=Fg-f,\quad [g]=-\sum_{k\ge0}F^kx,\qquad
  h=F^{-1}(h+f),\quad [h]=\sum_{k<0}F^kx .
 \]
-The invariant $g-h$ thus lifts $-\Tr x$ in the fundamental sequence
+Thus $g-h$ is invariant and lifts $-\Tr x$ in the fundamental
+sequence \cite[II.2.5]{FS}
 \begin{equation}\label{fund}
  0\longrightarrow\cst{\Q_p}\longrightarrow
  \Gamma(X_S,\OO(\bar D))\longrightarrow P_{X_S}(\bar D)
- \longrightarrow0
+ \longrightarrow0 .
 \end{equation}
-of \cite[II.2.5]{FS}. Modulo $\cst{\Z_p}$ the choice of $h$ disappears.
-Boundaries translate $g$ and $h$ together. Translation of $g$ by $q$
-adds $q$ to the lift, proving Theorem~\ref{boundary}. \hfill$\blacksquare$
+Changing $h$ adds an integral constant. Boundaries translate
+$g,h$ together and $g\mapsto g+q$ translates the lift by $q$.
+This proves Theorem~\ref{boundary}. \hfill$\blacksquare$
 
-For one leg, passage to all pole orders gives $W(R)[1/p]/W(R)$ at
-$p=0$ and Fontaine's $B_e\to B_{\rm dR}/B_{\rm dR}^+$ over $\Spd\Q_p$.
+In the limit over the pole order, the principal parts at $p=0$
+form $W(R)[1/p]/W(R)$. For one leg over $\Spd\Q_p$, \eqref{fund}
+gives Fontaine's $B_e\to B_{\rm dR}/B_{\rm dR}^+$.
 
 \section{The simple pole}\label{poles}
-The divided logarithm $L_\lambda(X)=-\lambda^{-1}\log(1+\lambda X)$
-fixes the sign. Take one leg over
-$\Spd\widehat{\Z_p[\mu_{p^\infty}]}$ and put
+For one leg over $\Spd\widehat{\Z_p[\mu_{p^\infty}]}$ take
 $\ee=(1,\zeta_p,\ldots)$, $\lambda=\zeta_p-1$ and
-$\xi=\xi_\ee=\sum_{i=0}^{p-1}[\ee^{1/p}]^i$. Thus $I=(\xi)$ is the
-ideal of the leg \cite[Example~3.16]{BMS}. The identification
-$P(D)=(I/I^2)^\vee$ sends $y/\xi$ to $y\bar\xi_\ee^\vee$.
-This is the dual line of \S7.
+$\xi=\xi_\ee=\sum_{i=0}^{p-1}[\ee^{1/p}]^i$.
+The ideal $I=(\xi)$ of the leg \cite[Example~3.16]{BMS} identifies
+$P(D)$ with the dual line $(I/I^2)^\vee$ of \S7 by
+$y/\xi\mapsto y\bar\xi_\ee^\vee$.
 
 \begin{proposition}\label{simple}
 At $y/\xi$, $\partial_D$ is the $H$-torsor of $L_\lambda$ on diamonds.
 \end{proposition}
 
 \begin{proof}
-Use the finite étale charts of \S\S2--4, inducing each to
-$H$ by $\zeta_{p^n}\mapsto 1/p^n$. The first chart uses the coordinate
-$X$ given by $z=1+\lambda X$, with $X=1$ over zero labelled $1/p$.
-At $p=0$ we have $\xi=p$ and $X^p-X=y$. This is precisely the
-first Witt extension.
+Induce the finite étale charts of \S\S2--4 to $H$ by
+$\zeta_{p^n}\mapsto1/p^n$. In the first chart $z=1+\lambda X$
+and $X=1$ over zero has label $1/p$. At $p=0$ we get $\xi=p$
+and the first Witt equation $X^p-X=y$.
 
 Generically the lifts are principal units $z$ with $\log z=-\lambda y$.
-Choose locally a tilted principal unit $u$ with $u^\sharp=z$.
-For $t=\log[\ee]$ the comparison is
+Choose locally a tilted principal unit $u$ with $u^\sharp=z$ and put $t=\log[\ee]$.
+The rigidified comparison is
 \[
-                    z\longmapsto \frac{\log[u]}{t}
-                                \pmod{\cst{\Z_p}} .
+                   z\longmapsto\frac{\log[u]}{t}
+                                  \pmod{\cst{\Z_p}} .
 \]
-Indeed both logarithms have Frobenius eigenvalue $p$, and $t$ cuts
-out the orbit of the leg, as one sees on geometric fibres
-\cite[\S\S13.5, 15.2]{SW}. Since
-$\theta(t/\xi)=\lambda$ and $\log z=-\lambda y$, the polar part
-is $-y/\xi$. Changing the roots adds an integral constant, and
-multiplying $z$ by $\zeta_{p^n}$ adds $1/p^n$ modulo these constants.
-This gives the rigidified isomorphism on the generic part.
+Both logarithms have Frobenius eigenvalue $p$, and $t$ cuts out
+the leg's orbit fibrewise \cite[\S\S13.5, 15.2]{SW}.
+Since $\theta(t/\xi)=\lambda$, the polar part is $-y/\xi$,
+as required by the negative trace in Theorem~\ref{boundary}.
+Changing roots adds an integral constant, and $z\mapsto\zeta_{p^n}z$
+adds $1/p^n$ modulo these constants.
 
-To glue, work over a perfectoid test with untilt $S^\sharp$.
-Let $q:V=(\A^1_{S^\sharp})^\diamond\to S$ and write $j,i$ for
-the generic open and its closed complement $Z$. For the isomorphism
-torsor $T$ the free sheaf $E=\F_\ell[T]$, $\ell\ne p$, is étale by
-$v$-descent \cite[14.12]{D}. Recollement \cite[14.3, 22.19]{D}
-asks that the two basis sections agree in
+Over a perfectoid test with untilt $S^\sharp$ put
+$q:V=(\A^1_{S^\sharp})^\diamond\to S$. Write $j,i$ for the
+generic open and closed complement $Z$. For the isomorphism torsor
+$T$, $E=\F_\ell[T]$ is étale by $v$-descent for $\ell\ne p$
+\cite[14.12]{D}. Recollement \cite[14.3, 22.19]{D} compares
+the two basis sections in
 \[
- i_V^*j_{V*}j_V^*E\simeq q_Z^*i^*j_*\F_\ell[H].
+ i_V^*j_{V*}j_V^*E\simeq q_Z^*i^*j_*\F_\ell[H],
 \]
-We used the generic section and smooth base change
-\cite[23.16(ii), 24.4]{D}. Agreement along zero follows from the
-rigidifications and suffices. Indeed $V_Z$ is locally exhausted by
-perfectoid open balls about zero on which pullback from $Z$ is fully
-faithful \cite[proof of V.2.1]{FS}. The glued section belongs to $T$,
-as one checks on points of a trivializing cover. Uniqueness gives
-descent and additivity.
+using the generic section and smooth base change
+\cite[23.16(ii), 24.4]{D}. Rigidification gives agreement along zero.
+Locally $V_Z$ is exhausted by perfectoid open balls about zero
+with fully faithful pullback
+from $Z$ \cite[proof of V.2.1]{FS}, so the sections agree.
+The glued section belongs to $T$, as may be checked on points
+of a trivializing cover.
+Uniqueness gives descent and additivity.
 \end{proof}
 
 \section{Whittaker orbits}
-Let $G/\Z_p$ be split reductive and pinned, $N$ its positive
-unipotent radical. Write $\BB_D^+,\BB_D$ for the rings of the
-formal neighbourhood of $D$ and its puncture. Put
+Let $G/\Z_p$ be split reductive and pinned with positive unipotent
+radical $N$. For the rings $\BB_D^+,\BB_D$ of the formal
+neighbourhood of $D$ and its puncture put
 $\Gr_{G,D}=L_DG/L_D^+G=G(\BB_D)/G(\BB_D^+)$ as $v$-sheaves
-\cite[VI.1]{FS}. With the character $\psi$ of \S1 consider
+\cite[VI.1]{FS}. Use the pinned root coordinates $n_\alpha$ and
+$\psi$ of \S1 in
 \[
  L_DN\xrightarrow{\ \sum_{\alpha\ {\rm simple}} n_\alpha\ }
  \BB_D/\BB_D^+=\col_m P(mD)
  \xrightarrow{\ \partial\ } */H\xrightarrow{\ \psi\ } */\Lambda^\times .
 \]
-Here $n_\alpha$ are the pinned root coordinates. The first two arrows
-give a central extension $\widetilde{L_DN}$ split over $L_D^+N$,
-the composite a multiplicative line $\LL_D$.
+The first two arrows define a central extension $\widetilde{L_DN}$
+split over $L_D^+N$, the composite a multiplicative line $\LL_D$.
+Whittaker equivariance on $\Gr_{G,D}$ is an action of this extension
+with central character $\psi$. Indeed $e_{u+h}=\psi(h)e_u$ makes
+$e_u\otimes v\mapsto uv$ independent of the lift $u$ of $n$ in
+$\LL_{D,n}\otimes\mathcal F_x\simeq\mathcal F_{nx}$.
+Multiplication gives the cocycle. Theorem~\ref{boundary} thus
+compares the twists of \cite[Remark~8.6]{J}, including the Witt
+character of \cite[\S3.1]{ILZ}.
 
-On the whole Grassmannian, Whittaker equivariance amounts to an
-action of $\widetilde{L_DN}$ with $H$ acting by $\psi$. Indeed, for
-a lift $u$ of $n$, the rule $e_u\otimes v\mapsto u v$ gives
-$\LL_{D,n}\otimes\mathcal F_x\simeq\mathcal F_{nx}$ precisely because
-$e_{u+h}=\psi(h)e_u$. Multiplication gives the cocycle. Thus
-Theorem~\ref{boundary} compares the twists in \cite[Remark~8.6]{J}.
-For the Witt vector case see \cite[\S3.1]{ILZ}.
-
-For $\mathrm{GL}_n$ return to one cyclotomic leg. On $L_D^+N$ the
-simple pole $\sum_i\widetilde r_i u_{i,i+1}/\xi_\ee$ is
-$\ell_r(\bar u)/\xi_\ee$ for the reductions $r,\bar u$.
-Its line is therefore the pullback of $\chi_r=\ell_r^*\LL_\ee$
-of \S8. For unit weights this is the restriction of
-$\LL_D$ after diagonal conjugation with successive ratios
-$\widetilde r_i/\xi_\ee$.
+For $\mathrm{GL}_n$ and one cyclotomic leg the principal part of
+$\sum_i\widetilde r_i u_{i,i+1}/\xi_\ee$ on $L_D^+N$ is
+$\ell_r(\bar u)/\xi_\ee$. By Proposition~\ref{simple} its line is
+the pullback of $\chi_r$ of \S8 under reduction. For unit weights
+one obtains this line from $\LL_D$ by diagonal conjugation with
+successive ratios $\widetilde r_i/\xi_\ee$.
 
 \begin{corollary}\label{orbit}
-For dominant coweights $\nu_i$, put $a=\prod_i\nu_i(\xi_i)$.
-There is a canonical rigidified Whittaker local system on
-$L_DN\cdot a$ in $\Gr_{G,D}$. On a geometric fibre with arbitrary
-$\nu_i$ it exists precisely when the sum of the coweights at each
-distinct leg is dominant.
+For dominant coweights $\nu_i$ put $a=\prod_i\nu_i(\xi_i)$.
+Then $L_DN\cdot a\subset\Gr_{G,D}$ carries a canonical rigidified
+Whittaker local system. On geometric fibres arbitrary $\nu_i$ admit one
+exactly when their sum at each distinct leg is dominant.
 \end{corollary}
 
 \begin{proof}
-The stabilizer is $aL_D^+N a^{-1}$ since $N$ is closed.
+Since $N$ is closed, the stabilizer is $aL_D^+N a^{-1}$.
 Its $\alpha$-coordinate lies in
 $\bigl(\prod_i\xi_i^{\langle\alpha,\nu_i\rangle}\bigr)\BB_D^+$.
-Thus in the dominant case the displayed map to principal parts is
-zero on the stabilizer. The unit gives descent, independently of
-the local equations. On a geometric fibre collect equal legs first.
-A negative exponent puts the root subgroup with parameter
-$\xi^{-1}\BB^+$ at that leg in the stabilizer. A trivialization
-there descends to the simple pole. Indeed any two geometric lifts
-$b,b'$ of the same pole are joined in their fibre by
-$b+[T](b'-b)$ on the connected perfectoid closed unit disc.
-The ratio of frames is locally constant, so the two frames agree.
+For dominant coweights its principal part vanishes, giving descent
+by the unit independently of local equations.
 
-The line on the pole is nontrivial. In characteristic
-$p$ this follows from the connected Artin--Schreier cover.
-In characteristic zero pull back Proposition~\ref{simple} along
-$y=-\log w/(p\lambda)$ on the disc of principal units. The cover
-$z^p=w$ induces this pullback since $\log z=(\log w)/p$.
-It is connected and its character is faithful. In either case
-equivariance at $a$ would trivialize this line.
+On a geometric fibre combine equal legs. A negative exponent puts
+the root group with parameter $\xi^{-1}\BB^+$ in the stabilizer.
+Equivariance at $a$ would trivialize its line, hence also the
+simple pole line. Indeed geometric lifts $b,b'$ of the same pole
+are joined by $b+[T](b'-b)$ on the connected perfectoid closed
+unit disc, so their frames agree by local constancy.
+
+In characteristic $p$ the connected Artin--Schreier cover excludes
+this. In characteristic zero pull Proposition~\ref{simple} back
+along $y=-\log w/(p\lambda)$ on principal units. The connected
+cover $z^p=w$ induces the pullback since $\log z=(\log w)/p$,
+and its character is faithful.
 \end{proof}
 
 \section{Coincidence of legs}
-There are two ways for legs to meet.
 For disjoint legs the lines and their orbit descents are external
-products by addition in \eqref{cone}. When two legs coincide, their coweights
+products by \eqref{cone}. When two legs coincide, their coweights
 add. The character occurs once by cofinality of the powers of the
-ideal, although $P(2D_1)$ still sees the double pole. When two
-distinct legs coincide only on $X_S$, opposite transported parts
-cancel under the trace. The zero lift in \eqref{fund} then
-trivializes the product canonically.
+ideal, although $P(2D_1)$ still sees the double pole. If two distinct
+legs meet only on $X_S$, opposite transported parts cancel under the
+trace. The zero lift in \eqref{fund} then trivializes their product.
 
 \section{The Satake action}\label{actions}
-We turn to the categorical question. The support condition here
-matters. A nonzero sheaf equivariant for the full loop group of $N$
-cannot have bounded Schubert support if $G$ has a root. Indeed the
-translates of any point by a root group have unbounded poles.
-The finiteness condition will be on the set of semi-infinite orbits.
+If $G$ has a root, the $L_DN$-orbit of any point escapes every
+Schubert bound. We impose finiteness on the set of semi-infinite
+orbits instead.
 
-Take $\ell\ne p$ and $E=\operatorname{Frac}W(\overline{\F}_\ell)(\sqrt p)$,
-with valuation ring $\mathcal O_E$. Fix the half Tate twist and the
-coefficient roots of \S1 in $E$. Use completed étale coefficients
-as in \cite[\S26]{D}, followed by inversion of $\ell$ and passage to
-direct summands. In particular localization triangles and compact
-direct images below are formed on the compatible torsion systems
-before rationalization. We write $D(T)$ for this coefficient category.
-Equivariance is descent on the action nerve. On an increasing
-union of closed bounds we use $*$-pullback as transition functor.
-Both limits precede inversion. Individual Schubert bounds need
-not be stable under $L_DN$.
+Fix $\ell\ne p$, $E=\operatorname{Frac}W(\overline{\F}_\ell)(\sqrt p)$,
+its valuation ring $\OO_E$, a half Tate twist and the coefficient
+roots of \S1 in $E$. Write $D(T)$ for the completed étale category
+over $\OO_E$ of \cite[\S26]{D}, with $\ell$ inverted and idempotents
+split. Form localization triangles and compact direct images on the
+compatible torsion systems. We impose equivariance by descent on the action nerve and
+pass to the inverse limit by $*$-pullback over closed bounds,
+both before rationalization. Individual bounds need not be $L_DN$-stable.
 
-Put $B_I=(\Spd\Z_p)^I$ and write $\chi$ for the Whittaker
-line of \S13. From now on $\lambda$ denotes a coweight.
-Stratify $B_I$ by the subset of legs in
-characteristic $p$ and by equality amongst the remaining legs.
-On a stratum there is one position for each distinct divisor of
-degree one. In particular all vertical legs give one position.
-For a single position write $S^\eta=L_DN\cdot\xi^\eta$ and
-$d_\eta=\langle2\rho,\eta\rangle$. For dominant $\eta$ set
+Put $B_I=(\Spd\Z_p)^I$. Stratify by the set of characteristic $p$
+legs and the equality partition of the others. Each distinct
+degree-one divisor gives one position, so all vertical legs share
+a position. Write $\chi$ for the Whittaker line of \S13. Henceforth
+$\lambda$ denotes a coweight. For one position put
+$S^\eta=L_DN\cdot\xi^\eta$, $d_\eta=\langle2\rho,\eta\rangle$ and,
+for dominant $\eta$,
 \[
  W_\eta=j_{\eta!}\LL_\eta[d_\eta](d_\eta/2),\qquad
-                   j_\eta:S^\eta\hookrightarrow\Gr_G ,
+ j_\eta:S^\eta\hookrightarrow\Gr_G ,
 \]
-where $\LL_\eta$ is the line of Corollary~\ref{orbit}.
-For several positions use external products. We denote by $W_0$
-also the relative extension by zero from the unit orbit.
-This orbit is the inverse image of the closed unit section of the
-torus Grassmannian in the Borel stratum of degree zero. Hence it
-is locally closed, and its extension by zero commutes with every
-change of legs.
+using Corollary~\ref{orbit}. Take external products over positions.
+The relative unit orbit is locally closed, being the inverse image
+of the closed unit section of the torus Grassmannian in the
+degree-zero Borel stratum. Its extension by zero $W_0$ commutes
+with every change of legs.
 
-Let $\mathcal D_\chi(T)$ denote the category of twisted complexes
-over $T\to B_I$ with finite orbit support on each stratum.
-Precisely, on each stratum take the thick subcategory generated
-by the $W_\eta$ tensored by arbitrary base complexes. The order
-of these operations matters. On the Grassmannian of $\mathbb G_m$
-the system with $\OO_E/\ell^n$ at each $n>0$ vanishes rationally
-on each orbit, but no common power of $\ell$ kills its identity.
+For $T\to B_I$ let $\mathcal D_\chi(T)$ consist of twisted complexes
+whose restriction to each stratum belongs to the thick subcategory
+generated by $W_\eta$ tensored with arbitrary base complexes.
+This order matters. On the Grassmannian of $\mathbb G_m$
+put $\OO_E/\ell^n$ at each weight $n>0$ and zero elsewhere.
+The system vanishes rationally on each orbit, yet no common power
+of $\ell$ kills its identity.
 
-The semi-infinite stratification is locally closed and
-filtrable on each bound \cite[VI.3]{FS}. The irrelevant orbits give
-zero by the stabilizer argument above. On the others one untwists
-by $\LL_\eta$ and discards the stabilizer by \cite[VI.4.1]{FS},
-using its root and congruence filtrations. For the vanishing
-one works first at torsion level. A nonzero
-geometric stalk would, after derived reduction to the residue field
-and passage to a nonzero cohomology group, trivialize the stabilizer
-character. Indeed pair a vector with a functional taking value one
-on it and use connectedness as in Corollary~\ref{orbit}. Now use
-torsion stalks and completeness.
+On each bound the semi-infinite stratification is locally closed
+and filtrable \cite[VI.3]{FS}. On a dominant orbit one untwists by $\LL_\eta$ and
+discards the stabilizer by its root and congruence filtrations
+\cite[VI.4.1]{FS}. All other orbits are irrelevant.
+Indeed, reduce first to the residue field.
+A nonzero geometric stalk cohomology group would trivialize the
+stabilizer character by pairing a vector with a functional taking
+value one on it and using connectedness as in Corollary~\ref{orbit}.
+Now use conservativity of torsion stalks and completeness.
 
 For a spherical Satake kernel $A$ put
 \[
  T_AF(x)=\RG_c\bigl(y,A(x,y)\otimes F(y)\bigr),\qquad
-             P(A)=T_AW_0,\qquad K_A(F)=(T_{A^\vee}F)_1 .
+ P(A)=T_AW_0,\qquad K_A(F)=(T_{A^\vee}F)_1 .
 \]
-Here $A(x,y)$ uses the relative position from $x$ to $y$,
-$A^\vee$ is the convolution dual and $1$ denotes the unit section.
-On a bound for $x$ one needs only a larger bound for $y$, also
-after a bounded family of translations. Proper base change and
-composition of kernels give
-$T_AT_C=T_{A\star C}$, hence the adjunctions by
-\cite[VI.8.1--2]{FS}. Finite orbit support is preserved, since for
-relative position $\le\lambda$ the two orbit indices differ by a
-weight of $V_\lambda$.
+Here $A(x,y)$ uses relative position from $x$ to $y$, $A^\vee$
+is the convolution dual and $1$ the unit section. Bounding $x$
+bounds $y$, even under bounded families of translations.
+Proper base change and kernel composition give $T_AT_C=T_{A\star C}$
+and hence the adjunctions \cite[VI.8.1--2]{FS}. Relative position
+$\le\lambda$ forces the orbit indices to differ by a weight of
+$V_\lambda$, preserving finite orbit support.
 
 \begin{lemma}\label{vacadj}
-For every $F$ and $M\in D(T)$ there is a natural identification
+For $F\in\mathcal D_\chi(T)$ and $M\in D(T)$ there is a natural identification
 \begin{equation}\label{core}
  \RHom_\chi(F,P(A)\otimes M)=\RHom_T(K_A(F),M).
 \end{equation}
 \end{lemma}
 \begin{proof}
-By adjunction we may take $A=\one$. Restrict the source by $*$ to
-the closure of the unit orbit. Its boundary has no relevant orbit.
-Indeed work on the open where legs in different blocks of the
-given configuration are disjoint. In each block the total coweight
-can only decrease under specialization, by the highest weight
-inequalities defining the semi-infinite filtration. The only dominant weight
-$\le0$ is zero. Thus both objects on this closure are extensions by
-zero from the unit orbit. Evaluation at the unit gives the assertion.
+Adjunction reduces to $A=\one$. Restrict $F$ by $*$ to the closure
+of the unit orbit. Near each configuration keep distinct blocks
+disjoint. The highest weight inequalities of the semi-infinite
+filtration allow the total coweight in each block only to decrease
+under specialization. Since zero is the only dominant coweight
+$\le0$, the boundary is irrelevant. Both objects are therefore
+extensions by zero, and evaluation at the unit suffices.
 \end{proof}
 
 \section{A calculation on the line}\label{linecalc}
-We need the following observation. Write $i,j$ for the origin and
-its complement in the affine line over an algebraically closed
-untilt. Suppose
+Let $i,j$ denote the origin and its complement in the affine line
+over an algebraically closed untilt. Suppose
 \[
  j^*C=E^r[2](1),\qquad \RG_c C=E^b[0],\qquad
-             \dim H^0i^*C\le b-r .
+ \dim H^0i^*C\le b-r .
 \]
 Then, noncanonically,
 \begin{equation}\label{linear}
-                C\simeq E^r[2](1)\oplus i_*E^{b-r}.
+ C\simeq E^r[2](1)\oplus i_*E^{b-r}.
 \end{equation}
-Indeed $\RG_cRj_*E=0$ by duality and homotopy invariance.
-Consequently $i^!C=E^b$ and the localization triangle is determined
-by a map
+Duality and homotopy invariance give $\RG_cRj_*E=0$, hence
+$i^!C=E^b$. The connecting map in localization is adjoint to
 \[
  i^*Rj_*E^r[2](1)\longrightarrow E^b[1].
 \]
-The source has cohomology only in degrees $-2,-1$, with $E^r$
-in degree $-1$, by purity. Thus we have a linear map $E^r\to E^b$. Its cokernel
-is $H^0i^*C$, so it is injective. For the identity we recover the
-localization triangle of the constant sheaf. This proves \eqref{linear}.
-All these line calculations can equally be made modulo powers of a
-uniformizer with free terms, checking split injectivity on the residue
-field. In particular compact integration against our character of
-a simple pole leaves just the second summand. To see the vanishing
-for the first, translate by the covering group as in \S5. The
-Artin--Schreier line and the disc of principal units are cohomologically
-contractible. The two lifts of zero act identically on the pullback
-of a constant complex and differ on the character by $\omega_p$.
+By purity the source has degrees $-2,-1$ with $H^{-1}=E^r$.
+The resulting linear map $E^r\to E^b$ has cokernel $H^0i^*C$,
+hence is injective. For the identity map one recovers the localization triangle
+of the constant sheaf. This proves \eqref{linear}. For free terms modulo powers of a uniformizer
+test split injectivity over the residue field.
+
+Only the second summand survives compact integration against
+the simple pole character. Indeed the source of the Artin--Schreier
+cover, like the disc of principal units, is cohomologically contractible.
+As in \S5, the two lifts of zero act identically on constants and
+differ by $\omega_p$ on the character.
 
 \section{The geometric calculation}\label{geocalc}
-Write $A_\lambda$ for the normalized spherical intersection complex
-and $V_\lambda$ for the corresponding irreducible of $\CG$.
-Let $\lambda^*=-w_0\lambda$. We claim that on either geometric fibre
+Let $A_\lambda$ be the normalized spherical intersection complex,
+$V_\lambda$ the corresponding irreducible of $\CG$ and
+$\lambda^*=-w_0\lambda$. On either geometric fibre we claim
 \begin{equation}\label{vacuum}
-                      T_{A_\lambda} W_0=W_{\lambda^*}.
+ T_{A_\lambda} W_0=W_{\lambda^*}.
 \end{equation}
-On the Witt fibre the essential vanishing is the geometric
-Casselman--Shalika formula of \cite[Theorem~1.1]{ILZ}.
-We give an argument for both fibres. The reduction to minuscule and
-quasi-minuscule coweights follows \cite[\S\S5--7]{ILZ}. The use of
-\eqref{linear} dispenses with a resolution of the quasi-minuscule
-Schubert variety.
+The Witt fibre vanishing is the geometric Casselman--Shalika
+formula \cite[Theorem~1.1]{ILZ}. For both fibres we follow the
+minuscule and quasi-minuscule reduction of \cite[\S\S5--7]{ILZ},
+using \eqref{linear} in place of a resolution.
 
-Evaluate $T_{A_\delta}W_\gamma$ at $\xi^\eta$, with $\eta,\gamma$
-dominant, and put $\nu=\gamma-\eta$. After removing the normalization
-of $W_\gamma$ we obtain
+For dominant $\eta,\gamma$ put $\nu=\gamma-\eta$. Translate by
+$\xi^{-\eta}$ and remove the normalization of $W_\gamma$.
+The stalk of $T_{A_\delta}W_\gamma$ at $\xi^\eta$ becomes
 \begin{equation}\label{matrix}
  \RG_c\left(\Gr_{\le\delta}\cap S^\nu,\,
-                A_\delta\otimes h_\eta^*\LL_\psi\right),\qquad
+ A_\delta\otimes h_\eta^*\LL_\psi\right),\qquad
  h_\eta(n\xi^\nu)=\sum_\alpha\xi^{\langle\alpha,\eta\rangle}n_\alpha
-                                   \pmod{\BB^+}.
+ \pmod{\BB^+}.
 \end{equation}
-Here $\LL_\psi$ is the line on principal parts, and the sum runs
-over simple roots. This follows by left translation by $\xi^{-\eta}$.
-The stabilizer contributes only integral terms since $\gamma$ is
-dominant.
+The sum runs over simple roots, $\LL_\psi$ is the line on principal
+parts and dominance of $\gamma$ makes the stabilizer terms integral.
 
-Suppose first $\delta$ is minuscule or quasi-minuscule and
-$\nu=w\delta$. The intersection is the $L^+N$-orbit through
-$\xi^\nu$. The character is trivial there. Thus \eqref{matrix} is
-$E[-d_\nu](-d_\nu/2)$ by the weight functor
-\cite[VI.3, VI.7, VI.11]{FS}. For a minuscule coweight this is just
-the Bruhat decomposition. We recall the geometry in the other case
-since it also describes the missing weight zero.
+For $\delta$ minuscule or quasi-minuscule and $\nu=w\delta$ the
+intersection is $L^+N\cdot\xi^\nu$. The character is trivial there,
+so the weight functor identifies \eqref{matrix} with $E[-d_\nu](-d_\nu/2)$
+\cite[VI.3, VI.7, VI.11]{FS}. The minuscule assertion is Bruhat
+decomposition. The quasi-minuscule geometry also accounts for
+weight zero.
 
-Write $\delta=\theta^\vee$ with $\theta$ the highest long root
-in its factor, $d_\delta=2m$. In the open Schubert orbit reduce
-modulo $\xi$ to $G/P^-$, where $P^-$ is the opposite parabolic
-attached to $\delta$. Over the Bruhat cell of $w$ the fibre is an
-affine line in the direction $w\theta$. Indeed the stabilizer
-$K\cap\xi^{w\delta}K\xi^{-w\delta}$, $K=L^+G$, contains $K_2$,
-the second congruence subgroup. Its reduction is $wP^-w^{-1}$,
-and in $K_1/K_2$ only the $w\theta$-coordinate is missing.
-These assertions follow from the root filtration, since only
-$\theta$ pairs to $2$ with $\delta$.
+Write $\delta=\theta^\vee$ for the highest long root $\theta$ of
+one factor and $d_\delta=2m$. Reduction modulo $\xi$ maps the open
+Schubert orbit to $G/P^-$ for the opposite parabolic of $\delta$.
+Over the Bruhat cell of $w$ the fibre is an affine line in
+direction $w\theta$. Indeed $\theta$ is the only root pairing to
+$2$ with $\delta$.
 
-If $w\theta>0$ the whole line lies in the indicated $L^+N$-orbit.
-If $w\theta=-\beta<0$ choose the Bruhat representative in $N$
-and lift it locally to $n\in L^+N$. The fibre is
+Put $K=L^+G$. By the root filtration the stabilizer
+$K\cap\xi^{w\delta}K\xi^{-w\delta}$ contains $K_2$, reduces to
+$wP^-w^{-1}$ and misses only the $w\theta$-coordinate in $K_1/K_2$.
+
+For $w\theta>0$ the whole line lies in the extremal $L^+N$-orbit.
+For $w\theta=-\beta<0$ lift the standard Bruhat section in $N$
+locally to $n\in L^+N$. The fibre is parametrized by
 \[
-        n x_{-\beta}(\xi\widetilde a)\xi^{-\beta^\vee}K .
+ n x_{-\beta}(\xi\widetilde a)\xi^{-\beta^\vee}K .
 \]
-This coordinate descends. Take the standard Bruhat section of
-the cell in $N$. Changing its lift contributes nothing in the
-negative root space of $K_1/K_2$. The origin gives
-the extremal orbit. For $a\ne0$ the rank one identity rewrites the
-point as $n x_\beta(\pm1/(\xi\widetilde a))K$. In particular the
-nonzero part belongs to $S^0$. This proof in the first two
-congruence quotients works on diamonds and uses no section of
-$\BB^+\to\BB^+/(\xi)$.
+Changing the lift of $n$ contributes nothing in the negative root
+space of $K_1/K_2$, so $a$ descends on diamonds without a section
+of $\BB^+\to\BB^+/(\xi)$. The origin gives the extremal orbit.
+For $a\ne0$ the rank-one identity gives
+$n x_\beta(\pm1/(\xi\widetilde a))K\in S^0$.
 
-Put $b=\dim V_\delta(0)$, the number of long simple roots in this
-factor. On $\Gr_{\le\delta}\cap S^0$ the map $h_\eta$ takes values
-in the simple pole line. It is zero except for the cells above
-with $\beta$ simple and $\langle\beta,\eta\rangle=0$. Let $r$ be
-their number. The Bruhat base has dimension
-$m-\langle\rho,\beta^\vee\rangle$, by counting the positive roots
-pairing positively with $-\beta^\vee$. On the $r$ selected cells
-$h_\eta$ is, up to sign, inverse in the punctured line coordinate.
+Let $b=\dim V_\delta(0)$, the number of long simple roots in this
+factor. On $\Gr_{\le\delta}\cap S^0$ the map $h_\eta$ lands in
+the simple pole line. It vanishes except on the $r$ cells with
+$\beta$ simple and $\langle\beta,\eta\rangle=0$, where its coordinate
+is $\pm a^{-1}$. Counting positive roots pairing positively with
+$-\beta^\vee$ gives Bruhat base dimension $m-\langle\rho,\beta^\vee\rangle$.
 
-Apply \S\ref{linecalc} to the compact direct image of $A_\delta$
-by $h_\eta$. Away from zero we have $r$ affine spaces of dimension
-$m-1$ over the punctured line, open and closed there by Bruhat
-order. Total compact cohomology is the zero weight space in degree
-zero. Over zero only the other $b-r$ cells of dimension $m$ can
-contribute in degree zero. All smaller cells have smaller top degree,
-and the stalk of $A_\delta$ at the base point is strictly negative.
-This verifies the three hypotheses. Thus \eqref{matrix} for $\nu=0$
-has dimension $b-r$ in degree zero and vanishes otherwise.
+Apply \S\ref{linecalc} to $C=R h_{\eta!}A_\delta$ on this intersection.
+Over the punctured line the $r$ cells are open and closed by Bruhat
+order, each with affine fibre of dimension $m-1$. Thus
+$j^*C=E^r[2](1)$. Total compact cohomology is the zero weight space
+in degree zero. Over zero only the remaining $b-r$ cells of dimension
+$m$ can contribute in that degree. Smaller cells have lower top
+degree and the base point stalk is strictly negative. Hence
+\eqref{matrix} for $\nu=0$ has rank $b-r$ in degree zero alone.
 
-For clarity, these computations admit uniform lattices. Use the
-perverse standard lattices of \cite[VI.7.5, VI.7.9]{FS}. Their
-weight spaces are free and commute with reduction. At the closed
-point of the quasi-minuscule variety the degree-zero stalk vanishes
-also after reduction, by perverse adjunction for the standard object.
-Thus the dimension argument on the line works first over the residue
-field and then at every level. The cell computations use vector
-groups and purity at each level. Only at the end do we pass to
-rational direct summands.
+Use the perverse standard lattices of \cite[VI.7.5, VI.7.9]{FS}.
+Their weight spaces are free and commute with reduction. Perverse
+adjunction for the standard object gives the same degree-zero stalk
+vanishing at the closed point after reduction. Thus the line argument
+applies over the residue field and then at every level, using vector
+groups and purity on the cells. Take rational summands last.
 
 \section{Evaluation at the unit}\label{evalunit}
-It follows that in the basis normalized by $[d_\eta](d_\eta/2)$
-the stalk ranks of $T_{A_\delta}W_\gamma$ are
+Thus for a minuscule or quasi-minuscule $\delta$, the stalk of
+$T_{A_\delta}W_\gamma$ at $\xi^\eta$, after removal of
+$[d_\eta](d_\eta/2)$, is concentrated in degree zero and has dimension
 \[
-           \dim\Hom_{\CG}(V_\gamma,V_\eta\otimes V_\delta).
+ \dim\Hom_{\CG}(V_\gamma,V_\eta\otimes V_\delta).
 \]
-Indeed in the Weyl character formula one adds the weights of
-$V_\delta$ to $\eta+\rho_{\CG}$. An extremal weight contributes
-once if the translate is strictly dominant, and contributes nothing
-on a wall. The only translates across a wall occur for negative
-simple short roots of $\CG$ at a wall of $\eta$. Reflection returns
-them to $\eta+\rho_{\CG}$ and subtracts precisely $r$.
-This also covers central translates of minuscule weights.
+Indeed add the weights of $V_\delta$ to $\eta+\rho_{\CG}$ in the
+Weyl character formula. Strictly dominant extremal translates
+contribute once, wall terms vanish, and only negative simple short
+roots of $\CG$ at a wall of $\eta$ cross a wall. Reflection returns
+these to $\eta+\rho_{\CG}$, subtracting $r$. This includes central
+translates of minuscule weights.
 
-The matrices multiply. Filter the intermediate point by
-semi-infinite orbits. On each stratum the coefficient complex is
-constant after removal of its character, so the graded terms are
-the indicated tensor products. They all occur in the same normalized
-degree. There are finitely many terms on a bound, and no splitting
-of the filtration is required.
+These matrices multiply under convolution. Indeed the filtration
+by the semi-infinite orbit of the intermediate point is finite on
+each bound. After untwisting, the coefficients there are constant.
+The graded terms are therefore tensor products in a single normalized
+degree, and no splitting is needed.
 
-Now let $A$ be a tensor word in the generators, corresponding to $V$.
-At $\xi^\eta$ the normalized rank of $T_AW_0$ is
-$\dim\Hom_{\CG}(V_{\eta^*},V)$. Each copy of $A_{\eta^*}$ already
-accounts for one dimension there. Indeed the opposite extremal
-intersection in \eqref{matrix} is a point. To see this, take the
-highest coordinate $v^*$ in an integral highest weight representation
-of sufficiently regular highest weight $\tau$, giving the flag
-embedding. For $g=n\xi^{-\eta}$ in the bound $\eta^*$,
+For a tensor word $A$ corresponding to $V$, the normalized rank of
+$T_AW_0$ at $\xi^\eta$ is $\dim\Hom_{\CG}(V_{\eta^*},V)$.
+Each copy of $A_{\eta^*}$ contributes one there. Indeed the opposite
+extremal intersection in \eqref{matrix} is a point. Choose the highest
+coordinate $v^*$ in an integral representation of sufficiently regular
+highest weight $\tau$ giving the flag embedding. For
+$g=n\xi^{-\eta}$ in the bound $\eta^*$, the Cartan bound makes
 \[
  v^*\xi^\eta n\xi^{-\eta}=\xi^{\langle\tau,\eta\rangle}v^*g
 \]
-is integral by the Cartan bound. Its highest coordinate is one,
-so the big cell gives $\xi^\eta n\xi^{-\eta}\in L^+N$.
-Hence no other constituent contributes. Every
-irreducible occurs in such a word \cite[Lemma~5.11]{ILZ}.
-This proves \eqref{vacuum}, since an object supported on just one
-stratum is the extension by zero of its restriction.
+integral. Its highest coordinate is one, so the big cell gives
+$\xi^\eta n\xi^{-\eta}\in L^+N$. No other constituent can contribute.
+Every irreducible occurs in such a word \cite[Lemma~5.11]{ILZ}.
+Extension by zero from the sole supporting orbit proves \eqref{vacuum}.
 
-Write $P_\lambda=P(A_{\lambda^*})$ and $K_\lambda=K_{A_{\lambda^*}}$.
+Put $P_\lambda=P(A_{\lambda^*})$, $K_\lambda=K_{A_{\lambda^*}}$.
 By \eqref{vacuum} and convolution,
 \begin{equation}\label{orthog}
-          P_\lambda\simeq W_\lambda,\qquad
-          K_\lambda(P_\mu)=
-            \begin{cases}\one&\lambda=\mu,\\0&\lambda\ne\mu.\end{cases}
+ P_\lambda\simeq W_\lambda,\qquad
+ K_\lambda(P_\mu)=
+ \begin{cases}\one&\lambda=\mu,\\0&\lambda\ne\mu.\end{cases}
 \end{equation}
-The diagonal map is the one induced by coevaluation.
-These identities hold over each fixed configuration stratum, with
-tuples indexed by its distinct positions. Indeed for one position
-the calculation over $\Spd\Q_p$ and $\Spd\F_p$ descends with its
-Tate twists. The top point supplies the generator. More explicitly
-the calculations for tensor words give finite free local systems at
-each coefficient level, by the orbit filtration and the weight
-functor. The off-diagonal rational projectors vanish on these
-systems if they vanish on geometric fibres. This use of stalks is
-only for finite local systems. The assertion for several distinct
-positions follows by external products.
+Coevaluation gives the diagonal map. For one position the top point
+supplies the generator with its Tate twist over $\Spd\Q_p$ and
+$\Spd\F_p$. Indeed the orbit filtration and weight functor give
+finite free local systems for tensor words at every coefficient
+level. On these systems vanishing of the off-diagonal rational
+projectors can be checked on geometric fibres. External products
+give \eqref{orthog} on each configuration stratum with labels
+indexed by distinct positions.
 
-Consequently on such a stratum every $F$ has the canonical
-decomposition
+On such a stratum \eqref{core} gives a canonical decomposition
 \begin{equation}\label{expansion}
-            F\xrightarrow{\ \sim\ }\bigoplus_\lambda
-                         P_\lambda\otimes K_\lambda(F).
+ F\xrightarrow{\ \sim\ }\bigoplus_\lambda P_\lambda\otimes K_\lambda(F).
 \end{equation}
-Indeed this map is given by \eqref{core}. It is an isomorphism
-on each orbit extension tensored by any coefficient complex, hence
-on their finite successive extensions.
+By \eqref{orthog} it holds on orbit extensions tensored with
+arbitrary base complexes, hence on their thick closure.
 
 \begin{corollary}\label{ilz}
-For arbitrary dominant $\lambda,\eta,\gamma$ the complex
-\eqref{matrix} with $\delta=\lambda$ is
+For dominant $\lambda,\eta,\gamma$ the complex \eqref{matrix}
+with $\delta=\lambda$ is
 \[
- \Hom_{\CG}(V_\gamma,V_\eta\otimes V_\lambda)
-                            [-d_\nu](-d_\nu/2).
+ \Hom_{\CG}(V_\gamma,V_\eta\otimes V_\lambda)[-d_\nu](-d_\nu/2).
 \]
 \end{corollary}
 \begin{proof}
-Apply $K_\eta$ to $T_{A_\lambda}P_\gamma$ and use \eqref{orthog}.
-The multiplicity space is
-$\Hom_{\CG}(\one,V_\eta\otimes V_\lambda\otimes V_\gamma^\vee)$.
-Undoing the two orbit normalizations gives the formula.
+Applying $K_\eta$ to $T_{A_\lambda}P_\gamma$ gives
+$\Hom_{\CG}(\one,V_\eta\otimes V_\lambda\otimes V_\gamma^\vee)$
+by \eqref{orthog}. Undo the two orbit normalizations.
 \end{proof}
 On the Witt fibre this gives the dominant case of
-\cite[Conjecture~1.3]{ILZ} in the multiplicity-space convention.
-To put the Hom in the order used there, transpose for the
-contravariant forms normalized on chosen highest vectors and
-interchange the factors. For nondominant $\eta$ the answer is
-zero by the stabilizer argument, as in \cite[Corollary~4.3]{ILZ}.
+\cite[Conjecture~1.3]{ILZ}. To put the Hom in the order used there, transpose with respect
+to contravariant forms normalized on chosen highest vectors and
+interchange the factors. For nondominant $\eta$ the stabilizer
+argument gives zero \cite[Corollary~4.3]{ILZ}.
 
 \section{The relative category}\label{relative}
 Let $\Loc(T)$ consist of dualizable objects of $D(T)$ whose restriction
-to each configuration stratum is lisse in degree zero, i.e.\ a
-rational summand of a finite free lisse adic system.
+to each configuration stratum is lisse in degree zero, i.e.\ a rational
+summand of a finite free lisse adic system.
 
-Write $\Sat_I$ for the representation form of Satake, namely
-$\Rep_{\Loc(B_I)}(\CG^I)$, written as finite sums of irreducibles
-tensored by coefficient systems. Its kernels are the successive
-modifications at the indicated legs, with the normalized Satake
-sheaf on each step \cite[VI.1, VI.7--8]{FS}. Fix an order.
-Disjoint modifications give exterior products. For consecutive
-legs at one position we obtain convolution on that Grassmannian,
-hence restriction along the diagonal of the dual group. We use
-the pinned normalization of \cite[VI.9--11]{FS} on the horizontal
-locus. Write
-$P_{\boldsymbol\lambda}$ for the images of the tuples
-$(A_{\lambda_i^*})_i$, and $K_{\boldsymbol\lambda}$ for their
-functors in \eqref{core}.
+We use Satake in its representation form,
+$\Sat_I=\Rep_{\Loc(B_I)}(\CG^I)$, with objects finite sums of
+irreducibles tensored with coefficient systems. The kernels are
+successive modifications in a fixed order with normalized Satake
+sheaves \cite[VI.1, VI.7--8]{FS}. On the horizontal locus we use
+the pinning of \cite[VI.9--11]{FS}.
+Disjoint legs give exterior products. Consecutive coincident legs
+give convolution, hence diagonal restriction of representations.
+Write $P_{\boldsymbol\lambda},K_{\boldsymbol\lambda}$ for the object
+and functor of \eqref{core} attached to $(A_{\lambda_i^*})_i$.
 
-In $\mathcal D_\chi(B_I)$ take the full subcategory $\Whit_I$
-defined by the following two conditions.
+Let $\Whit_I\subset\mathcal D_\chi(B_I)$ be the full subcategory of $F$
+satisfying two conditions.
 \begin{enumerate}
 \item On each configuration stratum the normalized coefficients
-in \eqref{expansion} are lisse in degree zero.
-\item For every base change $T$
-the functor $M\mapsto F_T\otimes M$ has a $D(T)$-linear left
-adjoint $B\mapsto[B,F]_T$, compatible with further base change.
-Thus the unit, tensored with $L$, induces for all $L,M\in D(T)$
+of \eqref{expansion} are lisse in degree zero.
+\item After every base change $T$, the functor $M\mapsto F_T\otimes M$
+admits a $D(T)$-linear left adjoint $B\mapsto[B,F]_T$ compatible with
+further base change. Its unit tensored with $L$ induces, for $L,M\in D(T)$,
 \begin{equation}\label{duality}
  \RHom_\chi(B\otimes L,F_T\otimes M)
        \simeq \RHom_T([B,F]_T\otimes L,M).
 \end{equation}
 \end{enumerate}
-We thus test relative dualizability inside the twisted category.
-On the base itself \eqref{duality} is ordinary dualizability.
+Condition (2) tests relative dualizability inside the twisted
+category. On the base itself it is ordinary dualizability.
 
 \principalresult
 \begin{theorem}\label{equivalence}
-For every finite $I$, convolution with the vacuum induces an
-equivalence
+For every finite $I$, convolution with the vacuum induces an equivalence
 \[
              \Sat_I\xrightarrow{\ \sim\ }\Whit_I,\qquad
                        A\longmapsto T_AW_0 .
 \]
 These equivalences respect exterior products off the diagonals
-and restriction to coincident legs, with tensor product in each
-block.
+and restriction to coincident legs, with tensor product in each block.
 \end{theorem}
 
-The functor lands in $\Whit_I$ by \eqref{orthog} and \eqref{core}.
-Over the distinct horizontal locus the assertion is \eqref{expansion}.
-Why must the multiplicities extend when the Whittaker object does?
-At a collision $K_{\boldsymbol\lambda}$ no longer extracts a single
-multiplicity.
+The image lies in $\Whit_I$ by \eqref{orthog} and \eqref{core}.
+Over the distinct horizontal locus \eqref{expansion} gives the equivalence.
+At collisions $K_{\boldsymbol\lambda}$ no longer isolates a multiplicity.
+We must show that the multiplicities nevertheless extend.
 
 \section{Extension across one stratum}\label{glex}
-Adjoin the strata to the open of distinct horizontal legs one
-at a time, in order of increasing codimension. Write
+Adjoin the strata one at a time in increasing codimension. Write
 $j:U\hookrightarrow X$ for the preceding open, $i:Z\hookrightarrow X$
 for the new closed stratum and $H=i^*Rj_*\one$ in this section only.
 For lisse systems $L,M$ on $Z$ we have
 \begin{equation}\label{hart}
  \Hom_Z(L,M)\xrightarrow{\ \sim\ }\Hom_Z(L,M\otimes H).
 \end{equation}
-Indeed $X$ and $Z$ are cohomologically smooth by
-\cite[IV.2.34]{FS}. If the number of distinct horizontal positions
-on $Z$ is $a$, their relative dimensions over the point are
-$|I|$ and $a$. Thus $i^!\one$ is an orientation line shifted by
-$-2(|I|-a)$. Apply $\Hom_Z(L,M\otimes-)$ to
-$i^!\one\to\one\to H$. This argument works levelwise and passes
-to the adic limit by the same negative Ext vanishing.
-In particular $M\mapsto M\otimes H$ is fully faithful on such
-systems with $H$-linear maps. Its image is closed under summands.
-The same triangle on $X$ gives full faithfulness of restriction on
-$\Loc(X)$, here and below on degree-zero morphisms. By
-\eqref{duality} it does so on $\Whit$ as well, since $[B,F]_X$
-restricts on $Z$ to a
-lisse system in degree zero for $B,F\in\Whit(X)$.
-This last assertion follows at once from \eqref{expansion} and
-\eqref{core}.
+Indeed $X,Z$ are cohomologically smooth of dimensions $|I|,a$,
+where $a$ counts distinct horizontal positions on $Z$
+\cite[IV.2.34]{FS}. Thus $i^!\one$ is an orientation line shifted
+by $-2(|I|-a)$. Apply $\Hom_Z(L,M\otimes-)$ to
+$i^!\one\to\one\to H$. Negative Ext vanishes levelwise and
+in the adic limit. Thus extension of scalars $M\mapsto M\otimes H$ is fully faithful
+on lisse systems for degree-zero $H$-linear maps. Its image is
+closed under summands.
 
-Suppose by induction that
-$F_U=\bigoplus_\lambda P_{\lambda,U}\otimes M_\lambda$, with
-$M_\lambda\in\Loc(U)$, writing $\lambda$ for a tuple.
-By \eqref{duality},
-$\RHom_\chi(B,F\otimes Rj_*\one)=\RHom_\chi(B_U,F_U)$ for all $B$.
-Applying \eqref{core} on the right gives by Yoneda
+The localization triangle on $X$ likewise gives full faithfulness
+of restriction on $\Loc(X)$ and, by \eqref{duality}, on $\Whit(X)$,
+always for degree-zero maps. Indeed for $B,F\in\Whit(X)$,
+$i^*[B,F]_X$ is lisse in degree zero by \eqref{expansion} and \eqref{core}.
+
+By induction write $F_U\simeq\bigoplus_\lambda P_{\lambda,U}\otimes M_\lambda$
+with $M_\lambda\in\Loc(U)$, now using $\lambda$ for a tuple.
+For all $B$, \eqref{duality} and base change of $[B,F]$ give
+\[
+ \RHom_\chi(B,F\otimes Rj_*\one)
+ \simeq\RHom_U([B_U,F_U]_U,\one)
+ \simeq\RHom_\chi(B_U,F_U).
+\]
+Applying \eqref{core} on the right, we obtain by Yoneda
 \begin{equation}\label{Yon}
  F\otimes Rj_*\one\simeq
              \bigoplus_\lambda P_\lambda\otimes Rj_*M_\lambda .
 \end{equation}
-It is $Rj_*\one$-linear by the projection formula, or by restricting
-the two action maps to $U$ under the same adjunction.
+This is $Rj_*\one$-linear since the two action maps agree over $U$
+under the same adjunction.
 
-Restrict to $Z$ and put $R_\lambda=i^*Rj_*M_\lambda$.
-In any orbit coefficient of \eqref{expansion} the left side is
-free over $H$ on a lisse system. On the right each $R_\lambda$
-occurs as a summand in some such coefficient. Indeed the tensor
-product in each block contains the sum of the highest weights
-with multiplicity one. Hence \eqref{hart} gives
-$R_\lambda\simeq N_\lambda\otimes H$ for a lisse $N_\lambda$ on $Z$.
-Glue $M_\lambda$ to $N_\lambda$ by the unit
-$N_\lambda\to N_\lambda\otimes H\simeq R_\lambda$.
-Explicitly take the fibre in the rational category
+Restrict \eqref{Yon} to $Z$ and apply \eqref{expansion}.
+Each coefficient on the left is free over $H$ on a lisse system.
+On the right $R_\lambda=i^*Rj_*M_\lambda$ occurs as a summand of
+the coefficient indexed by the sums of the highest weights in the
+respective blocks. Indeed each such weight occurs with multiplicity
+one in its tensor product. Hence $R_\lambda\simeq N_\lambda\otimes H$
+for a lisse $N_\lambda$ by \eqref{hart}. Glue along the unit
+$N_\lambda\to N_\lambda\otimes H\simeq R_\lambda$, taking in the
+rational category the fibre of the difference
 \[
  \widetilde M_\lambda=\operatorname{fib}
- \bigl(Rj_*M_\lambda\oplus i_*N_\lambda\longrightarrow i_*R_\lambda\bigr)
+ \bigl(Rj_*M_\lambda\oplus i_*N_\lambda\longrightarrow i_*R_\lambda\bigr).
 \]
-of the difference of the two maps.
 
-The projection on $U$ is adjoint to a map
-$K_\lambda(F)_U\to M_\lambda$. Its direct image gives over $Z$ a
-map $K_\lambda(F)_Z\to N_\lambda\otimes H$, which factors uniquely
-through $N_\lambda$ by \eqref{hart}. Recollement and \eqref{core}
-therefore give
+The projection over $U$ is adjoint to $K_\lambda(F)_U\to M_\lambda$.
+The induced map $K_\lambda(F)_Z\to R_\lambda$ factors uniquely
+through $N_\lambda$ by \eqref{hart}. Recollement and \eqref{core} give
 \begin{equation}\label{lifted}
            F\longrightarrow\bigoplus_\lambda
                          P_\lambda\otimes\widetilde M_\lambda .
 \end{equation}
-On $Z$, tensoring \eqref{lifted} with $H$ gives \eqref{Yon},
-as the maps agree on the free generators. Thus \eqref{hart}
-on orbit coefficients makes \eqref{lifted} an isomorphism on $Z$,
-hence everywhere.
+On $Z$, tensoring \eqref{lifted} with $H$ recovers \eqref{Yon}.
+Indeed the two $H$-linear maps agree on the generators by construction.
+By \eqref{hart} on orbit coefficients, \eqref{lifted} is an isomorphism
+on $Z$, hence everywhere.
 
-Each summand in \eqref{lifted} inherits \eqref{duality} by idempotent completeness.
-Test it with $B=P_\lambda$. By \eqref{core} the left side becomes
+By idempotent completeness each summand inherits \eqref{duality}.
+For $B=P_\lambda$, \eqref{core} identifies the left side with
 \[
  \RHom_X(K_\lambda(P_\lambda)\otimes L,
                               \widetilde M_\lambda\otimes M).
 \]
-The unit splits off $K_\lambda(P_\lambda)$ by coevaluation and
-trace divided by dimension, one leg at a time in reverse order.
-The corresponding idempotent on the left of \eqref{duality}
-splits on the representing object by linear Yoneda. This gives
-a tensor-linear left adjoint to tensoring with $\widetilde M_\lambda$,
-so $\widetilde M_\lambda$ is dualizable. This finishes the induction.
+Coevaluation and trace divided by dimension split the unit off
+$K_\lambda(P_\lambda)$ one leg at a time in reverse order.
+By linear Yoneda the corresponding idempotent in \eqref{duality}
+splits on the representing object. Thus tensoring with $\widetilde M_\lambda$ has a tensor-linear
+left adjoint, proving dualizability and completing the induction.
 
-The permutation isomorphisms on the distinct horizontal
-locus extend uniquely to the Whittaker images by full faithfulness.
-Thus one may first order each block consecutively and then restrict
+The permutation isomorphisms on the distinct horizontal locus
+extend uniquely to the Whittaker images by full faithfulness.
+We may therefore order each block consecutively before restricting
 to its diagonal. The vacuum restricts to the vacuum and successive
-modifications give the tensor product. Coherence can be checked
-on the distinct horizontal locus of the resulting, smaller set of
-legs. There it is the fusion compatibility of \cite[VI.9]{FS}.
+modifications give the tensor product.
+Coherence reduces by full faithfulness to fusion on the distinct
+horizontal locus for the smaller set of legs \cite[VI.9]{FS}.
 \hfill$\blacksquare$
 
 \section{The two questions in Lecture VII}
-A simple pole gives the Fourier kernel of Example~8.5(iii).
-Allowing all pole orders gives the character of Remark~8.6.
-On the diagonal $\Delta:B_1\to B_2$ the character occurs once and the
-representations are tensored.
+On simple poles the boundary of Theorem~\ref{boundary} gives the
+Fourier kernel of \cite[Example~8.5(iii)]{J}. On all principal parts
+it gives the character of Remark~8.6. Along the diagonal
+$\Delta:B_1\to B_2$ the character occurs once, while the two
+representations are tensored. Thus the vacuum coefficient can jump.
 
 \medskip
 \noindent\begin{minipage}{.61\linewidth}
@@ -1218,8 +1018,10 @@ over $\Delta$. Base change gives the vacuum coefficient
 \medskip
 
 More generally, let $a=(\lambda,\lambda^*)$ with $\lambda\ne0$ dominant.
-Then $(P_a)_1=\Delta_*\one$ by \eqref{orthog} off the diagonal and
-coevaluation on it. For either projection $q:B_2\to B_1$,
+By \eqref{orthog} the vacuum coefficient of $P_a$ vanishes off
+the diagonal. On it, coevaluation identifies the coefficient with
+$\Hom_{\CG}(\one,V_\lambda\otimes V_\lambda^\vee)=\one$.
+Thus $(P_a)_1=\Delta_*\one$. For either projection $q:B_2\to B_1$,
 \eqref{core} and $q\Delta=\mathrm{id}$ give
 \[
  \RHom_\chi(P_a,W_0\otimes q^!\one)
@@ -1229,6 +1031,10 @@ coevaluation on it. For either projection $q:B_2\to B_1$,
 Since $q^!\one$ is a line shifted by two, the identity gives a class in degree
 two. In the derived category of representations the two labels are orthogonal
 in every degree. The discrepancy occurs already for $\mathbb G_m$.
+
+\medskip
+{\small\noindent\textit{AI acknowledgment.}\enspace
+6.3 was of some help in producing this paper, especially with literature search and with teaching the author the method of Fourier interpolation.\par}
 \begin{thebibliography}{BMS}
 \bibitem[BD]{BD} R.~Bezrukavnikov and T.~Deshpande,
 \href{https://arxiv.org/abs/2310.14834}{Vanishing sheaves and the geometric Whittaker model},
