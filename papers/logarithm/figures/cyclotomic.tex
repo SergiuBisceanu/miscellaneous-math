@@ -1,0 +1,36 @@
+% The blow-up at (lambda,z-1) for p=3, with the branch of order nine.
+% The vertical curves are the old special fibre and the exceptional line.
+\begin{tikzpicture}[graph plate,>=stealth,
+  section/.style={draw=diagramink,line width=.86pt},
+  branch/.style={draw=diagramgray,line width=.84pt,
+                   dash pattern=on 2.8pt off 2.2pt},
+  locus/.style={draw=crimson,line width=1.18pt},
+  point/.style={circle,fill=crimson,inner sep=0pt,minimum size=4.5pt},
+  name/.style={anchor=west,inner sep=2.8pt}]
+  \draw[locus] (0,-29) -- (0,59);
+  \node[anchor=east,text=crimson] at (-2,51) {$V(\lambda)$};
+  \draw[section] (0,0) -- (102,0) node[name] {$1$};
+  \draw[section] (0,0) -- (102,24) node[name] {$\zeta_3$};
+  \draw[section] (0,0) .. controls (37,-9) and (70,-19) ..
+             (102,-24) node[name] {$\zeta_3^2$};
+  \draw[branch] (0,0) .. controls (0,48) and (39,51) ..
+             (102,51) node[name] {$\zeta_9$};
+  \node[point,minimum size=5.1pt] at (0,0) {};
+  \node[anchor=east] at (-3,0) {$z=1$};
+  \draw[<-,line width=.66pt] (143,10) -- (220,10)
+       node[midway,above=1pt] {$z=1+\lambda X$};
+  \begin{scope}[shift={(264,0)}]
+    \draw[locus] (0,-29) -- (0,56);
+    \draw[plate spoke] (0,56) -- (102,56) node[name] {$\widetilde{V(\lambda)}$};
+    \draw[branch] (0,56) .. controls (31,56) and (46,39) ..
+          (102,39) node[name] {$(\zeta_9-1)/\lambda$};
+    \draw[section] (0,21) -- (102,21) node[name] {$b_1$};
+    \draw[section] (0,0) -- (102,0) node[name] {$b_0$};
+    \draw[section] (0,-21) .. controls (36,-21) and (68,-25) ..
+          (102,-25) node[name] {$b_2$};
+    \foreach \y/\value in {56/\infty,21/1,0/0,-21/{-1}}{
+       \node[point] at (0,\y) {};
+       \node[anchor=east,text=crimson] at (-3,\y) {$\value$};
+    }
+  \end{scope}
+\end{tikzpicture}%

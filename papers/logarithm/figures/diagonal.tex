@@ -1,0 +1,32 @@
+% The diagram records the incidence of the images of s_a and e.
+% The dashed lines join two points off the diagonal and one on it to their images.
+\begin{tikzpicture}[graph plate,>=stealth,
+  sheet/.style={draw=diagramink,line width=.67pt},
+  guide/.style={draw=diagramgray,line width=.6pt,dash pattern=on 2pt off 2pt},
+  joint/.style={draw=crimson,line width=1.28pt},
+  fibre point/.style={circle,inner sep=0pt,minimum size=4.4pt,fill=diagramink}]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (152,12);
+  \begin{scope}[shift={(0,-82)}]
+    \draw[sheet,fill=diagramlight] (-40,19) -- (112,31) -- (192,-7)
+         -- (40,-19) -- cycle;
+    \draw[joint] (0,0) -- (152,12);
+    \node[anchor=east,text=crimson] at (-3,0) {$\Delta$};
+    \node[anchor=west] at (192,-7) {$B_2$};
+  \end{scope}
+  \draw[sheet,fill=diagramlight] (-40,19) -- (112,31) -- (B) -- (A) -- cycle;
+  \draw[sheet,fill=crimson!10] (-40,-19) -- (112,-7) -- (B) -- (A) -- cycle;
+  \draw[sheet,fill=diagramlight,fill opacity=.78] (A) -- (B) -- (192,-7) -- (40,-19) -- cycle;
+  \draw[sheet,fill=crimson!10,fill opacity=.78] (A) -- (B) -- (192,31) -- (40,19) -- cycle;
+  \draw[joint] (A) -- (B);
+  \node[anchor=west] at (192,31) {$s_a$};
+  \node[anchor=west] at (192,-7) {$e$};
+  % The coordinates on the two sheets are (152u+40v,12u +/- 19v).
+  % The marked fibres have (u,v)=(3/8,0) and (11/16,3/4).
+  \draw[guide] (134.5,22.5) -- (134.5,-88);
+  \foreach \y in {22.5,-6,-88} \node[fibre point] at (134.5,\y) {};
+  \draw[guide] (57,4.5) -- (57,-77.5);
+  \foreach \y in {4.5,-77.5} \node[fibre point,fill=crimson] at (57,\y) {};
+  \draw[->,line width=.7pt] (-19,-24) -- (-19,-50)
+      node[midway,left] {$\pr$};
+\end{tikzpicture}%

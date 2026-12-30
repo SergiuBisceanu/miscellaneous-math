@@ -52,10 +52,12 @@
 \newcommand{\ev}{\operatorname{ev}}
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
-\title{The logarithm, principal parts and Whittaker sheaves}
+\title{Fourier interpolation and the Whittaker model\\
+       of geometric Satake in mixed characteristic}
+\hypersetup{pdftitle={Fourier interpolation and the Whittaker model of geometric Satake in mixed characteristic}}
 \author{Sergiu Alexandru B\^{\i}sceanu}
 \date{}
-\linespread{1.02}
+\linespread{1.00}
 \begin{document}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
@@ -143,7 +145,6 @@ Ramero compares the Kummer and logarithm sheaves on a disc
 tends to zero, so a single cover of degree $p$ suffices near the whole
 special fibre.
 
-\newpage
 \section{The domain of the logarithm}
 Give $G=\{X\in A:|\lambda X|<1\}$ the law
 \[
@@ -214,7 +215,6 @@ digit sum, $E$ converges on $U$. Its first coefficient is $-p/\lambda^{p-1}$
 and all subsequent coefficients are divisible by $p$. Hence $E_s(y)=y$.
 Since $b_i$ reduces to $i$, equation \eqref{first} there is $X^p-X=y$.
 
-\newpage
 On $U_\eta$, equation \eqref{first} reads $z^p=\exp(-p\lambda y)$.
 The exponent has norm $<|\lambda|$, the radius of the exponential.
 For $|a|<|\lambda|$ one can see directly from the preceding limit that
@@ -278,6 +278,19 @@ Again the polynomial splits with pairwise invertible root differences.
 In either case its factors give a clopen partition of the test.
 This proves \eqref{kernel} for families.
 
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\centering
+\input{figures/cyclotomic.tex}\par
+\smallskip
+\small\raggedright
+\textsc{Figure 1.}\enspace
+Blowing up $(\lambda,z-1)$ over $\Z_3[\zeta_3]$. The sections $z=\zeta_3^i$
+meet the exceptional line at $X=i$. The dashed branch $z=\zeta_9$ meets
+it at infinity.
+\end{minipage}
+\medskip
+
 \section{The character}
 Push out the extension of Lemma~\ref{extension} by $K\hookrightarrow H$
 and form the associated $\Lambda$-line by $\psi$. The lift $X=0$ gives the rigidification at zero. Addition of lifts gives
@@ -296,7 +309,6 @@ After choosing a lift at the earlier level, both lines are free on
 its frame. The resulting comparison is independent of the lift and
 the inclusions compose on triple overlaps.
 
-\newpage
 More precisely, form the line first in finitary arc-sheaves.
 If $P_H\to A$ is the pushed-out torsor, use
 \[
@@ -375,7 +387,6 @@ Since $\FT_\ee$ commutes with $[-1]^*$ by substitution,
 $[-1]^*\FT_\ee(-)(1)[2]$ is a quasi-inverse. The construction commutes
 with base change on $S$. This proves Theorem~\ref{main}.\unskip\nobreak\hfill\(\blacksquare\)
 
-\newpage
 \section{The Breuil--Kisin coordinate}
 We keep the coefficient roots fixed. Replace $\ee$ by $\ee'=\ee^a$
 for $a\in\Z_p^\times$. Write $i\in\{1,\ldots,p-1\}$ for its residue
@@ -435,7 +446,6 @@ the coordinates in residue fields. This is the transition of $\A^1\{-1\}$ in \ci
 with the coefficient $\Z_p(1)$ trivialized by the $\omega_{p^n}$.
 Over $s$ the generator $\xi_\ee$ becomes $p$, independently of $\ee$.
 
-
 It remains to account for the choice in the coefficients. Write
 $\omega=(\omega_{p^n})_n$ and restore it in the notation for the
 character. For $b\in\Z_p^\times$ the endomorphism
@@ -453,7 +463,6 @@ changes by $y'=c_a y/b$. Equivalently, the tensor
 $y\bar\xi_\ee^\vee\otimes\omega$ is independent of both choices.
 We recover both twists of \cite[Corollary~8.4]{J} from the kernel itself.
 
-\newpage
 \section{The dual line and Whittaker averaging}
 Put $S_0=\M(\Z_p)$, $A_0=\A^1_{S_0}$ and let $B$ be the line of
 Proposition~\ref{change}. With $\omega$ fixed, write $\LL$ for the
@@ -737,7 +746,6 @@ ideal, although $P(2D_1)$ still sees the double pole. When two
 distinct legs coincide only on $X_S$, opposite transported parts
 cancel under the trace. The zero lift in \eqref{fund} then
 trivializes the product canonically.
-
 
 \section{The Satake action}\label{actions}
 We turn to the categorical question. The support condition here
@@ -1151,7 +1159,6 @@ Explicitly take the fibre in the rational category
 \]
 of the difference of the two maps.
 
-\par\pagebreak[4]
 The projection on $U$ is adjoint to a map
 $K_\lambda(F)_U\to M_\lambda$. Its direct image gives over $Z$ a
 map $K_\lambda(F)_Z\to N_\lambda\otimes H$, which factors uniquely
@@ -1191,25 +1198,37 @@ legs. There it is the fusion compatibility of \cite[VI.9]{FS}.
 \section{The two questions in Lecture VII}
 A simple pole gives the Fourier kernel of Example~8.5(iii).
 Allowing all pole orders gives the character of Remark~8.6.
-When two legs meet, the character occurs once and the
+On the diagonal $\Delta:B_1\to B_2$ the character occurs once and the
 representations are tensored.
 
-One can see the diagonal itself in this distinction.
-Let $\Delta:B_1\to B_2$ be the diagonal, $q$ either projection
-and $a=(\lambda,\lambda^*)$ with $\lambda\ne0$ dominant.
-Then $(P_a)_1=\Delta_*\one$. Indeed the vacuum coefficient
-vanishes off the diagonal by \eqref{orthog}, and on it
-coevaluation identifies this coefficient with the unit.
-Thus \eqref{core} and $q\Delta=\mathrm{id}$ give
+\medskip
+\noindent\begin{minipage}{.61\linewidth}
+\centering\input{figures/diagonal.tex}
+\end{minipage}\hfill
+\begin{minipage}{.365\linewidth}
+\small\raggedright
+\textsc{Figure 2.}\enspace
+In $\Gr_{\mathbb G_m,D}$ the section $s_a$ given by
+$\xi_1/\xi_2$ for $a=(1,-1)$ meets the unit $e$ precisely
+over $\Delta$. Base change gives the vacuum coefficient
+\[
+  (P_a)_1=e^*(s_a)_*\one=\Delta_*\one .
+\]
+\end{minipage}
+\medskip
+
+More generally, let $a=(\lambda,\lambda^*)$ with $\lambda\ne0$ dominant.
+Then $(P_a)_1=\Delta_*\one$ by \eqref{orthog} off the diagonal and
+coevaluation on it. For either projection $q:B_2\to B_1$,
+\eqref{core} and $q\Delta=\mathrm{id}$ give
 \[
  \RHom_\chi(P_a,W_0\otimes q^!\one)
   =\RHom_{B_2}(\Delta_*\one,q^!\one)
   =\RHom_{B_1}(\one,\one).
 \]
-As $q^!\one$ is a line shifted by two, the identity gives an
-extension in degree two. On the representation side the two
-labels are orthogonal in every degree. Thus simply deriving the
-representation category misses this class, already for $\mathbb G_m$.
+Since $q^!\one$ is a line shifted by two, the identity gives a class in degree
+two. In the derived category of representations the two labels are orthogonal
+in every degree. The discrepancy occurs already for $\mathbb G_m$.
 \begin{thebibliography}{BMS}
 \bibitem[BD]{BD} R.~Bezrukavnikov and T.~Deshpande,
 \href{https://arxiv.org/abs/2310.14834}{Vanishing sheaves and the geometric Whittaker model},

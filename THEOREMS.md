@@ -22,9 +22,9 @@ Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20
 
 <a id="moving-legs"></a>
 <a id="logarithm"></a>
-## The logarithm, principal parts and Whittaker sheaves
+## Fourier interpolation and the Whittaker model of geometric Satake in mixed characteristic
 
-[Paper](papers/logarithm/paper.pdf) · [TeX](papers/logarithm/paper.tex) · [Interpolation](Interpolation.lean) · [Frobenius boundary](FrobeniusBoundary.lean) · [First audit](checks/interpolation/Audit.lean) · [Second audit](checks/frobenius-boundary/Audit.lean)
+[Paper](papers/logarithm/paper.pdf) · [TeX](papers/logarithm/paper.tex) · [Figure 1](papers/logarithm/figures/cyclotomic.tex) · [Figure 2](papers/logarithm/figures/diagonal.tex) · [Interpolation](Interpolation.lean) · [Frobenius boundary](FrobeniusBoundary.lean) · [First audit](checks/interpolation/Audit.lean) · [Second audit](checks/frobenius-boundary/Audit.lean)
 
 **Research draft.** Theorem 11 proposes a rational Whittaker–Satake equivalence for any finite set of legs over $(\mathrm{Spd}\,\mathbb Z_p)^I$. The source is the representation form of split Satake. The target consists of complexes with the full loop-group Whittaker character, finite semi-infinite orbit support, lisse normalized coefficients on each configuration stratum and the relative dualizability property (16). The precise hypotheses are in §§15 and 19. Section 21 exhibits a degree-two class on the diagonal already for two legs and a torus. It obstructs the naive extension from the derived category of representations to the ambient twisted complexes. Comparison with other completions remains open.
 
