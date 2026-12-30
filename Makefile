@@ -52,6 +52,7 @@ replay-moving-legs:
 replay-interpolation:
 	lake build Interpolation
 	lake env lean -DwarningAsError=true checks/interpolation/Audit.lean
+	lake env lean -DwarningAsError=true --run checks/interpolation/Replay.lean
 
 replay-idempotents:
 	LEAN="$(LEAN2)" sh Idempotents/verify.sh

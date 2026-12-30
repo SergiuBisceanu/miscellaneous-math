@@ -34,6 +34,54 @@ data-valued constructions of the natural isomorphism and of the equivalence. -/
 #check Interpolation.ProperSupport.pushforward_isIso
 #check Interpolation.ProperSupport.comparison_isIso
 
+#check Interpolation.Division.J_subst_L
+#check Interpolation.Division.L_subst_J
+#check Interpolation.Division.division
+#check Interpolation.Division.reduce_E
+#check Interpolation.Division.L_J
+#check Interpolation.Division.J_L
+#check Interpolation.Division.isometry
+#check Interpolation.Division.first_graph
+#check Interpolation.Division.higher_graph
+#check Interpolation.Division.surjective
+#check Interpolation.Conormal.additive_scalar
+#check Interpolation.Conormal.Neighbourhood.frame
+#check Interpolation.Rigidity.rigidity
+#check Interpolation.Detection.closed_zero
+#check Interpolation.Detection.density
+#check Interpolation.Detection.projector
+#check Interpolation.Detection.connectedness
+#check Interpolation.Action.tendsto_act
+#check Interpolation.Action.act_error
+#check Interpolation.Action.act_mem
+#check Interpolation.Action.tendsto_coordinate
+#check Interpolation.Action.coordinate_act
+#check Interpolation.Action.act_mul
+#check Interpolation.Action.act_inverse
+#check Interpolation.Action.act_root
+#check Interpolation.Action.log_act
+#check Interpolation.Action.binomial_hasSum
+#check Interpolation.Action.coordinate_bound
+#check Interpolation.Action.coordinate_summable
+#check Interpolation.Action.coordinate_label
+#check Interpolation.Action.coordinate_comp
+#check Interpolation.Action.coordinate_special
+#check Interpolation.Action.coordinate_L
+#check Interpolation.Coordinate.separation
+#check Interpolation.Coordinate.expansion
+#check Interpolation.Coordinate.injective
+#check Interpolation.Retraction.identity_iff_split
+#check Interpolation.Retraction.surjective_iff_split
+#check Interpolation.Retraction.comparison_isIso
+#check Interpolation.Retraction.nilpotent_vanishing
+#check Interpolation.Retraction.exact_vanishing
+#check Interpolation.Scalar.Diagram.comparisonEquiv
+#check Interpolation.Scalar.integral
+#check Interpolation.Scalar.primitive
+
+#check Interpolation.Fourier.Calculus.squareIso
+#check Interpolation.Fourier.Calculus.cartier
+
 open Lean Elab Command
 
 run_cmd do

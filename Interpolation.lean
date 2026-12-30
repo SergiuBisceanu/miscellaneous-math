@@ -18,3 +18,12 @@ import Interpolation.Whittaker
 import Interpolation.Trace
 import Interpolation.Labels
 import Interpolation.ProperSupport
+import Interpolation.Division
+import Interpolation.Conormal
+import Interpolation.Rigidity
+import Interpolation.Scalar
+import Interpolation.Cartier
+import Interpolation.Detection
+import Interpolation.Retraction
+import Interpolation.Coordinate
+import Interpolation.Action
