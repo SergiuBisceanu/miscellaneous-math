@@ -183,9 +183,9 @@ Cut a strip into equal halves. Along the edge $z=(1,y)$ of the parameter square 
 \centerline{\small\itshape Read each strip upwards. For $|y|\le\frac{1}{4}$ the right piece disappears. It returns with sign $+$.}
 \medskip
 
-\emph{Sharpness.} Fix any one coordinate $z_D$, even at an interior value. Every continuous choice must use at least $M-1$ cuts somewhere on this slice. Indeed, the other $M-1$ coordinates still vary independently. For each of their cells $E$, some box meets $E$ in positive volume. At $z_E=1$ such a box occurs in $K(s)$, and at $z_E=-1$ none does. Thus $G$ separates opposite faces. The rectangle argument of \S5 forces at least $M-1$ cuts on the slice. With all $M$ coordinates free it forces at least $M$ cuts somewhere in the cube.
+Fix any one coordinate $z_D$, even at an interior value. Every continuous choice must use at least $M-1$ cuts somewhere on this slice. Indeed, the other $M-1$ coordinates still vary independently. For each of their cells $E$, some box meets $E$ in positive volume. At $z_E=1$ such a box occurs in $K(s)$, and at $z_E=-1$ none does. Thus $G$ separates opposite faces. The rectangle argument of \S5 forces at least $M-1$ cuts on the slice. With all $M$ coordinates free it forces at least $M$ cuts somewhere in the cube.
 
-\emph{Which cuts should we keep?} The labelled products of simplices in the rainbow complexes of de Longueville and \v Zivaljevi\'c \cite[Def.~1]{LZ} retain the positions of zero entries. Here we delete them. Compare also the nested partitions of Karasev, Rold\'an-Pensado and Sober\'on \cite[\S3]{KRS}. Cut a square vertically and cut the right piece horizontally at height $c$. Now let the right piece shrink to nothing. Its horizontal cut remains, since every cut of a schedule runs all the way across the square.
+The labelled products of simplices in the rainbow complexes of de Longueville and \v Zivaljevi\'c \cite[Def.~1]{LZ} retain the positions of zero entries. Here we delete them. Compare also the nested partitions of Karasev, Rold\'an-Pensado and Sober\'on \cite[\S3]{KRS}. Cut a square vertically and cut the right piece horizontally at height $c$. Now let the right piece shrink to nothing. Its horizontal cut remains, since every cut of a schedule runs all the way across the square.
 
 We could try to slide this cut to the top edge as the right piece disappears. In fact we can afford to keep it. Divide one block at a time in two until each cell stands alone. Each division adds one block, so $M-1$ divisions suffice. This is exactly our allowance on the boundary.
 
@@ -199,7 +199,7 @@ Divide each block of two or more cells along an interior grid plane, starting wi
 \]
 Thus $\chi$ is zero up to $\frac{1}{2}$ and one from $1$ onwards. We need just one invariant. If a point reaches $J$, then $\rho_J\ge d_J$. At a leaf this says its sign is defined.
 
-\emph{The cuts.} Suppose $J$ divides into $P,Q$ at $x_i=c$, with $P$ to the left. Write $d=d_J$. Draw the plane $x_i=b$ across the \emph{whole cube}, where
+Suppose $J$ divides into $P,Q$ at $x_i=c$, with $P$ to the left. Write $d=d_J$. Draw the plane $x_i=b$ across the \emph{whole cube}, where
 \[
     u=\chi\left(\frac{\rho_P}{d}\right),\qquad
     v=\chi\left(\frac{\rho_Q}{d}\right),\qquad
@@ -209,11 +209,11 @@ Measure $c$ in the original cube. The cut can travel $c$ to the left or $1-c$ to
 
 Near $z=0$ we can give the whole cube the sign $+$. To let the tree take over from the right, make one further cut at $x_1=t=1-\chi(\rho_\D)$. For $M=1$ this is the only cut. There are at most $M$ interior cuts, and at most $M-1$ on the boundary where $t=0$.
 
-\emph{The labels.} Choose $x$ in the interior of an output box. If $x_1<t$, give the box the sign $+$. Otherwise start at the root and go left or right according as $x_i<b$ or $x_i>b$ at each division. At a leaf $D$ give the box the sign of $z_D$. All interior points of the box make the same decisions.
+Choose $x$ in the interior of an output box. If $x_1<t$, give the box the sign $+$. Otherwise start at the root and go left or right according as $x_i<b$ or $x_i>b$ at each division. At a leaf $D$ give the box the sign of $z_D$. All interior points of the box make the same decisions.
 
 If $x$ reaches the root then $\rho_\D\ge\frac{1}{2}$, since otherwise $t=1$. Suppose it reaches $J$ and $\rho_J\ge d$. If $\rho_P<\frac{d}{2}$ then $\rho_Q\ge d$, so $(u,v)=(0,1)$ and $b=0$. The point cannot go left. Similarly it cannot go right if $\rho_Q<\frac{d}{2}$. As $d_P=d_Q=\frac{d}{2}$, this proves our assertion. In particular the leaf we reach has $z_D\ne0$.
 
-\emph{Example.} Quarter the square, dividing vertically first. Take $z=\left[\begin{smallmatrix}1&y\\-1&0\end{smallmatrix}\right]$, measuring downwards. The left child always cuts at height $\frac{1}{2}$. By (2) the vertical cut and the right child's horizontal cut are respectively
+Quarter the square, dividing vertically first. Take $z=\left[\begin{smallmatrix}1&y\\-1&0\end{smallmatrix}\right]$, measuring downwards. The left child always cuts at height $\frac{1}{2}$. By (2) the vertical cut and the right child's horizontal cut are respectively
 \[
   1-\frac{1}{2}\chi(2|y|),\qquad \frac{1}{2}+\frac{1}{2}\chi(4|y|).
 \]
@@ -223,9 +223,9 @@ If $x$ reaches the root then $\rho_\D\ge\frac{1}{2}$, since otherwise $t=1$. Sup
 
 Why $\frac{3}{16}$? The vertical cut reaches the edge at $|y|=\frac{1}{4}$. The two horizontal cuts coincide only when $|y|\le\frac{1}{8}$. Halfway between these values the unused branch still contributes a cut, since $\chi(4\cdot\frac{3}{16})=\frac{1}{2}$.
 
-\emph{The prescriptions.} Suppose $|z_D|=1$, so $t=0$. If an output box meets $D$ in positive volume, choose $x$ interior to both. Whenever $D\in P$ we have $u=1$, hence $x_i<c\le b$. For $D\in Q$ we have $v=1$, hence $b\le c<x_i$. Thus $x$ reaches $D$ and the box gets the prescribed sign.
+Suppose $|z_D|=1$, so $t=0$. If an output box meets $D$ in positive volume, choose $x$ interior to both. Whenever $D\in P$ we have $u=1$, hence $x_i<c\le b$. For $D\in Q$ we have $v=1$, hence $b\le c<x_i$. Thus $x$ reaches $D$ and the box gets the prescribed sign.
 
-\emph{Continuity.} Sort the cuts on each axis, keeping repetitions. The $j$th smallest is the minimum over the $j$-element sublists of their maxima. Thus the successive lengths vary continuously. For each sign array take the set where it agrees with our rule on all boxes of positive volume. A wrong label persists nearby. Indeed, an interior point stays in the same box and follows the same path, since all comparisons are strict. At any leaf reached, $z_D\ne0$. We therefore have a finite closed cover. On overlaps the arrays agree after deletion.
+Sort the cuts on each axis, keeping repetitions. The $j$th smallest is the minimum over the $j$-element sublists of their maxima. Thus the successive lengths vary continuously. For each sign array take the set where it agrees with our rule on all boxes of positive volume. A wrong label persists nearby. Indeed, an interior point stays in the same box and follows the same path, since all comparisons are strict. At any leaf reached, $z_D\ne0$. We therefore have a finite closed cover. On overlaps the arrays agree after deletion.
 \end{proof}
 
 \section{Fitting the labels}
@@ -239,7 +239,7 @@ The distances from $\alpha(D)$ to the endpoints add to at least $3\delta$. Hence
 
 The lemma gives a schedule $S$ of cost at most $M$. Let $B$ be a box of positive volume labelled $-$. On each cell $D$ meeting $B$ in positive volume we have $a_D>0$, hence $\alpha<1-\delta$. These closed cells cover $B$ by density of interior points off the grid walls. Similarly $\alpha>\delta$ on boxes labelled $+$ after deletion.
 
-\emph{Extending the choice.} Take $T$ from Theorem~A. Choose $\frac{L}{m}\le r_0<r_1<1$. Use $S$ for $r\le r_0$, hence on the Lipschitz ball, and $T$ for $r\ge r_1$. Pass from $S$ to $T$ by sweeping a cut along the first axis. On each third of $[r_0,r_1]$ let $t$ run linearly from zero to one.
+Take $T$ from Theorem~A. Choose $\frac{L}{m}\le r_0<r_1<1$. Use $S$ for $r\le r_0$, hence on the Lipschitz ball, and $T$ for $r\ge r_1$. Pass from $S$ to $T$ by sweeping a cut along the first axis. On each third of $[r_0,r_1]$ let $t$ run linearly from zero to one.
 \begin{enumerate}
 \item On each axis except the first add to $S$ the cuts $tc$, where $c$ runs over the cuts of $T$ on that axis together with $1$.
 \item Keep this transverse refinement. Along the first axis use $T$ on $[0,t]$ and $S$ on $[t,1]$ in their original positions. Keep the cut at $t$. Clip cuts $c$ to $\min(c,t)$ in $T$ and $\max(c,t)$ in $S$.
@@ -247,7 +247,7 @@ The lemma gives a schedule $S$ of cost at most $M$. Let $B$ be a box of positive
 \end{enumerate}
 Include $1$ because a cut disappearing at $1$ would otherwise leave a cut at $t$ after scaling. Now it duplicates $t$. Refine the common closed pieces by all weak orderings of the cuts. On each axis, count the preceding cuts of the parent grid with repetitions and add one. These indices give the parent box whose label the refined box inherits. Clipping preserves containment. Orders agree after deletion, as do the three stages at their joins.
 
-\emph{Fitting collapsed boxes.} The margin $1-\max_B\alpha$ for $-$ or $\min_B\alpha$ for $+$ varies continuously even at collapse, by affine parametrisation. Use $\delta$ for $S$, the least margin before deletion on each closed piece for $T$, and the smaller of the two in transition.
+The margin $1-\max_B\alpha$ for $-$ or $\min_B\alpha$ for $+$ varies continuously even at collapse, by affine parametrisation. Use $\delta$ for $S$, the least margin before deletion on each closed piece for $T$, and the smaller of the two in transition.
 
 Group maps on each piece by which lengths are positive. Keep just these entries on the group's closure. Other lengths stay zero. Retained boxes inherit a positive margin even at collapse. The cover remains locally finite since each piece gives finitely many closures.\qedhere
 \end{proof}
