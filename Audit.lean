@@ -2404,3 +2404,13 @@ audit_theorem FrobeniusBoundary.Datum.Comparison.equivariant
 audit_theorem FrobeniusBoundary.Datum.Comparison.Test.fibre_bijective
 audit_theorem FrobeniusBoundary.Datum.Comparison.OrbitData.periodic_and_pole
 audit_theorem FrobeniusBoundary.Datum.Comparison.OrbitData.orbit_fibre_bijective
+audit_theorem FrobeniusBoundary.SimplePole.simple_pole_comparison
+audit_theorem FrobeniusBoundary.Digits.Triangular.exists_unique
+audit_theorem FrobeniusBoundary.Digits.Chart.digits_eq_iff
+audit_theorem FrobeniusBoundary.Digits.Chart.base_change
+audit_theorem FrobeniusBoundary.Localization.Filtration.single_layer
+audit_theorem FrobeniusBoundary.Localization.Filtration.survivor_natural
+audit_theorem FrobeniusBoundary.Localization.Filtration.concentration
+audit_theorem FrobeniusBoundary.Vacuum.kronecker
+audit_theorem FrobeniusBoundary.Vacuum.graded
+audit_theorem FrobeniusBoundary.Vacuum.compose

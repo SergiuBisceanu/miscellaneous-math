@@ -21,34 +21,18 @@ For the two triangular papers, `lake build FourteenCovers TriangularFiniteness` 
 Run `python3 -B checks/triangular.py` with Python 3.10 or later to repeat the 20 calculations and drawing scripts in a temporary directory. They compare the recorded output, regenerate six figures byte for byte and independently check the seventh-power diagram. The optional `make check-mixed` uses C++17 for 230,713,344 triple products over three additional finite rings. These finite tests are separate from the Lean proofs.
 
 <a id="moving-legs"></a>
-## Whittaker characters for moving legs
-
-[Paper](papers/moving-legs/paper.pdf) · [TeX](papers/moving-legs/paper.tex) · [Library](FrobeniusBoundary.lean) · [Axiom audit](checks/frobenius-boundary/Audit.lean)
-
-[Remark 8.6, p. 59](https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf#page=59) states the compatibility of the two Whittaker constructions for any number of legs. The note gives a direct proof on the $v$-site. Its starting point is the inclusion of the integral into the rational constants of one Frobenius equation. Taking the cone gives the group of labels $H=\mathbb Q_p/\mathbb Z_p$. Allowing poles changes the cone by exactly the sheaf of principal parts.
-
-Theorem 1 constructs the additive $H$-torsor. At a vertical pole of order $m$ the map on constants is $j\mapsto j/p^m$. On the punctured period space one takes the fundamental extension along the negative sum of all Frobenius translates, then divides the constants by $\mathbb Z_p$. Proposition 2 compares a simple pole with [the divided logarithm](https://github.com/SergiuBisceanu/miscellaneous-math/blob/main/papers/logarithm/paper.pdf) over the entire cyclotomic base. The gluing argument is essential when $p$ can vanish on the test space.
-
-For a pinned split reductive group over $\mathbb Z_p$, §5 gives the twist for Whittaker equivariance on the whole Beilinson–Drinfeld Grassmannian. Corollary 3 gives the orbit local systems and the precise dominance criterion on geometric fibres. Section 6 distinguishes coincident legs from distinct legs with the same image on the curve. The result concerns the character and its descent. A Satake equivalence and comparison of nearby cycles lie outside its scope.
-
-Run `make replay-moving-legs` to build the seven modules and audit the public declarations of `FrobeniusBoundary`.
-
-| Argument | Lean certificate |
-| --- | --- |
-| Theorem 1, (2) | [Boundary](FrobeniusBoundary/Boundary.lean) proves short exactness, the torsor law, functoriality, pullback under enlargement and the addition law on fibres. |
-| Vertical comparison | [Vertical](FrobeniusBoundary/Vertical.lean) proves the truncation kernel and level transition for Witt vectors over perfect rings, the first coordinate and the lift calculation. [WittBoundary](FrobeniusBoundary/WittBoundary.lean) proves that the displayed map of extensions induces an isomorphism from the pushout. |
-| Generic comparison | [Propagation](FrobeniusBoundary/Propagation.lean) proves the two recursions give the negative orbit sum, including translated finite families. [Comparison](FrobeniusBoundary/Comparison.lean) proves descent of the difference, equivariance, the pole formula and bijectivity on fibres from the stated hypotheses. In `orbit_fibre_bijective` the pole test must record all relevant poles on a fundamental domain. |
-| §5, comparison with [the first paper](papers/logarithm/paper.pdf) | [SimplePole](FrobeniusBoundary/SimplePole.lean) imports the original [Whittaker phase](Interpolation/Whittaker.lean). `simple_pole_comparison` identifies the fractional phase after diagonal scaling with the phase on the divisor. The module checks independence of lifts, multiplication, the convolution identity before integration and the equality locus modulo $\xi_\varepsilon$. |
-| Corollary 3 | [Orbit](FrobeniusBoundary/Orbit.lean) proves the abstract stabilizer criterion for a group character on a coset orbit and its compatibility with products and translation. |
-
-Lean treats the algebra of the extensions. The geometric inputs include local solvability, identification of the two rings of constants, existence of meromorphic prolongations and the exact sequence on the curve. The $v$-sheaf constructions, the comparison over the mixed base, and the geometric proof of the orbit criterion are on paper.
-
 <a id="logarithm"></a>
-## From the logarithm to Artin–Schreier
+## The logarithm, principal parts and Whittaker sheaves
 
-[Paper](papers/logarithm/paper.pdf) · [TeX](papers/logarithm/paper.tex) · [Library](Interpolation.lean) · [Axiom audit](checks/interpolation/Audit.lean)
+[Paper](papers/logarithm/paper.pdf) · [TeX](papers/logarithm/paper.tex) · [Interpolation](Interpolation.lean) · [Frobenius boundary](FrobeniusBoundary.lean) · [First audit](checks/interpolation/Audit.lean) · [Second audit](checks/frobenius-boundary/Audit.lean)
 
-In [Example 8.5(iii), p. 59](https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf#page=59), Scholze suggests that a direct construction of the Fourier transform should come from degenerating the logarithm sequence to the Artin–Schreier sequence. Put $\lambda=\zeta_p-1$. The points $0,1$ of the kernel of $-\log(1+\lambda X)/\lambda$ stay distinct in characteristic $p$. Their frames differ by a primitive $p$th root of unity in the coefficients. Translation by the family of lifts forces the compactly supported integral of the character to vanish.
+**Research draft.** Theorem 11 proposes a rational Whittaker–Satake equivalence for any finite set of legs over $(\mathrm{Spd}\,\mathbb Z_p)^I$. The source is the representation form of split Satake. The target consists of complexes with the full loop-group Whittaker character, finite semi-infinite orbit support, lisse normalized coefficients on each configuration stratum and the relative dualizability property (16). The precise hypotheses are in §§15 and 19. Section 21 exhibits a degree-two class on the diagonal already for two legs and a torus. It obstructs the naive extension from the derived category of representations to the ambient twisted complexes. Comparison with other completions remains open.
+
+The draft joins two constructions from [Lecture VII, p. 59](https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf#page=59). Example 8.5(iii) asks for a direct interpolation. Remark 8.6 states compatibility of the Whittaker constructions. Proposition 7 identifies the two torsors over the whole cyclotomic base on the $v$-site. Corollary 10 gives a proposed proof of the translated multiplicity formula of [Iyengar–Lin–Zou, Conjecture 1.3](https://arxiv.org/pdf/2408.07953#page=5) in the split Witt setting of the paper, with the dual multiplicity-space convention explained there.
+
+The new geometric and categorical arguments are research claims for independent review. **They have no end-to-end Lean certification.** Run `make replay-logarithm` to build the two libraries with Lean 4.24 and audit all their public declarations. Each certificate has the hypotheses in its statement.
+
+### The divided logarithm and Fourier inversion
 
 **Start with [Exact.lean](Interpolation/Exact.lean).** Under the stated ring and field hypotheses, `Exact.generic` and `Exact.special` each prove the group law, kernel description and surjectivity on geometric points. Neither assumes identities for the logarithm or exponential. For inversion, [Fourier.lean](Interpolation/Fourier.lean) makes the geometric inputs explicit.
 
@@ -64,7 +48,20 @@ Run `make replay-interpolation` to build the 17 modules, print the main hypothes
 | §§5–6, inversion | [Fourier](Interpolation/Fourier.lean) works in ordinary categories. From a contraction and the projection formula it deduces fullness. Given the translation comparisons, the two sections force vanishing. Given the kernel calculus and an additive character, it computes the square as a natural isomorphism and deduces equivalence when the Thom object is invertible. See `Calculus.inversionOfTranslation` and `Calculus.cyclotomicEquivalence` in `Interpolation.Fourier`. |
 | §8, equation (6) | [Whittaker](Interpolation/Whittaker.lean) proves the formula for the first superdiagonal of a product, the splitting of the phase on a convolution fibre and the equality locus over any commutative ring. For the two parameters in the example this locus is exactly $p=0$. |
 
-**Scope.** The Lean certificate covers part of the paper. The passage from points to arc-sheaves, construction of the motivic line and verification of the categorical hypotheses in Berkovich motives are on paper. So are cyclotomic descent, the Breuil–Kisin coordinate, Corollary 5 and the integration and excision in (6). The coordinate calculation identifies both changes of basis in Corollary 8.4 of Scholze's notes. Comparison with a separately normalized Cartier pairing remains a further question. [Whittaker characters for moving legs](papers/moving-legs/paper.pdf) identifies the torsor given by these same finite charts on diamonds with the simple-pole restriction of the Grassmannian construction in Remark 8.6. Its [matrix comparison](FrobeniusBoundary/SimplePole.lean) uses the phase in §8.
+**Scope.** The Lean certificate covers part of the paper. The passage from points to arc-sheaves, construction of the motivic line and verification of the categorical hypotheses in Berkovich motives are on paper. So are cyclotomic descent, the Breuil–Kisin coordinate, Corollary 5 and the integration and excision in (6). The coordinate calculation identifies both changes of basis in Corollary 8.4 of Scholze's notes.
+
+### Principal parts and Whittaker sheaves
+
+| Argument | Lean certificate |
+| --- | --- |
+| Theorem 6, (8) | [Boundary](FrobeniusBoundary/Boundary.lean) proves short exactness, the torsor law, functoriality, pullback under enlargement and the addition law on fibres. |
+| Vertical comparison | [Vertical](FrobeniusBoundary/Vertical.lean) proves the truncation kernel and level transition for Witt vectors over perfect rings, the first coordinate and the lift calculation. [WittBoundary](FrobeniusBoundary/WittBoundary.lean) proves that the displayed map of extensions induces an isomorphism from the pushout. |
+| Generic comparison | [Propagation](FrobeniusBoundary/Propagation.lean) proves the two recursions give the negative orbit sum, including translated finite families. [Comparison](FrobeniusBoundary/Comparison.lean) proves descent of the difference, equivariance, the pole formula and bijectivity on fibres from the stated hypotheses. In `orbit_fibre_bijective` the pole test must record all relevant poles on a fundamental domain. |
+| §13, comparison with §8 | [SimplePole](FrobeniusBoundary/SimplePole.lean) imports the original [Whittaker phase](Interpolation/Whittaker.lean). `simple_pole_comparison` identifies the fractional phase after diagonal scaling with the phase on the divisor. The module checks independence of lifts, multiplication, the convolution identity before integration and the equality locus modulo $\xi_\varepsilon$. |
+| Corollary 8 | [Orbit](FrobeniusBoundary/Orbit.lean) proves the abstract stabilizer criterion for a group character on a coset orbit and its compatibility with products and translation. |
+| §§15–18 | [Digits](FrobeniusBoundary/Digits.lean) checks a supplementary construction of right-coset representatives from triangular coordinates and a chosen digit splitting. [Localization](FrobeniusBoundary/Localization.lean) proves the exact-sequence argument for a finite filtration with one surviving stratum. [Vacuum](FrobeniusBoundary/Vacuum.lean) proves composition of graded rank matrices and the saturation argument that isolates each irreducible. |
+
+**Scope.** The proof on paper supplies the two rings of constants, analytic prolongation, $v$-descent, the mixed-base comparison and the orbit geometry. The formalized filtration and matrix arguments take exactness, the rank identities and the top coefficient bounds as inputs. The line calculation (11), the geometric evaluation (12), the Satake action, the categorical decomposition (15) the gluing argument in §§19–20 and the diagonal calculation in §21 remain on paper. The audits do not certify Corollary 10 or Theorem 11.
 
 <a id="idempotents"></a>
 ## Truncation and coherent idempotents

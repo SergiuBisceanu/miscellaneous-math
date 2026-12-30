@@ -49,6 +49,16 @@ import Lean.Util.CollectAxioms
 #check FrobeniusBoundary.SimplePole.simple_pole_comparison
 #check FrobeniusBoundary.SimplePole.fraction_unweighted
 
+#check FrobeniusBoundary.Digits.Triangular.exists_unique
+#check FrobeniusBoundary.Digits.Chart.digits_eq_iff
+#check FrobeniusBoundary.Digits.Chart.base_change
+#check FrobeniusBoundary.Localization.Filtration.single_layer
+#check FrobeniusBoundary.Localization.Filtration.survivor_natural
+#check FrobeniusBoundary.Localization.Filtration.concentration
+#check FrobeniusBoundary.Vacuum.kronecker
+#check FrobeniusBoundary.Vacuum.graded
+#check FrobeniusBoundary.Vacuum.compose
+
 open Lean Elab Command
 
 run_cmd do
