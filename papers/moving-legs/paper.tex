@@ -1,0 +1,312 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,etoolbox,graphicx,tikz}
+\usepackage[unicode,pdfusetitle]{hyperref}
+\urlstyle{same}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip18\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@22\p@}{}{}
+\patchcmd{\@setauthors}{\@topsep30\p@\relax}{\@topsep16\p@\relax}{}{}
+\makeatother
+\input{../folio-style.tex}
+\geometry{paperwidth=7.83in,paperheight=10.55in,top=.67in,bottom=.72in,footskip=26pt,left=.8in,right=.76in}
+\definecolor{crimson}{HTML}{991F37}
+\hypersetup{linkcolor=crimson,citecolor=crimson,urlcolor=crimson}
+\renewcommand{\bibliofont}{\normalfont\fontsize{9.25}{11.35}\selectfont}
+\let\plainbend\BourbakiBend
+\renewcommand{\BourbakiBend}{{\color{crimson}\plainbend}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\Spd}{\operatorname{Spd}}
+\newcommand{\Spa}{\operatorname{Spa}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cst}[1]{\underline{#1}}
+\newcommand{\col}{\mathop{\rm colim}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{Whittaker characters for moving legs}
+\author{Sergiu Alexandru B\^{\i}sceanu}
+\date{}
+\linespread{1.02}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\begin{abstract}
+We construct an extension of the sheaf of principal parts by
+$\Q_p/\Z_p$. It gives the Whittaker character for any number of legs
+and specializes to the Artin--Schreier--Witt and fundamental extensions
+after change of the groups of constants.
+\end{abstract}
+\maketitle
+
+\section{The boundary}
+On the Witt vector Grassmannian one solves a Frobenius equation.
+On the $B_{\rm dR}^+$-Grassmannian one lifts a principal part to a
+function on the Fargues--Fontaine curve. In Remark~8.6 of \cite{J},
+Scholze explains that the two prescriptions for the Whittaker
+character are compatible, even for several legs. We give a direct
+proof. The groups $\Z_p$ and $\Q_p$ are the constants of one
+Frobenius equation, read at opposite ends of the integral period space.
+
+Work on the $v$-site of perfectoid spaces in characteristic $p$.
+For $S=\Spa(R,R^+)$ write, as in \cite[\S22]{SW},
+\[
+ \YY_S=Y_{[0,\infty)}(S),\qquad Y_S=Y_{(0,\infty)}(S),\qquad
+ X_S=Y_S/\varphi^\Z,\qquad F=\varphi^*,\quad \Delta=F-1 .
+\]
+Thus $V(p)$ is the end $0$ and $\varphi$ multiplies the radius
+parameter $\kappa$ by $p$. A finite family of legs $S\to\Spd\Z_p$
+gives a divisor $D=\sum_i D_i$ on $\YY_S$. Repetitions are allowed.
+Write $P(D)=\Gamma(\YY_S,\OO(D)/\OO)$ and $H=\cst{\Q_p/\Z_p}$.
+We sheafify in $S$ and underline topological groups viewed as sheaves.
+
+\principalresult
+\begin{theorem}\label{main}
+There is a canonical additive boundary
+\[
+             \partial_D:P(D)\longrightarrow */H .
+\]
+It commutes with base change and enlargement of $D$, and takes sums
+of principal parts to contracted products of torsors.
+For $D=mV(p)$ it is the Artin--Schreier--Witt boundary with
+$j\mapsto j/p^m$. For $D$ supported on $Y_S$ it is the fundamental
+boundary pulled back by $-\Tr_{Y_S/X_S}$ and pushed out by
+$\cst{\Q_p}\to H$.
+\end{theorem}
+
+\section{Two rings of constants}
+Put $A=\Gamma(\YY_S,\OO)$, $M_D=\Gamma(\YY_S,\OO(D))$ and
+$B=\col_{r\to\infty}\Gamma(Y_{[r,\infty)}(S),\OO)$.
+Restriction to the latter germ will be denoted by $\rho$.
+For $C(L)=[L\xrightarrow{\Delta}L]$ in degrees $0,1$ we have
+\begin{equation}\label{constants}
+ C(A)\simeq\cst{\Z_p},\qquad C(B)\simeq\cst{\Q_p}.
+\end{equation}
+Indeed, to solve $\Delta g=f$ is to lift $e_2$ modulo $e_1$ to
+an invariant vector in the extension with $Fe_1=e_1$,
+$Fe_2=e_2-fe_1$. On $Y_{[r,\infty)}$ this gives an extension of
+$\OO$ by $\OO$ on $X_S$, hence of slope zero on every fibre.
+It comes from a $\Q_p$-local system. Near $0$ use $F^{-1}$ and
+$g=F^{-1}(g+f)$. Here the local system is integral
+\cite[22.1.1, 22.3.1--2]{SW}. In either case it is an extension
+of the constant systems, as one sees on geometric fibres, reducing
+modulo $p$ in the integral case. It splits pro-étale locally.
+Full faithfulness gives the constants. For $f\in A$ the last formula
+prolongs a solution near $0$ uniquely to $\YY_S$. Restriction in
+\eqref{constants} is the usual inclusion.
+
+The divisor is bounded towards $\infty$ and $M_D/A=P(D)$.
+Indeed for local equations $\xi_i$ of the legs and a
+pseudouniformizer $\varpi$ of $R$, every principal part lifts to
+$a/\prod_i\xi_i$ with $a\in W(R^+)[1/[\varpi]]$
+\cite[proof of VI.1.2]{FS}. Consider the complex in degrees $-1,0,1$
+\begin{equation}\label{cone}
+ K_D=\bigl[A\xrightarrow{(\Delta,\rho)}M_D\oplus B
+              \xrightarrow{\rho-\Delta} B\bigr].
+\end{equation}
+For $D=0$ this is the cone of $C(A)\to C(B)$, with the convention
+that $q\in\cst{\Q_p}$ gives $(0,q)$. Hence $K_0\simeq H$
+and $K_D/K_0=P(D)[0]$. The extension
+\[
+           0\longrightarrow H\longrightarrow H^0K_D
+             \longrightarrow P(D)\longrightarrow0
+\]
+defines $\partial_D$. Its fibre at $x$ consists locally of pairs
+$[f,g]$ with polar part $[f]=x$ and $\Delta g=\rho f$.
+This proves the functorial assertions.
+
+\section{The two restrictions}
+For $D=mV(p)$ we have $P(D)=A/p^m=W_m(R)$ via $a/p^m\mapsto\bar a$.
+The morphism from the Artin--Schreier--Witt extension to ours is
+\[
+ W_m(R)\longrightarrow H^0K_D,\qquad
+       \bar b\longmapsto [\Delta b/p^m,b/p^m].
+\]
+Indeed changing $b$ by $p^mc$ adds exactly the boundary of $c$
+in \eqref{cone}. The projection is $\Delta\bar b$, and on kernels
+the map is $j\mapsto j/p^m$. This proves the pushout assertion
+at every level.
+
+Now let $D$ lie on $Y_S$. Write $\bar D$ for its image divisor on
+$X_S$, counted with multiplicities. Pulled back to $Y_S$,
+$\bar D$ and $\Tr x$ are the locally finite sums of all translates
+of $D$ and $x$. Given $[f,g]$ over $x$, choose $h$ regular near $0$ with $\Delta h=f$.
+Prolong $g$ inwards and $h$ outwards meromorphically. On each
+compact subannulus finitely many substitutions give
+\[
+ g=Fg-f,\quad [g]=-\sum_{k\ge0}F^kx,\qquad
+ h=F^{-1}(h+f),\quad [h]=\sum_{k<0}F^kx .
+\]
+The invariant $g-h$ thus lifts $-\Tr x$ in the fundamental sequence
+\begin{equation}\label{fund}
+ 0\longrightarrow\cst{\Q_p}\longrightarrow
+ \Gamma(X_S,\OO(\bar D))\longrightarrow P_{X_S}(\bar D)
+ \longrightarrow0
+\end{equation}
+of \cite[II.2.5]{FS}. Modulo $\cst{\Z_p}$ the choice of $h$ disappears.
+Boundaries translate $g$ and $h$ together. Translation of $g$ by $q$
+adds $q$ to the lift, proving Theorem~\ref{main}. \hfill$\blacksquare$
+
+For one leg, passage to all pole orders gives $W(R)[1/p]/W(R)$ at
+$p=0$ and Fontaine's $B_e\to B_{\rm dR}/B_{\rm dR}^+$ over $\Spd\Q_p$.
+
+\section{The simple pole}
+The divided logarithm $L_\lambda(X)=-\lambda^{-1}\log(1+\lambda X)$
+fixes the sign. Take one leg over
+$\Spd\widehat{\Z_p[\mu_{p^\infty}]}$ and put
+$\ee=(1,\zeta_p,\ldots)$, $\lambda=\zeta_p-1$ and
+$\xi=\xi_\ee=\sum_{i=0}^{p-1}[\ee^{1/p}]^i$. Thus $I=(\xi)$ is the
+ideal of the leg \cite[Example~3.16]{BMS}. The identification
+$P(D)=(I/I^2)^\vee$ sends $y/\xi$ to $y\bar\xi_\ee^\vee$.
+This is the dual line of \cite[\S7]{L}.
+
+\begin{proposition}\label{simple}
+At $y/\xi$, $\partial_D$ is the $H$-torsor of $L_\lambda$ on diamonds \cite{L}.
+\end{proposition}
+
+\begin{proof}
+Use the finite étale charts of \cite[\S\S2--4]{L}, inducing each to
+$H$ by $\zeta_{p^n}\mapsto 1/p^n$. The first chart uses the coordinate
+$X$ given by $z=1+\lambda X$, with $X=1$ over zero labelled $1/p$.
+At $p=0$ we have $\xi=p$ and $X^p-X=y$. This is precisely the
+first Witt extension.
+
+Generically the lifts are principal units $z$ with $\log z=-\lambda y$.
+Choose locally a tilted principal unit $u$ with $u^\sharp=z$.
+For $t=\log[\ee]$ the comparison is
+\[
+                    z\longmapsto \frac{\log[u]}{t}
+                                \pmod{\cst{\Z_p}} .
+\]
+Indeed both logarithms have Frobenius eigenvalue $p$, and $t$ cuts
+out the orbit of the leg, as one sees on geometric fibres
+\cite[\S\S13.5, 15.2]{SW}. Since
+$\theta(t/\xi)=\lambda$ and $\log z=-\lambda y$, the polar part
+is $-y/\xi$. Changing the roots adds an integral constant, and
+multiplying $z$ by $\zeta_{p^n}$ adds $1/p^n$ modulo these constants.
+This gives the rigidified isomorphism on the generic part.
+
+To glue, work over a perfectoid test with untilt $S^\sharp$.
+Let $q:V=(\A^1_{S^\sharp})^\diamond\to S$ and write $j,i$ for
+the generic open and its closed complement $Z$. For the isomorphism
+torsor $T$ the free sheaf $E=\F_\ell[T]$, $\ell\ne p$, is étale by
+$v$-descent \cite[14.12]{D}. Recollement \cite[14.3, 22.19]{D}
+asks that the two basis sections agree in
+\[
+ i_V^*j_{V*}j_V^*E\simeq q_Z^*i^*j_*\F_\ell[H].
+\]
+We used the generic section and smooth base change
+\cite[23.16(ii), 24.4]{D}. Agreement along zero follows from the
+rigidifications and suffices. Indeed $V_Z$ is locally exhausted by
+perfectoid open balls about zero on which pullback from $Z$ is fully
+faithful \cite[proof of V.2.1]{FS}. The glued section belongs to $T$,
+as one checks on points of a trivializing cover. Uniqueness gives
+descent and additivity.
+\end{proof}
+
+\section{Whittaker orbits}
+Let $G/\Z_p$ be split reductive and pinned, $N$ its positive
+unipotent radical. Write $\BB_D^+,\BB_D$ for the rings of the
+formal neighbourhood of $D$ and its puncture. Put
+$\Gr_{G,D}=L_DG/L_D^+G=G(\BB_D)/G(\BB_D^+)$ as $v$-sheaves
+\cite[VI.1]{FS}. Fix compatible primitive roots $\omega_{p^n}$ in
+$\Lambda=\Z[1/p,\mu_{p^\infty}]$ and set $\psi(1/p^n)=\omega_{p^n}$.
+Consider
+\[
+ L_DN\xrightarrow{\ \sum_{\alpha\ {\rm simple}} n_\alpha\ }
+ \BB_D/\BB_D^+=\col_m P(mD)
+ \xrightarrow{\ \partial\ } */H\xrightarrow{\ \psi\ } */\Lambda^\times .
+\]
+Here $n_\alpha$ are the pinned root coordinates. The first two arrows
+give a central extension $\widetilde{L_DN}$ split over $L_D^+N$,
+the composite a multiplicative line $\LL_D$.
+
+On the whole Grassmannian, Whittaker equivariance amounts to an
+action of $\widetilde{L_DN}$ with $H$ acting by $\psi$. Indeed, for
+a lift $u$ of $n$, the rule $e_u\otimes v\mapsto u v$ gives
+$\LL_{D,n}\otimes\mathcal F_x\simeq\mathcal F_{nx}$ precisely because
+$e_{u+h}=\psi(h)e_u$. Multiplication gives the cocycle. Thus
+Theorem~\ref{main} compares the twists in \cite[Remark~8.6]{J}.
+For the Witt vector case see \cite[\S3.1]{ILZ}.
+
+For $\mathrm{GL}_n$ return to one cyclotomic leg. On $L_D^+N$ the
+simple pole $\sum_i\widetilde r_i u_{i,i+1}/\xi_\ee$ is
+$\ell_r(\bar u)/\xi_\ee$ for the reductions $r,\bar u$.
+Its line is therefore the pullback of $\chi_r=\ell_r^*\LL_\ee$
+of \cite[\S8]{L}. For unit weights this is the restriction of
+$\LL_D$ after diagonal conjugation with successive ratios
+$\widetilde r_i/\xi_\ee$.
+
+\begin{corollary}\label{orbit}
+For dominant coweights $\nu_i$, put $a=\prod_i\nu_i(\xi_i)$.
+There is a canonical rigidified Whittaker local system on
+$L_DN\cdot a$ in $\Gr_{G,D}$. On a geometric fibre with arbitrary
+$\nu_i$ it exists precisely when the sum of the coweights at each
+distinct leg is dominant.
+\end{corollary}
+
+\begin{proof}
+The stabilizer is $aL_D^+N a^{-1}$ since $N$ is closed.
+Its $\alpha$-coordinate lies in
+$\bigl(\prod_i\xi_i^{\langle\alpha,\nu_i\rangle}\bigr)\BB_D^+$.
+Thus in the dominant case the displayed map to principal parts is
+zero on the stabilizer. The unit gives descent, independently of
+the local equations. On a geometric fibre collect equal legs first.
+A negative exponent puts the root subgroup with parameter
+$\xi^{-1}\BB^+$ at that leg in the stabilizer. A trivialization
+there descends to the simple pole. Indeed any two geometric lifts
+$b,b'$ of the same pole are joined in their fibre by
+$b+[T](b'-b)$ on the connected perfectoid closed unit disc.
+The ratio of frames is locally constant, so the two frames agree.
+
+The line on the pole is nontrivial. In characteristic
+$p$ this follows from the connected Artin--Schreier cover.
+In characteristic zero pull back Proposition~\ref{simple} along
+$y=-\log w/(p\lambda)$ on the disc of principal units. The cover
+$z^p=w$ induces this pullback since $\log z=(\log w)/p$.
+It is connected and its character is faithful. In either case
+equivariance at $a$ would trivialize this line.
+\end{proof}
+
+\section{Factorization and the Jugendtraum}
+There are two ways for legs to meet.
+For disjoint legs the lines and their orbit descents are external
+products by addition in \eqref{cone}. When two legs coincide, their coweights
+add. The character occurs once by cofinality of the powers of the
+ideal, although $P(2D_1)$ still sees the double pole. When two
+distinct legs coincide only on $X_S$, opposite transported parts
+cancel under the trace. The zero lift in \eqref{fund} then
+trivializes the product canonically.
+
+\begin{thebibliography}{BMS}
+\bibitem[BMS]{BMS} B.~Bhatt, M.~Morrow and P.~Scholze,
+\href{https://arxiv.org/abs/1602.03148}{Integral $p$-adic Hodge theory}.
+\bibitem[L]{L} S.~A.~B\^{\i}sceanu,
+\href{https://github.com/SergiuBisceanu/miscellaneous-math/blob/main/papers/logarithm/paper.pdf}{From the logarithm to Artin--Schreier}.
+\bibitem[FS]{FS} L.~Fargues and P.~Scholze,
+\href{https://arxiv.org/abs/2102.13459}{Geometrization of the local Langlands correspondence}.
+\bibitem[ILZ]{ILZ} A.~Iyengar, M.~Lin and K.~Zou,
+\href{https://arxiv.org/abs/2408.07953}{Geometric Casselman--Shalika in mixed characteristic}.
+\bibitem[D]{D} P.~Scholze,
+\href{https://arxiv.org/abs/1709.07343}{Étale cohomology of diamonds}.
+\bibitem[J]{J} P.~Scholze,
+\href{https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf}{Shtukas over $\operatorname{Spec}(\Z)$: Ein Jugendtraum},
+Lecture VII, p.~59.
+\bibitem[SW]{SW} P.~Scholze and J.~Weinstein,
+\href{https://people.mpim-bonn.mpg.de/scholze/Berkeley.pdf}{Berkeley lectures on $p$-adic geometry}.
+\end{thebibliography}
+\end{document}

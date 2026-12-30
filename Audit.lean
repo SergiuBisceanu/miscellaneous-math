@@ -13,6 +13,7 @@ import GridTower
 import Puthoff
 import MoorePods
 import Interpolation
+import FrobeniusBoundary
 import Lean.Util.CollectAxioms
 
 /-! Fail if a named theorem depends on any axiom outside the three standard
@@ -2372,3 +2373,34 @@ audit_theorem Interpolation.Whittaker.phase_mul
 audit_theorem Interpolation.Whittaker.convolution_phase
 audit_theorem Interpolation.Whittaker.equalizer
 audit_theorem Interpolation.Whittaker.example_locus
+
+audit_theorem FrobeniusBoundary.Datum.short_exact_of_lifts
+audit_theorem FrobeniusBoundary.Datum.fibre
+audit_theorem FrobeniusBoundary.Datum.Hom.support_pullback
+audit_theorem FrobeniusBoundary.Datum.Hom.mapE_comp
+audit_theorem FrobeniusBoundary.Datum.sum_fibre
+audit_theorem FrobeniusBoundary.Vertical.truncate_kernel
+audit_theorem FrobeniusBoundary.Vertical.transition
+audit_theorem FrobeniusBoundary.Vertical.first_coordinate
+audit_theorem FrobeniusBoundary.Reduction.exact_representative
+audit_theorem FrobeniusBoundary.Reduction.divided_lift
+audit_theorem FrobeniusBoundary.Reduction.same_class
+audit_theorem FrobeniusBoundary.Reduction.saturation
+audit_theorem FrobeniusBoundary.propagation
+audit_theorem FrobeniusBoundary.family_propagation
+audit_theorem FrobeniusBoundary.compact_primitive_iff
+audit_theorem FrobeniusBoundary.orbit_descent_iff
+audit_theorem FrobeniusBoundary.OrbitPhase.mul
+audit_theorem FrobeniusBoundary.conjugate_orbit_descent_iff
+audit_theorem FrobeniusBoundary.translateOrbit_phase_iff
+audit_theorem FrobeniusBoundary.WittDatum.mark_injective
+audit_theorem FrobeniusBoundary.WittDatum.finite_exact
+audit_theorem FrobeniusBoundary.WittDatum.proj_witt
+audit_theorem FrobeniusBoundary.WittDatum.witt_mark
+audit_theorem FrobeniusBoundary.WittDatum.fromPushout_bijective
+audit_theorem FrobeniusBoundary.WittDatum.pushoutEquiv_mk
+audit_theorem FrobeniusBoundary.Datum.Comparison.compare_mk
+audit_theorem FrobeniusBoundary.Datum.Comparison.equivariant
+audit_theorem FrobeniusBoundary.Datum.Comparison.Test.fibre_bijective
+audit_theorem FrobeniusBoundary.Datum.Comparison.OrbitData.periodic_and_pole
+audit_theorem FrobeniusBoundary.Datum.Comparison.OrbitData.orbit_fibre_bijective
